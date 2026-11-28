@@ -1,0 +1,111 @@
+// What to book and by when, worked out from the chosen route, trip length and landing date.
+// Rules taken from the dashboard's booking list (Nov 2026), made neutral for any visitor.
+// Status and notes are kept in this browser (localStorage "dc-book").
+
+export type Cat = 'fl' | 'ht' | 'tr' | 'mv' | 'tk' | 'pr';
+export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number };
+export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string }>;
+
+type Leg = { from: string; to: string; m: string };
+export type BookInput = {
+  lang: 'he' | 'en';
+  start: number; // landing day (UTC ms)
+  stops: [string, number][]; // [city, nights]
+  legs: Leg[]; // domestic legs in order, recommended mode
+  cityName: Record<string, string>;
+  dayStops: Record<string, string[][]>; // city -> regular days -> stop names (incl. day title)
+};
+
+const DAY = 86400000;
+const add = (t: number, n: number) => t + n * DAY;
+const fd = (t: number) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`; };
+// date range kept left-to-right inside Hebrew text (Unicode isolate), so 10.1–13.1 is not shown reversed
+const rng = (a: number, b: number) => `\u2066(${fd(a)}\u2060–\u2060${fd(b)})\u2069`;
+
+export function bookItems(I: BookInput): Item[] {
+  const he = I.lang === 'he';
+  const L = (h: string, e: string) => (he ? h : e);
+  const night = (n: number) => (n === 1 ? L('לילה', 'night') : L('לילות', 'nights'));
+  const it: Item[] = [];
+  const push = (x: Item) => it.push(x);
+  // City names are Latin; isolate them so Hebrew text around them keeps its order.
+  const N: Record<string, string> = Object.fromEntries(Object.entries(I.cityName).map(([k, v]) => [k, `\u2068${v}\u2069`]));
+  const total = I.stops.reduce((a, [, n]) => a + n, 0);
+  const end = add(I.start, total);
+
+  // Arrival day of each city, and the date of a day whose stops match a pattern
+  const arr: Record<string, number> = {};
+  const nights: Record<string, number> = {};
+  let off = 0;
+  I.stops.forEach(([c, n]) => { arr[c] = add(I.start, off); nights[c] = n; off += n; });
+  const dayOf = (c: string, re: RegExp): number | null => {
+    if (!(c in arr)) return null;
+    const days = (I.dayStops[c] || []).slice(0, nights[c]);
+    const k = days.findIndex((names) => names.some((n) => re.test(n)));
+    return k >= 0 ? add(arr[c], k) : null;
+  };
+  const first = I.stops[0][0], last = I.stops[I.stops.length - 1][0];
+
+  push({ id: 'fl_intl', cat: 'fl', t: L(`טיסות בינלאומיות: נחיתה ב־${N[first]} (${fd(I.start)}), חזרה מ־${N[last]} (${fd(end)})`, `International flights: into ${N[first]} (${fd(I.start)}), home from ${N[last]} (${fd(end)})`),
+    due: add(I.start, -150), dn: L('מומלץ כ־5 חודשים לפני. כרטיס multi-city (נוחתים בעיר אחת וטסים מאחרת)', 'Best about 5 months ahead. A multi-city ticket (in to one city, home from another)'), on: I.start });
+  push({ id: 'visa', cat: 'pr', t: L('ויזה לסין לכל הנוסעים (ישראלים צריכים ויזת תייר), ודרכון בתוקף 6 חודשים לפחות', 'China visa for every traveller (check what your passport needs), and a passport valid for at least 6 months'),
+    due: add(I.start, -75), dn: L('כ־2–3 חודשים לפני', 'About 2–3 months ahead') });
+
+  I.stops.forEach(([c, n], j) => {
+    const a = arr[c];
+    const tm = c === 'zjj' ? dayOf('zjj', /Tianmen/) : null;
+    if (tm && n > 1) {
+      // Zhangjiajie: first hotel near the park (Wulingyuan), second in town for the Tianmen day
+      const nw = Math.round((tm - a) / DAY);
+      push({ id: 'ht_zjj', cat: 'ht', city: c, t: L(`מלון 1 ב־Zhangjiajie: ב־Wulingyuan 武陵源, ליד הפארק · ${nw} ${night(nw)} ${rng(a, add(a, nw))}`, `Hotel 1 in Zhangjiajie: Wulingyuan 武陵源, near the park · ${nw} ${night(nw)} ${rng(a, add(a, nw))}`),
+        due: add(I.start, -150), dn: L('כבר עכשיו, עם ביטול חינם', 'Now, with free cancellation'), on: a });
+      if (n - nw > 0) push({ id: 'ht_zjjc', cat: 'ht', city: c, t: L(`מלון 2 ב־Zhangjiajie: בעיר 张家界市区, ליד תחנת Zhangjiajie West · ${n - nw} ${night(n - nw)} ${rng(add(a, nw), add(a, n))}`, `Hotel 2 in Zhangjiajie: in town 张家界市区, near Zhangjiajie West station · ${n - nw} ${night(n - nw)} ${rng(add(a, nw), add(a, n))}`),
+        due: add(I.start, -150), dn: L('ללילה של Tianmen', 'For the Tianmen night'), on: add(a, nw) });
+    } else {
+      push({ id: 'ht_' + c, cat: 'ht', city: c, t: L(`מלון ב־${N[c]} · ${n} ${night(n)} ${rng(a, add(a, n))}`, `Hotel in ${N[c]} · ${n} ${night(n)} ${rng(a, add(a, n))}`),
+        due: add(I.start, -150), dn: L('כבר עכשיו, עם ביטול חינם', 'Now, with free cancellation'), on: a });
+    }
+    if (j > 0) {
+      const lg = I.legs[j - 1];
+      const nm = he ? `${N[lg.from]} ← ${N[lg.to]}` : `${N[lg.from]} → ${N[lg.to]}`;
+      const id = `lg_${lg.from}_${lg.to}`;
+      if (lg.m === 'train') push({ id, cat: 'tr', city: c, t: L(`רכבת ${nm} · ${fd(a)}`, `Train ${nm} · ${fd(a)}`), due: add(a, -15), dn: L(`נפתח למכירה ב־${fd(add(a, -15))} (15 יום לפני) ב־12306 או Trip.com`, `Sales open ${fd(add(a, -15))} (15 days before) on 12306 or Trip.com`), on: a });
+      else if (lg.m === 'flight') push({ id, cat: 'fl', city: c, t: L(`טיסת פנים ${nm} · ${fd(a)}`, `Domestic flight ${nm} · ${fd(a)}`), due: add(a, -60), dn: L('מומלץ חודשיים לפני', 'Best about two months ahead'), on: a });
+      else if (lg.m === 'boat') push({ id, cat: 'mv', city: c, t: L(`שיט Li River ${nm} · ${fd(a)}`, `Li River cruise ${nm} · ${fd(a)}`), due: add(a, -14), dn: L('להזמין מראש. לבדוק תחזית 3 ימים לפני (עונת גשמים)', 'Book ahead. Check the forecast 3 days before (rainy season)'), on: a });
+      else push({ id, cat: 'mv', city: c, t: L(`הסעה ${nm} · ${fd(a)}`, `Transfer ${nm} · ${fd(a)}`), due: add(a, -3), dn: L('נהג או מונית, כמה ימים לפני', 'Driver or taxi, a few days before'), on: a });
+    }
+  });
+
+  const tk = (id: string, c: string, re: RegExp, he_: string, en_: string, days: number, dnHe: string, dnEn: string) => {
+    const d = dayOf(c, re);
+    if (d) push({ id, cat: 'tk', city: c, t: L(`${he_} · ${fd(d)}`, `${en_} · ${fd(d)}`), due: add(d, -days), dn: L(dnHe.replace('{open}', fd(add(d, -days))), dnEn.replace('{open}', fd(add(d, -days)))), on: d });
+  };
+  tk('tk_fc', 'bj', /Forbidden/, 'העיר האסורה', 'Forbidden City', 7, 'נפתח ב־{open} ב־20:00 שעון בייג׳ינג. נגמר מהר', 'Opens {open} at 20:00 Beijing time. Sells out fast');
+  tk('tk_tam', 'bj', /Tiananmen/, 'כיכר Tiananmen (חינם)', 'Tiananmen Square (free)', 7, 'חובה מראש: 1–7 ימים לפני, ב־WeChat 「天安门广场预约参观」, נפתח כל יום ב־12:00', 'Required: 1–7 days ahead in WeChat 「天安门广场预约参观」, opens daily at 12:00');
+  tk('tk_sp', 'bj', /Summer Palace/, 'Summer Palace', 'Summer Palace', 7, '1–7 ימים לפני, ב־WeChat של הפארק', '1–7 days ahead, in the park’s WeChat');
+  tk('tk_toh', 'bj', /Temple of Heaven/, 'מקדש השמיים', 'Temple of Heaven', 7, 'אפשר 1–7 ימים לפני, ב־WeChat', 'Possible 1–7 days ahead, in WeChat');
+  tk('tk_gw', 'bj', /Great Wall|Mutianyu/, 'החומה · Mutianyu', 'Great Wall · Mutianyu', 5, 'אונליין מראש, כולל רכבל ומגלשה', 'Online in advance, incl. chairlift and toboggan');
+  tk('tk_sht', 'sh', /Shanghai Tower|Lujiazui/, 'Shanghai Tower', 'Shanghai Tower', 2, 'רק יום־יומיים לפני, לפי מזג האוויר (אין החזר)', 'Only 1–2 days ahead, depending on the weather (no refunds)');
+  tk('tk_cw', 'ckg', /Cableway|Yangtze/, 'Yangtze River Cableway', 'Yangtze River Cableway', 2, 'עד יומיים מראש, מ־7:45 ב־WeChat או Trip.com', 'Up to 2 days ahead, from 7:45, in WeChat or Trip.com');
+  if ('zjj' in arr) {
+    const d = dayOf('zjj', /Golden Whip|Bailong|Yuanjiajie|Tianzi|Forest Park/) || arr.zjj;
+    push({ id: 'tk_zfp', cat: 'tk', city: 'zjj', t: L(`פארק Zhangjiajie · כניסה ${fd(d)}`, `Zhangjiajie park · entry ${fd(d)}`), due: add(d, -30),
+      dn: L('לבדוק כחודש לפני: לפי מקור אחד ההזמנה נפתחת כחודש מראש, ולפי פוסט מ־9.2026 כ־10 ימים. שעת כניסה קבועה', 'Check about a month ahead: one source says booking opens a month before, a post from 9.2026 says about 10 days. Fixed entry time'), on: d });
+  }
+  tk('tk_gb', 'zjj', /Glass Bridge|Grand Canyon/, 'גשר הזכוכית', 'Glass Bridge', 30, 'נפתח 30 יום מראש, חלון של שעתיים', 'Opens 30 days ahead, two-hour slots');
+  tk('tk_tm', 'zjj', /Tianmen/, 'Tianmen Mountain', 'Tianmen Mountain', 10, 'שבוע ומעלה מראש בעונה', 'A week or more ahead in season');
+  tk('tk_gdp', 'ys', /Golden Dragon/, '金龙巡游 Golden Dragon Parade', '金龙巡游 Golden Dragon Parade', 30, 'בדרך כלל רק בשישי ושבת. לבדוק תאריכים חודש מראש ולהזמין ב־i游阳朔', 'Usually Fridays and Saturdays only. Check dates a month ahead and book in i游阳朔');
+  tk('tk_ylr', 'ys', /Yulong/, 'רפסודה Yulong 夏棠码头 → 骥马码头', 'Yulong bamboo raft 夏棠码头 → 骥马码头', 1, 'אונליין, נפתח ב־08:00 (לפי פוסטים), נגמר מהר בעונה', 'Online, opens 08:00 (according to posts), sells out fast in season');
+  tk('tk_rfc', 'gl', /Reed Flute/, 'Reed Flute Cave', 'Reed Flute Cave', 1, 'אונליין, לפחות שעה לפני', 'Online, at least an hour before');
+  if ('gz' in arr) push({ id: 'tk_prc', cat: 'tk', city: 'gz', t: L(`שיט ערב Pearl River · ${fd(arr.gz)}`, `Pearl River night cruise · ${fd(arr.gz)}`), due: add(arr.gz, -2), dn: L('WeChat ״珠江夜游״ או בקופה. דרכון', 'WeChat “珠江夜游” or at the ticket office. Passport'), on: arr.gz });
+
+  push({ id: 'pay', cat: 'pr', t: L('Alipay ו־WeChat Pay עם כרטיס אשראי זר', 'Alipay and WeChat Pay with a foreign credit card'), due: add(I.start, -30), dn: L('להגדיר ולבדוק לפני הטיסה', 'Set up and test before you fly') });
+  push({ id: 'ins', cat: 'pr', t: L('ביטוח נסיעות לכל הנוסעים', 'Travel insurance for every traveller'), due: add(I.start, -30), dn: '' });
+  push({ id: 'esim', cat: 'pr', t: L('eSIM לסין (עם גישה ל־Google ו־WhatsApp)', 'eSIM for China (with access to Google and WhatsApp)'), due: add(I.start, -14), dn: '' });
+  push({ id: 'apps', cat: 'pr', t: L('אפליקציות: Amap 高德, Trip.com, 12306, WeChat, Alipay', 'Apps: Amap 高德, Trip.com, 12306, WeChat, Alipay'), due: add(I.start, -14), dn: L('להתקין ולהירשם מראש', 'Install and register in advance') });
+  return it.sort((a, b) => a.due - b.due);
+}
+
+const KEY = 'dc-book';
+export function getBook(): BookState { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } }
+export function setBook(b: BookState) { try { localStorage.setItem(KEY, JSON.stringify(b)); } catch {} }
