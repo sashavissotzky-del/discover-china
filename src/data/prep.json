@@ -1,103 +1,342 @@
 {
-  "_about": "Prepare page content. Based on the dashboard's Prepare view (src/data/prep.he.html), adapted for a public site: family-specific details removed. Edit here; re-extracting the dashboard does not overwrite this file. Texts marked en:null wait for translation (stage 4d).",
+  "_about": "Prepare page content. Based on the dashboard's Prepare view (src/data/prep.he.html), adapted for a public site: family-specific details removed. Edit here; re-extracting the dashboard does not overwrite this file. Texts marked en:null wait for translation (stage 4d). App icons (public/prep/apps) were cropped from Google Play screenshots on 29.11.2026; they identify the apps and imply no endorsement.",
   "forms": [
     {
       "id": "arrival",
       "icon": "qr",
       "name": "Arrival Card",
       "zh": "入境卡",
-      "title": { "he": "כרטיס כניסה דיגיטלי", "en": null },
-      "when": { "he": "חובה לכל נוסע · לפני הטיסה", "en": null },
+      "title": {
+        "he": "כרטיס כניסה דיגיטלי",
+        "en": null
+      },
+      "when": {
+        "he": "חובה לכל נוסע · לפני הטיסה",
+        "en": null
+      },
       "url": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
-      "go": { "he": "למילוי באתר הרשמי", "en": null },
+      "go": {
+        "he": "למילוי באתר הרשמי",
+        "en": null
+      },
       "body": [
-        { "he": "ממלאים באינטרנט פרטים אישיים, מספר טיסה, כתובת בסין ותמונה של עמוד הדרכון. סורקים את הקוד בטלפון, או נכנסים לאתר של רשות ההגירה. אפשר גם באפליקציה \"NIA 12367\" (移民局12367) או במיני־אפליקציה ב־WeChat או ב־Alipay. מי שלא הספיק ממלא בשדה התעופה (קוד QR או טופס נייר).", "en": null },
-        { "he": "לכל נוסע, כולל ילדים: כל אחד ממלא כרטיס נפרד (אומת 23.11.2026).", "en": null }
+        {
+          "he": "ממלאים באינטרנט פרטים אישיים, מספר טיסה, כתובת בסין ותמונה של עמוד הדרכון. סורקים את הקוד בטלפון, או נכנסים לאתר של רשות ההגירה. אפשר גם באפליקציה \"NIA 12367\" (移民局12367) או במיני־אפליקציה ב־WeChat או ב־Alipay. מי שלא הספיק ממלא בשדה התעופה (קוד QR או טופס נייר).",
+          "en": null
+        },
+        {
+          "he": "לכל נוסע, כולל ילדים: כל אחד ממלא כרטיס נפרד (אומת 23.11.2026).",
+          "en": null
+        }
       ],
       "sources": [
-        { "t": { "he": "רשות ההגירה של סין", "en": "China National Immigration Administration" }, "u": "https://en.nia.gov.cn/n147418/n147463/c191530/content.html" },
-        { "t": { "he": "קונסוליית סין", "en": "Chinese Consulate" }, "u": "https://melbourne.china-consulate.gov.cn/eng/tz/202511/t20251128_11762317.htm" }
+        {
+          "t": {
+            "he": "רשות ההגירה של סין",
+            "en": "China National Immigration Administration"
+          },
+          "u": "https://en.nia.gov.cn/n147418/n147463/c191530/content.html"
+        },
+        {
+          "t": {
+            "he": "קונסוליית סין",
+            "en": "Chinese Consulate"
+          },
+          "u": "https://melbourne.china-consulate.gov.cn/eng/tz/202511/t20251128_11762317.htm"
+        }
       ],
       "checked": "20.11.2026",
-      "done": { "he": "מולא לכל הנוסעים", "en": null }
+      "done": {
+        "he": "מולא לכל הנוסעים",
+        "en": null
+      }
     },
     {
       "id": "lodging",
       "icon": "home",
       "name": null,
       "zh": "住宿登记",
-      "title": { "he": "רישום מגורים", "en": null },
-      "when": { "he": "רק אם לא ישנים במלון · תוך 24 שעות", "en": null },
+      "title": {
+        "he": "רישום מגורים",
+        "en": null
+      },
+      "when": {
+        "he": "רק אם לא ישנים במלון · תוך 24 שעות",
+        "en": null
+      },
       "url": "https://s.nia.gov.cn/zwfwpt/",
-      "go": { "he": "לרישום באתר הרשמי", "en": null },
+      "go": {
+        "he": "לרישום באתר הרשמי",
+        "en": null
+      },
       "body": [
-        { "he": "במלון, המלון רושם אתכם. מי שלן בבית פרטי (למשל אצל חברים או משפחה) נרשם במשטרה תוך 24 שעות מההגעה, בעצמו או דרך המארח. עדיף שהמארח ירשום בפעם הראשונה. אפשר באתר של רשות ההגירה (Foreigner Service › Accommodation Registration), באפליקציה \"NIA 12367\" או במיני־אפליקציה ב־WeChat או ב־Alipay. בשנגחאי גם ב־随申办 Suishenban (גרסה בינלאומית › Other services › Accommodation registration).", "en": null },
-        { "he": "זמין בכל סין: הרישום המקוון עובד בכל הערים (אומת 23.11.2026). אי־רישום עלול לגרור אזהרה או קנס.", "en": null }
+        {
+          "he": "במלון, המלון רושם אתכם. מי שלן בבית פרטי (למשל אצל חברים או משפחה) נרשם במשטרה תוך 24 שעות מההגעה, בעצמו או דרך המארח. עדיף שהמארח ירשום בפעם הראשונה. אפשר באתר של רשות ההגירה (Foreigner Service › Accommodation Registration), באפליקציה \"NIA 12367\" או במיני־אפליקציה ב־WeChat או ב־Alipay. בשנגחאי גם ב־随申办 Suishenban (גרסה בינלאומית › Other services › Accommodation registration).",
+          "en": null
+        },
+        {
+          "he": "זמין בכל סין: הרישום המקוון עובד בכל הערים (אומת 23.11.2026). אי־רישום עלול לגרור אזהרה או קנס.",
+          "en": null
+        }
       ],
       "sources": [
-        { "t": { "he": "רשות ההגירה של סין", "en": "China National Immigration Administration" }, "u": "https://en.nia.gov.cn/n147418/n147463/c197328/content.html" },
-        { "t": { "he": "עיריית שנגחאי", "en": "Shanghai government" }, "u": "https://english.shanghai.gov.cn/en-Fast-trackPaperwork/20231210/6f0c6f35a9fd482cb4dacaa25b28c339.html" },
-        { "t": { "he": "Newland Chase, 9.2026", "en": "Newland Chase, 9.2026" }, "u": "https://newlandchase.com/china-nationwide-rollout-of-online-accommodation-registration-for-foreigners/" }
+        {
+          "t": {
+            "he": "רשות ההגירה של סין",
+            "en": "China National Immigration Administration"
+          },
+          "u": "https://en.nia.gov.cn/n147418/n147463/c197328/content.html"
+        },
+        {
+          "t": {
+            "he": "עיריית שנגחאי",
+            "en": "Shanghai government"
+          },
+          "u": "https://english.shanghai.gov.cn/en-Fast-trackPaperwork/20231210/6f0c6f35a9fd482cb4dacaa25b28c339.html"
+        },
+        {
+          "t": {
+            "he": "Newland Chase, 9.2026",
+            "en": "Newland Chase, 9.2026"
+          },
+          "u": "https://newlandchase.com/china-nationwide-rollout-of-online-accommodation-registration-for-foreigners/"
+        }
       ],
       "checked": "20.11.2026",
-      "done": { "he": "נרשם", "en": null }
+      "done": {
+        "he": "נרשם",
+        "en": null
+      }
     }
   ],
   "apps": [
     {
-      "id": "alipay", "icon": "wallet", "bg": "#1677FF", "name": "Alipay", "zh": "支付宝",
-      "role": { "he": "תשלומים", "en": null },
-      "body": { "he": "בסין משלמים כמעט בכל מקום בסריקת קוד QR: מסעדות, דוכנים, מוניות ואטרקציות. חלק מהמקומות לא מקבלים כרטיס אשראי, וקשה לקבל עודף במזומן. Alipay מאפשר לשלם עם כרטיס Visa או Mastercard זר.", "en": null },
-      "before": { "he": "להירשם עם מספר הטלפון שלכם, לחבר כרטיס אשראי ולאמת דרכון (נדרש למסגרת תשלום גבוהה יותר). כדאי לבדוק עם הבנק שאין חסימה לעסקאות בסין.", "en": null },
+      "id": "alipay",
+      "icon": "wallet",
+      "bg": "#1677FF",
+      "name": "Alipay",
+      "zh": "支付宝",
+      "role": {
+        "he": "תשלומים",
+        "en": null
+      },
+      "body": {
+        "he": "בסין משלמים כמעט בכל מקום בסריקת קוד QR: מסעדות, דוכנים, מוניות ואטרקציות. חלק מהמקומות לא מקבלים כרטיס אשראי, וקשה לקבל עודף במזומן. Alipay מאפשר לשלם עם כרטיס Visa או Mastercard זר.",
+        "en": null
+      },
+      "before": {
+        "he": "להירשם עם מספר הטלפון שלכם, לחבר כרטיס אשראי ולאמת דרכון (נדרש למסגרת תשלום גבוהה יותר). כדאי לבדוק עם הבנק שאין חסימה לעסקאות בסין.",
+        "en": null
+      },
       "ios": "https://apps.apple.com/app/id333206289",
-      "android": "https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone"
+      "android": "https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone",
+      "img": "/prep/apps/alipay.webp"
     },
     {
-      "id": "wechat", "icon": "chat", "bg": "#07C160", "name": "WeChat", "zh": "微信",
-      "role": { "he": "תקשורת ותשלום גיבוי", "en": null },
-      "body": { "he": "האפליקציה שדרכה כולם מתקשרים בסין: מלונות, מדריכים, נהגים ומסעדות. יש בה גם WeChat Pay, גיבוי טוב ל־Alipay. בכרטיס זר יש עמלה של 3%, חוץ מעסקאות מתחת ל־200 יואן (לפי עדכון ממרץ 2026).", "en": null },
-      "before": { "he": "להירשם כמה שבועות מראש, כי ההרשמה לפעמים דורשת אישור ממשתמש קיים. לחבר כרטיס אשראי ב־WeChat Pay.", "en": null },
+      "id": "wechat",
+      "icon": "chat",
+      "bg": "#07C160",
+      "name": "WeChat",
+      "zh": "微信",
+      "role": {
+        "he": "תקשורת ותשלום גיבוי",
+        "en": null
+      },
+      "body": {
+        "he": "האפליקציה שדרכה כולם מתקשרים בסין: מלונות, מדריכים, נהגים ומסעדות. יש בה גם WeChat Pay, גיבוי טוב ל־Alipay. בכרטיס זר יש עמלה של 3%, חוץ מעסקאות מתחת ל־200 יואן (לפי עדכון ממרץ 2026).",
+        "en": null
+      },
+      "before": {
+        "he": "להירשם כמה שבועות מראש, כי ההרשמה לפעמים דורשת אישור ממשתמש קיים. לחבר כרטיס אשראי ב־WeChat Pay.",
+        "en": null
+      },
       "ios": "https://apps.apple.com/app/id414478124",
-      "android": "https://play.google.com/store/apps/details?id=com.tencent.mm"
+      "android": "https://play.google.com/store/apps/details?id=com.tencent.mm",
+      "img": "/prep/apps/wechat.webp"
     },
     {
-      "id": "amap", "icon": "nav", "bg": "#2D8CFF", "name": "Amap", "zh": "高德地图",
-      "role": { "he": "ניווט ומוניות", "en": null },
-      "body": { "he": "Google Maps בסין לא מדויק ולא עובד בלי VPN או גלישה בנדידה. Amap מדויק, כולל תחבורה ציבורית, ויש בו ממשק באנגלית (מינואר 2025) והזמנת מונית באנגלית. ליד כל מקום באתר יש כפתור Amap.", "en": null },
-      "before": { "he": "להוריד, לבחור אנגלית ולנסות לחפש את אחד המלונות, למשל בהעתקת השם הסיני מהאתר.", "en": null },
+      "id": "amap",
+      "icon": "nav",
+      "bg": "#2D8CFF",
+      "name": "AMap Global",
+      "zh": "高德地图",
+      "role": {
+        "he": "ניווט ומוניות",
+        "en": null
+      },
+      "body": {
+        "he": "Google Maps בסין לא מדויק ולא עובד בלי VPN או גלישה בנדידה. Amap מדויק, כולל תחבורה ציבורית, ויש בו ממשק באנגלית (מינואר 2025) והזמנת מונית באנגלית. ליד כל מקום באתר יש כפתור Amap.",
+        "en": null
+      },
+      "before": {
+        "he": "להוריד, לבחור אנגלית ולנסות לחפש את אחד המלונות, למשל בהעתקת השם הסיני מהאתר.",
+        "en": null
+      },
       "ios": "https://apps.apple.com/app/id461703208",
-      "android": "https://play.google.com/store/apps/details?id=com.autonavi.minimap"
+      "android": "https://play.google.com/store/apps/details?id=com.autonavi.minimap",
+      "img": "/prep/apps/amap.webp"
     },
     {
-      "id": "vpn", "icon": "shield", "bg": "#34483E", "name": "VPN", "zh": null,
-      "role": { "he": "גישה לאתרים חסומים", "en": null },
-      "body": { "he": "ברשת סינית (Wi‑Fi של מלון או SIM סיני) חסומים Google, Gmail, WhatsApp, Instagram ועוד. בגלישה בנדידה מחו״ל או ב־eSIM בינלאומי החסימה בדרך כלל לא חלה, ולכן VPN משמש בעיקר כגיבוי ל־Wi‑Fi.", "en": null },
-      "before": { "he": "להתקין ולהפעיל עוד לפני הטיסה, כי בסין קשה להוריד VPN ולהירשם אליו. לבדוק שהספק מציין שהוא עובד בסין.", "en": null },
-      "storeNote": { "he": "בוחרים ספק בתשלום ומתקינים מהחנות", "en": null }
+      "id": "vpn",
+      "icon": "shield",
+      "bg": "#34483E",
+      "name": "VPN",
+      "zh": null,
+      "role": {
+        "he": "גישה לאתרים חסומים",
+        "en": null
+      },
+      "body": {
+        "he": "ברשת סינית (Wi‑Fi של מלון או SIM סיני) חסומים Google, Gmail, WhatsApp, Instagram ועוד. בגלישה בנדידה מחו״ל או ב־eSIM בינלאומי החסימה בדרך כלל לא חלה, ולכן VPN משמש בעיקר כגיבוי ל־Wi‑Fi.",
+        "en": null
+      },
+      "before": {
+        "he": "להתקין ולהפעיל עוד לפני הטיסה, כי בסין קשה להוריד VPN ולהירשם אליו. לבדוק שהספק מציין שהוא עובד בסין.",
+        "en": null
+      },
+      "storeNote": {
+        "he": "בוחרים ספק בתשלום ומתקינים מהחנות",
+        "en": null
+      }
     }
   ],
   "appSources": [
-    { "t": { "he": "עמלות WeChat Pay (ממשלת בייג׳ינג, 3.2026)", "en": "WeChat Pay fees (Beijing government, 3.2026)" }, "u": "https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566766.html" },
-    { "t": { "he": "Amap באנגלית (ממשלת שנגחאי)", "en": "Amap in English (Shanghai government)" }, "u": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250711/8f2fcf3c6b624a56a6b2c0d8152ea2f2.html" },
-    { "t": { "he": "Alipay לתיירים (Trip.com, 4.2026)", "en": "Alipay for tourists (Trip.com, 4.2026)" }, "u": "https://www.trip.com/guide/info/how-to-use-alipay.html" },
-    { "t": { "he": "אינטרנט בסין 2026", "en": "Internet in China 2026" }, "u": "https://www.chinatours.com/travellers-guide-access-internet-china" }
+    {
+      "t": {
+        "he": "עמלות WeChat Pay (ממשלת בייג׳ינג, 3.2026)",
+        "en": "WeChat Pay fees (Beijing government, 3.2026)"
+      },
+      "u": "https://english.beijing.gov.cn/travellinginbeijing/essentials/inboundtourismfacilitationmeasures/202603/t20260326_4566766.html"
+    },
+    {
+      "t": {
+        "he": "Amap באנגלית (ממשלת שנגחאי)",
+        "en": "Amap in English (Shanghai government)"
+      },
+      "u": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250711/8f2fcf3c6b624a56a6b2c0d8152ea2f2.html"
+    },
+    {
+      "t": {
+        "he": "Alipay לתיירים (Trip.com, 4.2026)",
+        "en": "Alipay for tourists (Trip.com, 4.2026)"
+      },
+      "u": "https://www.trip.com/guide/info/how-to-use-alipay.html"
+    },
+    {
+      "t": {
+        "he": "אינטרנט בסין 2026",
+        "en": "Internet in China 2026"
+      },
+      "u": "https://www.chinatours.com/travellers-guide-access-internet-china"
+    }
   ],
   "appsChecked": "18.11.2026",
   "checks": [
-    { "id": "visa", "k": { "he": "ויזה", "en": null }, "t": { "he": "לבדוק את כללי הוויזה לפי הדרכון. ישראלים צריכים ויזת תייר לסין (אומת 23.11.2026). לוודא שלדרכון יש תוקף של 6 חודשים לפחות.", "en": null } },
-    { "id": "trains", "k": { "he": "רכבות", "en": null }, "t": { "he": "נפתחות למכירה כ־15 יום מראש. בקיץ 2025 חלק מהרכבות Chongqing–Zhangjiajie פעלו רק בסופי שבוע.", "en": null } },
-    { "id": "rooms", "k": { "he": "חדרים", "en": null }, "t": { "he": "למשפחה: שני חדרים (רצוי צמודים), או חדר משפחתי אחד. כשנוסעים חמישה, לבדוק שהחדר המשפחתי באמת מתאים ל־5 מיטות.", "en": null } },
-    { "id": "school", "k": { "he": "לימודים", "en": null }, "t": { "he": "שנת הלימודים בישראל מתחילה ב־1 בספטמבר. מי שנוסע עם ילדים בסוף הקיץ צריך לבדוק אם הטיול חופף.", "en": null } }
+    {
+      "id": "visa",
+      "k": {
+        "he": "ויזה",
+        "en": null
+      },
+      "t": {
+        "he": "לבדוק את כללי הוויזה לפי הדרכון. ישראלים צריכים ויזת תייר לסין (אומת 23.11.2026). לוודא שלדרכון יש תוקף של 6 חודשים לפחות.",
+        "en": null
+      }
+    },
+    {
+      "id": "trains",
+      "k": {
+        "he": "רכבות",
+        "en": null
+      },
+      "t": {
+        "he": "נפתחות למכירה כ־15 יום מראש. בקיץ 2025 חלק מהרכבות Chongqing–Zhangjiajie פעלו רק בסופי שבוע.",
+        "en": null
+      }
+    },
+    {
+      "id": "rooms",
+      "k": {
+        "he": "חדרים",
+        "en": null
+      },
+      "t": {
+        "he": "למשפחה: שני חדרים (רצוי צמודים), או חדר משפחתי אחד. כשנוסעים חמישה, לבדוק שהחדר המשפחתי באמת מתאים ל־5 מיטות.",
+        "en": null
+      }
+    },
+    {
+      "id": "school",
+      "k": {
+        "he": "לימודים",
+        "en": null
+      },
+      "t": {
+        "he": "שנת הלימודים בישראל מתחילה ב־1 בספטמבר. מי שנוסע עם ילדים בסוף הקיץ צריך לבדוק אם הטיול חופף.",
+        "en": null
+      }
+    }
   ],
   "season": {
-    "title": { "he": "תאריכים, חגים ועונה · קיץ 2027", "en": null },
-    "sub": { "he": "חגים בסין ובישראל · חופש הקיץ · מחירי טיסות · המלצה לתאריכים", "en": null },
+    "title": {
+      "he": "תאריכים, חגים ועונה · קיץ 2027",
+      "en": null
+    },
+    "sub": {
+      "he": "חגים בסין ובישראל · חופש הקיץ · מחירי טיסות · המלצה לתאריכים",
+      "en": null
+    },
     "items": [
-      { "k": { "he": "חגים בסין", "en": null }, "t": { "he": "אין חגים בסוף אוגוסט ובתחילת ספטמבר 2027. הקרוב: Mid-Autumn 中秋节 ב־15.9 (יום אחד). Golden Week 国庆节 ב־1–7.10.", "en": null } },
-      { "k": { "he": "חגים בישראל", "en": null }, "t": { "he": "ראש השנה מתחיל בערב 1.10.2027.", "en": null } },
-      { "k": { "he": "חופש הקיץ בסין", "en": null }, "t": { "he": "נגמר ב־31.8. עד אז Zhangjiajie, Guilin ו־Yangshuo עמוסים מאוד, וטיסות הפנים והמלונות יקרים יותר. מ־1.9 בדרך כלל העומס והמחירים יורדים.", "en": null } },
-      { "k": { "he": "טיסות מישראל", "en": null }, "t": { "he": "לפי Google Flights (16.11.2026), המחירים של Etihad כמעט זהים בכל התאריכים מאמצע אוגוסט עד אמצע ספטמבר. התאריך לא משנה הרבה את מחיר הטיסה הבינלאומית.", "en": null } },
-      { "k": { "he": "המלצה", "en": null }, "t": { "he": "נחיתה בסביבות 26–29.8 וחזרה בסביבות 9–12.9, כך שרוב הטיול אחרי 1.9.", "en": null } }
+      {
+        "k": {
+          "he": "חגים בסין",
+          "en": null
+        },
+        "t": {
+          "he": "אין חגים בסוף אוגוסט ובתחילת ספטמבר 2027. הקרוב: Mid-Autumn 中秋节 ב־15.9 (יום אחד). Golden Week 国庆节 ב־1–7.10.",
+          "en": null
+        }
+      },
+      {
+        "k": {
+          "he": "חגים בישראל",
+          "en": null
+        },
+        "t": {
+          "he": "ראש השנה מתחיל בערב 1.10.2027.",
+          "en": null
+        }
+      },
+      {
+        "k": {
+          "he": "חופש הקיץ בסין",
+          "en": null
+        },
+        "t": {
+          "he": "נגמר ב־31.8. עד אז Zhangjiajie, Guilin ו־Yangshuo עמוסים מאוד, וטיסות הפנים והמלונות יקרים יותר. מ־1.9 בדרך כלל העומס והמחירים יורדים.",
+          "en": null
+        }
+      },
+      {
+        "k": {
+          "he": "טיסות מישראל",
+          "en": null
+        },
+        "t": {
+          "he": "לפי Google Flights (16.11.2026), המחירים של Etihad כמעט זהים בכל התאריכים מאמצע אוגוסט עד אמצע ספטמבר. התאריך לא משנה הרבה את מחיר הטיסה הבינלאומית.",
+          "en": null
+        }
+      },
+      {
+        "k": {
+          "he": "המלצה",
+          "en": null
+        },
+        "t": {
+          "he": "נחיתה בסביבות 26–29.8 וחזרה בסביבות 9–12.9, כך שרוב הטיול אחרי 1.9.",
+          "en": null
+        }
+      }
     ]
   }
 }

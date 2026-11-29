@@ -55,7 +55,9 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
       {P.apps.map((a: any) => (
         <article class="item">
           <div class="ihead">
-            <span class="ibadge" style={`--ib:${a.bg}`}><Icon name={a.icon} size={26} /></span>
+            {a.img
+              ? <a class="appimg" href={a.ios || a.android} target="_blank" rel="noopener"><img src={a.img} alt={a.name} width="52" height="52" loading="lazy" /></a>
+              : <span class="ibadge" style={`--ib:${a.bg}`}><Icon name={a.icon} size={26} /></span>}
             <div>
               <h3><bdi lang="en">{a.name}</bdi>{a.zh && <> <span class="zh" lang="zh">{a.zh}</span></>}</h3>
               <T v={a.role} lang={lang} as="p" class="when small" />
@@ -132,11 +134,13 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
   .ihead { display: flex; gap: 12px; align-items: flex-start; }
   .ihead > div { min-width: 0; }
   .ibadge { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--ib); color: #fff; }
+  .appimg { flex: none; line-height: 0; }
+  .appimg img { width: 52px; height: 52px; border-radius: 12px; box-shadow: var(--shadow); }
   .qr { flex: none; display: block; background: #fff; border-radius: 10px; padding: 4px; box-shadow: var(--shadow); line-height: 0; }
   .qr img { width: 92px; height: 92px; }
   h3 { font-size: 17px; margin: 0; }
   h3 .en { font-weight: 500; color: var(--muted); font-size: 14px; }
-  .zh { font-family: var(--f-zh); font-weight: 400; color: var(--muted); font-size: 14px; }
+  .zh { font-family: var(--f-zh); font-weight: 400; color: var(--muted); font-size: 14px; white-space: nowrap; }
   .when { margin: 3px 0 0; color: var(--terra-ink); font-weight: 700; }
   .go { display: inline-block; margin-top: 6px; color: var(--forest); font-weight: 700; text-decoration: none; }
   .more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; color: var(--forest); }
