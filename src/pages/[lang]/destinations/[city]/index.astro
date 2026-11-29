@@ -8,6 +8,7 @@ import { languages, t, type Lang, type UIKey } from '../../../../i18n/ui';
 import { img, imgSet, credit, translationPending } from '../../../../lib/content';
 import cities from '../../../../data/cities.json';
 import places from '../../../../data/places.json';
+import settings from '../../../../data/settings.json';
 
 export function getStaticPaths() {
   return Object.keys(languages).flatMap((lang) => Object.keys(cities).map((city) => ({ params: { lang, city } })));
@@ -17,9 +18,10 @@ const id = Astro.params.city as keyof typeof cities;
 const c = cities[id];
 const list = (places as Record<string, any[]>)[id];
 const must = new Set(c.mustSee);
-const cats = ['sight', 'nature', 'fun', 'food', 'taste'].filter((k) => list.some((p) => p.cat === k));
+// Category order as in the dashboard (settings.categories), only those this city has
+const cats = Object.keys(settings.categories).filter((k) => list.some((p) => p.cat === k));
 const banner = c.images[0];
-const cr = credit(banner);
+const cr = credit(banner, lang);
 // Must-see places first, then the rest in their original order.
 const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !must.has(p.name))];
 ---

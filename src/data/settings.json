@@ -37,6 +37,18 @@
   "taste": {
    "he": "🥢 חובה לטעום",
    "en": null
+  },
+  "eat": {
+   "he": "🍜 מסעדות וברים",
+   "en": null
+  },
+  "cafe": {
+   "he": "☕ קפה ומאפים",
+   "en": null
+  },
+  "mall": {
+   "he": "🛒 קניות",
+   "en": null
   }
  },
  "stopImages": {
@@ -101,6 +113,27 @@
   "🎟": "#9E5238"
  },
  "mapInsets": {
+  "Shanghai Greenhouse Garden": [
+   "sh_gh2",
+   {
+    "he": "עץ הבקבוק",
+    "en": null
+   }
+  ],
+  "Weixiangzhai Noodles": [
+   "sh_wxz2",
+   {
+    "he": "החזית",
+    "en": null
+   }
+  ],
+  "Pure K · KTV": [
+   "sh_ktv2",
+   {
+    "he": "הלובי",
+    "en": null
+   }
+  ],
   "Zhangjiajie Forest Park": [
    "zjj_bailong",
    {

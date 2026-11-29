@@ -255,6 +255,9 @@ export const ui = {
     'cat.fun': 'Experiences',
     'cat.food': 'Streets to stroll',
     'cat.taste': 'Must taste',
+    'cat.eat': 'Restaurants & bars',
+    'cat.cafe': 'Coffee & bakeries',
+    'cat.mall': 'Shopping',
   },
   he: {
     'site.title': 'Discover China — מדריך חכם לטיול בסין',
@@ -501,6 +504,9 @@ export const ui = {
     'cat.fun': 'חוויות',
     'cat.food': 'רחובות מומלצים',
     'cat.taste': 'חובה לטעום',
+    'cat.eat': 'מסעדות וברים',
+    'cat.cafe': 'קפה ומאפים',
+    'cat.mall': 'קניות',
   },
 } as const;
 

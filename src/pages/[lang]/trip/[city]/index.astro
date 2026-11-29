@@ -37,7 +37,7 @@ const PRm = practical as Record<string, PR>;
 const H = (hotels as Record<string, Record<string, { label: Text; name: string; rating: Text; price: Text; url: string; mapQuery: string }[]>>)[id];
 const tiers = ['budget', 'recommended', 'luxury'].filter((k) => H[k]?.length);
 const banner = c.images[0];
-const cr = credit(banner);
+const cr = credit(banner, lang);
 // Google Maps link for a whole day (from the day-routes list; HOTEL = the main street as a stand-in)
 const anchor = (cities as any)[id].mainStreet as string;
 const dayRouteUrl = (i: number) => {
