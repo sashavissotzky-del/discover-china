@@ -1,6 +1,7 @@
 ---
 // One place card: photo, name, category, time, description, collapsed practical info and map buttons.
 import T from './T.astro';
+import Icon from './Icon.astro';
 import { img, imgSet, credit, tx, type Text } from '../lib/content';
 import { gm, am } from '../lib/maps';
 import { t, type Lang, type UIKey } from '../i18n/ui';
@@ -21,14 +22,16 @@ const parts = [
   pr?.booking && t(lang, 'dest.tickets'),
   (hasTips || pr?.advice) && t(lang, 'dest.tips'),
 ].filter(Boolean);
-const cr = credit(p.img);
+const cr = credit(p.img, lang);
 const zhParts = p.zh ? p.zh.split(/ ?· ?/) : [];
 const q = p.mapQuery || `${p.name}, ${cityName}`;
 ---
 <article class="pcard card" data-cat={p.cat} data-must={must ? '1' : undefined}>
   <div class="pimg">
-    <img src={img(p.img)} srcset={imgSet(p.img)} sizes="(max-width: 699px) 100vw, (max-width: 1199px) 50vw, 340px"
-      alt={p.name} loading="lazy" width="800" height="500" />
+    {p.img
+      ? <img src={img(p.img)} srcset={imgSet(p.img)} sizes="(max-width: 699px) 100vw, (max-width: 1199px) 50vw, 340px"
+          alt={p.name} loading="lazy" width="800" height="500" />
+      : <div class="ph" aria-hidden="true"><Icon name={`c_${p.cat}` as any} size={44} /></div>}
     {must && <span class="mustb">{t(lang, 'dest.must')}</span>}
   </div>
   <div class="pb">
@@ -69,6 +72,10 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   .pcard { overflow: hidden; display: flex; flex-direction: column; }
   .pimg { position: relative; aspect-ratio: 16 / 10; background: var(--sage-l); }
   .pimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* No photo: a soft gradient with the category icon, as in the dashboard */
+  .ph { position: absolute; inset: 0; display: grid; place-items: center; color: #fff;
+    background: linear-gradient(135deg, #7d8fa3, #c7b394); }
+  @media (prefers-color-scheme: dark) { .ph { background: linear-gradient(135deg, #4a5866, #7a6c56); } }
   .mustb { position: absolute; top: 10px; inset-inline-start: 10px; background: var(--terra-solid); color: #fff;
     font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .pb { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }

@@ -77,11 +77,13 @@ export function imgSet(id: string): string {
 }
 
 /** Photo credit: author + licence, with a link to the original on Wikimedia Commons when there is one. */
-export function credit(id: string): { text: string; href?: string } | null {
+export function credit(id: string, lang: Lang = 'he'): { text: string; href?: string } | null {
   const c = all[id]?.credit;
   if (!c) return null;
-  const [file, who = ''] = c.split('|');
-  if (file === '@') return who.trim() ? { text: who } : null; // source not recorded yet
+  const [file, raw = ''] = c.split('|');
+  // A credit written in Hebrew (e.g. "אלכס, 11.2026") uses the translations file on English pages
+  const who = lang === 'en' ? EN[raw.trim()] ?? raw : raw;
+  if (file === '@') return who.trim() ? { text: who } : null; // own photo or a non-Commons source
   return { text: who.trim() || 'Wikimedia Commons', href: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}` };
 }
 
