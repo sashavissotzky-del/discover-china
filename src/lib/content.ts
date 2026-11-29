@@ -1,6 +1,7 @@
 // Helpers for reading the content in src/data/.
 import images from '../data/images.json';
 import extraCredits from '../data/images-extra-credits.json';
+import siteImages from '../data/images-site.json';
 import type { Lang } from '../i18n/ui';
 import { existsSync } from 'node:fs';
 import sizeOf from './imgsize';
@@ -47,6 +48,8 @@ type ImgEntry = { file: string; credit?: string };
 const all: Record<string, ImgEntry> = {
   ...(images as Record<string, ImgEntry>),
   ...Object.fromEntries(Object.entries(extraCredits as Record<string, string>).map(([k, c]) => [k, { file: `img/${k}.webp`, credit: c }])),
+  // Images chosen for the site (known author and licence) replace dashboard images with the same id
+  ...Object.fromEntries(Object.entries(siteImages as Record<string, unknown>).filter(([k]) => !k.startsWith('_')) as [string, ImgEntry][]),
 };
 
 /** Image address; `thumb` gives the small 320px version. */
