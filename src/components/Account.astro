@@ -1,0 +1,108 @@
+---
+// Account button in the top bar: sign in with Google, sync status, sign out.
+// Hidden until the server part answers and Google sign-in is set up (see worker/index.ts).
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<div class="acct" id="acct" hidden data-txt={JSON.stringify({
+  synced: t(lang, 'acct.synced'), syncing: t(lang, 'acct.syncing'), offline: t(lang, 'acct.offline'),
+  welcome: t(lang, 'acct.welcome'), failed: t(lang, 'acct.failed'), signedOut: t(lang, 'acct.signedOut'),
+})}>
+  <button type="button" class="acct-btn" id="acctBtn" aria-expanded="false" aria-controls="acctPop" aria-label={t(lang, 'acct.menu')}>
+    <span class="av" id="acctAv" aria-hidden="true"></span>
+    <span class="lbl" id="acctLbl">{t(lang, 'acct.signIn')}</span>
+  </button>
+  <div class="pop" id="acctPop" hidden>
+    <div id="popOut">
+      <p>{t(lang, 'acct.why')}</p>
+      <a class="gbtn" id="gBtn" href="/api/auth/google">{t(lang, 'acct.google')}</a>
+      <p class="small muted">{t(lang, 'acct.noAccount')}</p>
+    </div>
+    <div id="popIn" hidden>
+      <p class="who"><b id="acctName"></b><span class="small muted" id="acctEmail"></span></p>
+      <p class="small st" id="acctSt"></p>
+      <button type="button" class="out" id="outBtn">{t(lang, 'acct.signOut')}</button>
+      <a class="small" href={`/${lang}/privacy/`}>{t(lang, 'acct.privacy')}</a>
+    </div>
+  </div>
+  <p class="toast" id="acctToast" role="status" hidden></p>
+</div>
+
+<script>
+  import { start, onSync, signInUrl, signOut, type User, type SyncStatus } from '../scripts/sync';
+  const box = document.getElementById('acct')!;
+  const T = JSON.parse(box.dataset.txt!);
+  const $ = (id: string) => document.getElementById(id)!;
+  const btn = $('acctBtn'), pop = $('acctPop');
+
+  const toast = (msg: string) => {
+    const el = $('acctToast'); el.textContent = msg; el.hidden = false;
+    setTimeout(() => (el.hidden = true), 4000);
+  };
+  const open = (on: boolean) => { pop.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', (e) => { e.stopPropagation(); open(pop.hidden); });
+  document.addEventListener('click', (e) => { if (!box.contains(e.target as Node)) open(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') open(false); });
+
+  const paint = (s: SyncStatus, u: User | null) => {
+    $('popOut').hidden = !!u; $('popIn').hidden = !u;
+    const av = $('acctAv');
+    if (u) {
+      $('acctLbl').hidden = true;
+      av.textContent = ''; av.style.backgroundImage = '';
+      if (u.picture) av.style.backgroundImage = `url("${u.picture.replace(/"/g, '')}")`; else av.textContent = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+      av.hidden = false;
+      $('acctName').textContent = u.name; $('acctEmail').textContent = u.email;
+      $('acctSt').textContent = s === 'syncing' ? T.syncing : s === 'offline' ? T.offline : '✓ ' + T.synced;
+      box.dataset.st = s;
+    } else {
+      $('acctLbl').hidden = false; av.hidden = true;
+    }
+  };
+
+  (async () => {
+    const r = await start();
+    if (!r || (!r.ready && !r.user)) return; // no server part, or sign-in not set up yet: keep hidden
+    box.hidden = false;
+    ($('gBtn') as HTMLAnchorElement).href = signInUrl();
+    onSync(paint);
+    const h = location.hash;
+    if (h === '#signed-in' || h === '#signin-failed') {
+      toast(h === '#signed-in' ? T.welcome : T.failed);
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  })();
+
+  $('outBtn').addEventListener('click', async () => { await signOut(); open(false); toast(T.signedOut); });
+</script>
+
+<style>
+  .acct { position: relative; }
+  .acct-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px; border: 0; border-radius: 999px;
+    background: var(--card); box-shadow: var(--shadow); color: var(--forest); font: 700 14px var(--f-body); cursor: pointer; }
+  .av { width: 30px; height: 30px; border-radius: 50%; background: var(--forest) center / cover no-repeat; color: var(--on-forest);
+    display: grid; place-items: center; font-weight: 800; font-size: 14px; margin-inline: -8px; }
+  .av[hidden], .lbl[hidden] { display: none; }
+  .acct[data-st='syncing'] .av { outline: 2px solid var(--sage); outline-offset: 2px; }
+  .acct[data-st='offline'] .av { outline: 2px solid var(--terra); outline-offset: 2px; }
+  .pop { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); width: min(320px, calc(100vw - 32px)); z-index: 40;
+    background: var(--card); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.18); padding: 16px; display: grid; gap: 10px; }
+  .pop[hidden] { display: none; }
+  @media (max-width: 899px) { .pop { position: fixed; top: 64px; inset-inline: 16px; width: auto; } }
+  .pop p { margin: 0; }
+  .pop > div { display: grid; gap: 10px; }
+  .pop > div[hidden] { display: none; }
+  .gbtn { display: flex; justify-content: center; align-items: center; min-height: 44px; border-radius: 999px; background: var(--forest);
+    color: var(--on-forest); font-weight: 700; text-decoration: none; }
+  .who { display: grid; gap: 2px; word-break: break-all; }
+  .st { color: var(--forest); font-weight: 600; }
+  .acct[data-st='offline'] .st { color: var(--terra-ink); }
+  .out { justify-self: start; border: 0; background: var(--sage-l); color: var(--forest); font: 700 14px var(--f-body); min-height: 36px;
+    padding: 0 14px; border-radius: 999px; cursor: pointer; }
+  .pop a.small { color: var(--muted); }
+  .toast { position: fixed; inset-inline: 16px; bottom: 90px; margin: 0 auto; width: fit-content; max-width: calc(100vw - 32px); z-index: 50;
+    background: var(--forest); color: var(--on-forest); padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow); font-weight: 600; }
+  .toast[hidden] { display: none; }
+  @media (min-width: 900px) { .toast { bottom: 24px; } }
+</style>

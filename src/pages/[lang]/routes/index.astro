@@ -251,15 +251,15 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
   const h = location.hash.slice(1);
   if (h && document.querySelector(`.rpanel[data-r="${h}"]`)) show(h);
 
-  const setLen = (len: string) => {
+  const setLen = (len: string, save = true) => {
     document.querySelectorAll<HTMLElement>('.bylen').forEach((e) => (e.hidden = e.dataset.len !== len));
     document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => {
       const on = b.dataset.len === len; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
     });
-    storeLen(len as '12' | '14');
+    if (save) storeLen(len as '12' | '14'); // loading the page only shows; saving happens on a click
   };
   document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => setLen(b.dataset.len!)));
-  setLen(getLen());
+  setLen(getLen(), false);
   if (!h) { const m = getTrip().route; if (m) show(m); }
   refreshMine();
 </script>

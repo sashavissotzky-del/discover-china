@@ -1,9 +1,28 @@
 {
-  // Cloudflare settings: serve the built site (the "dist" folder) as static files.
+  // Cloudflare settings.
+  // The site itself is the built "dist" folder (static files). Requests to /api/* go to the
+  // small server in worker/index.ts first: Google sign-in and the per-user trip (stored in D1).
   "name": "discover-china",
   "compatibility_date": "2026-11-01",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      // Created in the Cloudflare dashboard: Storage & databases → D1 → "discover-china"
+      "binding": "DB",
+      "database_name": "discover-china",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "vars": {
+    // From Google Cloud → APIs & Services → Credentials → OAuth 2.0 Client ID (public, safe to keep here).
+    // The client secret is NOT here: it is a secret in the Cloudflare dashboard (GOOGLE_CLIENT_SECRET).
+    "GOOGLE_CLIENT_ID": ""
+  },
+  "observability": { "enabled": true }
 }

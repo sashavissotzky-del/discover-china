@@ -2,6 +2,7 @@
 // The frame shared by every page: language, direction, menu (side rail on desktop, bottom bar on mobile).
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
+import Account from '../components/Account.astro';
 import { languages, t, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -55,6 +56,7 @@ const nav = [
     <div class="page">
       <header class="topbar">
         <a class="logo" dir="ltr" href={`/${lang}/`}>Discover <span>China</span></a>
+        <Account lang={lang} />
         <div class="lang-switch" role="group" aria-label={t(lang, 'lang.switch')}>
           {Object.entries(languages).map(([code, info]) => (
             <a href={`/${code}/${path}`} hreflang={code} lang={code} data-lang={code}

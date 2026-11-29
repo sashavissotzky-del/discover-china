@@ -1,0 +1,93 @@
+---
+// Privacy: what the site keeps, where, and how to delete it. Linked from the account menu (and needed by Google sign-in).
+import Base from '../../../layouts/Base.astro';
+import { languages, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const he = lang === 'he';
+const T = he ? {
+  title: 'פרטיות',
+  updated: 'עודכן 29.11.2026',
+  s1: 'מה נשמר בלי חשבון',
+  p1: 'המסלול שבחרתם, התאריכים, סימוני ההזמנות וההערות, אומדן העלות ורשימות ההכנות נשמרים רק בדפדפן שלכם (localStorage). הם לא נשלחים אלינו. מחיקת נתוני האתר בדפדפן מוחקת אותם.',
+  s2: 'מה נשמר כשמתחברים',
+  p2: 'כשמתחברים עם Google, אנחנו מקבלים מ־Google רק את השם, כתובת האימייל ותמונת הפרופיל. את אותם נתוני טיול שמפורטים למעלה אנחנו שומרים בחשבון, כדי להציג אותם בכל מכשיר שבו תתחברו. אין לנו גישה לסיסמה, לאימייל או לשום מידע אחר בחשבון Google שלכם.',
+  s3: 'איפה זה נשמר',
+  p3: 'הנתונים נשמרים במסד הנתונים של \u2066Cloudflare (D1)\u2069. עוגייה אחת (\u2066dc_sid\u2069) שומרת אתכם מחוברים עד 180 יום. אין באתר פרסומות, אין מעקב ואין שיתוף של מידע עם אף אחד.',
+  s4: 'מחיקת החשבון',
+  p4: 'אפשר למחוק את החשבון בכל רגע. המחיקה מוחקת לצמיתות את פרטי החשבון ואת כל נתוני הטיול שנשמרו בו. מה שנשמר בדפדפן הזה נשאר בו.',
+  del: 'מחיקת החשבון שלי', confirm: 'למחוק את החשבון ואת כל הנתונים שבו? אי אפשר לבטל.', yes: 'כן, למחוק', no: 'ביטול',
+  done: 'החשבון נמחק.', err: 'המחיקה לא הצליחה. אפשר לנסות שוב.', signedOut: 'צריך להתחבר כדי למחוק חשבון.',
+  s5: 'שאלות', p5: 'לכל שאלה על המידע שלכם אפשר לפנות דרך עמוד הפרויקט ב־GitHub.',
+} : {
+  title: 'Privacy',
+  updated: 'Updated 29.11.2026',
+  s1: 'What is kept without an account',
+  p1: 'Your chosen route, dates, booking marks and notes, cost estimate and prep checklists are kept only in your browser (localStorage). They are not sent to us. Clearing this site\'s data in your browser deletes them.',
+  s2: 'What is kept when you sign in',
+  p2: 'When you sign in with Google, we receive only your name, email address and profile picture from Google. We keep the same trip data listed above in your account, so it shows on every device you sign in on. We have no access to your password, your email or anything else in your Google account.',
+  s3: 'Where it is kept',
+  p3: 'The data is kept in Cloudflare\'s database (D1). One cookie (dc_sid) keeps you signed in for up to 180 days. The site has no ads, no tracking and shares no information with anyone.',
+  s4: 'Deleting your account',
+  p4: 'You can delete your account at any time. This permanently deletes your account details and all trip data saved in it. What is saved in this browser stays in it.',
+  del: 'Delete my account', confirm: 'Delete your account and all its data? This cannot be undone.', yes: 'Yes, delete', no: 'Cancel',
+  done: 'Your account has been deleted.', err: 'Deleting did not work. Please try again.', signedOut: 'Sign in to delete your account.',
+  s5: 'Questions', p5: 'For any question about your data, get in touch through the project page on GitHub.',
+};
+---
+<Base lang={lang} title={T.title} path="privacy/">
+  <article class="card priv">
+    <h1>{T.title}</h1>
+    <p class="small muted">{T.updated}</p>
+    <h2>{T.s1}</h2><p>{T.p1}</p>
+    <h2>{T.s2}</h2><p>{T.p2}</p>
+    <h2>{T.s3}</h2><p>{T.p3}</p>
+    <h2>{T.s4}</h2><p>{T.p4}</p>
+    <div class="delbox" id="delBox" hidden>
+      <button type="button" class="del" id="delBtn">{T.del}</button>
+      <div class="confirm" id="delQ" hidden>
+        <p>{T.confirm}</p>
+        <button type="button" class="del" id="delYes">{T.yes}</button>
+        <button type="button" class="no" id="delNo">{T.no}</button>
+      </div>
+    </div>
+    <p class="small muted" id="delOut" hidden>{T.signedOut}</p>
+    <p class="msg" id="delMsg" role="status" hidden></p>
+    <h2>{T.s5}</h2><p>{T.p5} <a href="https://github.com/sashavissotzky-del/discover-china" target="_blank" rel="noopener">GitHub</a></p>
+  </article>
+  <div hidden id="pt" data-done={T.done} data-err={T.err}></div>
+</Base>
+
+<script>
+  import { onSync, deleteAccount } from '../../../scripts/sync';
+  const $ = (id: string) => document.getElementById(id)!;
+  const msgs = $('pt').dataset;
+  onSync((_s, u) => { $('delBox').hidden = !u; });
+  // Show the "sign in to delete" note only when the server part is there
+  fetch('/api/me').then((r) => r.ok && r.headers.get('content-type')?.includes('json') ? r.json() : null)
+    .then((m) => { if (m && !m.user && m.signInReady) $('delOut').hidden = false; }).catch(() => {});
+  $('delBtn').addEventListener('click', () => { $('delQ').hidden = false; $('delBtn').hidden = true; });
+  $('delNo').addEventListener('click', () => { $('delQ').hidden = true; $('delBtn').hidden = false; });
+  $('delYes').addEventListener('click', async () => {
+    const ok = await deleteAccount();
+    const m = $('delMsg'); m.hidden = false; m.textContent = ok ? msgs.done! : msgs.err!;
+    if (ok) { $('delBox').hidden = true; setTimeout(() => location.reload(), 1500); }
+  });
+</script>
+
+<style>
+  .priv { padding: 24px; max-width: 720px; }
+  .priv h1 { margin: 0 0 4px; }
+  .priv h2 { font-size: 18px; margin: 22px 0 6px; }
+  .priv p { margin: 0; }
+  .delbox { margin-top: 12px; }
+  .confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .confirm p { flex-basis: 100%; font-weight: 600; }
+  .del, .no { border: 0; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14px var(--f-body); cursor: pointer; }
+  .del { background: var(--terra-solid); color: #fff; }
+  .no { background: var(--sage-l); color: var(--forest); }
+  .msg { margin-top: 10px !important; font-weight: 700; color: var(--forest); }
+</style>
