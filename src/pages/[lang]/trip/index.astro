@@ -276,7 +276,7 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
       const s = S(x);
       return `<details class="br" data-id="${x.id}">
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
-          <span class="brt">${esc(x.t)}</span>${flag(x)}<span class="brd">${B.by} <bdi dir="ltr">${dueTxt(x.due)}</bdi></span><i class="chev"></i></summary>
+          <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${B.by} <bdi dir="ltr">${dueTxt(x.due)}</bdi></span><i class="chev"></i></summary>
         <div class="brx">${x.dn ? `<p>${esc(x.dn)}</p>` : ''}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
@@ -422,6 +422,7 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
   #bkBody :global(.brc.s1) { border-color: #B0874A; color: #B0874A; }
   #bkBody :global(.brc.s2) { border-color: var(--done, #5B8466); background: #5B8466; color: #fff; }
   #bkBody :global(.brt) { flex: 1; min-width: 200px; font-size: 14px; font-weight: 600; }
+  #bkBody :global(.bhn) { display: block; color: var(--forest); font-weight: 600; font-size: 13px; margin-top: 2px; }
   #bkBody :global(.brd) { font-size: 12px; color: var(--muted); }
   #bkBody :global(.flag) { font-size: 12px; font-weight: 700; color: #fff; background: var(--terra-solid); padding: 1px 8px; border-radius: 999px; }
   #bkBody :global(.chev) { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; }

@@ -158,13 +158,15 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
     {tiers.map((k) => (
       <div class="hlist" data-tier={k} hidden={k !== 'recommended'}>
         {H[k].map((h) => (
-          <article class="hotel">
+          <article class="hotel" data-hname={h.name}>
+            <p class="mine small" hidden>✓ {t(lang, 'tc.yourHotel')}</p>
             <T v={h.label} lang={lang} as="p" class="hlabel small" />
             <h3><bdi lang="en">{h.name}</bdi></h3>
             <T v={h.rating} lang={lang} as="p" class="small muted" />
             <T v={h.price} lang={lang} as="p" class="hprice" />
             <div class="acts">
               <a class="btn pri" href={h.url} target="_blank" rel="noopener">{t(lang, 'tc.bookIt')}</a>
+              <button type="button" class="btn hbk" data-hb={h.name} aria-pressed="false" hidden><span class="box" aria-hidden="true"></span>{t(lang, 'tc.bookedHere')}</button>
               <a class="btn" href={gm(h.mapQuery || h.name)} target="_blank" rel="noopener">Google Maps</a>
             </div>
           </article>
@@ -172,6 +174,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
       </div>
     ))}
     <p class="small muted">{t(lang, 'tc.prices')}</p>
+    <p class="toast small" id="hbToast" role="status" hidden></p>
   </section>
 
   <section class="card cont" id="cont" hidden>
@@ -182,11 +185,12 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates() })} />
+      closed: t(lang, 'warn.closed'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates() })} />
 </Base>
 
 <script>
   import { getTrip, getLen } from '../../../../scripts/trip-store';
+  import { getBook, setBook, hotelBookId } from '../../../../scripts/bookings';
   const D = JSON.parse(document.getElementById('tcData')!.textContent!);
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -263,6 +267,39 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
     more.addEventListener('click', () => { extra.forEach((b) => (b.hidden = false)); more.hidden = true; });
   }
   showDay((inRoute[0] || tabs[0]).dataset.day!);
+
+  // "Booked here" on hotel cards: shown only when this city is in the chosen route, linked to the Bookings tab.
+  const hbBtns = [...document.querySelectorAll<HTMLButtonElement>('.hbk')];
+  const showTier = (tier: string) => {
+    document.querySelectorAll('.sleep .seg button').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.tier === tier));
+    document.querySelectorAll<HTMLElement>('.hlist').forEach((l) => (l.hidden = l.dataset.tier !== tier));
+  };
+  const paintHb = () => {
+    const st = getBook();
+    hbBtns.forEach((b) => {
+      const e = st[hotelBookId(D.id, b.dataset.hb!)];
+      const on = e?.s === 2 && e.h === b.dataset.hb;
+      b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on);
+      b.closest('.hotel')!.querySelector<HTMLElement>('.mine')!.hidden = !on;
+      b.closest('.hotel')!.classList.toggle('booked', on);
+    });
+  };
+  if (idx >= 0) {
+    hbBtns.forEach((b) => (b.hidden = false));
+    paintHb();
+    // Open the tier that holds the booked hotel
+    const booked = hbBtns.find((b) => b.classList.contains('on'));
+    if (booked) showTier((booked.closest('.hlist') as HTMLElement).dataset.tier!);
+    let tt: number | undefined;
+    hbBtns.forEach((b) => b.addEventListener('click', () => {
+      const st = getBook(); const id = hotelBookId(D.id, b.dataset.hb!); const cur = st[id] || {};
+      const on = cur.s === 2 && cur.h === b.dataset.hb;
+      st[id] = on ? { ...cur, s: 0, h: '' } : { ...cur, s: 2, h: b.dataset.hb };
+      setBook(st); paintHb();
+      const tEl = $('#hbToast'); tEl.textContent = on ? D.txt.unbookedToast : D.txt.bookedToast; tEl.hidden = false;
+      clearTimeout(tt); tt = window.setTimeout(() => (tEl.hidden = true), 3500);
+    }));
+  }
 </script>
 
 <style>
@@ -342,6 +379,13 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .hlabel { color: var(--terra-ink); font-weight: 700; }
   .hprice { font-weight: 600; font-size: 15px; }
   .hotel .acts { margin-top: 6px; }
+  .hotel.booked { outline: 2px solid var(--forest); outline-offset: -2px; }
+  .mine { margin: 0; color: var(--forest); font-weight: 700; }
+  .hbk { gap: 6px; cursor: pointer; border: 0; font-family: inherit; }
+  .hbk .box { width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 4px; display: inline-grid; place-items: center; font-size: 11px; line-height: 1; }
+  .hbk.on { background: var(--forest); color: var(--on-forest); border-color: var(--forest); }
+  .hbk.on .box::after { content: '✓'; }
+  .toast { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--forest); color: var(--on-forest); width: fit-content; }
 
   .cont { padding: 16px; margin-top: 20px; }
   .cont h2 { font-size: 20px; margin-bottom: 10px; }

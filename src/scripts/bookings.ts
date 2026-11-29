@@ -4,7 +4,10 @@
 
 export type Cat = 'fl' | 'ht' | 'tr' | 'mv' | 'tk' | 'pr';
 export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number };
-export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string }>;
+export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string }>;
+
+// Which booking item a hotel card belongs to. In Zhangjiajie the town hotel near Tianmen is a separate booking.
+export const hotelBookId = (city: string, name: string) => (city === 'zjj' && /^JI Hotel Tianmen/.test(name) ? 'ht_zjjc' : 'ht_' + city);
 
 type Leg = { from: string; to: string; m: string };
 export type BookInput = {
