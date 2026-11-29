@@ -3,7 +3,7 @@
 // Status and notes are kept in this browser (localStorage "dc-book").
 
 export type Cat = 'fl' | 'ht' | 'tr' | 'mv' | 'tk' | 'pr';
-export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number };
+export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number };
 export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string }>;
 
 // Which booking item a hotel card belongs to. In Zhangjiajie the town hotel near Tianmen is a separate booking.
@@ -61,12 +61,12 @@ export function bookItems(I: BookInput): Item[] {
       // Zhangjiajie: first hotel near the park (Wulingyuan), second in town for the Tianmen day
       const nw = Math.round((tm - a) / DAY);
       push({ id: 'ht_zjj', cat: 'ht', city: c, t: L(`מלון 1 ב־Zhangjiajie: ב־Wulingyuan 武陵源, ליד הפארק · ${nw} ${night(nw)} ${rng(a, add(a, nw))}`, `Hotel 1 in Zhangjiajie: Wulingyuan 武陵源, near the park · ${nw} ${night(nw)} ${rng(a, add(a, nw))}`),
-        due: add(I.start, -150), dn: L('כבר עכשיו, עם ביטול חינם', 'Now, with free cancellation'), on: a });
+        due: add(I.start, -150), dn: L('כבר עכשיו, עם ביטול חינם', 'Now, with free cancellation'), on: a, end: add(a, nw) });
       if (n - nw > 0) push({ id: 'ht_zjjc', cat: 'ht', city: c, t: L(`מלון 2 ב־Zhangjiajie: בעיר 张家界市区, ליד תחנת Zhangjiajie West · ${n - nw} ${night(n - nw)} ${rng(add(a, nw), add(a, n))}`, `Hotel 2 in Zhangjiajie: in town 张家界市区, near Zhangjiajie West station · ${n - nw} ${night(n - nw)} ${rng(add(a, nw), add(a, n))}`),
-        due: add(I.start, -150), dn: L('ללילה של Tianmen', 'For the Tianmen night'), on: add(a, nw) });
+        due: add(I.start, -150), dn: L('ללילה של Tianmen', 'For the Tianmen night'), on: add(a, nw), end: add(a, n) });
     } else {
       push({ id: 'ht_' + c, cat: 'ht', city: c, t: L(`מלון ב־${N[c]} · ${n} ${night(n)} ${rng(a, add(a, n))}`, `Hotel in ${N[c]} · ${n} ${night(n)} ${rng(a, add(a, n))}`),
-        due: add(I.start, -150), dn: L('כבר עכשיו, עם ביטול חינם', 'Now, with free cancellation'), on: a });
+        due: add(I.start, -150), dn: L('כבר עכשיו, עם ביטול חינם', 'Now, with free cancellation'), on: a, end: add(a, n) });
     }
     if (j > 0) {
       const lg = I.legs[j - 1];
