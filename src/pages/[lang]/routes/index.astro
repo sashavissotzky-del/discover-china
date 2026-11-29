@@ -8,7 +8,7 @@ import { languages, t, type Lang, type UIKey } from '../../../i18n/ui';
 import routes from '../../../data/routes.json';
 import transport from '../../../data/transport.json';
 import cities from '../../../data/cities.json';
-import { img, type Text } from '../../../lib/content';
+import { img, tx, type Text, translationPending } from '../../../lib/content';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -32,7 +32,7 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
 <Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes">
   <h1 class="pt">{t(lang, 'routes.title')}</h1>
   <p class="muted intro">{t(lang, 'routes.intro')}</p>
-  {lang === 'en' && <p class="muted small">{t(lang, 'common.translating')}</p>}
+  {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
   <div class="lenbar">
     <span class="small muted">{t(lang, 'routes.len')}</span>
@@ -63,7 +63,7 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
     <label for="mineSel">{t(lang, 'mine.label')}</label>
     <select id="mineSel">
       <option value="">{t(lang, 'mine.none')}</option>
-      {R.map((r) => <option value={r.id}>{r.id} · {typeof r.name === 'string' ? r.name : r.name.he}</option>)}
+      {R.map((r) => <option value={r.id}>{r.id} · {tx(r.name, lang)}</option>)}
     </select>
     <button type="button" class="pick" hidden></button>
     <span class="isme" hidden>{t(lang, 'mine.is')}</span>

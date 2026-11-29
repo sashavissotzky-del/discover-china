@@ -4,20 +4,43 @@ import extraCredits from '../data/images-extra-credits.json';
 import type { Lang } from '../i18n/ui';
 import { existsSync } from 'node:fs';
 import sizeOf from './imgsize';
+import contentEn from '../i18n/content-en.json';
+
+// English translations of content texts, keyed by the Hebrew text (see tools/i18n/README.md).
+// Kept apart from src/data so re-extracting the dashboard never wipes them.
+const EN = contentEn as Record<string, string>;
 
 /** A content text: plain (names in English/Chinese) or translatable {he, en}. */
 export type Text = string | { he: string; en: string | null } | null | undefined;
+
+/** English for a translatable text: its own `en`, else the translations file, else null. */
+export function enOf(v: { he: string; en: string | null }): string | null {
+  return v.en ?? EN[v.he.trim()] ?? null;
+}
 
 /** Text in the page language. Until the English translation exists, English pages fall back to Hebrew. */
 export function tx(v: Text, lang: Lang): string {
   if (v == null) return '';
   if (typeof v === 'string') return v;
-  return (lang === 'en' ? v.en : v.he) ?? v.he;
+  return (lang === 'en' ? enOf(v) : v.he) ?? v.he;
 }
+
+/** Does any content text still lack English? Drives the "translation in progress" note on English pages. */
+const DATA = import.meta.glob('../data/*.json', { eager: true, import: 'default' });
+function anyMissing(o: unknown): boolean {
+  if (Array.isArray(o)) return o.some(anyMissing);
+  if (o && typeof o === 'object') {
+    const v = o as Record<string, unknown>;
+    if (Object.keys(v).length === 2 && 'he' in v && 'en' in v) return typeof v.he === 'string' && enOf(v as { he: string; en: string | null }) == null;
+    return Object.values(v).some(anyMissing);
+  }
+  return false;
+}
+export const translationPending = Object.values(DATA).some(anyMissing);
 
 /** Is this text still waiting for an English translation? */
 export function needsTranslation(v: Text): boolean {
-  return typeof v === 'object' && v !== null && v.en == null;
+  return typeof v === 'object' && v !== null && enOf(v) == null;
 }
 
 type ImgEntry = { file: string; credit?: string };

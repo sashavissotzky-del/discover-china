@@ -1,7 +1,7 @@
 ---
 // One place card: photo, name, category, time, description, collapsed practical info and map buttons.
 import T from './T.astro';
-import { img, imgSet, credit, type Text } from '../lib/content';
+import { img, imgSet, credit, tx, type Text } from '../lib/content';
 import { gm, am } from '../lib/maps';
 import { t, type Lang, type UIKey } from '../i18n/ui';
 import practical from '../data/practical.json';
@@ -51,7 +51,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
           {pr?.advice && <div class="row"><b>{t(lang, 'dest.tips')}</b> <T v={pr.advice} lang={lang} /></div>}
           {hasTips && <T v={p.tips} lang={lang} as="div" class="row tips" />}
           {pr?.source && (
-            <div class="src">{t(lang, 'dest.source')}: <a href={pr.source} target="_blank" rel="noopener">{new URL(pr.source).hostname.replace(/^www\./, '')}</a>{pr.checked && <> · {t(lang, 'dest.checked')} <bdi dir="ltr">{pr.checked}</bdi></>}</div>
+            <div class="src">{t(lang, 'dest.source')}: <a href={pr.source} target="_blank" rel="noopener">{new URL(pr.source).hostname.replace(/^www\./, '')}</a>{pr.checked && <> · {tx(pr.checked, lang)}</>}</div>
           )}
         </div>
       </details>

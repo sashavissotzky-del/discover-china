@@ -43,7 +43,10 @@
    "en": null
   },
   "source": "https://www.travelchinaguide.com/mutianyu-great-wall-tickets-booking.htm",
-  "checked": "נבדק 16.11.2026"
+  "checked": {
+   "he": "נבדק 16.11.2026",
+   "en": null
+  }
  },
  "Temple of Heaven": {
   "hours": {
@@ -59,7 +62,10 @@
    "en": null
   },
   "source": "https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html",
-  "checked": "אתר ממשלתי",
+  "checked": {
+   "he": "אתר ממשלתי",
+   "en": null
+  },
   "closedMonday": 1
  },
  "Summer Palace": {
@@ -73,7 +79,10 @@
   },
   "advice": null,
   "source": "https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753037.html",
-  "checked": "אתר ממשלתי (פורסם 7.2024)"
+  "checked": {
+   "he": "אתר ממשלתי (פורסם 7.2024)",
+   "en": null
+  }
  },
  "Shanghai Tower": {
   "hours": {
@@ -89,7 +98,10 @@
    "en": null
   },
   "source": "https://www.wanderinchina.com/destinations/shanghai/shanghai-tower/",
-  "checked": "נבדק 16.11.2026"
+  "checked": {
+   "he": "נבדק 16.11.2026",
+   "en": null
+  }
  },
  "Oriental Pearl Tower": {
   "hours": {
@@ -102,7 +114,10 @@
   },
   "advice": null,
   "source": "https://www.travelchinaguide.com/attraction/shanghai/oriental_pearl.htm",
-  "checked": "אתר צד שלישי"
+  "checked": {
+   "he": "אתר צד שלישי",
+   "en": null
+  }
  },
  "Yu Garden": {
   "hours": {
@@ -118,7 +133,10 @@
    "en": null
   },
   "source": "https://www.trvlogue.com/en/yu-garden-shanghai-tickets",
-  "checked": "נבדק 16.11.2026",
+  "checked": {
+   "he": "נבדק 16.11.2026",
+   "en": null
+  },
   "closedMonday": 1
  },
  "North Bund": {
@@ -148,7 +166,10 @@
    "en": null
   },
   "source": "https://chinafortravelers.com/guides/yangtze-cable-car-chongqing/",
-  "checked": "עודכן 16.8.2026 · שעות הקיץ אומתו ב־Amap (重庆长江索道北站) 23.11.2026"
+  "checked": {
+   "he": "עודכן 16.8.2026 · שעות הקיץ אומתו ב־Amap (重庆长江索道北站) 23.11.2026",
+   "en": null
+  }
  },
  "Wulong Karst": {
   "hours": {
@@ -161,7 +182,10 @@
   },
   "advice": null,
   "source": "https://etripchina.com/ticket/wulong-three-natural-bridge-ticket-booking.htm",
-  "checked": "אתר צד שלישי"
+  "checked": {
+   "he": "אתר צד שלישי",
+   "en": null
+  }
  },
  "Zhangjiajie Forest Park": {
   "hours": {
@@ -177,7 +201,10 @@
    "en": null
   },
   "source": "https://chinasurvivalkit.com/blog/zhangjiajie-national-forest-park-tickets",
-  "checked": "עודכן 7.11.2026 (מחירים נבדקו 5.11.2026)"
+  "checked": {
+   "he": "עודכן 7.11.2026 (מחירים נבדקו 5.11.2026)",
+   "en": null
+  }
  },
  "Yuanjiajie & Bailong Elevator": {
   "hours": null,
@@ -190,7 +217,10 @@
    "en": null
   },
   "source": "https://passportnomads.com/?p=19473",
-  "checked": "עודכן 8.11.2026"
+  "checked": {
+   "he": "עודכן 8.11.2026",
+   "en": null
+  }
  },
  "Tianmen Mountain": {
   "hours": {
@@ -219,7 +249,10 @@
    "en": null
   },
   "source": "https://www.babagoeschina.com/zhangjiajie-glass-bridge/",
-  "checked": "נבדק 16.11.2026"
+  "checked": {
+   "he": "נבדק 16.11.2026",
+   "en": null
+  }
  },
  "Reed Flute Cave": {
   "hours": {
@@ -235,7 +268,10 @@
    "en": null
   },
   "source": "https://chinafortravelers.com/guides/reed-flute-cave-guilin/",
-  "checked": "עודכן 6.7.2026"
+  "checked": {
+   "he": "עודכן 6.7.2026",
+   "en": null
+  }
  },
  "Elephant Trunk Hill": {
   "hours": {
@@ -267,7 +303,10 @@
    "en": null
   },
   "source": "https://chinatravel.com/guilin/li-river-cruise-ticket",
-  "checked": "עודכן 28.4.2026"
+  "checked": {
+   "he": "עודכן 28.4.2026",
+   "en": null
+  }
  },
  "Pearl River Night Cruise": {
   "hours": {
@@ -283,7 +322,10 @@
    "en": null
   },
   "source": "https://www.chinatravel.com/guangzhou/attraction/pearl-river-night-cruise",
-  "checked": "נבדק 16.11.2026"
+  "checked": {
+   "he": "נבדק 16.11.2026",
+   "en": null
+  }
  },
  "Chen Clan Ancestral Hall": {
   "hours": {
@@ -293,7 +335,10 @@
   "booking": "¥10",
   "advice": null,
   "source": "https://intotravelchina.com/en/articles/1776910297125519049.html",
-  "checked": "נבדק 16.11.2026"
+  "checked": {
+   "he": "נבדק 16.11.2026",
+   "en": null
+  }
  },
  "Canton Tower": {
   "hours": {
@@ -309,7 +354,10 @@
    "en": null
   },
   "source": "https://www.chinatravel.com/guangzhou/attraction/canton-tower",
-  "checked": "עודכן 17.4.2026 (אתר צד שלישי)"
+  "checked": {
+   "he": "עודכן 17.4.2026 (אתר צד שלישי)",
+   "en": null
+  }
  },
  "Impression Liu Sanjie": {
   "hours": {
@@ -325,7 +373,10 @@
    "en": null
   },
   "source": "https://uri.amap.com/search?keyword=%E5%8D%B0%E8%B1%A1%C2%B7%E5%88%98%E4%B8%89%E5%A7%90&city=%E6%A1%82%E6%9E%97",
-  "checked": "23.11.2026 (Amap, צילום של אלכס)"
+  "checked": {
+   "he": "23.11.2026 (Amap, צילום של אלכס)",
+   "en": null
+  }
  },
  "Eling Park": {
   "hours": {
@@ -370,7 +421,10 @@
    "en": null
   },
   "source": "https://chinafortravelers.com/guides/shanghai-disneyland/",
-  "checked": "עודכן 2.9.2026"
+  "checked": {
+   "he": "עודכן 2.9.2026",
+   "en": null
+  }
  },
  "Universal Studios Beijing": {
   "hours": {
@@ -386,6 +440,9 @@
    "en": null
   },
   "source": "https://www.universalbeijingresort.com/en/tickets-offers",
-  "checked": "אתר רשמי · נבדק 19.11.2026"
+  "checked": {
+   "he": "אתר רשמי · נבדק 19.11.2026",
+   "en": null
+  }
  }
 }

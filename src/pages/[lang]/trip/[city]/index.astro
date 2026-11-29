@@ -4,7 +4,7 @@
 import Base from '../../../../layouts/Base.astro';
 import T from '../../../../components/T.astro';
 import { languages, t, type Lang } from '../../../../i18n/ui';
-import { img, imgSet, credit, tx, noEmoji, type Text } from '../../../../lib/content';
+import { img, imgSet, credit, tx, noEmoji, type Text, translationPending } from '../../../../lib/content';
 import { gm, am } from '../../../../lib/maps';
 import cities from '../../../../data/cities.json';
 import places from '../../../../data/places.json';
@@ -68,7 +68,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   <p class="notmine card" id="notMine" hidden>
     {t(lang, 'tc.notMine').replace('{x}', c.name)} <a href={`/${lang}/destinations/${id}/`}>{t(lang, 'tc.allPlaces')}<bdi lang="en">{c.name}</bdi> {t(lang, 'arrow.fwd')}</a>
   </p>
-  {lang === 'en' && <p class="muted small">{t(lang, 'common.translating')}</p>}
+  {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
   <h2 class="sec">{t(lang, 'tc.days')}</h2>
   <div class="dtabs" role="tablist">

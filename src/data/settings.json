@@ -12,7 +12,10 @@
   "usd": 3.2167,
   "cny": 0.4977,
   "cnyD": "20.11.2026",
-  "cnySrc": "Wise, שער אמצע"
+  "cnySrc": {
+   "he": "Wise, שער אמצע",
+   "en": null
+  }
  },
  "categories": {
   "sight": {

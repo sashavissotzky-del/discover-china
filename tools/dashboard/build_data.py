@@ -41,12 +41,12 @@ def build(raw):
             "hotelBaseCNY": d["HOT"][cid],
             "mainStreet": d["CITYX"]["ANCH"][cid],
             "mustSee": d["MUST"][cid],
-            "highlights": d["PLAN"][cid],
+            "highlights": tr(d["PLAN"][cid]),
             "distances": {
-                "from": d["DIST"][cid]["from"],
+                "from": tr(d["DIST"][cid]["from"]),
                 **({"fromNote": tr(d["DIST"][cid]["fromNote"])} if "fromNote" in d["DIST"][cid] else {}),
                 **({"mapQuery": d["DIST"][cid]["fq"]} if "fq" in d["DIST"][cid] else {}),
-                "rows": [{"name": r[0], "km": r[1], "time": tr(r[2]), "mapQuery": r[3],
+                "rows": [{"name": tr(r[0]), "km": tr(r[1]), "time": tr(r[2]), "mapQuery": r[3],
                           **({"zh": r[4]} if len(r) > 4 else {})} for r in d["DIST"][cid]["rows"]],
             },
         }
@@ -64,7 +64,7 @@ def build(raw):
     # --- Practical info (hours, tickets) — only verified sources -------------
     out["practical"] = {name: {
         "hours": tr(v.get("h")), "booking": tr(v.get("b")), "advice": tr(v.get("a")),
-        "source": v.get("src"), "checked": v.get("d"), **({"closedMonday": v["mon"]} if "mon" in v else {}),
+        "source": v.get("src"), "checked": tr(v.get("d")), **({"closedMonday": v["mon"]} if "mon" in v else {}),
     } for name, v in d["PR"].items()}
 
     # --- Hotels ---------------------------------------------------------------
@@ -107,7 +107,7 @@ def build(raw):
     # --- Calendar, money, labels --------------------------------------------------
     out["holidays"] = tr(d["_HOL"])
     out["settings"] = {
-        "cityOrder": d["DO"], "fx": d["FX"], "categories": tr(d["CAT"]),
+        "cityOrder": d["DO"], "fx": tr(d["FX"]), "categories": tr(d["CAT"]),
         "stopImages": d["STOPIMG"], "stopIconColors": d["DVCOL"],
         "mapInsets": tr(d["CITYX"]["INSET"]), "allPlacesQuery": d["CITYX"]["ALLQ"],
         "bookingLabels": tr(d["BKLBL"]), "bookingColors": d["BKC5"], "bookingFilters": tr(d["BKCF"]),

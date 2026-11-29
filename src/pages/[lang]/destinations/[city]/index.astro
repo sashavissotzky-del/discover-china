@@ -5,7 +5,7 @@ import CityTabs from '../../../../components/CityTabs.astro';
 import PlaceCard from '../../../../components/PlaceCard.astro';
 import T from '../../../../components/T.astro';
 import { languages, t, type Lang, type UIKey } from '../../../../i18n/ui';
-import { img, imgSet, credit } from '../../../../lib/content';
+import { img, imgSet, credit, translationPending } from '../../../../lib/content';
 import cities from '../../../../data/cities.json';
 import places from '../../../../data/places.json';
 
@@ -35,7 +35,7 @@ const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !
     {cr && <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
   </section>
 
-  {lang === 'en' && <p class="tr-note">{t(lang, 'common.translating')}</p>}
+  {lang === 'en' && translationPending && <p class="tr-note">{t(lang, 'common.translating')}</p>}
 
   <h2 class="see">{t(lang, 'dest.see')}<bdi lang="en">{c.name}</bdi></h2>
   <div class="filters" role="group">

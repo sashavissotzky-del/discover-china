@@ -65,7 +65,10 @@
      "zh": "天安门广场"
     },
     {
-     "name": "Forbidden City 故宫 (כניסה דרומית)",
+     "name": {
+      "he": "Forbidden City 故宫 (כניסה דרומית)",
+      "en": null
+     },
      "km": "1.6",
      "time": {
       "he": "20 דק׳ הליכה / תחנה במטרו",
@@ -156,7 +159,10 @@
     },
     {
      "name": "Mutianyu Great Wall 慕田峪",
-     "km": "59 (כ־75 בכביש)",
+     "km": {
+      "he": "59 (כ־75 בכביש)",
+      "en": null
+     },
      "time": {
       "he": "כשעה וחצי ברכב",
       "en": null
@@ -224,7 +230,10 @@
    "Pearl River Night Cruise"
   ],
   "highlights": [
-   "מנוחה אחרי הטיסה",
+   {
+    "he": "מנוחה אחרי הטיסה",
+    "en": null
+   },
    "Beijing Rd",
    "Pearl River cruise",
    "Canton Tower"
@@ -237,7 +246,10 @@
    },
    "rows": [
     {
-     "name": "Tianzi Wharf 天字码头 (שיט Pearl River)",
+     "name": {
+      "he": "Tianzi Wharf 天字码头 (שיט Pearl River)",
+      "en": null
+     },
      "km": "0.7",
      "time": {
       "he": "10 דק׳ הליכה",
@@ -385,7 +397,10 @@
      "zh": "芦笛岩"
     },
     {
-     "name": "Mopanshan Pier 磨盘山码头 (שיט Li River)",
+     "name": {
+      "he": "Mopanshan Pier 磨盘山码头 (שיט Li River)",
+      "en": null
+     },
      "km": "17",
      "time": {
       "he": "40 דק׳ ברכב",
@@ -459,7 +474,10 @@
   ],
   "highlights": [
    "Yulong River raft",
-   "אופניים",
+   {
+    "he": "אופניים",
+    "en": null
+   },
    "Xingping",
    "Impression show"
   ],
@@ -491,7 +509,10 @@
      "zh": "月亮山"
     },
     {
-     "name": "Yulong River 遇龙河 (רפסודות)",
+     "name": {
+      "he": "Yulong River 遇龙河 (רפסודות)",
+      "en": null
+     },
      "km": "8.6",
      "time": {
       "he": "20 דק׳ ברכב",
@@ -501,7 +522,10 @@
      "zh": "遇龙河"
     },
     {
-     "name": "Xingping 兴坪 (שטר 20 יואן)",
+     "name": {
+      "he": "Xingping 兴坪 (שטר 20 יואן)",
+      "en": null
+     },
      "km": "16",
      "time": {
       "he": "40 דק׳ ברכב",
@@ -573,7 +597,10 @@
    "Hongyadong",
    "Yangtze Cableway",
    "Liziba",
-   "הוטפוט"
+   {
+    "he": "הוטפוט",
+    "en": null
+   }
   ],
   "distances": {
    "from": "Jiefangbei 解放碑",
@@ -603,7 +630,10 @@
      "zh": "长江索道"
     },
     {
-     "name": "Chaotianmen 朝天门 (שיט לילה)",
+     "name": {
+      "he": "Chaotianmen 朝天门 (שיט לילה)",
+      "en": null
+     },
      "km": "1.4",
      "time": {
       "he": "10 דק׳ במונית",
@@ -705,11 +735,17 @@
    "Tianmen Mountain"
   ],
   "highlights": [
-   "Forest Park (אווטאר)",
+   {
+    "he": "Forest Park (אווטאר)",
+    "en": null
+   },
    "Tianmen Mountain"
   ],
   "distances": {
-   "from": "Wulingyuan 武陵源 (השער המזרחי)",
+   "from": {
+    "he": "Wulingyuan 武陵源 (השער המזרחי)",
+    "en": null
+   },
    "fromNote": {
     "he": "העיירה שליד השער המזרחי של הפארק, עם Xibu Street השוקק בערב. כאן נמצאים המלונות המומלצים",
     "en": null
@@ -736,7 +772,10 @@
      "zh": "百龙天梯"
     },
     {
-     "name": "Yuanjiajie 袁家界 (אווטאר)",
+     "name": {
+      "he": "Yuanjiajie 袁家界 (אווטאר)",
+      "en": null
+     },
      "km": "9.7",
      "time": {
       "he": "40 דק׳ באוטובוס + מעלית",
@@ -776,7 +815,10 @@
      "zh": "张家界大峡谷玻璃桥"
     },
     {
-     "name": "Tianmen Mountain 天门山 (רכבל בעיר)",
+     "name": {
+      "he": "Tianmen Mountain 天门山 (רכבל בעיר)",
+      "en": null
+     },
      "km": "26",
      "time": {
       "he": "50 דק׳ ברכב",

@@ -3,7 +3,7 @@ it, value by value, with the raw dump. Also prints a count report and the transl
 
 Run:  python3 tools/dashboard/check_data.py <dashboard-raw.json> <data_dir>
 """
-import json, sys, os
+import json, os, sys, os
 from build_data import untr, TIER_NAMES
 
 raw = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -77,9 +77,14 @@ if "community-internal" in u:
 print("holidays", len(u["holidays"]))
 
 
+# English lives in src/i18n/content-en.json (keyed by the Hebrew text), not in src/data
+_EN_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "i18n", "content-en.json")
+EN = json.load(open(_EN_PATH, encoding="utf8")) if os.path.exists(_EN_PATH) else {}
+
+
 def count(v):
     if isinstance(v, dict) and set(v.keys()) == {"he", "en"}:
-        return 1, (1 if v["en"] is None else 0)
+        return 1, (1 if v["en"] is None and v["he"].strip() not in EN else 0)
     if isinstance(v, (list, dict)):
         a = b = 0
         for x in (v.values() if isinstance(v, dict) else v):
