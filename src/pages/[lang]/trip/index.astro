@@ -10,6 +10,7 @@ import holidays from '../../../data/calendar-holidays.json';
 import dayplans from '../../../data/dayplans.json';
 import { cityDays, cnHolidayDates } from '../../../lib/closures';
 import transport from '../../../data/transport.json';
+import settings from '../../../data/settings.json';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -18,9 +19,12 @@ const lang = Astro.params.lang as Lang;
 type R = { id: string; name: Text; tag: Text; col: string; s12: [string, number][]; s14: [string, number][] };
 const data = {
   lang,
-  routes: (routes as unknown as (R & { legs: string[] })[]).map((r) => ({ id: r.id, name: tx(r.name, lang), tag: tx(r.tag, lang), col: r.col, s12: r.s12, s14: r.s14,
+  routes: (routes as unknown as (R & { legs: string[]; intl: number })[]).map((r) => ({ id: r.id, name: tx(r.name, lang), tag: tx(r.tag, lang), col: r.col, s12: r.s12, s14: r.s14, intl: r.intl,
     legs: r.legs.map((k) => (transport.legs as any)[k]).filter((l: any) => l && !l.intl)
-      .map((l: any) => ({ from: l.from, to: l.to, m: (l.modes.find((x: any) => x.rec) || l.modes[0]).m })) })),
+      .map((l: any) => { const md = l.modes.find((x: any) => x.rec) || l.modes[0]; return { from: l.from, to: l.to, m: md.m, pp: md.pp || 0, car: md.car || 0 }; }) })),
+  hotelBase: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, (c as any).hotelBaseCNY as number])),
+  fx: settings.fx,
+  cost: Object.fromEntries(Object.keys(ui[lang]).filter((k) => k.startsWith('cost.')).map((k) => [k.slice(5), t(lang, k as any)])),
   cities: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, { name: c.name, zh: c.zh, color: c.color, img: img(c.images[0], true) }])),
   holidays: Object.fromEntries(Object.entries(holidays as Record<string, any>).filter(([d]) => !d.startsWith('_'))
     .map(([d, list]) => [d, (list as { c: string; w?: number; he: string; en: string }[]).map((h) => ({ t: lang === 'en' ? h.en : h.he, c: h.c, w: h.w || 0 }))])),
@@ -109,6 +113,26 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     </section>
     </div>
 
+    <section class="card costcard" id="costCard">
+      <h2>{t(lang, 'cost.title')} <span class="small muted" id="costSub"></span></h2>
+      <div class="cset">
+        <div class="set"><span class="lbl">{t(lang, 'cost.pax')}</span>
+          <div class="stepper"><button type="button" data-pax="-1" aria-label="−">−</button><b id="paxN">4</b><button type="button" data-pax="1" aria-label="+">+</button></div></div>
+        <div class="set"><span class="lbl">{t(lang, 'cost.rooms')}</span>
+          <div class="seg" id="roomSeg">{['1', '2', '3', 'f'].map((v) => <button type="button" data-room={v}>{v === 'f' ? t(lang, 'cost.family') : v}</button>)}</div></div>
+        <div class="set"><span class="lbl">{t(lang, 'cost.cur')}</span>
+          <div class="seg" id="curSeg">{['ILS', 'USD', 'CNY'].map((v) => <button type="button" data-cur={v}>{v === 'ILS' ? '₪' : v === 'USD' ? '$' : '¥'}</button>)}</div></div>
+      </div>
+      <label class="intlchk small"><input type="checkbox" id="intlChk" /> {t(lang, 'cost.intl')}</label>
+      <div class="cbar" id="cBar" aria-hidden="true"></div>
+      <table class="ctab" id="cTab"></table>
+      <p class="small muted">{t(lang, 'cost.notIn')}</p>
+      <details class="chow">
+        <summary>{t(lang, 'cost.how')}<i class="chev" aria-hidden="true"></i></summary>
+        <div class="small muted" id="cHow"></div>
+      </details>
+    </section>
+
     </div>
     <p class="small muted local">{t(lang, 'trip.local')}</p>
   </section>
@@ -121,12 +145,13 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
   import { getTrip, setTrip, getLen, setLen } from '../../../scripts/trip-store';
   import { bookItems, getBook, setBook, type Item, type BookState } from '../../../scripts/bookings';
   type City = { name: string; zh: string; color: string; img: string };
-  type Route = { id: string; name: string; tag: string; col: string; s12: [string, number][]; s14: [string, number][]; legs: { from: string; to: string; m: string }[] };
+  type Route = { id: string; name: string; tag: string; col: string; s12: [string, number][]; s14: [string, number][]; legs: { from: string; to: string; m: string; pp: number; car: number }[]; intl: number };
   const D = JSON.parse(document.getElementById('tripData')!.textContent!) as {
     lang: string; routes: Route[]; cities: Record<string, City>;
     holidays: Record<string, { t: string; c: string; w: number }[]>; cnYears: number[]; txt: Record<string, string>;
     days: Record<string, { id: string; closedMon: string[] }[]>; cnHol: string[]; dayTabs: Record<string, Record<string, string>>;
     dayStops: Record<string, string[][]>; bk: Record<string, string>;
+    hotelBase: Record<string, number>; fx: { usd: number; cny: number; cnyD: string; cnySrc: string }; cost: Record<string, string>;
   };
   const WD: string[] = JSON.parse(document.getElementById('wd')!.dataset.days!);
   const $ = (id: string) => document.getElementById(id)!;
@@ -148,6 +173,7 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     const len = getLen();
     const stops = len === '12' ? r.s12 : r.s14;
     const total = stops.reduce((a, [, n]) => a + n, 0);
+    renderCost();
 
     // Route card
     const L = $('rLetter'); L.textContent = r.id; L.style.background = r.col;
@@ -255,6 +281,48 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
   const today = (() => { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); })();
   const daysTo = (t: number) => Math.round((t - today) / 86400000);
   const dueTxt = (t: number) => short(t) + (new Date(t).getUTCFullYear() !== new Date(today).getUTCFullYear() ? '.' + new Date(t).getUTCFullYear() : '');
+
+  // Cost estimate (same method as the dashboard). Settings are kept in this browser (dc-cost).
+  type CostSet = { pax: number; room: string; cur: string; intl: boolean };
+  const getCost = (): CostSet => {
+    let v: Partial<CostSet> = {}; try { v = JSON.parse(localStorage.getItem('dc-cost') || '{}'); } catch {}
+    return { pax: Math.min(8, Math.max(1, Number(v.pax) || 4)), room: ['1', '2', '3', 'f'].includes(v.room as string) ? v.room! : '2',
+      cur: ['ILS', 'USD', 'CNY'].includes(v.cur as string) ? v.cur! : D.lang === 'he' ? 'ILS' : 'USD', intl: typeof v.intl === 'boolean' ? v.intl : D.lang === 'he' };
+  };
+  const setCost = (p: Partial<CostSet>) => { try { localStorage.setItem('dc-cost', JSON.stringify({ ...getCost(), ...p })); } catch {} renderCost(); };
+  function renderCost() {
+    const r = D.routes.find((x) => x.id === getTrip().route); if (!r) return;
+    const cs = getCost(), X = D.cost, fx = D.fx, p = cs.pax;
+    const stops = getLen() === '12' ? r.s12 : r.s14;
+    // All parts in ILS first, then shown in the chosen currency
+    let fl = 0, tr = 0, cars = 0;
+    r.legs.forEach((l) => { if (l.m === 'flight') fl += l.pp * p; else tr += l.pp * p; cars += l.car; });
+    const local = (2 * r.legs.length + 2) * 250;
+    const rooms = cs.room === 'f' ? 1.6 : Number(cs.room);
+    const hotel = stops.reduce((a, [c, n]) => a + (D.hotelBase[c] || 0) * n, 0) * rooms;
+    const parts: [string, number, string][] = [
+      ...(cs.intl ? [[X.cIntl, r.intl * p * fx.usd, '#C77B61'] as [string, number, string]] : []),
+      [X.cDom, fl * fx.cny, '#D9A28C'], [X.cTrain, tr * fx.cny, '#5A7355'], [X.cGround, (cars + local) * fx.cny, '#879B82'], [X.cHotel, hotel * fx.cny, '#B9C6B4'],
+    ];
+    const total = parts.reduce((a, x) => a + x[1], 0);
+    const conv = (ils: number) => cs.cur === 'ILS' ? ils : cs.cur === 'USD' ? ils / fx.usd : ils / fx.cny;
+    const sym = cs.cur === 'ILS' ? '₪' : cs.cur === 'USD' ? '$' : '¥';
+    const f = (ils: number) => `<bdi dir="ltr">${sym}${(Math.round(conv(ils) / 10) * 10).toLocaleString('en-US')}</bdi>`; // rounded to 10: it is an estimate
+    $('paxN').textContent = String(p);
+    document.querySelectorAll<HTMLButtonElement>('#roomSeg button').forEach((b) => { const on = b.dataset.room === cs.room; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    document.querySelectorAll<HTMLButtonElement>('#curSeg button').forEach((b) => { const on = b.dataset.cur === cs.cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    ($('intlChk') as HTMLInputElement).checked = cs.intl;
+    $('costSub').textContent = `· ${stops.reduce((a, [, n]) => a + n, 0)} ${D.txt.nights}`;
+    $('cBar').innerHTML = parts.filter((x) => x[1] > 0).map((x) => `<span style="width:${(x[1] / total) * 100}%;background:${x[2]}"></span>`).join('');
+    $('cTab').innerHTML = parts.map((x) => `<tr><td><i class="sw" style="background:${x[2]}"></i>${esc(x[0])}</td><td>${f(x[1])}</td></tr>`).join('') +
+      `<tr class="tot"><td>${X.total}</td><td>${f(total)}<small>${X.per.replace('{x}', f(total / p))}</small></td></tr>`;
+    $('cHow').innerHTML = [X.howFx.replace('{r1}', `\u2066¥1 = ₪${fx.cny}\u2069`).replace('{r2}', `\u2066$1 = ₪${fx.usd}\u2069`).replace('{src}', fx.cnySrc).replace('{d}', fx.cnyD),
+      X.howIntl.replace('{pp}', r.intl.toLocaleString('en-US')), X.howDom, X.howHotel, X.howGround].map((x) => `<p>${esc(x)}</p>`).join('');
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-pax]').forEach((b) => b.addEventListener('click', () => setCost({ pax: Math.min(8, Math.max(1, getCost().pax + Number(b.dataset.pax))) })));
+  document.querySelectorAll<HTMLButtonElement>('#roomSeg button').forEach((b) => b.addEventListener('click', () => setCost({ room: b.dataset.room })));
+  document.querySelectorAll<HTMLButtonElement>('#curSeg button').forEach((b) => b.addEventListener('click', () => setCost({ cur: b.dataset.cur })));
+  $('intlChk').addEventListener('change', (e) => setCost({ intl: (e.target as HTMLInputElement).checked }));
 
   function renderBook() {
     const trip = getTrip();
@@ -478,4 +546,25 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     .cals :global(.days i.hil), :global(.hm.hil) { box-shadow: inset 0 0 0 2px #7FB2E5; }
     .cals :global(.days i.hcn.hil) { box-shadow: inset 0 0 0 2px #E8806F, inset 0 0 0 4px #7FB2E5; }
   }
+
+  .costcard { padding: 16px; margin-top: 16px; display: grid; gap: 12px; }
+  .costcard h2 { font-size: 20px; }
+  .cset { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+  .cset .set { display: grid; gap: 6px; }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--bg); border-radius: 999px; padding: 4px; width: fit-content; }
+  .stepper button { width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--card); color: var(--forest); font: 700 18px var(--f-body); cursor: pointer; }
+  .stepper b { min-width: 28px; text-align: center; font-size: 16px; }
+  .intlchk { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; width: fit-content; }
+  .intlchk input { width: 18px; height: 18px; accent-color: var(--forest); }
+  .cbar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--bg); }
+  .ctab { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .ctab :global(td) { padding: 7px 0; border-bottom: 1px solid var(--sage-l); }
+  .ctab :global(td:last-child) { text-align: end; font-weight: 600; white-space: nowrap; }
+  .ctab :global(.sw) { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 8px; }
+  .ctab :global(.tot td) { border-bottom: 0; font-weight: 800; font-size: 17px; padding-top: 10px; }
+  .ctab :global(.tot small) { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+  .chow summary { cursor: pointer; font-weight: 700; color: var(--forest); list-style: none; display: flex; align-items: center; gap: 6px; }
+  .chow summary::-webkit-details-marker { display: none; }
+  .chow :global(p) { margin: 8px 0 0; }
+  .chow[open] .chev { transform: rotate(-135deg); margin-bottom: -2px; }
 </style>
