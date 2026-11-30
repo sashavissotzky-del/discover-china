@@ -1,8 +1,9 @@
 """List content texts that still need English: writes tools/i18n/todo/<file>.json (Hebrew -> "").
 Also reports translations whose Hebrew no longer exists (stale). Run: python3 tools/i18n/todo.py"""
-import json, glob, os
+import json, glob, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-EN = json.load(open(os.path.join(ROOT, 'src/i18n/content-en.json'), encoding='utf8'))
+EN_PATH = os.path.join(ROOT, 'src/i18n/content-en.json')
+EN = json.load(open(EN_PATH, encoding='utf8'))
 seen, todo = set(), {}
 def walk(o, f):
     if isinstance(o, dict):
@@ -23,3 +24,7 @@ for f, d in todo.items():
 stale = [k for k in EN if k not in seen]
 print('missing:', {f: len(d) for f, d in todo.items()}, 'total', sum(len(d) for d in todo.values()))
 print('stale translations (Hebrew no longer in content):', len(stale))
+if '--prune' in sys.argv and stale:
+    for k in stale: EN.pop(k)
+    json.dump(EN, open(EN_PATH, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    print('pruned', len(stale))
