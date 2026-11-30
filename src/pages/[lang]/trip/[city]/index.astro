@@ -12,7 +12,7 @@ import places from '../../../../data/places.json';
 import dayplans from '../../../../data/dayplans.json';
 import dayroutes from '../../../../data/day-routes.json';
 import stayAreas from '../../../../data/stay-areas.json';
-import { locationFacts, hotelLL, type LL } from '../../../../lib/geo';
+import { locationFacts, hotelLL, placeLL, type LL } from '../../../../lib/geo';
 import hotels from '../../../../data/hotels.json';
 import practical from '../../../../data/practical.json';
 import settings from '../../../../data/settings.json';
@@ -109,6 +109,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
   <h2 class="sec">{t(lang, 'tc.days')}</h2>
+  <p class="fromnote small" hidden></p>
   <div class="dtabs" role="tablist">
     {days.map((d, i) => (
       <button type="button" role="tab" class="dtab" data-day={d.id} data-x={d.id.startsWith('x') ? '1' : undefined} aria-selected={i === 0 ? 'true' : 'false'}>
@@ -142,15 +143,16 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
           const pic = imgFor(s);
           const pr = PRm[s.n];
           return (
-            <li class="stop" data-v={s.v} hidden={!!d.variants && !!s.v && s.v !== d.variants[0][0]}>
+            <li class="stop" data-v={s.v} data-ll={!s.hotel && !/^Check (in|out)$/.test(s.n) ? placeLL(id, s.n)?.join(',') : undefined} hidden={!!d.variants && !!s.v && s.v !== d.variants[0][0]}>
               <details>
                 <summary>
                   <span class="sn">{k + 1}</span>
                   <span class="sp">{pic ? <img src={img(pic, true)} alt="" loading="lazy" width="320" height="213" /> : <i class="noimg" aria-hidden="true"></i>}</span>
                   <span class="st">
-                    <b>{s.hotel ? t(lang, 'tc.hotel') : <bdi lang="en">{s.n}</bdi>}</b>{s.z && <span class="zh" lang="zh"> {s.z}</span>}
+                    <b>{s.hotel ? <span class="hname">{t(lang, 'tc.hotel')}</span> : <bdi lang="en">{s.n}</bdi>}</b>{s.z && <span class="zh" lang="zh"> {s.z}</span>}
                     <span class="sm small muted"><T v={s.cat} lang={lang} strip />{s.dur && <> · <T v={s.dur} lang={lang} strip /></>}</span>
                     <T v={s.slot} lang={lang} class="sslot small" strip />
+                    <span class="fromh small" hidden></span>
                     {pr?.closedMonday && <span class="ctag">{t(lang, 'warn.tag')}</span>}
                   </span>
                   <i class="chev" aria-hidden="true"></i>
@@ -275,12 +277,14 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates() })} />
+      closed: t(lang, 'warn.closed'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
+    hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
 </Base>
 
 <script>
   import { getTrip, getLen } from '../../../../scripts/trip-store';
   import { getBook, setBook, hotelBookId } from '../../../../scripts/bookings';
+  import { km, walkMin, taxiMin, type LL } from '../../../../lib/distance';
   const D = JSON.parse(document.getElementById('tcData')!.textContent!);
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -387,8 +391,30 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
     document.querySelectorAll('.sleep .seg button').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.tier === tier));
     document.querySelectorAll<HTMLElement>('.hlist').forEach((l) => (l.hidden = l.dataset.tier !== tier));
   };
+  // Day plan from the booked hotel: "10 min walk from the hotel" on each stop, and the hotel's name in check-in stops
+  const fromNote = $('.fromnote');
+  const paintFrom = (name: string | null) => {
+    const from: LL | null = name ? D.hotelLL[name] || null : null;
+    document.querySelectorAll<HTMLElement>('.stop').forEach((li) => {
+      const el = li.querySelector<HTMLElement>('.fromh'); if (!el) return;
+      const ll = li.dataset.ll?.split(',').map(Number) as LL | undefined;
+      const d = from && ll ? km(from, ll) : null;
+      const taxi = d != null ? taxiMin(d) : 999;
+      el.hidden = taxi > 90;
+      // Short walk: walking only. Up to 35 min (as on the hotel cards): walking or taxi. Further: taxi.
+      const w = d != null ? walkMin(d) : 999;
+      if (!el.hidden) el.textContent = w <= 15 ? D.txt.fromWalk.replace('{m}', w) : w <= 35 ? D.txt.fromBoth.replace('{w}', w).replace('{m}', taxi) : D.txt.fromTaxi.replace('{m}', taxi);
+    });
+    document.querySelectorAll<HTMLElement>('.hname').forEach((e) => {
+      e.dataset.def ??= e.textContent!;
+      e.innerHTML = name ? `<bdi lang="en">${esc(name)}</bdi>` : e.dataset.def;
+    });
+    fromNote.hidden = false;
+    fromNote.innerHTML = name ? D.txt.fromNote.replace('{h}', `<bdi lang="en">${esc(name)}</bdi>`) : D.txt.fromHint;
+  };
   const paintHb = () => {
     const st = getBook();
+    paintFrom(hbBtns.map((b) => b.dataset.hb!).find((h) => { const e = st[hotelBookId(D.id, h)]; return e?.s === 2 && e.h === h; }) || null);
     hbBtns.forEach((b) => {
       const e = st[hotelBookId(D.id, b.dataset.hb!)];
       const on = e?.s === 2 && e.h === b.dataset.hb;
@@ -438,6 +464,9 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .dmore { color: var(--forest); background: var(--sage-l); box-shadow: none; }
   .ddate { opacity: .75; font-weight: 600; }
   .dpanel { padding: 16px; }
+  .fromnote { margin: -4px 0 10px; color: var(--muted); }
+  .fromnote bdi { color: var(--ink); font-weight: 700; }
+  .fromh { display: block; color: var(--forest); font-weight: 600; }
   .dtab.warn { box-shadow: inset 0 0 0 2px var(--terra-solid); }
   .dtab.warn::after { content: ' ⚠'; color: var(--terra-ink); }
   .dtab.warn[aria-selected='true']::after { color: inherit; }
