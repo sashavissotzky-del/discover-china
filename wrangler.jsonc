@@ -16,7 +16,7 @@
       // Created in the Cloudflare dashboard: Storage & databases → D1 → "discover-china"
       "binding": "DB",
       "database_name": "discover-china",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "603595fa-0f7a-42b0-b084-2b783ff1d95b"
     }
   ],
   "vars": {
