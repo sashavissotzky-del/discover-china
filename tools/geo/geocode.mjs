@@ -39,7 +39,7 @@ for (const c of process.argv.slice(2)) {
   // Nearest metro station for each hotel: one Overpass query for the area around all the city's hotels
   // (several public servers, with retries: they are often busy), then the nearest station is found here.
   const hs = Object.values(hotels[c] || {}).flat().filter((h) => h.ll).map((h) => ({ name: h.name, ll: h.ll.split(',').map(Number) }));
-  if (hs.length) {
+  if (hs.length && !process.env.SKIP_METRO) { // metro data from OSM proved inaccurate (see geo.ts); off by default in the workflow
     const lat = hs.map((h) => h.ll[0]), lng = hs.map((h) => h.ll[1]);
     const bb = [Math.min(...lat) - 0.02, Math.min(...lng) - 0.02, Math.max(...lat) + 0.02, Math.max(...lng) + 0.02].map((v) => v.toFixed(4)).join(',');
     const q = `[out:json][timeout:60];(node(${bb})[railway=station][station=subway];node(${bb})[public_transport=station][subway=yes];node(${bb})[railway=station][station=light_rail];);out;`;
@@ -56,6 +56,7 @@ for (const c of process.argv.slice(2)) {
       out.hotels[h.name] = best && best.m <= 2000 ? best : { metro: null, m: null };
     }
   }
+  if (process.env.SKIP_METRO && geo[c]?.hotels) out.hotels = geo[c].hotels;
   geo[c] = out;
   console.log(`${c}: ${Object.keys(out.places).length}/${want.size} places, ${Object.keys(out.airports).length} airports, ${Object.values(out.hotels).filter((h) => h.metro).length} hotels with a metro station`);
 }

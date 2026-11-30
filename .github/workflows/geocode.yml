@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - env: { CITIES: '${{ inputs.cities }}', NODE_OPTIONS: '--dns-result-order=ipv4first' }
+      - env: { CITIES: '${{ inputs.cities }}', NODE_OPTIONS: '--dns-result-order=ipv4first', SKIP_METRO: '1' }
         run: set -o pipefail; node tools/geo/geocode.mjs $CITIES | tee /tmp/geo.log
       - env: { GH_TOKEN: '${{ github.token }}', CITIES: '${{ inputs.cities }}' }
         run: |
