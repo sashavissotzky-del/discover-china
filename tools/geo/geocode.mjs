@@ -36,17 +36,25 @@ for (const c of process.argv.slice(2)) {
   for (const d of plans[c]?.days || []) for (const s of d.stops) if (!s.hotel && typeof s.n === 'string' && !want.has(s.n)) want.set(s.n, [s.g, s.z && `${s.z} ${zhCity}`, `${s.n}, ${cityName}`]);
   for (const [name, qs] of want) { const h = await firstHit(qs); if (h) out.places[name] = h; else report.push(`${c}: not found: ${name}`); }
   for (const a of AIRPORTS[c] || []) { const h = await firstHit([a]); if (h) out.airports[a] = h.slice(0, 2); else report.push(`${c}: airport not found: ${a}`); }
-  // Nearest metro station (within 1.5 km) for each hotel with coordinates
-  for (const list of Object.values(hotels[c] || {})) for (const h of list) {
-    if (!h.ll) continue;
-    const ll = h.ll.split(',').map(Number);
-    const q = `[out:json][timeout:25];(node(around:1500,${ll[0]},${ll[1]})[railway=station][station=subway];node(around:1500,${ll[0]},${ll[1]})[public_transport=station][subway=yes];);out;`;
-    await sleep(1000);
-    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(40000) }).catch((e) => ({ ok: false, status: e.cause?.code || e.name }));
-    if (!r.ok) { report.push(`${c}: Overpass HTTP ${r.status} for ${h.name}`); continue; }
-    const els = (await r.json()).elements || [];
-    const best = els.map((e) => ({ metro: e.tags?.['name:en'] || e.tags?.name, zh: e.tags?.name, m: dist(ll, [e.lat, e.lon]) })).filter((e) => e.metro).sort((a, b) => a.m - b.m)[0];
-    out.hotels[h.name] = best || { metro: null, m: null };
+  // Nearest metro station for each hotel: one Overpass query for the area around all the city's hotels
+  // (several public servers, with retries: they are often busy), then the nearest station is found here.
+  const hs = Object.values(hotels[c] || {}).flat().filter((h) => h.ll).map((h) => ({ name: h.name, ll: h.ll.split(',').map(Number) }));
+  if (hs.length) {
+    const lat = hs.map((h) => h.ll[0]), lng = hs.map((h) => h.ll[1]);
+    const bb = [Math.min(...lat) - 0.02, Math.min(...lng) - 0.02, Math.max(...lat) + 0.02, Math.max(...lng) + 0.02].map((v) => v.toFixed(4)).join(',');
+    const q = `[out:json][timeout:60];(node(${bb})[railway=station][station=subway];node(${bb})[public_transport=station][subway=yes];node(${bb})[railway=station][station=light_rail];);out;`;
+    let stations = null;
+    for (const ep of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter']) {
+      await sleep(3000);
+      const r = await fetch(ep, { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(90000) }).catch((e) => ({ ok: false, status: e.cause?.code || e.name }));
+      if (r.ok) { stations = ((await r.json()).elements || []).filter((e) => e.tags?.name); break; }
+      report.push(`${c}: Overpass ${new URL(ep).host}: ${r.status} (trying next)`);
+    }
+    if (!stations) report.push(`${c}: no metro data (all Overpass servers failed)`);
+    else for (const h of hs) {
+      const best = stations.map((e) => ({ metro: e.tags['name:en'] || e.tags.name, zh: e.tags.name, m: dist(h.ll, [e.lat, e.lon]) })).sort((a, b) => a.m - b.m)[0];
+      out.hotels[h.name] = best && best.m <= 2000 ? best : { metro: null, m: null };
+    }
   }
   geo[c] = out;
   console.log(`${c}: ${Object.keys(out.places).length}/${want.size} places, ${Object.keys(out.airports).length} airports, ${Object.values(out.hotels).filter((h) => h.metro).length} hotels with a metro station`);
