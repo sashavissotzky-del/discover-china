@@ -1,0 +1,16 @@
+# Find replacement photos on Wikimedia Commons with known author and licence (used by Claude; read-only).
+name: Commons search
+on:
+  workflow_dispatch:
+    inputs:
+      query: { description: 'Search words', required: true }
+permissions: { contents: read }
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { QUERY: '${{ inputs.query }}' }
+        run: node tools/images/commons-search.mjs
