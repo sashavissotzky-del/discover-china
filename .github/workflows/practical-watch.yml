@@ -1,0 +1,36 @@
+# Monthly watchdog for practical info: opens (or updates) one GitHub issue listing what to recheck.
+# Fingerprints are kept on the "bot-state" branch so main is not touched (no site rebuild).
+name: Practical info watch
+on:
+  schedule:
+    - cron: '23 1 1 * *'   # 1st of each month, 09:23 in Shanghai
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Load previous fingerprints
+        run: git fetch origin bot-state && git show origin/bot-state:watch-state.json > /tmp/watch-state.json || echo '{}' > /tmp/watch-state.json
+      - id: watch
+        run: node tools/practical/watch.mjs /tmp/watch-state.json
+      - name: Save fingerprints to bot-state
+        run: |
+          git config user.name "practical-watch bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan bot-state-new && git rm -rfq . && cp /tmp/watch-state.json watch-state.json
+          git add watch-state.json && git commit -qm "Practical watch state $(date -u +%F)"
+          git push -f origin bot-state-new:bot-state
+      - name: Open or update the issue
+        if: steps.watch.outputs.needs != '0'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh label create practical-watch --color C77B61 --description "Monthly practical-info check" 2>/dev/null || true
+          n=$(gh issue list --label practical-watch --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file report.md; else
+            gh issue create --title "מידע מעשי: מה לבדוק החודש" --label practical-watch --body-file report.md; fi
