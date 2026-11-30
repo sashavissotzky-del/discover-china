@@ -1,0 +1,133 @@
+{
+ "bj": {
+  "places": {
+   "Great Wall · Mutianyu": [
+    40.434425,
+    116.563456,
+    "慕田峪长城 北京"
+   ],
+   "Forbidden City": [
+    39.917276,
+    116.390769,
+    "故宫 北京"
+   ],
+   "Jingshan Park": [
+    39.924459,
+    116.390397,
+    "景山公园 北京"
+   ],
+   "Tiananmen Square": [
+    39.902722,
+    116.391441,
+    "天安门广场 北京"
+   ],
+   "Temple of Heaven": [
+    39.879907,
+    116.402872,
+    "天坛 北京"
+   ],
+   "Summer Palace": [
+    39.990098,
+    116.26474,
+    "颐和园 北京"
+   ],
+   "Hutongs · Shichahai & Nanluoguxiang": [
+    39.935953,
+    116.390065,
+    "什刹海 北京"
+   ],
+   "Wangfujing Street": [
+    39.906665,
+    116.405264,
+    "王府井大街 北京"
+   ],
+   "Qianmen & Dashilar": [
+    39.887925,
+    116.392047,
+    "前门大街 北京"
+   ],
+   "Sanlitun": [
+    39.93225,
+    116.44832,
+    "三里屯 北京"
+   ],
+   "Universal Studios Beijing": [
+    39.8481,
+    116.676828,
+    "北京环球影城 北京"
+   ],
+   "Shichahai": [
+    39.935953,
+    116.390065,
+    "Shichahai, Beijing"
+   ],
+   "Nanluoguxiang": [
+    39.935767,
+    116.3969,
+    "Nanluoguxiang, Beijing"
+   ],
+   "Olympic Park": [
+    39.991404,
+    116.390286,
+    "Beijing National Stadium"
+   ]
+  },
+  "hotels": {
+   "Renaissance Beijing Wangfujing Hotel": {
+    "metro": "Dongsi",
+    "zh": "东四",
+    "m": 195
+   },
+   "Park Plaza Beijing Wangfujing": {
+    "metro": "Dengshikou",
+    "zh": "灯市口",
+    "m": 690
+   },
+   "Hilton Beijing Wangfujing": {
+    "metro": "Dengshikou",
+    "zh": "灯市口",
+    "m": 150
+   },
+   "Youfang Hotel": {
+    "metro": "Jinyu Hutong",
+    "zh": "金鱼胡同",
+    "m": 142
+   },
+   "Happy Dragon Garden Courtyard (Lama Temple)": {
+    "metro": "Yonghegong Lama Temple",
+    "zh": "雍和宫",
+    "m": 670
+   },
+   "Sunworld Hotel Beijing": {
+    "metro": "Dengshikou",
+    "zh": "灯市口",
+    "m": 327
+   },
+   "Grand Hyatt Beijing at Oriental Plaza": {
+    "metro": "Dongdan",
+    "zh": "东单",
+    "m": 365
+   },
+   "Grand Hotel Beijing": {
+    "metro": "Wangfujing",
+    "zh": "王府井",
+    "m": 265
+   },
+   "Regent Beijing": {
+    "metro": "Dengshikou",
+    "zh": "灯市口",
+    "m": 612
+   }
+  },
+  "airports": {
+   "Beijing Capital International Airport": [
+    40.080232,
+    116.593889
+   ],
+   "Beijing Daxing International Airport": [
+    39.497342,
+    116.412315
+   ]
+  }
+ }
+}

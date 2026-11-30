@@ -10,6 +10,8 @@ import cities from '../../../../data/cities.json';
 import places from '../../../../data/places.json';
 import dayplans from '../../../../data/dayplans.json';
 import dayroutes from '../../../../data/day-routes.json';
+import stayAreas from '../../../../data/stay-areas.json';
+import { locationFacts, hotelLL, type LL } from '../../../../lib/geo';
 import hotels from '../../../../data/hotels.json';
 import practical from '../../../../data/practical.json';
 import settings from '../../../../data/settings.json';
@@ -42,6 +44,14 @@ const MORE: Record<string, { trip: number; area: string }> = {
   ys: { trip: 871, area: 'West Street, Yangshuo' },
 };
 const more = MORE[id];
+// Where to stay, by neighbourhood (stay-areas.json), with distances worked out from coordinates
+const mustList: string[] = (C[id] as any).mustSee || [];
+const areas = ((stayAreas as any)[id] || []).map((a: any) => ({ ...a, facts: locationFacts(id, a.ll as LL, mustList, 2) }));
+const locLine = (f: ReturnType<typeof locationFacts>) => [
+  ...f.sights.map((s) => (s.walk ? t(lang, 'loc.both').replace('{w}', String(s.walk)) : t(lang, 'loc.taxi')).replace('{p}', `\u2068${s.name}\u2069`).replace('{m}', String(s.taxi))),
+  f.airport && t(lang, 'loc.airport').replace('{a}', `\u2068${f.airport.name}\u2069`).replace('{m}', String(f.airport.min)),
+].filter(Boolean) as string[];
+const hotelLoc = (name: string) => { const ll = hotelLL(id, name); return ll ? locLine(locationFacts(id, ll, mustList)) : []; };
 const H = (hotels as Record<string, Record<string, { label: Text; name: string; rating: Text; price: Text; url: string; mapQuery: string }[]>>)[id];
 const tiers = ['budget', 'recommended', 'luxury'].filter((k) => H[k]?.length);
 const banner = c.images[0];
@@ -159,7 +169,27 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
 
   <h2 class="sec">{t(lang, 'tc.sleep')}</h2>
   <section class="card sleep">
-    <T v={c.hotelArea} lang={lang} as="p" class="area" />
+    {areas.length ? (
+      <div class="areas">
+        {areas.map((a: any) => (
+          <article class={`sarea${a.pick ? ' pick' : ''}`}>
+            {a.pick && <p class="spick small">{t(lang, 'stay.pick')}</p>}
+            <h3><bdi lang="en">{a.name}</bdi> <span class="zh small" lang="zh">{a.zh}</span></h3>
+            <p class="small"><b>{t(lang, 'stay.bestFor')}:</b> <T v={a.best} lang={lang} as="span" /></p>
+            <ul class="sloc small">
+              {locLine(a.facts).map((l) => <li>{l}</li>)}
+            </ul>
+            <ul class="pc small">
+              {a.pros.map((x: any) => <li class="pro"><T v={x} lang={lang} as="span" /></li>)}
+              {a.cons.map((x: any) => <li class="con"><T v={x} lang={lang} as="span" /></li>)}
+            </ul>
+            {a.hotels.length
+              ? <p class="small muted">{t(lang, 'stay.hotels').replace('{n}', String(a.hotels.length))}</p>
+              : <p class="small muted">{t(lang, 'stay.noHotels')} <a href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(a.search)}`} target="_blank" rel="noopener">Booking.com</a></p>}
+          </article>
+        ))}
+      </div>
+    ) : <T v={c.hotelArea} lang={lang} as="p" class="area" />}
     <div class="seg" role="group" aria-label={t(lang, 'tc.sleep')}>
       {tiers.map((k) => <button type="button" data-tier={k} class={k === 'recommended' ? 'on' : ''}>{t(lang, `tc.${k}` as any)}</button>)}
     </div>
@@ -171,6 +201,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
             <T v={h.label} lang={lang} as="p" class="hlabel small" />
             <h3><bdi lang="en">{h.name}</bdi></h3>
             <T v={h.rating} lang={lang} as="p" class="small muted" />
+            {hotelLoc(h.name).length > 0 && <p class="hloc small">{hotelLoc(h.name).map((l) => <span>{l}</span>)}</p>}
             <T v={h.price} lang={lang} as="p" class="hprice" />
             <div class="acts">
               <a class="btn pri" href={h.url} target="_blank" rel="noopener">{t(lang, 'tc.bookIt')}</a>
@@ -409,6 +440,19 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .hlabel { color: var(--terra-ink); font-weight: 700; }
   .hprice { font-weight: 600; font-size: 15px; }
   .hotel .acts { margin-top: 6px; }
+  .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .sarea { background: var(--bg); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
+  .sarea.pick { outline: 2px solid var(--forest); outline-offset: -2px; }
+  .sarea h3 { font-size: 16px; margin: 0; }
+  .sarea p { margin: 0; }
+  .spick { color: var(--forest); font-weight: 700; }
+  .sloc, .pc { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  .sloc li { color: var(--ink); }
+  .pc li { padding-inline-start: 18px; position: relative; }
+  .pc li::before { position: absolute; inset-inline-start: 0; font-weight: 700; }
+  .pc .pro::before { content: '+'; color: var(--forest); }
+  .pc .con::before { content: '−'; color: var(--terra-ink); }
+  .hloc { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--forest); margin: 0; }
   .moreh { border-top: 1px solid var(--sage-l); margin-top: 6px; padding-top: 12px; display: grid; gap: 6px; }
   .moreh h3 { font-size: 16px; margin: 0; }
   .moreh p { margin: 0; }

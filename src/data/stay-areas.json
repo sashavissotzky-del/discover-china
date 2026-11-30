@@ -1,0 +1,61 @@
+{
+ "_about": "Where to stay, by neighbourhood (site content, not from the dashboard). ll = centre of the area (WGS-84). hotels = names from hotels.json that are in the area; search = phrase for the Booking.com search. Pros and cons were checked against several 'where to stay' guides (Trip.com, China Highlights, travelchinaguide) on 30.11.2026.",
+ "bj": [
+  {
+   "id": "wangfujing",
+   "name": "Wangfujing",
+   "zh": "王府井",
+   "ll": [39.9145, 116.4115],
+   "pick": true,
+   "best": { "he": "פעם ראשונה בבייג'ינג ומשפחות", "en": "First visit to Beijing, and families" },
+   "pros": [
+    { "he": "הליכה לעיר האסורה ולכיכר טיאנאנמן", "en": "Walk to the Forbidden City and Tiananmen Square" },
+    { "he": "מטרו קרוב: קווים 1 ו־8", "en": "Metro close by: lines 1 and 8" },
+    { "he": "הרבה מסעדות, קניות ומלונות בינלאומיים", "en": "Plenty of restaurants, shopping and international hotels" }
+   ],
+   "cons": [
+    { "he": "צפוף ותיירותי, בעיקר ברחוב הראשי", "en": "Crowded and touristy, especially on the main street" },
+    { "he": "יקר יותר משכונות אחרות", "en": "Pricier than other areas" }
+   ],
+   "hotels": ["Renaissance Beijing Wangfujing Hotel", "Park Plaza Beijing Wangfujing", "Hilton Beijing Wangfujing", "Youfang Hotel", "Sunworld Hotel Beijing", "Grand Hyatt Beijing at Oriental Plaza", "Grand Hotel Beijing", "Regent Beijing"],
+   "search": "Wangfujing, Beijing"
+  },
+  {
+   "id": "hutongs",
+   "name": "Hutongs · Lama Temple & Nanluoguxiang",
+   "zh": "胡同 · 雍和宫 · 南锣鼓巷",
+   "ll": [39.9385, 116.4085],
+   "best": { "he": "חוויה של בייג'ינג הישנה", "en": "A taste of old Beijing" },
+   "pros": [
+    { "he": "מלונות בחצר מסורתית (Siheyuan)", "en": "Hotels in traditional courtyard houses (siheyuan)" },
+    { "he": "סמטאות שקטות, בתי קפה ואווירה מקומית", "en": "Quiet alleys, cafés and a local feel" },
+    { "he": "קרוב ל־Shichahai ולמקדש הלאמה", "en": "Close to Shichahai and the Lama Temple" }
+   ],
+   "cons": [
+    { "he": "חדרים קטנים יותר ומעט מלונות יוקרה", "en": "Smaller rooms and few luxury hotels" },
+    { "he": "Nanluoguxiang צפוף בשעות העומס", "en": "Nanluoguxiang gets crowded at peak times" },
+    { "he": "בסמטאות צרות כדאי לבדוק שמונית מגיעה עד הכניסה", "en": "In narrow alleys, check that a taxi can reach the door" }
+   ],
+   "hotels": ["Happy Dragon Garden Courtyard (Lama Temple)"],
+   "search": "Dongcheng Hutong, Beijing"
+  },
+  {
+   "id": "qianmen",
+   "name": "Qianmen & Dashilar",
+   "zh": "前门 · 大栅栏",
+   "ll": [39.8955, 116.3975],
+   "best": { "he": "אווירה מסורתית ומחיר נמוך יותר", "en": "Traditional feel at a lower price" },
+   "pros": [
+    { "he": "ליד כיכר טיאנאנמן ומקדש השמיים", "en": "Near Tiananmen Square and the Temple of Heaven" },
+    { "he": "רחובות הולכי רגל עם חטיפים וחנויות ותיקות", "en": "Pedestrian streets with snacks and old shops" },
+    { "he": "בדרך כלל זול יותר מ־Wangfujing", "en": "Usually cheaper than Wangfujing" }
+   ],
+   "cons": [
+    { "he": "הרחוב הראשי תיירותי וצפוף", "en": "The main street is touristy and crowded" },
+    { "he": "פחות מלונות בינלאומיים", "en": "Fewer international hotels" }
+   ],
+   "hotels": [],
+   "search": "Qianmen, Beijing"
+  }
+ ]
+}
