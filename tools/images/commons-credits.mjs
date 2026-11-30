@@ -47,7 +47,7 @@ for (let i = 0; i < todo.length; i += 40) {
     const lic = clean(m.LicenseShortName?.value);
     if (who.length > 70) who = who.slice(0, 67).replace(/\s+\S*$/, '') + '…';
     if (!who || !lic) { problems.push(`${b.id}: missing ${!who ? 'author' : 'licence'} (${b.file})`); }
-    out[b.id] = `${b.file}|${[who || 'Unknown author', lic].filter(Boolean).join(', ')}`;
+    out[b.id] = `${b.file}|${[who || 'Wikimedia Commons', lic].filter(Boolean).join(', ')}`;
   }
 }
 
