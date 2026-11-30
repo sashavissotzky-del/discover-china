@@ -1,0 +1,63 @@
+// Daily "live updates" robot: reads official pages (tools/live/sources.json) and looks for NEW notices
+// about closures, changed hours or suspended service (Chinese and English). It never publishes anything:
+// it lists new notices in a GitHub issue; Claude reads them, and Alex approves what goes on the site
+// (src/data/alerts.json).
+// State (links already seen per source) is kept in live-state.json on the "bot-live" branch.
+// Run: node tools/live/watch.mjs <state.json> [report.md]     PROBE=1 also logs every source's status and matches.
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+
+const STATE = process.argv[2] || 'live-state.json';
+const REPORT = process.argv[3] || 'live-report.md';
+const PROBE = !!process.env.PROBE;
+const { sources } = JSON.parse(readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
+const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
+const today = new Date().toISOString().slice(0, 10);
+
+// Notice words: closing, pausing, maintenance, changed hours / routes, weather alerts, reopening
+const NOTICE = /(闭馆|闭园|关闭|暂停|停运|停业|停开|检修|维护|调整|临时|恢复|通告|公告|提示|预警|限流|closure|closed|close|suspend|maintenance|reopen|notice|announcement|adjust|change)/i;
+const decode = (s) => s.replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
+
+function links(html, base) {
+  const out = [];
+  for (const m of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
+    const text = decode(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const title = decode((m[0].match(/title\s*=\s*["']([^"']+)["']/i) || [])[1] || '');
+    const t = text.length >= 4 ? text : title;
+    if (t.length < 4 || t.length > 140) continue;
+    let href; try { href = new URL(m[1], base).href; } catch { continue; }
+    out.push({ t, href });
+  }
+  return out;
+}
+
+const rows = { fresh: [], broken: [], quiet: [] };
+const probe = [];
+for (const s of sources) {
+  let r;
+  try {
+    const res = await fetch(s.url, { redirect: 'follow', signal: AbortSignal.timeout(30000),
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; DiscoverChinaLive/1.0; +https://github.com/sashavissotzky-del/discover-china)', 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
+    r = res.ok ? { ok: true, html: await res.text(), final: res.url } : { ok: false, why: `HTTP ${res.status}` };
+  } catch (e) { r = { ok: false, why: e.name === 'TimeoutError' ? 'timeout' : String(e.cause?.code || e.message).slice(0, 60) }; }
+  if (!r.ok) { rows.broken.push(`**${s.id}** (${s.places.join(', ')}): ${r.why} · ${s.url}`); probe.push(`${s.id}: FAIL ${r.why}`); continue; }
+  const all = links(r.html, r.final || s.url);
+  const hits = [...new Map(all.filter((l) => NOTICE.test(l.t)).map((l) => [l.href + '|' + l.t, l])).values()];
+  probe.push(`${s.id}: OK ${r.html.length}b, ${all.length} links, ${hits.length} notice-like` + hits.slice(0, 12).map((h) => `\n    - ${h.t} → ${h.href}`).join(''));
+  const prev = state[s.id];
+  const seen = new Set(prev?.seen || []);
+  // First successful read of a source: remember what is there, report nothing (old notices are not news)
+  const fresh = prev ? hits.filter((h) => !seen.has(h.href + '|' + h.t)) : [];
+  if (fresh.length) rows.fresh.push(`**${s.id}** · ${s.places.join(', ')} (${s.city})` + fresh.slice(0, 8).map((h) => `\n  - [${h.t}](${h.href})`).join(''));
+  else rows.quiet.push(s.id);
+  state[s.id] = { seen: [...new Set([...hits.map((h) => h.href + '|' + h.t), ...seen])].slice(0, 400), ok: today };
+}
+
+writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
+const sec = (title, list) => (list.length ? `### ${title} (${list.length})\n${list.map((l) => `- ${l}`).join('\n')}\n\n` : '');
+const report = `## עדכונים חיים · ${today}\n\n` +
+  sec('הודעות חדשות באתרים הרשמיים: Claude יבדוק ויציע מה לפרסם', rows.fresh) +
+  sec('עמוד לא נפתח היום', rows.broken) + `בלי הודעות חדשות: ${rows.quiet.length} מקורות.\n`;
+writeFileSync(REPORT, report);
+console.log(report);
+if (PROBE) console.log('\n--- PROBE ---\n' + probe.join('\n'));
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `fresh=${rows.fresh.length}\n`);

@@ -1,0 +1,23 @@
+{
+  "_about": "Official pages the live-updates robot reads every day. Each: city, the place(s) it is about (names as in places.json), the page, and an optional 'base' for relative links. The robot keeps links whose text looks like a notice about closing, hours or suspended service.",
+  "sources": [
+    { "id": "dpm", "city": "bj", "places": ["Forbidden City"], "url": "https://www.dpm.org.cn/" },
+    { "id": "dpm-notice", "city": "bj", "places": ["Forbidden City"], "url": "https://www.dpm.org.cn/classify/notice.html" },
+    { "id": "ubr", "city": "bj", "places": ["Universal Studios Beijing"], "url": "https://www.universalbeijingresort.com/en/news" },
+    { "id": "mutianyu", "city": "bj", "places": ["Great Wall · Mutianyu"], "url": "https://www.mutianyugreatwall.com/" },
+    { "id": "tiantan", "city": "bj", "places": ["Temple of Heaven"], "url": "http://www.tiantanpark.com/" },
+    { "id": "summer", "city": "bj", "places": ["Summer Palace"], "url": "http://www.summerpalace-china.com/" },
+    { "id": "bjparks", "city": "bj", "places": ["Temple of Heaven", "Summer Palace", "Jingshan Park"], "url": "https://gyglzx.beijing.gov.cn/" },
+    { "id": "sdr", "city": "sh", "places": ["Shanghai Disneyland"], "url": "https://www.shanghaidisneyresort.com/en/" },
+    { "id": "pearl", "city": "sh", "places": ["Oriental Pearl Tower"], "url": "https://www.orientalpearltower.com/" },
+    { "id": "sht", "city": "sh", "places": ["Shanghai Tower"], "url": "https://www.shanghaitower.com.cn/" },
+    { "id": "tianmen", "city": "zjj", "places": ["Tianmen Mountain"], "url": "https://www.tianmenshan.com.cn/" },
+    { "id": "tianmen-news", "city": "zjj", "places": ["Tianmen Mountain"], "url": "https://www.tianmenshan.com.cn/news/" },
+    { "id": "wly", "city": "zjj", "places": ["Zhangjiajie Forest Park"], "url": "https://www.wlyfjq.com/" },
+    { "id": "zjjpark", "city": "zjj", "places": ["Zhangjiajie Forest Park"], "url": "http://www.zjjpark.com/" },
+    { "id": "voc-zjj", "city": "zjj", "places": ["Tianmen Mountain", "Zhangjiajie Forest Park"], "url": "https://zjj.voc.com.cn/" },
+    { "id": "canton", "city": "gz", "places": ["Canton Tower"], "url": "https://www.cantontower.com/" },
+    { "id": "ckg-cable", "city": "ckg", "places": ["Yangtze River Cableway"], "url": "http://www.cqsdgj.com/" },
+    { "id": "reedflute", "city": "gl", "places": ["Reed Flute Cave"], "url": "http://www.reedflutecave.com/" }
+  ]
+}
