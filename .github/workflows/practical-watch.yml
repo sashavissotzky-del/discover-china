@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "practical-watch bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch --orphan bot-state-new && git rm -rfq . && cp /tmp/watch-state.json watch-state.json
+          git switch --orphan bot-state-new && cp /tmp/watch-state.json watch-state.json
           git add watch-state.json && git commit -qm "Practical watch state $(date -u +%F)"
           git push -f origin bot-state-new:bot-state
       - name: Open or update the issue
