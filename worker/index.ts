@@ -129,9 +129,12 @@ async function googleCallback(req: Request, url: URL, env: Env) {
   const secure = url.protocol === 'https:';
   const [state, ret] = (cookies(req)[OAUTH_COOKIE] || '').split('|');
   const back = (q: string) => new Response(null, { status: 302, headers: { location: `${safeReturn(ret)}${q}`, 'set-cookie': setCookie(OAUTH_COOKIE, '', 0, secure) } });
-  if (!state || state !== url.searchParams.get('state')) return back('#signin-failed');
+  // The reason after "#signin-failed-" says which check failed (also logged), so a failure can be diagnosed
+  const fail = (why: string) => { console.log('sign-in failed:', why); return back(`#signin-failed-${why}`); };
+  if (!state || state !== url.searchParams.get('state')) return fail('state');
   const code = url.searchParams.get('code');
-  if (!code || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return back('#signin-failed');
+  if (!code) return fail('nocode');
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return fail('nosecret');
 
   // The ID token comes straight from Google over TLS in exchange for our secret, so its contents can be trusted
   // (OpenID Connect Core 3.1.3.7); we still check who it is for, who issued it and that it has not expired.
@@ -140,12 +143,15 @@ async function googleCallback(req: Request, url: URL, env: Env) {
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${url.origin}/api/auth/callback`, grant_type: 'authorization_code' }),
   });
-  if (!r.ok) return back('#signin-failed');
+  if (!r.ok) {
+    const e = ((await r.json().catch(() => ({}))) as { error?: string }).error || '';
+    return fail(`token-${r.status}-${e}`.replace(/[^a-z0-9_-]/gi, ''));
+  }
   const tok = (await r.json()) as { id_token?: string };
-  if (!tok.id_token) return back('#signin-failed');
+  if (!tok.id_token) return fail('noidtoken');
   const c = decodeJwtPayload(tok.id_token);
   const okIss = c.iss === 'https://accounts.google.com' || c.iss === 'accounts.google.com';
-  if (!okIss || c.aud !== env.GOOGLE_CLIENT_ID || !c.sub || c.exp * 1000 < Date.now()) return back('#signin-failed');
+  if (!okIss || c.aud !== env.GOOGLE_CLIENT_ID || !c.sub || c.exp * 1000 < Date.now()) return fail('claims');
 
   await ensureSchema(env.DB);
   await upsertUser(env, { id: `g:${c.sub}`, email: c.email || '', name: c.name || c.email || '', picture: c.picture || '' });

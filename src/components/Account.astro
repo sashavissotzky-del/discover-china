@@ -68,8 +68,8 @@ const { lang } = Astro.props;
     ($('gBtn') as HTMLAnchorElement).href = signInUrl();
     onSync(paint);
     const h = location.hash;
-    if (h === '#signed-in' || h === '#signin-failed') {
-      toast(h === '#signed-in' ? T.welcome : T.failed);
+    if (h === '#signed-in' || h.startsWith('#signin-failed')) {
+      toast(h === '#signed-in' ? T.welcome : `${T.failed} (${h.slice(15) || 'error'})`);
       history.replaceState(null, '', location.pathname + location.search);
     }
   })();
