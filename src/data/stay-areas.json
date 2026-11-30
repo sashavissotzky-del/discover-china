@@ -5,57 +5,805 @@
    "id": "wangfujing",
    "name": "Wangfujing",
    "zh": "王府井",
-   "ll": [39.9145, 116.4115],
+   "ll": [
+    39.9145,
+    116.4115
+   ],
    "pick": true,
-   "best": { "he": "פעם ראשונה בבייג'ינג ומשפחות", "en": "First visit to Beijing, and families" },
+   "best": {
+    "he": "פעם ראשונה בבייג'ינג ומשפחות",
+    "en": "First visit to Beijing, and families"
+   },
    "pros": [
-    { "he": "הליכה לעיר האסורה ולכיכר טיאנאנמן", "en": "Walk to the Forbidden City and Tiananmen Square" },
-    { "he": "מטרו קרוב: קווים 1 ו־8", "en": "Metro close by: lines 1 and 8" },
-    { "he": "הרבה מסעדות, קניות ומלונות בינלאומיים", "en": "Plenty of restaurants, shopping and international hotels" }
+    {
+     "he": "הליכה לעיר האסורה ולכיכר טיאנאנמן",
+     "en": "Walk to the Forbidden City and Tiananmen Square"
+    },
+    {
+     "he": "מטרו קרוב: קווים 1 ו־8",
+     "en": "Metro close by: lines 1 and 8"
+    },
+    {
+     "he": "הרבה מסעדות, קניות ומלונות בינלאומיים",
+     "en": "Plenty of restaurants, shopping and international hotels"
+    }
    ],
    "cons": [
-    { "he": "צפוף ותיירותי, בעיקר ברחוב הראשי", "en": "Crowded and touristy, especially on the main street" },
-    { "he": "יקר יותר משכונות אחרות", "en": "Pricier than other areas" }
+    {
+     "he": "צפוף ותיירותי, בעיקר ברחוב הראשי",
+     "en": "Crowded and touristy, especially on the main street"
+    },
+    {
+     "he": "יקר יותר משכונות אחרות",
+     "en": "Pricier than other areas"
+    }
    ],
-   "hotels": ["Renaissance Beijing Wangfujing Hotel", "Park Plaza Beijing Wangfujing", "Hilton Beijing Wangfujing", "Youfang Hotel", "Sunworld Hotel Beijing", "Grand Hyatt Beijing at Oriental Plaza", "Grand Hotel Beijing", "Regent Beijing"],
+   "hotels": [
+    "Renaissance Beijing Wangfujing Hotel",
+    "Park Plaza Beijing Wangfujing",
+    "Hilton Beijing Wangfujing",
+    "Youfang Hotel",
+    "Sunworld Hotel Beijing",
+    "Grand Hyatt Beijing at Oriental Plaza",
+    "Grand Hotel Beijing",
+    "Regent Beijing"
+   ],
    "search": "Wangfujing, Beijing"
   },
   {
    "id": "hutongs",
    "name": "Hutongs · Lama Temple & Nanluoguxiang",
    "zh": "胡同 · 雍和宫 · 南锣鼓巷",
-   "ll": [39.9385, 116.4085],
-   "best": { "he": "חוויה של בייג'ינג הישנה", "en": "A taste of old Beijing" },
+   "ll": [
+    39.9385,
+    116.4085
+   ],
+   "best": {
+    "he": "חוויה של בייג'ינג הישנה",
+    "en": "A taste of old Beijing"
+   },
    "pros": [
-    { "he": "מלונות בחצר מסורתית (Siheyuan)", "en": "Hotels in traditional courtyard houses (siheyuan)" },
-    { "he": "סמטאות שקטות, בתי קפה ואווירה מקומית", "en": "Quiet alleys, cafés and a local feel" },
-    { "he": "קרוב ל־Shichahai ולמקדש הלאמה", "en": "Close to Shichahai and the Lama Temple" }
+    {
+     "he": "מלונות בחצר מסורתית (Siheyuan)",
+     "en": "Hotels in traditional courtyard houses (siheyuan)"
+    },
+    {
+     "he": "סמטאות שקטות, בתי קפה ואווירה מקומית",
+     "en": "Quiet alleys, cafés and a local feel"
+    },
+    {
+     "he": "קרוב ל־Shichahai ולמקדש הלאמה",
+     "en": "Close to Shichahai and the Lama Temple"
+    }
    ],
    "cons": [
-    { "he": "חדרים קטנים יותר ומעט מלונות יוקרה", "en": "Smaller rooms and few luxury hotels" },
-    { "he": "Nanluoguxiang צפוף בשעות העומס", "en": "Nanluoguxiang gets crowded at peak times" },
-    { "he": "בסמטאות צרות כדאי לבדוק שמונית מגיעה עד הכניסה", "en": "In narrow alleys, check that a taxi can reach the door" }
+    {
+     "he": "חדרים קטנים יותר ומעט מלונות יוקרה",
+     "en": "Smaller rooms and few luxury hotels"
+    },
+    {
+     "he": "Nanluoguxiang צפוף בשעות העומס",
+     "en": "Nanluoguxiang gets crowded at peak times"
+    },
+    {
+     "he": "בסמטאות צרות כדאי לבדוק שמונית מגיעה עד הכניסה",
+     "en": "In narrow alleys, check that a taxi can reach the door"
+    }
    ],
-   "hotels": ["Happy Dragon Garden Courtyard (Lama Temple)"],
+   "hotels": [
+    "Happy Dragon Garden Courtyard (Lama Temple)"
+   ],
    "search": "Dongcheng Hutong, Beijing"
   },
   {
    "id": "qianmen",
    "name": "Qianmen & Dashilar",
    "zh": "前门 · 大栅栏",
-   "ll": [39.8955, 116.3975],
-   "best": { "he": "אווירה מסורתית ומחיר נמוך יותר", "en": "Traditional feel at a lower price" },
+   "ll": [
+    39.8955,
+    116.3975
+   ],
+   "best": {
+    "he": "אווירה מסורתית ומחיר נמוך יותר",
+    "en": "Traditional feel at a lower price"
+   },
    "pros": [
-    { "he": "ליד כיכר טיאנאנמן ומקדש השמיים", "en": "Near Tiananmen Square and the Temple of Heaven" },
-    { "he": "רחובות הולכי רגל עם חטיפים וחנויות ותיקות", "en": "Pedestrian streets with snacks and old shops" },
-    { "he": "בדרך כלל זול יותר מ־Wangfujing", "en": "Usually cheaper than Wangfujing" }
+    {
+     "he": "ליד כיכר טיאנאנמן ומקדש השמיים",
+     "en": "Near Tiananmen Square and the Temple of Heaven"
+    },
+    {
+     "he": "רחובות הולכי רגל עם חטיפים וחנויות ותיקות",
+     "en": "Pedestrian streets with snacks and old shops"
+    },
+    {
+     "he": "בדרך כלל זול יותר מ־Wangfujing",
+     "en": "Usually cheaper than Wangfujing"
+    }
    ],
    "cons": [
-    { "he": "הרחוב הראשי תיירותי וצפוף", "en": "The main street is touristy and crowded" },
-    { "he": "פחות מלונות בינלאומיים", "en": "Fewer international hotels" }
+    {
+     "he": "הרחוב הראשי תיירותי וצפוף",
+     "en": "The main street is touristy and crowded"
+    },
+    {
+     "he": "פחות מלונות בינלאומיים",
+     "en": "Fewer international hotels"
+    }
    ],
    "hotels": [],
    "search": "Qianmen, Beijing"
+  }
+ ],
+ "sh": [
+  {
+   "id": "bund",
+   "name": "The Bund & Nanjing Road East",
+   "zh": "外滩 · 南京东路",
+   "ll": [
+    31.2372,
+    121.4855
+   ],
+   "pick": true,
+   "best": {
+    "he": "פעם ראשונה בשנגחאי",
+    "en": "First visit to Shanghai"
+   },
+   "pros": [
+    {
+     "he": "נוף לקו הרקיע ובניינים היסטוריים",
+     "en": "Skyline views and historic buildings"
+    },
+    {
+     "he": "הליכה ל־Nanjing Road ול־Yu Garden",
+     "en": "Walk to Nanjing Road and Yu Garden"
+    },
+    {
+     "he": "מטרו East Nanjing Rd: קווים 2 ו־10",
+     "en": "Metro East Nanjing Rd: lines 2 and 10"
+    }
+   ],
+   "cons": [
+    {
+     "he": "יקר יחסית",
+     "en": "Relatively pricey"
+    },
+    {
+     "he": "צפוף בערבים",
+     "en": "Crowded in the evenings"
+    }
+   ],
+   "hotels": [
+    "Shanghai Elong Hotel",
+    "Crowne Plaza Shanghai Nanjing Road",
+    "Atour Hotel Nanjing East Road, on the Bund",
+    "Blossom House on the Bund",
+    "Treasure Hotel",
+    "Waldorf Astoria Shanghai on the Bund",
+    "Fairmont Peace Hotel"
+   ],
+   "search": "The Bund, Shanghai"
+  },
+  {
+   "id": "peoples-square",
+   "name": "People's Square",
+   "zh": "人民广场",
+   "ll": [
+    31.2316,
+    121.4737
+   ],
+   "best": {
+    "he": "מרכז העיר ותחבורה",
+    "en": "City centre and transport"
+   },
+   "pros": [
+    {
+     "he": "צומת המטרו הגדול: קווים 1, 2 ו־8",
+     "en": "The main metro hub: lines 1, 2 and 8"
+    },
+    {
+     "he": "מוזיאון שנגחאי ו־People's Park ליד",
+     "en": "Shanghai Museum and People's Park nearby"
+    },
+    {
+     "he": "יותר אפשרויות במחיר בינוני",
+     "en": "More mid-range options"
+    }
+   ],
+   "cons": [
+    {
+     "he": "כבישים סואנים והמון אנשים",
+     "en": "Busy roads and crowds"
+    },
+    {
+     "he": "פחות נוף מהבאנד",
+     "en": "Fewer views than the Bund"
+    }
+   ],
+   "hotels": [
+    "The Yitel Premium (People's Square Nanjing Road)",
+    "Shanghai Marriott Marquis City Centre"
+   ],
+   "search": "People's Square, Shanghai"
+  },
+  {
+   "id": "jingan",
+   "name": "Jing'an",
+   "zh": "静安",
+   "ll": [
+    31.2236,
+    121.4456
+   ],
+   "best": {
+    "he": "שקט יותר, עם מסעדות וקניות",
+    "en": "Quieter, with dining and shopping"
+   },
+   "pros": [
+    {
+     "he": "שקט יותר מהמרכז",
+     "en": "Quieter than the centre"
+    },
+    {
+     "he": "מסעדות, קניונים ובתי קפה",
+     "en": "Restaurants, malls and cafés"
+    },
+    {
+     "he": "מטרו ישיר לבאנד ול־People's Square",
+     "en": "Direct metro to the Bund and People's Square"
+    }
+   ],
+   "cons": [
+    {
+     "he": "רחוק יותר מהבאנד",
+     "en": "Farther from the Bund"
+    }
+   ],
+   "hotels": [],
+   "search": "Jing'an, Shanghai"
+  }
+ ],
+ "gz": [
+  {
+   "id": "beijing-road",
+   "name": "Beijing Road",
+   "zh": "北京路",
+   "ll": [
+    23.124,
+    113.269
+   ],
+   "pick": true,
+   "best": {
+    "he": "פעם ראשונה בגואנגג'ואו ותמורה למחיר",
+    "en": "First visit to Guangzhou, and value"
+   },
+   "pros": [
+    {
+     "he": "מרכזי: אוכל רחוב, קניות ואתרים בהליכה",
+     "en": "Central: street food, shopping and sights on foot"
+    },
+    {
+     "he": "היסטוריה: מקדשים ומוזיאונים",
+     "en": "History: temples and museums"
+    },
+    {
+     "he": "מחירים נוחים יחסית",
+     "en": "Relatively good prices"
+    }
+   ],
+   "cons": [
+    {
+     "he": "צפוף מאוד בסופי שבוע",
+     "en": "Very crowded at weekends"
+    }
+   ],
+   "hotels": [
+    "Mercure Guangzhou Beijing Road Pedestrian Street",
+    "Gionee Light Guangzhou Beijing Road",
+    "CityNote Hotel (Beijing Road)",
+    "Yimi Hotel (Big Buddha Temple)",
+    "Orange Hotel (Beijing Road)",
+    "JI Hotel (Beijing Road Dade Road)"
+   ],
+   "search": "Beijing Road, Guangzhou"
+  },
+  {
+   "id": "zhujiang",
+   "name": "Zhujiang New Town",
+   "zh": "珠江新城",
+   "ll": [
+    23.119,
+    113.324
+   ],
+   "best": {
+    "he": "קו רקיע מודרני ו־Canton Tower",
+    "en": "Modern skyline and Canton Tower"
+   },
+   "pros": [
+    {
+     "he": "ליד Canton Tower ותצפיות לילה",
+     "en": "Near Canton Tower and night views"
+    },
+    {
+     "he": "מלונות בינלאומיים",
+     "en": "International hotels"
+    },
+    {
+     "he": "מטרו: קווים 3 ו־5",
+     "en": "Metro: lines 3 and 5"
+    }
+   ],
+   "cons": [
+    {
+     "he": "יקר יותר",
+     "en": "Pricier"
+    },
+    {
+     "he": "פחות אופי של העיר הישנה",
+     "en": "Less old-city character"
+    }
+   ],
+   "hotels": [
+    "Conrad Guangzhou",
+    "Rosewood Guangzhou"
+   ],
+   "search": "Zhujiang New Town, Guangzhou"
+  },
+  {
+   "id": "shamian",
+   "name": "Shamian Island",
+   "zh": "沙面",
+   "ll": [
+    23.1075,
+    113.2435
+   ],
+   "best": {
+    "he": "שקט, היסטוריה ונהר",
+    "en": "Calm, history and the river"
+   },
+   "pros": [
+    {
+     "he": "שקט ויפה, בניינים קולוניאליים",
+     "en": "Quiet and pretty, colonial buildings"
+    },
+    {
+     "he": "טיולים לאורך הנהר",
+     "en": "Walks along the river"
+    }
+   ],
+   "cons": [
+    {
+     "he": "מעט חיי לילה וקניונים",
+     "en": "Little nightlife and few malls"
+    },
+    {
+     "he": "מטרו Huangsha: כ־10 דק׳ הליכה",
+     "en": "Huangsha metro: about 10 min on foot"
+    }
+   ],
+   "hotels": [
+    "White Swan Hotel"
+   ],
+   "search": "Shamian Island, Guangzhou"
+  }
+ ],
+ "gl": [
+  {
+   "id": "centre",
+   "name": "Two Rivers & Four Lakes · Zhengyang St",
+   "zh": "两江四湖 · 正阳步行街",
+   "ll": [
+    25.278,
+    110.299
+   ],
+   "pick": true,
+   "best": {
+    "he": "פעם ראשונה בגווילין",
+    "en": "First visit to Guilin"
+   },
+   "pros": [
+    {
+     "he": "טיילות לאורך האגמים ומגוון אוכל",
+     "en": "Lakeside promenades and plenty of food"
+    },
+    {
+     "he": "הליכה ל־Elephant Trunk Hill ולפגודות",
+     "en": "Walk to Elephant Trunk Hill and the pagodas"
+    }
+   ],
+   "cons": [
+    {
+     "he": "רועש ברחובות הראשיים",
+     "en": "Noisy on the main streets"
+    }
+   ],
+   "hotels": [
+    "Atour Hotel (Two Rivers & Four Lakes)",
+    "Holiday Inn Express Guilin City Center",
+    "GangShe Rooftop View Hotel",
+    "Xiangbishan Port House",
+    "The Wing Hotel",
+    "Lijiang Letu Boutique Hotel (Dongxi Xiang)",
+    "Sheraton Guilin Hotel"
+   ],
+   "search": "Zhengyang Pedestrian Street, Guilin"
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant Trunk Hill",
+   "zh": "象鼻山",
+   "ll": [
+    25.267,
+    110.301
+   ],
+   "best": {
+    "he": "קרוב לסמל של העיר",
+    "en": "Close to the city's landmark"
+   },
+   "pros": [
+    {
+     "he": "שקט יותר, ליד הנהר",
+     "en": "Quieter, by the river"
+    },
+    {
+     "he": "Elephant Trunk Hill ממש ליד",
+     "en": "Elephant Trunk Hill right next door"
+    }
+   ],
+   "cons": [
+    {
+     "he": "כ־15 דק׳ הליכה למדרחוב",
+     "en": "About 15 min on foot to the pedestrian street"
+    }
+   ],
+   "hotels": [
+    "Li River CIAO Hotel (Elephant Trunk Hill)"
+   ],
+   "search": "Elephant Trunk Hill, Guilin"
+  },
+  {
+   "id": "qixing",
+   "name": "Qixing Park · east bank",
+   "zh": "七星公园",
+   "ll": [
+    25.276,
+    110.315
+   ],
+   "best": {
+    "he": "נוחות ושקט",
+    "en": "Comfort and quiet"
+   },
+   "pros": [
+    {
+     "he": "שקט ומרווח יותר",
+     "en": "Quieter and more spacious"
+    },
+    {
+     "he": "ליד פארק Seven Star",
+     "en": "Near Seven Star Park"
+    }
+   ],
+   "cons": [
+    {
+     "he": "צריך לחצות את הנהר למרכז",
+     "en": "You cross the river to the centre"
+    }
+   ],
+   "hotels": [],
+   "search": "Qixing Park, Guilin"
+  }
+ ],
+ "ys": [
+  {
+   "id": "west-street",
+   "name": "West Street · Yangshuo town",
+   "zh": "西街",
+   "ll": [
+    24.7787,
+    110.4966
+   ],
+   "pick": true,
+   "best": {
+    "he": "פעם ראשונה, ולמי שמגיע בשיט בנהר הלי",
+    "en": "First visit, and arriving by Li River cruise"
+   },
+   "pros": [
+    {
+     "he": "הליכה מהמזח של השיט",
+     "en": "Walk from the cruise pier"
+    },
+    {
+     "he": "מסעדות, חנויות וסוכנויות טיולים",
+     "en": "Restaurants, shops and tour agencies"
+    },
+    {
+     "he": "קרוב ליציאה לרפטינג ב־Yulong",
+     "en": "Close to Yulong River rafting"
+    }
+   ],
+   "cons": [
+    {
+     "he": "רועש בלילה",
+     "en": "Noisy at night"
+    },
+    {
+     "he": "צפוף מאוד בחגים",
+     "en": "Very crowded on holidays"
+    }
+   ],
+   "hotels": [
+    "Yangshuo Percent Hotel",
+    "Lijing Resort Hotel (West Street)",
+    "BO Hotel Yangshuo West Street",
+    "Xitang River View Holiday Hotel",
+    "Orange Hotel (Yangshuo West Street)",
+    "Shixi Landscape Hotel"
+   ],
+   "search": "West Street, Yangshuo"
+  },
+  {
+   "id": "yulong",
+   "name": "Yulong River countryside",
+   "zh": "遇龙河",
+   "ll": [
+    24.745,
+    110.47
+   ],
+   "best": {
+    "he": "טבע, שקט ונוף",
+    "en": "Nature, quiet and views"
+   },
+   "pros": [
+    {
+     "he": "נוף להרי הקארסט ושדות אורז",
+     "en": "Views of karst peaks and rice fields"
+    },
+    {
+     "he": "אופניים ורפטינג מהדלת",
+     "en": "Cycling and rafting from the door"
+    }
+   ],
+   "cons": [
+    {
+     "he": "צריך מונית למסעדות בעיירה",
+     "en": "You need a taxi to town restaurants"
+    }
+   ],
+   "hotels": [
+    "Yangshuo Yuyuan Resort (Yulong River)",
+    "voco Guilin Yangshuo by IHG",
+    "Four Seasons Yunqi Resort (Yulong River)"
+   ],
+   "search": "Yulong River, Yangshuo"
+  },
+  {
+   "id": "xingping",
+   "name": "Xingping",
+   "zh": "兴坪",
+   "ll": [
+    24.9235,
+    110.5235
+   ],
+   "best": {
+    "he": "שקט מוחלט ליד נהר הלי",
+    "en": "Deep quiet by the Li River"
+   },
+   "pros": [
+    {
+     "he": "עיירה עתיקה ונוף של שטר ה־20 יואן",
+     "en": "Old town and the 20-yuan note view"
+    }
+   ],
+   "cons": [
+    {
+     "he": "רחוק מ־West Street ומהשירותים",
+     "en": "Far from West Street and services"
+    }
+   ],
+   "hotels": [],
+   "search": "Xingping, Yangshuo"
+  }
+ ],
+ "ckg": [
+  {
+   "id": "jiefangbei",
+   "name": "Jiefangbei · Hongyadong",
+   "zh": "解放碑 · 洪崖洞",
+   "ll": [
+    29.559,
+    106.577
+   ],
+   "pick": true,
+   "best": {
+    "he": "פעם ראשונה בצ'ונגצ'ינג",
+    "en": "First visit to Chongqing"
+   },
+   "pros": [
+    {
+     "he": "הליכה ל־Hongyadong ולרחוב הקניות",
+     "en": "Walk to Hongyadong and the shopping street"
+    },
+    {
+     "he": "מטרו: קווים 1, 2 ו־6",
+     "en": "Metro: lines 1, 2 and 6"
+    },
+    {
+     "he": "המון אוכל",
+     "en": "Plenty of food"
+    }
+   ],
+   "cons": [
+    {
+     "he": "צפוף, במיוחד בערב",
+     "en": "Crowded, especially in the evening"
+    },
+    {
+     "he": "הרבה מדרגות ועליות",
+     "en": "Lots of stairs and slopes"
+    }
+   ],
+   "hotels": [
+    "ASPERA High Garden Panoramic Hotel",
+    "Mercure Chongqing Jiefangbei Hongya Cave",
+    "Qianhe Zhixuan High-View Hotel (Jiefangbei Hongyadong)",
+    "Holiday Riverside View Hotel Chongqing",
+    "Country Inn & Suites by Radisson (Jiefangbei)",
+    "The Lixury Hotel Chongqing (Unbound Collection by Hyatt)",
+    "The Westin Chongqing Liberation Square",
+    "JW Marriott Hotel Chongqing"
+   ],
+   "search": "Jiefangbei, Chongqing"
+  },
+  {
+   "id": "jiangbei",
+   "name": "Jiangbei · Guanyinqiao",
+   "zh": "江北 · 观音桥",
+   "ll": [
+    29.5745,
+    106.553
+   ],
+   "best": {
+    "he": "טיסה מוקדמת וקניות",
+    "en": "Early flight and shopping"
+   },
+   "pros": [
+    {
+     "he": "קו 3 ישיר לשדה התעופה",
+     "en": "Line 3 straight to the airport"
+    },
+    {
+     "he": "קניונים ואוכל",
+     "en": "Malls and food"
+    }
+   ],
+   "cons": [
+    {
+     "he": "מעבר לנהר מהאתרים הוותיקים",
+     "en": "Across the river from the old sights"
+    }
+   ],
+   "hotels": [
+    "Niccolo Chongqing"
+   ],
+   "search": "Guanyinqiao, Chongqing"
+  },
+  {
+   "id": "nanbin",
+   "name": "Nanbin Road",
+   "zh": "南滨路",
+   "ll": [
+    29.549,
+    106.585
+   ],
+   "best": {
+    "he": "נוף לילה שקט לעיר",
+    "en": "Quiet night views of the city"
+   },
+   "pros": [
+    {
+     "he": "נוף לקו הרקיע מעבר לנהר",
+     "en": "Skyline views across the river"
+    },
+    {
+     "he": "שקט יותר",
+     "en": "Quieter"
+    }
+   ],
+   "cons": [
+    {
+     "he": "צריך מונית או מטרו לאתרים",
+     "en": "You need a taxi or metro to the sights"
+    }
+   ],
+   "hotels": [],
+   "search": "Nanbin Road, Chongqing"
+  }
+ ],
+ "zjj": [
+  {
+   "id": "wulingyuan",
+   "name": "Wulingyuan",
+   "zh": "武陵源",
+   "ll": [
+    29.346,
+    110.547
+   ],
+   "pick": true,
+   "best": {
+    "he": "לילות של פארק היער",
+    "en": "Nights for the Forest Park"
+   },
+   "pros": [
+    {
+     "he": "ליד השער של פארק היער",
+     "en": "Next to the Forest Park gate"
+    },
+    {
+     "he": "חוסך נסיעה של כשעה בכל כיוון",
+     "en": "Saves about an hour each way"
+    }
+   ],
+   "cons": [
+    {
+     "he": "כשעה נסיעה ל־Tianmen ולשדה התעופה",
+     "en": "About an hour to Tianmen and the airport"
+    },
+    {
+     "he": "מעט חיי לילה",
+     "en": "Little nightlife"
+    }
+   ],
+   "hotels": [
+    "Wulingyuan Hotel",
+    "Pullman Zhangjiajie Wulingyuan",
+    "Yishu Yihua Inn (Forest Park Landmark)",
+    "Beian Qingshe Holiday Inn (Wulingyuan)",
+    "Manyuan Resort Hotel",
+    "Hilton Garden Inn Zhangjiajie Wulingyuan",
+    "Muzitang Travel Photography Resort Hotel",
+    "Zhangjiajie Celestial Valley"
+   ],
+   "search": "Wulingyuan, Zhangjiajie"
+  },
+  {
+   "id": "city",
+   "name": "Zhangjiajie City · Tianmen",
+   "zh": "张家界市区 · 天门山",
+   "ll": [
+    29.118,
+    110.479
+   ],
+   "best": {
+    "he": "לילה ל־Tianmen ולפני טיסה או רכבת",
+    "en": "A night for Tianmen, or before a flight or train"
+   },
+   "pros": [
+    {
+     "he": "כמה דקות לרכבל של Tianmen",
+     "en": "A few minutes to the Tianmen cableway"
+    },
+    {
+     "he": "ליד שדה התעופה ותחנת הרכבת",
+     "en": "Near the airport and railway station"
+    },
+    {
+     "he": "יותר מסעדות בערב",
+     "en": "More restaurants in the evening"
+    }
+   ],
+   "cons": [
+    {
+     "he": "פחות טבע",
+     "en": "Less nature"
+    },
+    {
+     "he": "כ־50 דק׳ לפארק היער",
+     "en": "About 50 min to the Forest Park"
+    }
+   ],
+   "hotels": [
+    "JI Hotel Tianmen Mountain Cableway"
+   ],
+   "search": "Zhangjiajie City, Zhangjiajie"
   }
  ]
 }

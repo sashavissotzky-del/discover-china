@@ -129,5 +129,521 @@
     116.412315
    ]
   }
- }
+ },
+ "sh": {
+  "places": {
+   "The Bund": [
+    31.235336,
+    121.487632,
+    "外滩 上海"
+   ],
+   "Shanghai Tower": [
+    31.23565,
+    121.501254,
+    "上海中心大厦 上海"
+   ],
+   "Yu Garden": [
+    31.228927,
+    121.487975,
+    "豫园 上海"
+   ],
+   "Nanjing Road": [
+    31.2355,
+    121.48,
+    "manual: Nanjing Rd pedestrian street"
+   ],
+   "West Nanjing Road": [
+    31.230467,
+    121.457953,
+    "南京西路 上海"
+   ],
+   "North Bund": [
+    31.241958,
+    121.485624,
+    "北外滩 上海"
+   ],
+   "Oriental Pearl Tower": [
+    31.241946,
+    121.49526,
+    "东方明珠 上海"
+   ],
+   "Xintiandi": [
+    31.221931,
+    121.470437,
+    "新天地 上海"
+   ],
+   "Huaihai Road": [
+    31.216921,
+    121.471227,
+    "淮海路 上海"
+   ],
+   "Tianzifang": [
+    31.21034,
+    121.464104,
+    "田子坊 上海"
+   ],
+   "Wukang Road": [
+    31.207963,
+    121.434582,
+    "武康路 上海"
+   ],
+   "Jing'an Temple": [
+    31.225215,
+    121.440792,
+    "静安寺 上海"
+   ],
+   "Lujiazui": [
+    31.240168,
+    121.497945,
+    "陆家嘴 上海"
+   ],
+   "Duli": [
+    31.218165,
+    121.44947,
+    "Duli, Shanghai"
+   ],
+   "Alimentari": [
+    31.216182,
+    121.44014,
+    "Alimentari 上海"
+   ],
+   "BOTTEGA": [
+    31.218426,
+    121.451428,
+    "BOTTEGA, Shanghai"
+   ],
+   "Bella Napoli": [
+    31.218184,
+    121.440675,
+    "Bella Napoli 上海"
+   ],
+   "Bites & Brews": [
+    31.212173,
+    121.451892,
+    "Bites & Brews, Shanghai"
+   ],
+   "Money Shops": [
+    31.212711,
+    121.453469,
+    "Money Shops, Shanghai"
+   ],
+   "Matcha Wang": [
+    31.222744,
+    121.463858,
+    "Matcha Wang, Shanghai"
+   ],
+   "Xibo · Xinjiang": [
+    31.219117,
+    121.443316,
+    "Xibo, Shanghai"
+   ],
+   "JZ Club": [
+    31.225044,
+    121.464098,
+    "JZ Club, Shanghai"
+   ],
+   "ZEN MASSAGE": [
+    31.212553,
+    121.43913,
+    "ZEN MASSAGE 上海"
+   ],
+   "YU MASSAGE": [
+    31.230821,
+    121.466475,
+    "YU MASSAGE, Shanghai"
+   ],
+   "HEYTEA (Hi Tea)": [
+    31.283538,
+    121.503646,
+    "喜茶 上海"
+   ],
+   "O.P.S. CAFE": [
+    31.207812,
+    121.450654,
+    "O.P.S. CAFE, Shanghai"
+   ],
+   "METAL HANDS": [
+    31.219863,
+    121.460673,
+    "METAL HANDS 上海"
+   ],
+   "Starbucks Reserve Roastery": [
+    31.116681,
+    121.248147,
+    "星巴克臻选 上海"
+   ],
+   "Weixiangzhai Noodles": [
+    31.209694,
+    121.464628,
+    "味香斋 上海"
+   ],
+   "Gongyan · Imperial Banquet": [
+    31.258087,
+    120.735337,
+    "宫宴 上海"
+   ],
+   "Foreign Languages Bookstore": [
+    31.236019,
+    121.478463,
+    "Foreign Languages Bookstore, Shanghai"
+   ],
+   "MOLLY TEA": [
+    31.170878,
+    121.428386,
+    "茉莉奶白 上海"
+   ],
+   "Zhangyuan": [
+    31.22714,
+    121.394751,
+    "张园 上海"
+   ],
+   "Columbia Circle": [
+    31.210158,
+    121.423506,
+    "上生新所 上海"
+   ],
+   "Shanghai Zoo": [
+    31.195116,
+    121.357905,
+    "上海动物园 上海"
+   ],
+   "Shanghai Wild Animal Park": [
+    31.057382,
+    121.716636,
+    "上海野生动物园 上海"
+   ],
+   "Shanghai Greenhouse Garden": [
+    31.18026,
+    121.470403,
+    "Shanghai Greenhouse Garden, Shanghai"
+   ],
+   "iAPM Mall": [
+    31.217565,
+    121.453389,
+    "环贸iapm商场 上海"
+   ],
+   "UNIQLO Flagships": [
+    31.241188,
+    121.432477,
+    "优衣库 上海"
+   ],
+   "ZARA Flagships": [
+    31.208774,
+    121.403319,
+    "ZARA 上海"
+   ],
+   "M&M's World": [
+    31.236691,
+    121.471553,
+    "M&M's World, Shanghai"
+   ],
+   "HAUS NOWHERE (Gentle Monster)": [
+    31.220092,
+    121.457503,
+    "HAUS NOWHERE 上海"
+   ],
+   "Apple Jing'an": [
+    31.224265,
+    121.441454,
+    "Apple 静安 上海"
+   ],
+   "HARMAY": [
+    31.221107,
+    121.471134,
+    "HARMAY, Shanghai"
+   ],
+   "Disney Flagship Store": [
+    31.240319,
+    121.49484,
+    "迪士尼(旗舰店) 上海"
+   ],
+   "Century Park": [
+    31.816307,
+    117.328128,
+    "上海世纪公园 上海"
+   ],
+   "Shanghai Science & Technology Museum": [
+    31.220602,
+    121.536733,
+    "上海科技馆 上海"
+   ],
+   "Binjiang Forest Park": [
+    31.385959,
+    121.523976,
+    "Binjiang Forest Park, Shanghai"
+   ],
+   "Century Link Mall": [
+    31.229797,
+    121.522493,
+    "世纪汇广场 上海"
+   ],
+   "Shanghai Natural History Museum": [
+    31.236866,
+    121.4577,
+    "上海自然博物馆 上海"
+   ],
+   "Global Harbor": [
+    31.235116,
+    121.407827,
+    "Global Harbor, Shanghai"
+   ],
+   "Shanghai Disneyland": [
+    31.146252,
+    121.656283,
+    "上海迪士尼乐园 上海"
+   ],
+   "Zhujiajiao": [
+    31.10565,
+    121.041558,
+    "Zhujiajiao, Shanghai"
+   ]
+  },
+  "hotels": {},
+  "airports": {
+   "Shanghai Pudong International Airport": [
+    31.142736,
+    121.804113
+   ],
+   "Shanghai Hongqiao International Airport": [
+    31.197678,
+    121.334483
+   ]
+  }
+ },
+ "gz": {
+  "places": {
+   "Canton Tower": [
+    23.109015,
+    113.319148,
+    "广州塔 广州"
+   ],
+   "Beijing Road": [
+    23.12073,
+    113.264656,
+    "Beijing Road, Guangzhou"
+   ],
+   "Shamian Island": [
+    23.109474,
+    113.239309,
+    "沙面 广州"
+   ],
+   "Chen Clan Ancestral Hall": [
+    23.129828,
+    113.240133,
+    "陈家祠 广州"
+   ],
+   "Yongqingfang": [
+    23.117503,
+    113.232901,
+    "Yongqingfang, Guangzhou"
+   ],
+   "Haixin Bridge": [
+    23.110682,
+    113.313555,
+    "海心桥 广州"
+   ]
+  },
+  "hotels": {},
+  "airports": {
+   "Guangzhou Baiyun International Airport": [
+    23.386298,
+    113.302266
+   ]
+  }
+ },
+ "gl": {
+  "places": {
+   "Elephant Trunk Hill": [
+    25.2667,
+    110.297,
+    "manual: hill on the Li River bank"
+   ],
+   "Two Rivers & Four Lakes": [
+    25.269782,
+    110.289404,
+    "两江四湖 桂林"
+   ],
+   "Zhengyang St & Dongxi Xiang": [
+    25.276607,
+    110.292867,
+    "正阳步行街 桂林"
+   ],
+   "Reed Flute Cave": [
+    25.311858,
+    110.267057,
+    "芦笛岩 桂林"
+   ],
+   "Longji Rice Terraces": [
+    22.761723,
+    108.319276,
+    "龙脊梯田 桂林"
+   ],
+   "Zhengyang Street": [
+    25.276607,
+    110.292867,
+    "正阳步行街 桂林"
+   ],
+   "Dongxi Xiang": [
+    25.281637,
+    110.29446,
+    "东西巷 桂林"
+   ]
+  },
+  "hotels": {},
+  "airports": {
+   "Guilin Liangjiang International Airport": [
+    25.222239,
+    110.044026
+   ]
+  }
+ },
+ "ys": {
+  "places": {
+   "Xingping": [
+    24.919088,
+    110.521545,
+    "兴坪 阳朔"
+   ],
+   "West Street": [
+    24.778173,
+    110.490461,
+    "西街 阳朔"
+   ],
+   "Moon Hill": [
+    24.724548,
+    110.472397,
+    "月亮山 阳朔"
+   ],
+   "Impression Liu Sanjie": [
+    24.769969,
+    110.503593,
+    "印象刘三姐 阳朔"
+   ],
+   "Li River cruise": [
+    24.781687,
+    110.544895,
+    "漓江 阳朔"
+   ],
+   "Ten-Mile Gallery": [
+    24.736985,
+    110.486052,
+    "十里画廊 阳朔"
+   ],
+   "Golden Dragon Parade": [
+    24.812098,
+    110.393942,
+    "遇龙桥 阳朔"
+   ],
+   "Xingping old town": [
+    24.919088,
+    110.521545,
+    "Xingping, Yangshuo"
+   ]
+  },
+  "hotels": {},
+  "airports": {}
+ },
+ "ckg": {
+  "places": {
+   "Hongyadong": [
+    29.565074,
+    106.575343,
+    "洪崖洞 重庆"
+   ],
+   "Yangtze River Cableway": [
+    29.55804,
+    106.584438,
+    "长江索道 重庆"
+   ],
+   "Liziba Station": [
+    29.555683,
+    106.533875,
+    "李子坝 重庆"
+   ],
+   "Ciqikou Old Town": [
+    29.579297,
+    106.442435,
+    "磁器口 重庆"
+   ],
+   "Jiefangbei": [
+    29.560108,
+    106.573367,
+    "Jiefangbei, Chongqing"
+   ],
+   "Shibati": [
+    29.553766,
+    106.569624,
+    "Shibati, Chongqing"
+   ],
+   "Eling Park": [
+    29.55246,
+    106.53204,
+    "Eling Park, Chongqing"
+   ],
+   "Ciqikou": [
+    29.58334,
+    106.446649,
+    "Ciqikou Ancient Town, Chongqing"
+   ]
+  },
+  "hotels": {},
+  "airports": {
+   "Chongqing Jiangbei International Airport": [
+    29.726728,
+    106.652025
+   ]
+  }
+ },
+ "zjj": {
+  "places": {
+   "Zhangjiajie Forest Park": [
+    29.349,
+    110.538,
+    "manual: Wulingyuan gate"
+   ],
+   "Yuanjiajie & Bailong Elevator": [
+    29.350121,
+    110.435534,
+    "袁家界 张家界"
+   ],
+   "Tianmen Mountain": [
+    29.1045,
+    110.474,
+    "manual: Tianmen cableway lower station (city)"
+   ],
+   "Tianzi Mountain": [
+    29.394142,
+    110.494764,
+    "天子山 张家界"
+   ],
+   "Golden Whip Stream": [
+    29.333867,
+    110.438904,
+    "金鞭溪 张家界"
+   ],
+   "Xibu Street": [
+    29.347245,
+    110.552511,
+    "溪布街 张家界"
+   ],
+   "Yuanjiajie": [
+    29.360753,
+    110.424568,
+    "Yuanjiajie, Zhangjiajie"
+   ],
+   "Check out": [
+    29.106652,
+    110.481734,
+    "张家界市区 张家界"
+   ]
+  },
+  "hotels": {},
+  "airports": {
+   "Zhangjiajie Hehua International Airport": [
+    29.10303,
+    110.441588
+   ]
+  }
+ },
+ "_about": "Coordinates (WGS-84) from OpenStreetMap via tools/geo/geocode.mjs, reviewed by hand; entries marked 'manual:' were corrected by hand. hotels.metro is unused (OSM metro data proved inaccurate)."
 }
