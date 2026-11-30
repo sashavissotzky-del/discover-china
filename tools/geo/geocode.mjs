@@ -19,7 +19,7 @@ const AIRPORTS = { bj: ['Beijing Capital International Airport', 'Beijing Daxing
 
 async function nominatim(q) {
   await sleep(1200); // Nominatim usage policy: at most 1 request per second
-  const r = await fetch(`https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: 'jsonv2', limit: '1', countrycodes: 'cn' })}`, { headers: UA });
+  const r = await fetch(`https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: 'jsonv2', limit: '1', countrycodes: 'cn' })}`, { headers: UA, signal: AbortSignal.timeout(30000) });
   if (!r.ok) throw new Error(`Nominatim HTTP ${r.status}`);
   const [hit] = await r.json();
   return hit ? [+(+hit.lat).toFixed(6), +(+hit.lon).toFixed(6), q] : null;
@@ -42,7 +42,7 @@ for (const c of process.argv.slice(2)) {
     const ll = h.ll.split(',').map(Number);
     const q = `[out:json][timeout:25];(node(around:1500,${ll[0]},${ll[1]})[railway=station][station=subway];node(around:1500,${ll[0]},${ll[1]})[public_transport=station][subway=yes];);out;`;
     await sleep(1000);
-    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q) });
+    const r = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', headers: { ...UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(40000) }).catch((e) => ({ ok: false, status: e.cause?.code || e.name }));
     if (!r.ok) { report.push(`${c}: Overpass HTTP ${r.status} for ${h.name}`); continue; }
     const els = (await r.json()).elements || [];
     const best = els.map((e) => ({ metro: e.tags?.['name:en'] || e.tags?.name, zh: e.tags?.name, m: dist(ll, [e.lat, e.lon]) })).filter((e) => e.metro).sort((a, b) => a.m - b.m)[0];
