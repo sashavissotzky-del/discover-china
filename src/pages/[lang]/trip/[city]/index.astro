@@ -3,6 +3,7 @@
 // Built for every city; the browser marks which days belong to the visitor's route and fills in dates.
 import Base from '../../../../layouts/Base.astro';
 import T from '../../../../components/T.astro';
+import Icon from '../../../../components/Icon.astro';
 import { languages, t, type Lang } from '../../../../i18n/ui';
 import { img, imgSet, credit, tx, noEmoji, type Text, translationPending } from '../../../../lib/content';
 import { gm, am } from '../../../../lib/maps';
@@ -51,6 +52,24 @@ const locLine = (f: ReturnType<typeof locationFacts>) => [
   ...f.sights.map((s) => (s.walk ? t(lang, 'loc.both').replace('{w}', String(s.walk)) : t(lang, 'loc.taxi')).replace('{p}', `\u2068${s.name}\u2069`).replace('{m}', String(s.taxi))),
   f.airport && t(lang, 'loc.airport').replace('{a}', `\u2068${f.airport.name}\u2069`).replace('{m}', String(f.airport.min)),
 ].filter(Boolean) as string[];
+const pickArea = areas.find((a: any) => a.pick) || areas[0];
+// Short hotel card: score badge, one line of facts, one location line, "from ¥X / night"
+const scoreWord = (v: number) => (v >= 9 ? t(lang, 'hs.w9') : v >= 8.5 ? t(lang, 'hs.w85') : v >= 8 ? t(lang, 'hs.w8') : '');
+function hotelCard(h: any) {
+  const rating = tx(h.rating, lang) || '', price = tx(h.price, lang) || '';
+  const sc = rating.match(/(\d+(?:\.\d)?)\/10/);
+  const meta = rating.split(' · ').filter((x: string) => !/\/10/.test(x)).join(' · ');
+  const yen = [...price.matchAll(/¥([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, '')));
+  const checked = price.match(/(?:נבדק|checked) ([\d.]+)/i)?.[1];
+  const f = hotelLL(id, h.name) ? locationFacts(id, hotelLL(id, h.name)!, mustList) : null;
+  const s0 = f?.sights[0];
+  return {
+    score: sc?.[1], word: sc ? scoreWord(Number(sc[1])) : '', meta,
+    loc: s0 ? (s0.walk ? t(lang, 'hs.locWalk').replace('{w}', String(s0.walk)) : t(lang, 'hs.locTaxi').replace('{m}', String(s0.taxi))).replace('{p}', `\u2068${s0.name}\u2069`) : '',
+    from: yen.length ? t(lang, 'hs.from').replace('{p}', '¥' + Math.min(...yen).toLocaleString('en')) : '',
+    per: t(lang, 'hs.night') + (checked ? ` · ${t(lang, 'hs.checked')} ${checked}` : ''), full: price,
+  };
+}
 const hotelLoc = (name: string) => { const ll = hotelLL(id, name); return ll ? locLine(locationFacts(id, ll, mustList)) : []; };
 const H = (hotels as Record<string, Record<string, { label: Text; name: string; rating: Text; price: Text; url: string; mapQuery: string }[]>>)[id];
 const tiers = ['budget', 'recommended', 'luxury'].filter((k) => H[k]?.length);
@@ -169,59 +188,75 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
 
   <h2 class="sec">{t(lang, 'tc.sleep')}</h2>
   <section class="card sleep">
-    {areas.length ? (
-      <div class="areas">
-        {areas.map((a: any) => (
-          <article class={`sarea${a.pick ? ' pick' : ''}`}>
-            {a.pick && <p class="spick small">{t(lang, 'stay.pick')}</p>}
-            <h3><bdi lang="en">{a.name}</bdi> <span class="zh small" lang="zh">{a.zh}</span></h3>
-            <p class="small"><b>{t(lang, 'stay.bestFor')}:</b> <T v={a.best} lang={lang} as="span" /></p>
-            <ul class="sloc small">
-              {locLine(a.facts).map((l) => <li>{l}</li>)}
-            </ul>
-            <ul class="pc small">
-              {a.pros.map((x: any) => <li class="pro"><T v={x} lang={lang} as="span" /></li>)}
-              {a.cons.map((x: any) => <li class="con"><T v={x} lang={lang} as="span" /></li>)}
-            </ul>
-            {a.hotels.length
-              ? <p class="small muted">{t(lang, 'stay.hotels').replace('{n}', String(a.hotels.length))}</p>
-              : <p class="small muted">{t(lang, 'stay.noHotels')} <a href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(a.search)}`} target="_blank" rel="noopener">Booking.com</a></p>}
-          </article>
-        ))}
+    {pickArea ? (
+      <div class="aline">
+        <p><span class="muted">{t(lang, 'stay.area')}:</span> <b><bdi lang="en">{pickArea.name}</bdi></b> <span class="zh small" lang="zh">{pickArea.zh}</span> · <T v={pickArea.best} lang={lang} as="span" /></p>
+        <details class="amore">
+          <summary class="small">{t(lang, 'stay.compare').replace('{n}', String(areas.length))}</summary>
+          <div class="areas">
+            {areas.map((a: any) => (
+              <article class={`sarea${a.pick ? ' pick' : ''}`}>
+                <h3><bdi lang="en">{a.name}</bdi>{a.pick && <span class="spick small"> · {t(lang, 'stay.pick')}</span>}</h3>
+                <T v={a.best} lang={lang} as="p" class="small muted" />
+                <ul class="pc small">
+                  {a.pros.slice(0, 2).map((x: any) => <li class="pro"><T v={x} lang={lang} as="span" /></li>)}
+                  {a.cons.slice(0, 1).map((x: any) => <li class="con"><T v={x} lang={lang} as="span" /></li>)}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </details>
       </div>
     ) : <T v={c.hotelArea} lang={lang} as="p" class="area" />}
-    <div class="seg" role="group" aria-label={t(lang, 'tc.sleep')}>
-      {tiers.map((k) => <button type="button" data-tier={k} class={k === 'recommended' ? 'on' : ''}>{t(lang, `tc.${k}` as any)}</button>)}
+
+    <div class="htop">
+      <h3 class="hh">{t(lang, 'stay.ours')}</h3>
+      <div class="seg" role="group" aria-label={t(lang, 'tc.sleep')}>
+        {tiers.map((k) => <button type="button" data-tier={k} class={k === 'recommended' ? 'on' : ''}>{t(lang, `tc.${k}` as any)}</button>)}
+      </div>
     </div>
     {tiers.map((k) => (
       <div class="hlist" data-tier={k} hidden={k !== 'recommended'}>
-        {H[k].map((h) => (
+        {H[k].map((h) => { const c2 = hotelCard(h); return (
           <article class="hotel" data-hname={h.name}>
-            <p class="mine small" hidden>✓ {t(lang, 'tc.yourHotel')}</p>
-            <T v={h.label} lang={lang} as="p" class="hlabel small" />
+            <div class="hhead">
+              <T v={h.label} lang={lang} as="span" class="hlabel small" />
+              {c2.score && <span class="score"><b>{c2.score}</b>{c2.word && <span>{c2.word}</span>}</span>}
+            </div>
             <h3><bdi lang="en">{h.name}</bdi></h3>
-            <T v={h.rating} lang={lang} as="p" class="small muted" />
-            {hotelLoc(h.name).length > 0 && <p class="hloc small">{hotelLoc(h.name).map((l) => <span>{l}</span>)}</p>}
-            <T v={h.price} lang={lang} as="p" class="hprice" />
+            {c2.meta && <p class="small muted">{c2.meta}</p>}
+            {c2.loc && <p class="hloc small"><Icon name="nav" size={14} /> {c2.loc}</p>}
+            <p class="hprice" title={c2.full}>{c2.from ? <><b>{c2.from}</b> <span class="small muted">{c2.per}</span></> : <span class="small muted">{c2.full}</span>}</p>
+            <p class="mine small" hidden>✓ {t(lang, 'tc.yourHotel')}</p>
             <div class="acts">
               <a class="btn pri" href={h.url} target="_blank" rel="noopener">{t(lang, 'tc.bookIt')}</a>
               <button type="button" class="btn hbk" data-hb={h.name} aria-pressed="false" hidden><span class="box" aria-hidden="true"></span>{t(lang, 'tc.bookedHere')}</button>
-              <a class="btn" href={gm(h.mapQuery || h.name)} target="_blank" rel="noopener">Google Maps</a>
+              <a class="btn icon" href={gm(h.mapQuery || h.name)} target="_blank" rel="noopener" aria-label="Google Maps" title="Google Maps"><Icon name="pin" size={16} /></a>
             </div>
           </article>
-        ))}
+        ); })}
       </div>
     ))}
     <p class="small muted">{t(lang, 'tc.prices')}</p>
+
     {more && (
-      <div class="moreh" data-trip={more.trip} data-area={more.area}>
-        <h3>{t(lang, 'tc.moreHotels')}</h3>
-        <p class="small muted" id="mhHint" data-dates={t(lang, 'tc.moreHint')}>{t(lang, 'tc.moreNoDates')}</p>
-        <div class="acts">
-          <a class="btn" id="mhTrip" href={`https://www.trip.com/hotels/list?city=${more.trip}`} target="_blank" rel="noopener">Trip.com</a>
-          <a class="btn" id="mhBooking" href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(more.area)}`} target="_blank" rel="noopener">Booking.com</a>
+      <form class="hsearch" data-trip={more.trip} data-areas={JSON.stringify(areas.map((a: any) => [a.name, a.search]))} data-area={more.area}>
+        <h3 class="hh">{t(lang, 'tc.moreHotels')}</h3>
+        <div class="hsf">
+          <label class="f-area"><span class="small muted">{t(lang, 'hs.where')}</span>
+            <select name="area">
+              {areas.length ? areas.map((a: any) => <option value={a.search}>{a.name}</option>) : <option value={more.area}>{more.area}</option>}
+            </select></label>
+          <label><span class="small muted">{t(lang, 'hs.in')}</span><input type="date" name="ci" /></label>
+          <label><span class="small muted">{t(lang, 'hs.out')}</span><input type="date" name="co" /></label>
+          <label class="f-num"><span class="small muted">{t(lang, 'hs.guests')}</span><input type="number" name="ad" min="1" max="12" value="4" /></label>
+          <label class="f-num"><span class="small muted">{t(lang, 'hs.rooms')}</span><input type="number" name="rm" min="1" max="6" value="2" /></label>
         </div>
-      </div>
+        <div class="acts">
+          <button type="submit" class="btn pri" value="trip">{t(lang, 'hs.search')} · Trip.com</button>
+          <button type="submit" class="btn" value="booking">Booking.com</button>
+        </div>
+      </form>
     )}
     <p class="toast small" id="hbToast" role="status" hidden></p>
   </section>
@@ -303,17 +338,15 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
     };
     $('#pn').innerHTML = (idx > 0 ? card(idx - 1, `${D.txt.back} ${D.txt.prev}`) : '') + (idx < stops.length - 1 ? card(idx + 1, `${D.txt.next} ${D.txt.fwd}`) : '');
     $('#cont').hidden = false;
-    // "More hotels" searches open with this city's dates and the travellers from the cost estimate
-    const mh = document.querySelector<HTMLElement>('.moreh');
-    if (mh && start != null) {
+    // "More hotels" search: dates of this city in the route, travellers from the cost estimate
+    const hs = document.querySelector<HTMLFormElement>('.hsearch');
+    if (hs && start != null) {
       let cs: any = {}; try { cs = JSON.parse(localStorage.getItem('dc-cost') || '{}'); } catch {}
-      const pax = Math.min(8, Math.max(1, Number(cs.pax) || 4));
-      const rooms = cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2);
       const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
-      const ci = iso(start), co = iso(add(start, nights));
-      ($('#mhTrip') as HTMLAnchorElement).href = `https://www.trip.com/hotels/list?city=${mh.dataset.trip}&checkIn=${ci}&checkOut=${co}&adult=${pax}&children=0&crn=${rooms}`;
-      ($('#mhBooking') as HTMLAnchorElement).href = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(mh.dataset.area!)}&checkin=${ci}&checkout=${co}&group_adults=${pax}&no_rooms=${rooms}&group_children=0`;
-      const hint = $('#mhHint'); hint.textContent = hint.dataset.dates!.replace('{d}', `\u2066${short(start)}–${short(add(start, nights))}\u2069`).replace('{p}', String(pax));
+      (hs.elements.namedItem('ci') as HTMLInputElement).value = iso(start);
+      (hs.elements.namedItem('co') as HTMLInputElement).value = iso(add(start, nights));
+      (hs.elements.namedItem('ad') as HTMLInputElement).value = String(Math.min(12, Math.max(1, Number(cs.pax) || 4)));
+      (hs.elements.namedItem('rm') as HTMLInputElement).value = String(cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2));
     }
   } else {
     $('#notMine').hidden = false;
@@ -328,6 +361,19 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
     more.addEventListener('click', () => { extra.forEach((b) => (b.hidden = false)); more.hidden = true; });
   }
   showDay((inRoute[0] || tabs[0]).dataset.day!);
+
+  // "More hotels" search bar: opens Trip.com or Booking.com with the chosen area, dates and guests
+  document.querySelector<HTMLFormElement>('.hsearch')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.currentTarget as HTMLFormElement, v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
+    const site = ((e as SubmitEvent).submitter as HTMLButtonElement)?.value || 'trip';
+    const ci = v('ci'), co = v('co'), ad = v('ad') || '2', rm = v('rm') || '1';
+    const dates = ci && co && co > ci;
+    const url = site === 'booking'
+      ? `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(v('area'))}` + (dates ? `&checkin=${ci}&checkout=${co}` : '') + `&group_adults=${ad}&no_rooms=${rm}&group_children=0`
+      : `https://www.trip.com/hotels/list?city=${f.dataset.trip}` + (dates ? `&checkIn=${ci}&checkOut=${co}` : '') + `&adult=${ad}&children=0&crn=${rm}`;
+    window.open(url, '_blank', 'noopener');
+  });
 
   // "Booked here" on hotel cards: shown only when this city is in the chosen route, linked to the Bookings tab.
   const hbBtns = [...document.querySelectorAll<HTMLButtonElement>('.hbk')];
@@ -440,6 +486,24 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .hlabel { color: var(--terra-ink); font-weight: 700; }
   .hprice { font-weight: 600; font-size: 15px; }
   .hotel .acts { margin-top: 6px; }
+  .aline { display: grid; gap: 6px; margin-bottom: 14px; }
+  .aline p { margin: 0; }
+  .amore summary { cursor: pointer; color: var(--forest); font-weight: 600; width: fit-content; }
+  .amore .areas { margin-top: 10px; }
+  .htop { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .hh { font-size: 17px; margin: 0; }
+  .hhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .hhead .hlabel { margin: 0; }
+  .score { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--forest); white-space: nowrap; }
+  .score b { background: var(--forest); color: var(--on-forest); border-radius: 8px 8px 8px 2px; padding: 2px 7px; font-size: 14px; }
+  .hprice { margin: 2px 0 0; }
+  .hprice b { font-size: 18px; }
+  .btn.icon { padding-inline: 10px; }
+  .hsearch { margin-top: 16px; background: var(--bg); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
+  .hsf { display: grid; grid-template-columns: 2fr 1.3fr 1.3fr 0.8fr 0.8fr; gap: 8px; }
+  .hsf label { display: grid; gap: 3px; }
+  .hsf select, .hsf input { min-height: 42px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--sage-l); background: var(--card); color: var(--ink); font: 500 14px var(--f-body); width: 100%; box-sizing: border-box; }
+  @media (max-width: 700px) { .hsf { grid-template-columns: 1fr 1fr; } .hsf .f-area { grid-column: 1 / -1; } }
   .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 14px; }
   .sarea { background: var(--bg); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
   .sarea.pick { outline: 2px solid var(--forest); outline-offset: -2px; }
