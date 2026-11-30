@@ -50,7 +50,7 @@
  },
  "Temple of Heaven": {
   "hours": {
-   "he": "הפארק 6:00–22:00 · המבנים בתשלום 8:00–18:00, סגורים בימי שני",
+   "he": "הפארק 6:00–22:00 (כניסה אחרונה 21:00) · המבנים בתשלום 8:00–18:00, סגורים בימי שני (לפי Trip.com פתוחים גם בשני בין 15.7 ל־31.8: כדאי לוודא)",
    "en": null
   },
   "booking": {
@@ -63,7 +63,7 @@
   },
   "source": "https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753312.html",
   "checked": {
-   "he": "אתר ממשלתי",
+   "he": "נבדק באתר הממשלתי, 30.11.2026",
    "en": null
   },
   "closedMonday": 1
@@ -80,7 +80,7 @@
   "advice": null,
   "source": "https://english.beijing.gov.cn/specials/ticketing/parks/202407/t20240719_3753037.html",
   "checked": {
-   "he": "אתר ממשלתי (פורסם 7.2024)",
+   "he": "נבדק באתר הממשלתי, 30.11.2026",
    "en": null
   }
  },
@@ -109,13 +109,13 @@
    "en": null
   },
   "booking": {
-   "he": "חבילה בסיסית ¥199. מתחת למטר חינם, 1–1.4 מ׳ חצי מחיר",
+   "he": "שני כדורים כ־¥199–209 (תלוי באתר המכירה). מתחת למטר חינם, ילדים עד 1.3–1.4 מ׳ כחצי מחיר. בחופשת הקיץ שלושה כדורים יקרים יותר (¥409 במקום ¥299)",
    "en": null
   },
   "advice": null,
   "source": "https://www.travelchinaguide.com/attraction/shanghai/oriental_pearl.htm",
   "checked": {
-   "he": "אתר צד שלישי",
+   "he": "נבדק 30.11.2026 (אתרי מכירה)",
    "en": null
   }
  },
@@ -183,7 +183,7 @@
   "advice": null,
   "source": "https://etripchina.com/ticket/wulong-three-natural-bridge-ticket-booking.htm",
   "checked": {
-   "he": "אתר צד שלישי",
+   "he": "נבדק 30.11.2026 (אתרי מכירה)",
    "en": null
   }
  },
@@ -256,20 +256,20 @@
  },
  "Reed Flute Cave": {
   "hours": {
-   "he": "כ־8:00–17:30 (יולי–דצמבר)",
+   "he": "7:30–18:00 (מאי–אוקטובר) · 8:30–17:00 (נובמבר–אפריל)",
    "en": null
   },
   "booking": {
-   "he": "¥90. מתחת ל־1.2 מ׳ או מתחת לגיל 6 חינם. כרטיס אונליין מופעל רק אחרי כשעה",
+   "he": "¥90 בקופה, ¥82 אונליין (להזמין עד חצות יום לפני). מתחת ל־1.2 מ׳ או מתחת לגיל 6 חינם. כרטיס אונליין מופעל רק אחרי כשעה",
    "en": null
   },
   "advice": {
    "he": "הקבוצות מגיעות בין 10:00 ל־14:00. בקיץ לבוא לפני 10:00",
    "en": null
   },
-  "source": "https://chinafortravelers.com/guides/reed-flute-cave-guilin/",
+  "source": "https://travelchinawith.me/china-tours/reed-flute-cave/",
   "checked": {
-   "he": "עודכן 6.7.2026",
+   "he": "נבדק 30.11.2026",
    "en": null
   }
  },
@@ -295,16 +295,16 @@
    "en": null
   },
   "booking": {
-   "he": "להזמין מראש (למשל ב־Trip.com). לבדוק תחזית 3 ימים לפני",
+   "he": "3 כוכבים מ־¥140, 4 כוכבים מ־¥180 לאדם. להזמין מראש בחשבון ה־WeChat הרשמי 漓江售票处 או ב־Trip.com. לבדוק תחזית 3 ימים לפני",
    "en": null
   },
   "advice": {
    "he": "מאי–ספטמבר זו עונת הגשמים, והשיט עלול להתבטל בהצפה",
    "en": null
   },
-  "source": "https://chinatravel.com/guilin/li-river-cruise-ticket",
+  "source": "https://www.wanderinchina.com/destinations/guilin/li-river-cruise/",
   "checked": {
-   "he": "עודכן 28.4.2026",
+   "he": "נבדק 30.11.2026",
    "en": null
   }
  },
@@ -346,7 +346,7 @@
    "en": null
   },
   "booking": {
-   "he": "תצפית 433 מ׳ ¥150 · מרפסת פתוחה 488 מ׳ ¥328 · Sky Drop ¥268. באתר הרשמי של Canton Tower. בסוף שבוע להזמין מראש",
+   "he": "תצפית 433 מ׳ ¥150 · מרפסת פתוחה 488 מ׳ ¥328 · Sky Drop ¥268. באתר הרשמי של Canton Tower. בסוף שבוע להזמין מראש. הכרטיסים לפי חלון שעות (למשל 9:30–12:00)",
    "en": null
   },
   "advice": {
@@ -355,7 +355,7 @@
   },
   "source": "https://www.chinatravel.com/guangzhou/attraction/canton-tower",
   "checked": {
-   "he": "עודכן 17.4.2026 (אתר צד שלישי)",
+   "he": "נבדק 30.11.2026 (אתרי מכירה)",
    "en": null
   }
  },

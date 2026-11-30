@@ -13,5 +13,8 @@ if (v != null) {
   else text = (lang === 'en' ? enOf(v) : v.he) ?? v.he;
 }
 if (strip) text = noEmoji(text);
+// In right-to-left text a range that starts a line (7:30–18:00) is shown reversed; isolate ranges as left-to-right
+const rtl = lang === 'he' || fallback;
+if (rtl) text = text.replace(/\d[\d:.,]*\s?[–-]\s?\d[\d:.,]*/g, (m) => `\u2066${m}\u2069`);
 ---
 {text && <Tag class={cls} lang={fallback ? 'he' : undefined} dir={fallback ? 'rtl' : undefined}>{text}</Tag>}
