@@ -70,6 +70,7 @@ function hotelCard(h: any) {
     per: t(lang, 'hs.night') + (checked ? ` · ${t(lang, 'hs.checked')} ${checked}` : ''), full: price,
   };
 }
+const hotelLocFull = (name: string) => { const ll = hotelLL(id, name); return ll ? locLine(locationFacts(id, ll, mustList, 2)) : []; };
 const hotelLoc = (name: string) => { const ll = hotelLL(id, name); return ll ? locLine(locationFacts(id, ll, mustList)) : []; };
 const H = (hotels as Record<string, Record<string, { label: Text; name: string; rating: Text; price: Text; url: string; mapQuery: string }[]>>)[id];
 const tiers = ['budget', 'recommended', 'luxury'].filter((k) => H[k]?.length);
@@ -227,6 +228,15 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
             {c2.meta && <p class="small muted">{c2.meta}</p>}
             {c2.loc && <p class="hloc small"><Icon name="nav" size={14} /> {c2.loc}</p>}
             <p class="hprice" title={c2.full}>{c2.from ? <><b>{c2.from}</b> <span class="small muted">{c2.per}</span></> : <span class="small muted">{c2.full}</span>}</p>
+            <details class="hmore">
+              <summary class="small">{t(lang, 'hs.more')}</summary>
+              <ul class="small">
+                <li><T v={h.label} lang={lang} as="span" /></li>
+                <li><T v={h.rating} lang={lang} as="span" /></li>
+                {hotelLocFull(h.name).map((l) => <li>{l}</li>)}
+                <li><T v={h.price} lang={lang} as="span" /></li>
+              </ul>
+            </details>
             <p class="mine small" hidden>✓ {t(lang, 'tc.yourHotel')}</p>
             <div class="acts">
               <a class="btn pri" href={h.url} target="_blank" rel="noopener">{t(lang, 'tc.bookIt')}</a>
@@ -499,6 +509,8 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .hprice { margin: 2px 0 0; }
   .hprice b { font-size: 18px; }
   .btn.icon { padding-inline: 10px; }
+  .hmore summary { cursor: pointer; color: var(--forest); font-weight: 600; width: fit-content; }
+  .hmore ul { margin: 6px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: var(--muted); }
   .hsearch { margin-top: 16px; background: var(--bg); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
   .hsf { display: grid; grid-template-columns: 2fr 1.3fr 1.3fr 0.8fr 0.8fr; gap: 8px; }
   .hsf label { display: grid; gap: 3px; }
