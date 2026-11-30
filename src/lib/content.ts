@@ -80,8 +80,10 @@ export function imgSet(id: string): string {
 export function credit(id: string, lang: Lang = 'he'): { text: string; href?: string } | null {
   const c = all[id]?.credit;
   if (!c) return null;
-  const [file, raw = ''] = c.split('|');
-  // A credit written in Hebrew (e.g. "אלכס, 11.2026") uses the translations file on English pages
+  const [file, rawWho = ''] = c.split('|');
+  // Photos taken by the site's own team are credited to the site, not to a person (Alex, 30.11.2026)
+  const raw = rawWho.replace(/^\s*אלכס/, 'Discover China');
+  // A credit written in Hebrew uses the translations file on English pages
   const who = lang === 'en' ? EN[raw.trim()] ?? raw : raw;
   if (file === '@') return who.trim() ? { text: who } : null; // own photo or a non-Commons source
   return { text: who.trim() || 'Wikimedia Commons', href: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}` };

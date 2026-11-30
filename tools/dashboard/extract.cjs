@@ -4,6 +4,8 @@ const html = fs.readFileSync(process.argv[2], 'utf8');
 const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 let big = scripts.reduce((a, b) => (b.length > a.length ? b : a));
 big = big.replace(/^(const|let)\s+/gm, 'var ');
+// Data constants declared mid-line (";const DSTH={...}") are needed too: only UPPERCASE names, so code stays untouched
+big = big.replace(/;(const|let)\s+(?=[A-Z][A-Z0-9_]*\s*=)/g, ';var ');
 const handler = {
   get(t, p) {
     if (p === Symbol.toPrimitive) return () => '';

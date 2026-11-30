@@ -4,8 +4,9 @@ import Base from '../../../../layouts/Base.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import PlaceCard from '../../../../components/PlaceCard.astro';
 import T from '../../../../components/T.astro';
+import Icon from '../../../../components/Icon.astro';
 import { languages, t, type Lang, type UIKey } from '../../../../i18n/ui';
-import { img, imgSet, credit, translationPending } from '../../../../lib/content';
+import { img, imgSet, credit, translationPending, tx, type Text } from '../../../../lib/content';
 import cities from '../../../../data/cities.json';
 import places from '../../../../data/places.json';
 import settings from '../../../../data/settings.json';
@@ -20,6 +21,13 @@ const list = (places as Record<string, any[]>)[id];
 const must = new Set(c.mustSee);
 // Category order as in the dashboard (settings.categories), only those this city has
 const cats = Object.keys(settings.categories).filter((k) => list.some((p) => p.cat === k));
+// Districts (Shanghai only for now): code → { name: "Huangpu 黄浦", hint }
+const districts = ((c as any).districts || {}) as Record<string, { name: string; hint: Text }>;
+const dcodes = Object.keys(districts);
+// "*" = a chain with branches in every district: it counts in each one (as in the dashboard)
+const inArea = (p: any, k: string) => (p.area || []).includes(k) || (p.area || []).includes('*');
+const areaLabel = (p: any) => (p.area || []).includes('*') ? t(lang, 'dest.everywhere')
+  : (p.area || []).map((k: string) => districts[k]?.name.split(' ')[0]).filter(Boolean).join(' · ');
 const banner = c.images[0];
 const cr = credit(banner, lang);
 // Must-see places first, then the rest in their original order.
@@ -41,34 +49,85 @@ const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !
 
   <h2 class="see">{t(lang, 'dest.see')}<bdi lang="en">{c.name}</bdi></h2>
   <div class="filters" role="group">
-    <button type="button" class="f on" data-f="all" aria-pressed="true">{t(lang, 'dest.all')} <span>{list.length}</span></button>
-    <button type="button" class="f" data-f="must" aria-pressed="false">{t(lang, 'dest.must')} <span>{must.size}</span></button>
-    {cats.map((k) => (
-      <button type="button" class="f" data-f={k} aria-pressed="false">{t(lang, `cat.${k}` as UIKey)} <span>{list.filter((p) => p.cat === k).length}</span></button>
-    ))}
+    <div class="dd">
+      <button type="button" class="f ddb" id="typeBtn" aria-haspopup="true" aria-expanded="false" data-label={t(lang, 'dest.type')}>
+        <span class="v">{t(lang, 'dest.type')}</span><i class="car" aria-hidden="true"></i></button>
+      <div class="menu" id="typeMenu" role="menu" hidden>
+        <button type="button" role="menuitemradio" aria-checked="true" data-cat="all"><Icon name="c_fun" size={18} /><b>{t(lang, 'dest.all')}</b><span>{list.length}</span></button>
+        {cats.map((k) => (
+          <button type="button" role="menuitemradio" aria-checked="false" data-cat={k}><Icon name={`c_${k}` as any} size={18} /><b>{t(lang, `cat.${k}` as UIKey)}</b><span>{list.filter((p) => p.cat === k).length}</span></button>
+        ))}
+      </div>
+    </div>
+    {dcodes.length > 0 && (
+      <div class="dd">
+        <button type="button" class="f ddb" id="areaBtn" aria-haspopup="true" aria-expanded="false" data-label={t(lang, 'dest.area')}>
+          <span class="v">{t(lang, 'dest.area')}</span><i class="car" aria-hidden="true"></i></button>
+        <div class="menu" id="areaMenu" role="menu" hidden>
+          <button type="button" role="menuitemradio" aria-checked="true" data-area="all"><b>{t(lang, 'dest.wholeCity')}</b><span>{list.length}</span></button>
+          {dcodes.map((k) => (
+            <button type="button" role="menuitemradio" aria-checked="false" data-area={k}>
+              <b><bdi lang="en">{districts[k].name}</bdi><small>{tx(districts[k].hint, lang)}</small></b>
+              <span>{list.filter((p) => inArea(p, k)).length}</span></button>
+          ))}
+        </div>
+      </div>
+    )}
+    <button type="button" class="f" id="mustBtn" aria-pressed="false">★ {t(lang, 'dest.must')} <span>{must.size}</span></button>
   </div>
 
   <div class="cards">
-    {sorted.map((p) => <PlaceCard p={p} lang={lang} must={must.has(p.name)} cityName={c.name} cityZh={c.zh} />)}
+    {sorted.map((p) => <PlaceCard p={p} lang={lang} must={must.has(p.name)} cityName={c.name} cityZh={c.zh} area={areaLabel(p)} />)}
   </div>
   <p class="empty muted" hidden>{t(lang, 'dest.empty')}</p>
 </Base>
 
 <script>
-  // Filters
-  const btns = document.querySelectorAll<HTMLButtonElement>('.filters .f');
+  // Filters, as in the dashboard: Type and Area menus (they combine) and a Must-see toggle
   const cards = document.querySelectorAll<HTMLElement>('.cards .pcard');
   const empty = document.querySelector<HTMLElement>('.empty');
-  btns.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.f;
-    btns.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  const st = { cat: 'all', area: 'all', must: false };
+  const apply = () => {
     let shown = 0;
     cards.forEach((c) => {
-      const ok = f === 'all' || (f === 'must' ? c.dataset.must === '1' : c.dataset.cat === f);
+      const ok = (st.cat === 'all' || c.dataset.cat === st.cat)
+        && (st.area === 'all' || (c.dataset.area || '').split(' ').some((a) => a === st.area || a === '*'))
+        && (!st.must || c.dataset.must === '1');
       c.hidden = !ok; if (ok) shown++;
     });
     if (empty) empty.hidden = shown > 0;
-  }));
+  };
+  const menus = [...document.querySelectorAll<HTMLElement>('.dd')];
+  const closeAll = (except?: HTMLElement) => menus.forEach((d) => {
+    if (d === except) return;
+    d.querySelector<HTMLElement>('.menu')!.hidden = true;
+    d.querySelector('.ddb')!.setAttribute('aria-expanded', 'false');
+  });
+  menus.forEach((d) => {
+    const btn = d.querySelector<HTMLButtonElement>('.ddb')!, menu = d.querySelector<HTMLElement>('.menu')!;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation(); closeAll(d);
+      menu.hidden = !menu.hidden; btn.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    menu.addEventListener('click', (e) => {
+      const it = (e.target as HTMLElement).closest<HTMLButtonElement>('[role=menuitemradio]');
+      if (!it) return;
+      const key = it.dataset.cat !== undefined ? 'cat' : 'area';
+      const val = (it.dataset.cat ?? it.dataset.area)!;
+      st[key] = val;
+      menu.querySelectorAll('[role=menuitemradio]').forEach((x) => x.setAttribute('aria-checked', String(x === it)));
+      // The button shows the choice; back to its name for "all"
+      btn.querySelector('.v')!.textContent = val === 'all' ? btn.dataset.label! : (it.querySelector('bdi') || it.querySelector('b'))!.textContent!;
+      btn.classList.toggle('on', val !== 'all');
+      closeAll(); apply();
+    });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.dd')) closeAll(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  const mustBtn = document.getElementById('mustBtn')!;
+  mustBtn.addEventListener('click', () => {
+    st.must = !st.must; mustBtn.classList.toggle('on', st.must); mustBtn.setAttribute('aria-pressed', String(st.must)); apply();
+  });
   // Copy Chinese names
   document.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.cp');
@@ -98,5 +157,24 @@ const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !
   .f.on { background: var(--forest); color: var(--on-forest); }
   .f.on span { color: inherit; opacity: .8; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; align-items: start; }
-  @media (max-width: 899px) { .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; } .f { flex: none; } }
+  .ddb { display: inline-flex; align-items: center; gap: 8px; }
+  .car { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -3px; }
+  .ddb[aria-expanded='true'] .car { transform: rotate(-135deg); margin-top: 3px; }
+  .dd { position: relative; }
+  .menu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; z-index: 30; width: 300px; max-height: min(70vh, 520px); overflow-y: auto;
+    background: var(--card); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.18); padding: 6px; display: grid; }
+  .menu[hidden] { display: none; }
+  .menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 12px; border: 0; border-radius: 10px;
+    background: none; color: var(--ink); font: 600 15px var(--f-body); text-align: start; cursor: pointer; }
+  .menu button:hover { background: var(--sage-l); }
+  .menu button[aria-checked='true'] { background: var(--sage-l); color: var(--forest); }
+  .menu button b { flex: 1; display: grid; font-weight: 700; }
+  .menu button small { font-weight: 500; font-size: 13px; color: var(--muted); }
+  .menu button b > * { justify-self: start; }
+  .menu button > span { color: var(--muted); font-size: 13px; font-weight: 600; }
+  @media (max-width: 899px) {
+    .filters { position: relative; }
+    .dd { position: static; }
+    .menu { inset-inline: 0; width: auto; }
+  }
 </style>

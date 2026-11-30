@@ -51,6 +51,10 @@ if "community-internal" in u and "RNP" in raw:
                     "RNLV": u["community-internal"]["yangshuoLevels"], "RN": {"ys": u["community-internal"]["yangshuo"]}})
 rebuilt["CITYX.INSET"] = u["settings"]["mapInsets"]; raw["CITYX.INSET"] = raw["CITYX"]["INSET"]
 rebuilt["CITYX.ALLQ"] = u["settings"]["allPlacesQuery"]; raw["CITYX.ALLQ"] = raw["CITYX"]["ALLQ"]
+# Districts (Shanghai): names, hints, and the district of each place
+rebuilt["DSTN"] = {c: {k: v["name"] for k, v in u["cities"][c]["districts"].items()} for c in u["cities"] if "districts" in u["cities"][c]}; raw["DSTN"] = raw.get("DSTN", {})
+rebuilt["DSTH"] = {k: untr(v["hint"]) for c in u["cities"] if "districts" in u["cities"][c] for k, v in u["cities"][c]["districts"].items()}; raw["DSTH"] = {k: v for k, v in raw.get("DSTH", {}).items() if k in rebuilt["DSTH"]}
+rebuilt["DSTP"] = {c: {p["name"]: ",".join(p["area"]) for p in lst if "area" in p} for c, lst in u["places"].items() if any("area" in p for p in lst)}; raw["DSTP"] = {c: {n: a for n, a in v.items() if any(p["name"] == n for p in u["places"].get(c, []))} for c, v in raw.get("DSTP", {}).items()}
 rebuilt["CITYX.ANCH"] = {c: v["mainStreet"] for c, v in u["cities"].items()}; raw["CITYX.ANCH"] = raw["CITYX"]["ANCH"]
 rebuilt["H.area"] = None  # area checked inside H
 
