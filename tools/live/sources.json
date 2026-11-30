@@ -1,23 +1,158 @@
 {
-  "_about": "Official pages the live-updates robot reads every day. Each: city, the place(s) it is about (names as in places.json), the page, and an optional 'base' for relative links. The robot keeps links whose text looks like a notice about closing, hours or suspended service.",
-  "sources": [
-    { "id": "dpm", "city": "bj", "places": ["Forbidden City"], "url": "https://www.dpm.org.cn/" },
-    { "id": "dpm-notice", "city": "bj", "places": ["Forbidden City"], "url": "https://www.dpm.org.cn/classify/notice.html" },
-    { "id": "ubr", "city": "bj", "places": ["Universal Studios Beijing"], "url": "https://www.universalbeijingresort.com/en/news" },
-    { "id": "mutianyu", "city": "bj", "places": ["Great Wall · Mutianyu"], "url": "https://www.mutianyugreatwall.com/" },
-    { "id": "tiantan", "city": "bj", "places": ["Temple of Heaven"], "url": "http://www.tiantanpark.com/" },
-    { "id": "summer", "city": "bj", "places": ["Summer Palace"], "url": "http://www.summerpalace-china.com/" },
-    { "id": "bjparks", "city": "bj", "places": ["Temple of Heaven", "Summer Palace", "Jingshan Park"], "url": "https://gyglzx.beijing.gov.cn/" },
-    { "id": "sdr", "city": "sh", "places": ["Shanghai Disneyland"], "url": "https://www.shanghaidisneyresort.com/en/" },
-    { "id": "pearl", "city": "sh", "places": ["Oriental Pearl Tower"], "url": "https://www.orientalpearltower.com/" },
-    { "id": "sht", "city": "sh", "places": ["Shanghai Tower"], "url": "https://www.shanghaitower.com.cn/" },
-    { "id": "tianmen", "city": "zjj", "places": ["Tianmen Mountain"], "url": "https://www.tianmenshan.com.cn/" },
-    { "id": "tianmen-news", "city": "zjj", "places": ["Tianmen Mountain"], "url": "https://www.tianmenshan.com.cn/news/" },
-    { "id": "wly", "city": "zjj", "places": ["Zhangjiajie Forest Park"], "url": "https://www.wlyfjq.com/" },
-    { "id": "zjjpark", "city": "zjj", "places": ["Zhangjiajie Forest Park"], "url": "http://www.zjjpark.com/" },
-    { "id": "voc-zjj", "city": "zjj", "places": ["Tianmen Mountain", "Zhangjiajie Forest Park"], "url": "https://zjj.voc.com.cn/" },
-    { "id": "canton", "city": "gz", "places": ["Canton Tower"], "url": "https://www.cantontower.com/" },
-    { "id": "ckg-cable", "city": "ckg", "places": ["Yangtze River Cableway"], "url": "http://www.cqsdgj.com/" },
-    { "id": "reedflute", "city": "gl", "places": ["Reed Flute Cave"], "url": "http://www.reedflutecave.com/" }
-  ]
+ "_about": "Pages the live-updates robot reads every day. 'url': an official page (links whose text looks like a notice are kept). 'news': a Google News search (Chinese) for recent notices that sites post on WeChat and the press republishes. Official sites in China that do not open from GitHub's servers (US) are covered by the news search instead.",
+ "sources": [
+  {
+   "id": "dpm",
+   "city": "bj",
+   "places": [
+    "Forbidden City"
+   ],
+   "url": "https://www.dpm.org.cn/"
+  },
+  {
+   "id": "ubr",
+   "city": "bj",
+   "places": [
+    "Universal Studios Beijing"
+   ],
+   "url": "https://www.universalbeijingresort.com/en/news"
+  },
+  {
+   "id": "mutianyu-notices",
+   "city": "bj",
+   "places": [
+    "Great Wall · Mutianyu"
+   ],
+   "url": "https://www.mutianyugreatwall.com/cnNotices"
+  },
+  {
+   "id": "mutianyu",
+   "city": "bj",
+   "places": [
+    "Great Wall · Mutianyu"
+   ],
+   "url": "https://www.mutianyugreatwall.com/"
+  },
+  {
+   "id": "sdr",
+   "city": "sh",
+   "places": [
+    "Shanghai Disneyland"
+   ],
+   "url": "https://www.shanghaidisneyresort.com/en/"
+  },
+  {
+   "id": "n-gugong",
+   "city": "bj",
+   "places": [
+    "Forbidden City"
+   ],
+   "news": "故宫 闭馆 OR 停止开放"
+  },
+  {
+   "id": "n-mutianyu",
+   "city": "bj",
+   "places": [
+    "Great Wall · Mutianyu"
+   ],
+   "news": "慕田峪长城 关闭 OR 暂停 OR 闭园"
+  },
+  {
+   "id": "n-universal",
+   "city": "bj",
+   "places": [
+    "Universal Studios Beijing"
+   ],
+   "news": "北京环球影城 闭园 OR 暂停"
+  },
+  {
+   "id": "n-bjparks",
+   "city": "bj",
+   "places": [
+    "Temple of Heaven",
+    "Summer Palace",
+    "Jingshan Park"
+   ],
+   "news": "北京 景区 关闭 暴雨 OR 闭园 颐和园 OR 天坛"
+  },
+  {
+   "id": "n-disney",
+   "city": "sh",
+   "places": [
+    "Shanghai Disneyland"
+   ],
+   "news": "上海迪士尼 闭园 OR 暂停开放"
+  },
+  {
+   "id": "n-pearl",
+   "city": "sh",
+   "places": [
+    "Oriental Pearl Tower",
+    "Shanghai Tower"
+   ],
+   "news": "东方明珠 OR 上海中心 观光 暂停 OR 闭馆"
+  },
+  {
+   "id": "n-tianmen",
+   "city": "zjj",
+   "places": [
+    "Tianmen Mountain"
+   ],
+   "news": "天门山 索道 停运 OR 恢复"
+  },
+  {
+   "id": "n-zjjpark",
+   "city": "zjj",
+   "places": [
+    "Zhangjiajie Forest Park"
+   ],
+   "news": "张家界国家森林公园 闭园 OR 暂停 OR 预约"
+  },
+  {
+   "id": "n-glass",
+   "city": "zjj",
+   "places": [
+    "Grand Canyon Glass Bridge"
+   ],
+   "news": "张家界大峡谷 玻璃桥 暂停 OR 闭园"
+  },
+  {
+   "id": "n-lijiang",
+   "city": "gl",
+   "places": [
+    "Li River cruise",
+    "Reed Flute Cave",
+    "Elephant Trunk Hill"
+   ],
+   "news": "漓江 游船 停航 OR 停运"
+  },
+  {
+   "id": "n-ys",
+   "city": "ys",
+   "places": [
+    "Yulong River",
+    "Xingping old town"
+   ],
+   "news": "阳朔 遇龙河 OR 兴坪 停航 OR 暂停"
+  },
+  {
+   "id": "n-ckg",
+   "city": "ckg",
+   "places": [
+    "Yangtze River Cableway",
+    "Hongyadong",
+    "Liziba Station"
+   ],
+   "news": "长江索道 OR 洪崖洞 暂停 OR 限流 OR 停运"
+  },
+  {
+   "id": "n-gz",
+   "city": "gz",
+   "places": [
+    "Canton Tower",
+    "Pearl River Night Cruise"
+   ],
+   "news": "广州塔 OR 珠江夜游 暂停 OR 停航"
+  }
+ ]
 }

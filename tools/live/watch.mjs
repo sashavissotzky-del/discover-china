@@ -30,26 +30,42 @@ function links(html, base) {
   return out;
 }
 
+// Google News RSS (free, no key): recent items for a Chinese query; only those from the last NEWS_DAYS days
+const NEWS_DAYS = 21;
+const newsUrl = (q) => `https://news.google.com/rss/search?${new URLSearchParams({ q: `${q} when:${NEWS_DAYS}d`, hl: 'zh-CN', gl: 'CN', ceid: 'CN:zh-Hans' })}`;
+function newsItems(xml) {
+  const out = [];
+  for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const g = (tag) => decode(((m[1].match(new RegExp(`<${tag}>([\\s\\S]*?)<\/${tag}>`)) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '')).trim();
+    const date = new Date(g('pubDate'));
+    if (!(Date.now() - date < NEWS_DAYS * 864e5)) continue;
+    out.push({ t: `${g('title')} (${date.toISOString().slice(0, 10)})`, href: g('link'), key: g('title') });
+  }
+  return out;
+}
+
 const rows = { fresh: [], broken: [], quiet: [] };
 const probe = [];
 for (const s of sources) {
   let r;
+  const url = s.news ? newsUrl(s.news) : s.url;
   try {
-    const res = await fetch(s.url, { redirect: 'follow', signal: AbortSignal.timeout(30000),
+    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(30000),
       headers: { 'user-agent': 'Mozilla/5.0 (compatible; DiscoverChinaLive/1.0; +https://github.com/sashavissotzky-del/discover-china)', 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
     r = res.ok ? { ok: true, html: await res.text(), final: res.url } : { ok: false, why: `HTTP ${res.status}` };
   } catch (e) { r = { ok: false, why: e.name === 'TimeoutError' ? 'timeout' : String(e.cause?.code || e.message).slice(0, 60) }; }
-  if (!r.ok) { rows.broken.push(`**${s.id}** (${s.places.join(', ')}): ${r.why} · ${s.url}`); probe.push(`${s.id}: FAIL ${r.why}`); continue; }
-  const all = links(r.html, r.final || s.url);
-  const hits = [...new Map(all.filter((l) => NOTICE.test(l.t)).map((l) => [l.href + '|' + l.t, l])).values()];
+  if (!r.ok) { rows.broken.push(`**${s.id}** (${s.places.join(', ')}): ${r.why} · ${url}`); probe.push(`${s.id}: FAIL ${r.why}`); continue; }
+  // News items are keyed by title (the same story has several links); page links by link + text
+  const all = s.news ? newsItems(r.html) : links(r.html, r.final || s.url).map((l) => ({ ...l, key: l.href + '|' + l.t }));
+  const hits = [...new Map(all.filter((l) => NOTICE.test(l.t)).map((l) => [l.key, l])).values()];
   probe.push(`${s.id}: OK ${r.html.length}b, ${all.length} links, ${hits.length} notice-like` + hits.slice(0, 12).map((h) => `\n    - ${h.t} → ${h.href}`).join(''));
   const prev = state[s.id];
   const seen = new Set(prev?.seen || []);
   // First successful read of a source: remember what is there, report nothing (old notices are not news)
-  const fresh = prev ? hits.filter((h) => !seen.has(h.href + '|' + h.t)) : [];
+  const fresh = prev ? hits.filter((h) => !seen.has(h.key)) : [];
   if (fresh.length) rows.fresh.push(`**${s.id}** · ${s.places.join(', ')} (${s.city})` + fresh.slice(0, 8).map((h) => `\n  - [${h.t}](${h.href})`).join(''));
   else rows.quiet.push(s.id);
-  state[s.id] = { seen: [...new Set([...hits.map((h) => h.href + '|' + h.t), ...seen])].slice(0, 400), ok: today };
+  state[s.id] = { seen: [...new Set([...hits.map((h) => h.key), ...seen])].slice(0, 400), ok: today };
 }
 
 writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
