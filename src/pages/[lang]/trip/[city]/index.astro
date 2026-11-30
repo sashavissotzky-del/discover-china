@@ -255,7 +255,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
         <div class="hsf">
           <label class="f-area"><span class="small muted">{t(lang, 'hs.where')}</span>
             <select name="area">
-              {areas.length ? areas.map((a: any) => <option value={a.search}>{a.name}</option>) : <option value={more.area}>{more.area}</option>}
+              {areas.length ? areas.map((a: any) => <option value={a.search} data-ll={a.ll.join(',')}>{a.name}</option>) : <option value={more.area}>{more.area}</option>}
             </select></label>
           <label><span class="small muted">{t(lang, 'hs.in')}</span><input type="date" name="ci" /></label>
           <label><span class="small muted">{t(lang, 'hs.out')}</span><input type="date" name="co" /></label>
@@ -263,8 +263,8 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
           <label class="f-num"><span class="small muted">{t(lang, 'hs.rooms')}</span><input type="number" name="rm" min="1" max="6" value="2" /></label>
         </div>
         <div class="acts">
-          <button type="submit" class="btn pri" value="trip">{t(lang, 'hs.search')} · Trip.com</button>
-          <button type="submit" class="btn" value="booking">Booking.com</button>
+          <button type="submit" class="btn pri" value="booking">{t(lang, 'hs.search')} · Booking.com</button>
+          <button type="submit" class="btn" value="trip">Trip.com</button>
         </div>
       </form>
     )}
@@ -376,12 +376,15 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   document.querySelector<HTMLFormElement>('.hsearch')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.currentTarget as HTMLFormElement, v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
-    const site = ((e as SubmitEvent).submitter as HTMLButtonElement)?.value || 'trip';
+    const site = ((e as SubmitEvent).submitter as HTMLButtonElement)?.value || 'booking';
+    // Booking.com finds the neighbourhood from its name. Trip.com has no area field in its links: we pass the
+    // neighbourhood's coordinates, which it may use for "distance from"; otherwise it shows the whole city.
+    const ll = ((f.elements.namedItem('area') as HTMLSelectElement).selectedOptions[0]?.dataset.ll || '').split(',');
     const ci = v('ci'), co = v('co'), ad = v('ad') || '2', rm = v('rm') || '1';
     const dates = ci && co && co > ci;
     const url = site === 'booking'
       ? `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(v('area'))}` + (dates ? `&checkin=${ci}&checkout=${co}` : '') + `&group_adults=${ad}&no_rooms=${rm}&group_children=0`
-      : `https://www.trip.com/hotels/list?city=${f.dataset.trip}` + (dates ? `&checkIn=${ci}&checkOut=${co}` : '') + `&adult=${ad}&children=0&crn=${rm}`;
+      : `https://www.trip.com/hotels/list?city=${f.dataset.trip}` + (dates ? `&checkIn=${ci}&checkOut=${co}` : '') + `&adult=${ad}&children=0&crn=${rm}` + (ll.length === 2 ? `&lat=${ll[0]}&lon=${ll[1]}` : '');
     window.open(url, '_blank', 'noopener');
   });
 

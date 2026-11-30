@@ -8,6 +8,7 @@ import { languages, t, type Lang, type UIKey } from '../../../i18n/ui';
 import routes from '../../../data/routes.json';
 import transport from '../../../data/transport.json';
 import cities from '../../../data/cities.json';
+import dayplans from '../../../data/dayplans.json';
 import { img, tx, type Text, translationPending } from '../../../lib/content';
 
 export function getStaticPaths() {
@@ -27,6 +28,10 @@ const info = (r: R) => {
   return { dom, rec, flights: dom.filter((l) => rec(l).m === 'flight').length };
 };
 const nightsWord = (n: number) => (n === 1 ? t(lang, 'routes.night') : t(lang, 'routes.nights'));
+// Day-by-day plan for a city on the route: the first N regular days, as in "My trip" (optional "x" days are left out)
+type DStop = { n: string; hotel?: number };
+type DDay = { id: string; tab: Text; title: Text; stops: DStop[] };
+const regularDays = (c: string) => ((dayplans as Record<string, { days: DDay[] }>)[c]?.days || []).filter((d) => !d.id.startsWith('x'));
 const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
 ---
 <Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes">
@@ -110,10 +115,28 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
                       <img src={img(C[c].images[0], true)} alt="" loading="lazy" width="320" height="213" />
                       <div class="tcb">
                         <h3><span class="cn" style={`--cc:${C[c].color}`}>{k + 1}</span> <bdi lang="en">{C[c].name}</bdi> <span class="zh" lang="zh">{C[c].zh}</span></h3>
-                        <p class="small muted">
-                          <span class="bylen" data-len="12" hidden>{n12[c]} {nightsWord(n12[c])}</span>
-                          <span class="bylen" data-len="14">{n14[c]} {nightsWord(n14[c])}</span>
-                        </p>
+                        <details class="tdays">
+                          <summary class="small">
+                            <span class="muted"><span class="bylen" data-len="12" hidden>{n12[c]} {nightsWord(n12[c])}</span><span class="bylen" data-len="14">{n14[c]} {nightsWord(n14[c])}</span></span>
+                            <span class="tdl">{t(lang, 'routes.dayPlan')}</span><i class="chev" aria-hidden="true"></i>
+                          </summary>
+                          <ol class="dlist">
+                            {regularDays(c).map((d, i) => {
+                              const in12 = i < n12[c], in14 = i < n14[c];
+                              if (!in12 && !in14) return null;
+                              const only = in12 && in14 ? undefined : in12 ? '12' : '14';
+                              const names = d.stops.filter((s) => !s.hotel && typeof s.n === 'string').map((s) => s.n);
+                              return (
+                                <li class={only ? 'bylen' : undefined} data-len={only} hidden={only === '12'}>
+                                  <T v={d.tab} lang={lang} as="b" strip />
+                                  <T v={d.title} lang={lang} as="span" class="dtt" strip />
+                                  {names.length > 0 && <span class="dst muted" dir="ltr">{names.join(' · ')}</span>}
+                                </li>
+                              );
+                            })}
+                          </ol>
+                          <a class="tgo small dfull" href={`/${lang}/trip/${c}/`}>{t(lang, 'routes.fullPlan')}<bdi lang="en">{C[c].name}</bdi> {t(lang, 'arrow.fwd')}</a>
+                        </details>
                         <a class="tgo small" href={`/${lang}/destinations/${c}/`}>{t(lang, 'routes.open')}<bdi lang="en">{C[c].name}</bdi> {t(lang, 'arrow.fwd')}</a>
                       </div>
                     </li>
@@ -322,6 +345,18 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
   .tcb p { margin: 0; }
   .cn { width: 24px; height: 24px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--cc); color: #fff; font: 700 12px var(--f-head); }
   .tgo { color: var(--forest); font-weight: 700; text-decoration: none; }
+  .tdays summary { list-style: none; cursor: pointer; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 32px; }
+  .tdays summary::-webkit-details-marker { display: none; }
+  .tdl { color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .tdays .chev { width: 8px; height: 8px; border: solid var(--forest); border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -3px; transition: transform .15s; }
+  .tdays[open] .chev { transform: rotate(-135deg); margin-top: 3px; }
+  .dlist { list-style: none; margin: 6px 0 8px; padding: 0; display: grid; gap: 8px; border-inline-start: 2px solid var(--sage-l); padding-inline-start: 10px; }
+  .dlist li { display: grid; gap: 1px; font-size: 14px; line-height: 1.4; }
+  .dlist li[hidden] { display: none; }
+  .dlist .dst { font-size: 12.5px; }
+  :global([dir='rtl']) .dlist .dst { text-align: right; }
+  .dfull { display: inline-block; margin-bottom: 4px; }
+  .tcity:has(.tdays[open]) img { align-self: flex-start; height: 150px; }
   .tleg { position: relative; padding: 6px 0 6px; margin-inline-start: 26px; border-inline-start: 3px dashed var(--sage); }
   .tleg details { margin-inline-start: 14px; }
   .tleg summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 44px; }
