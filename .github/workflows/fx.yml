@@ -1,6 +1,8 @@
 # Weekly exchange-rate check for the cost estimate in "My trip".
 # When a rate moved by 0.5% or more, it opens a pull request with the new rates; merging it publishes them.
 # (First month: every update is approved by hand. Later this can merge on its own.)
+# Needs, once: GitHub → Settings → Actions → General → Workflow permissions →
+#   "Read and write permissions" + "Allow GitHub Actions to create and approve pull requests".
 name: Exchange rates
 on:
   schedule:
@@ -32,4 +34,4 @@ jobs:
           gh pr create --base main --head "$branch" \
             --title "שערי מטבע: עדכון שבועי" \
             --body "$(printf 'השערים באומדן העלות השתנו:\n\n%s\n\nמקור: Frankfurter (שערי ייחוס של בנקים מרכזיים).\nאם זה נראה סביר: **Merge pull request**. האתר יתעדכן תוך כמה דקות.' "$SUMMARY")" \
-            || echo "A pull request for this branch already exists"
+            2>err.txt || { cat err.txt; grep -q "already exists" err.txt || exit 1; }
