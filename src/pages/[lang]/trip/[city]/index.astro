@@ -34,6 +34,14 @@ const stopImg: Record<string, string> = settings.stopImages;
 const imgFor = (s: Stop) => stopImg[s.n] || P.find((p) => p.name === s.n)?.img || '';
 type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | null; closedMonday?: number };
 const PRm = practical as Record<string, PR>;
+// "More hotels in the area": Trip.com city id (from trip.com/hotels/<city>-hotels-list-<id>/) and a Booking.com search phrase
+const MORE: Record<string, { trip: number; area: string }> = {
+  bj: { trip: 1, area: 'Wangfujing, Beijing' }, sh: { trip: 2, area: 'Nanjing Road East, Shanghai' },
+  ckg: { trip: 4, area: 'Jiefangbei, Chongqing' }, zjj: { trip: 27, area: 'Wulingyuan, Zhangjiajie' },
+  gz: { trip: 32, area: 'Beijing Road, Guangzhou' }, gl: { trip: 33, area: 'Zhengyang Pedestrian Street, Guilin' },
+  ys: { trip: 871, area: 'West Street, Yangshuo' },
+};
+const more = MORE[id];
 const H = (hotels as Record<string, Record<string, { label: Text; name: string; rating: Text; price: Text; url: string; mapQuery: string }[]>>)[id];
 const tiers = ['budget', 'recommended', 'luxury'].filter((k) => H[k]?.length);
 const banner = c.images[0];
@@ -174,6 +182,16 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
       </div>
     ))}
     <p class="small muted">{t(lang, 'tc.prices')}</p>
+    {more && (
+      <div class="moreh" data-trip={more.trip} data-area={more.area}>
+        <h3>{t(lang, 'tc.moreHotels')}</h3>
+        <p class="small muted" id="mhHint" data-dates={t(lang, 'tc.moreHint')}>{t(lang, 'tc.moreNoDates')}</p>
+        <div class="acts">
+          <a class="btn" id="mhTrip" href={`https://www.trip.com/hotels/list?city=${more.trip}`} target="_blank" rel="noopener">Trip.com</a>
+          <a class="btn" id="mhBooking" href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(more.area)}`} target="_blank" rel="noopener">Booking.com</a>
+        </div>
+      </div>
+    )}
     <p class="toast small" id="hbToast" role="status" hidden></p>
   </section>
 
@@ -254,6 +272,18 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
     };
     $('#pn').innerHTML = (idx > 0 ? card(idx - 1, `${D.txt.back} ${D.txt.prev}`) : '') + (idx < stops.length - 1 ? card(idx + 1, `${D.txt.next} ${D.txt.fwd}`) : '');
     $('#cont').hidden = false;
+    // "More hotels" searches open with this city's dates and the travellers from the cost estimate
+    const mh = document.querySelector<HTMLElement>('.moreh');
+    if (mh && start != null) {
+      let cs: any = {}; try { cs = JSON.parse(localStorage.getItem('dc-cost') || '{}'); } catch {}
+      const pax = Math.min(8, Math.max(1, Number(cs.pax) || 4));
+      const rooms = cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2);
+      const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+      const ci = iso(start), co = iso(add(start, nights));
+      ($('#mhTrip') as HTMLAnchorElement).href = `https://www.trip.com/hotels/list?city=${mh.dataset.trip}&checkIn=${ci}&checkOut=${co}&adult=${pax}&children=0&crn=${rooms}`;
+      ($('#mhBooking') as HTMLAnchorElement).href = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(mh.dataset.area!)}&checkin=${ci}&checkout=${co}&group_adults=${pax}&no_rooms=${rooms}&group_children=0`;
+      const hint = $('#mhHint'); hint.textContent = hint.dataset.dates!.replace('{d}', `\u2066${short(start)}–${short(add(start, nights))}\u2069`).replace('{p}', String(pax));
+    }
   } else {
     $('#notMine').hidden = false;
   }
@@ -379,6 +409,9 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .hlabel { color: var(--terra-ink); font-weight: 700; }
   .hprice { font-weight: 600; font-size: 15px; }
   .hotel .acts { margin-top: 6px; }
+  .moreh { border-top: 1px solid var(--sage-l); margin-top: 6px; padding-top: 12px; display: grid; gap: 6px; }
+  .moreh h3 { font-size: 16px; margin: 0; }
+  .moreh p { margin: 0; }
   .hotel.booked { outline: 2px solid var(--forest); outline-offset: -2px; }
   .mine { margin: 0; color: var(--forest); font-weight: 700; }
   .hbk { gap: 6px; cursor: pointer; border: 0; font-family: inherit; }
