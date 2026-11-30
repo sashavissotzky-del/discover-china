@@ -30,9 +30,10 @@ function links(html, base) {
   return out;
 }
 
-// Google News RSS (free, no key): recent items for a Chinese query; only those from the last NEWS_DAYS days
+// Bing News RSS (free, no key; Google News refuses GitHub's servers): recent items for a Chinese query,
+// only those from the last NEWS_DAYS days
 const NEWS_DAYS = 21;
-const newsUrl = (q) => `https://news.google.com/rss/search?${new URLSearchParams({ q: `${q} when:${NEWS_DAYS}d`, hl: 'zh-CN', gl: 'CN', ceid: 'CN:zh-Hans' })}`;
+const newsUrl = (q) => `https://www.bing.com/news/search?${new URLSearchParams({ q, format: 'rss', setlang: 'zh-Hans', cc: 'CN', qft: 'sortbydate="1"' })}`;
 function newsItems(xml) {
   const out = [];
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
@@ -49,11 +50,15 @@ const probe = [];
 for (const s of sources) {
   let r;
   const url = s.news ? newsUrl(s.news) : s.url;
-  try {
-    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(30000),
-      headers: { 'user-agent': 'Mozilla/5.0 (compatible; DiscoverChinaLive/1.0; +https://github.com/sashavissotzky-del/discover-china)', 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
-    r = res.ok ? { ok: true, html: await res.text(), final: res.url } : { ok: false, why: `HTTP ${res.status}` };
-  } catch (e) { r = { ok: false, why: e.name === 'TimeoutError' ? 'timeout' : String(e.cause?.code || e.message).slice(0, 60) }; }
+  for (let attempt = 0; attempt < 2; attempt++) { // one retry: sites in China often time out once
+    try {
+      const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(30000),
+        headers: { 'user-agent': 'Mozilla/5.0 (compatible; DiscoverChinaLive/1.0; +https://github.com/sashavissotzky-del/discover-china)', 'accept-language': 'zh-CN,zh;q=0.9,en;q=0.8' } });
+      r = res.ok ? { ok: true, html: await res.text(), final: res.url } : { ok: false, why: `HTTP ${res.status}` };
+    } catch (e) { r = { ok: false, why: e.name === 'TimeoutError' ? 'timeout' : String(e.cause?.code || e.message).slice(0, 60) }; }
+    if (r.ok || /HTTP 4/.test(r.why)) break;
+    await new Promise((ok) => setTimeout(ok, 5000));
+  }
   if (!r.ok) { rows.broken.push(`**${s.id}** (${s.places.join(', ')}): ${r.why} · ${url}`); probe.push(`${s.id}: FAIL ${r.why}`); continue; }
   // News items are keyed by title (the same story has several links); page links by link + text
   const all = s.news ? newsItems(r.html) : links(r.html, r.final || s.url).map((l) => ({ ...l, key: l.href + '|' + l.t }));

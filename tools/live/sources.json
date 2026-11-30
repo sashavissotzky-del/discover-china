@@ -1,5 +1,5 @@
 {
- "_about": "Pages the live-updates robot reads every day. 'url': an official page (links whose text looks like a notice are kept). 'news': a Google News search (Chinese) for recent notices that sites post on WeChat and the press republishes. Official sites in China that do not open from GitHub's servers (US) are covered by the news search instead.",
+ "_about": "Pages the live-updates robot reads every day. 'url': an official page (links whose text looks like a notice are kept). 'news': a Bing News search (Chinese) for recent notices that sites post on WeChat and the press republishes. Official sites in China that do not open from GitHub's servers (US) are covered by the news search instead.",
  "sources": [
   {
    "id": "dpm",
