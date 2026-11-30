@@ -3,11 +3,12 @@
 // so it notices when those change without being fooled by ads or dates elsewhere on the page.
 // It also flags broken pages and checks older than STALE_DAYS (or with no date).
 // State (last fingerprints) lives in watch-state.json on the "bot-state" branch, not in main.
-// Run: node tools/practical/watch.mjs <state.json>   → writes report.md, updates the state file.
+// Run: node tools/practical/watch.mjs <state.json> [report.md]   → writes the report, updates the state file.
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const STATE = process.argv[2] || 'watch-state.json';
+const REPORT = process.argv[3] || 'report.md';
 const STALE_DAYS = 90;
 const practical = JSON.parse(readFileSync(new URL('../../src/data/practical.json', import.meta.url), 'utf8'));
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
@@ -33,7 +34,7 @@ function fingerprint(html) {
   return { hash: createHash('sha256').update(uniq.join('\n')).digest('hex').slice(0, 16), lines: uniq.slice(0, 80) };
 }
 
-const rows = { changed: [], broken: [], stale: [], ok: [], manual: [] };
+const rows = { changed: [], broken: [], blocked: [], stale: [], ok: [], manual: [] };
 for (const [name, v] of Object.entries(practical)) {
   const src = he(v.source), checked = he(v.checked);
   const d = lastDate(checked);
@@ -47,6 +48,8 @@ for (const [name, v] of Object.entries(practical)) {
     res = r.ok ? { ok: true, ...fingerprint(await r.text()) } : { ok: false, why: `HTTP ${r.status}` };
   } catch (e) { res = { ok: false, why: e.name === 'TimeoutError' ? 'timeout' : String(e.cause?.code || e.message).slice(0, 60) }; }
   const prev = state[name];
+  // 401/403/429: the site refuses robots (the page itself is probably fine) → check by hand
+  if (!res.ok && /HTTP (401|403|429)/.test(res.why)) { rows.blocked.push(`**${name}**: האתר חוסם רובוטים (${res.why}) · ${src}`); continue; }
   if (!res.ok) { rows.broken.push(`**${name}**: ${res.why} · ${src}`); continue; }
   if (prev?.hash && prev.hash !== res.hash) {
     const added = res.lines.filter((l) => !prev.lines?.includes(l)).slice(0, 4);
@@ -60,10 +63,11 @@ const sec = (title, list) => (list.length ? `### ${title} (${list.length})\n${li
 const report = `## בדיקת מידע מעשי · ${today.toISOString().slice(0, 10)}\n\n` +
   sec('עמוד המקור השתנה באזור המחירים או השעות: לבדוק', rows.changed) +
   sec('עמוד המקור לא נפתח: לבדוק או להחליף מקור', rows.broken) +
+  sec('האתר לא מאפשר בדיקה אוטומטית: לבדוק ידנית מדי פעם', rows.blocked) +
   sec(`הבדיקה ישנה (יותר מ-${STALE_DAYS} ימים) או בלי תאריך`, rows.stale) +
   sec('בדיקה ידנית בלבד', rows.manual) +
   `תקין: ${rows.ok.length} מקורות בלי שינוי.\n`;
-writeFileSync('report.md', report);
+writeFileSync(REPORT, report);
 console.log(report);
 const needs = rows.changed.length + rows.broken.length + rows.stale.length;
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `needs=${needs}\n`);

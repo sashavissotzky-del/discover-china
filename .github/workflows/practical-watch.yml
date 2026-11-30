@@ -18,7 +18,7 @@ jobs:
       - name: Load previous fingerprints
         run: git fetch origin bot-state && git show origin/bot-state:watch-state.json > /tmp/watch-state.json || echo '{}' > /tmp/watch-state.json
       - id: watch
-        run: node tools/practical/watch.mjs /tmp/watch-state.json
+        run: node tools/practical/watch.mjs /tmp/watch-state.json /tmp/report.md
       - name: Save fingerprints to bot-state
         run: |
           git config user.name "practical-watch bot"
@@ -32,5 +32,5 @@ jobs:
         run: |
           gh label create practical-watch --color C77B61 --description "Monthly practical-info check" 2>/dev/null || true
           n=$(gh issue list --label practical-watch --state open --json number -q '.[0].number')
-          if [ -n "$n" ]; then gh issue comment "$n" --body-file report.md; else
-            gh issue create --title "מידע מעשי: מה לבדוק החודש" --label practical-watch --body-file report.md; fi
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file /tmp/report.md; else
+            gh issue create --title "מידע מעשי: מה לבדוק החודש" --label practical-watch --body-file /tmp/report.md; fi
