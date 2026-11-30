@@ -20,9 +20,9 @@
     }
   ],
   "vars": {
-    // From Google Cloud → APIs & Services → Credentials → OAuth 2.0 Client ID (public, safe to keep here).
+    // From Google Cloud → Google Auth Platform → Clients (public, safe to keep here).
     // The client secret is NOT here: it is a secret in the Cloudflare dashboard (GOOGLE_CLIENT_SECRET).
-    "GOOGLE_CLIENT_ID": ""
+    "GOOGLE_CLIENT_ID": "432211418345-s1g5lcvm4rfi9mgapf8fo2ptr867t1j7.apps.googleusercontent.com"
   },
   "observability": { "enabled": true }
 }
