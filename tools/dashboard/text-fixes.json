@@ -1,0 +1,15 @@
+{
+  "_about": "Wording fixes applied to the dashboard text on every build: internal notes (ChatGPT, 'the screenshot', names) are rewritten for visitors. If a fix stops matching (the dashboard was fixed), check_data.py reports it and it can be deleted.",
+  "fixes": [
+    [" הערה: ברשימה של ChatGPT הופיע סניף Raffles City; לפי המקור, הגדול הוא זה ב־世茂广场.", " הסניף הגדול הוא זה ב־世茂广场."],
+    [" ברשימה של ChatGPT נכתב 'חנות דגל אסייתית' — זה לא מופיע במקורות.", ""],
+    ["לפי הצילום יש בו גם חנות קלפי Pokémon.", "יש בו גם חנות קלפי Pokémon."],
+    ["המחיר אומדן, לא מופיע בצילום.", "המחיר משוער."],
+    ["בצילום מ־11.2026 היו חבילת צהריים", "ב־11.2026 היו חבילת צהריים"],
+    ["(Amap 11.2026; שעות שבת נחתכו בצילום)", "(Amap 11.2026; שעות שבת לבדוק)"],
+    ["כרטיס מבוגר ¥198, ובצילום היה ¥170 בהזמנה מראש.", "כרטיס מבוגר ¥198, ובהזמנה מראש ¥170 (11.2026)."],
+    ["מקום 2 בצילום ב־Pudong", "מקום 2 בדירוג Amap ב־Pudong"],
+    ["(אלכס, 27.11.2026)", "(נבדק במקום, 27.11.2026)"],
+    ["23.11.2026 (Amap, צילום של אלכס)", "23.11.2026 (Amap)"]
+  ]
+}

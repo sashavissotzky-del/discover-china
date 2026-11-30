@@ -10,6 +10,25 @@ import json, re, sys, os
 HEB = re.compile(r'[֐-׿]')
 
 
+_FIX_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "text-fixes.json")
+FIXES = json.load(open(_FIX_PATH, encoding="utf-8"))["fixes"] if os.path.exists(_FIX_PATH) else []
+FIX_USED = set()
+
+
+def apply_fixes(v):
+    """Rewrite internal notes for visitors (see text-fixes.json). Applied to the raw dump."""
+    if isinstance(v, str):
+        for i, (old, new) in enumerate(FIXES):
+            if old in v:
+                v = v.replace(old, new); FIX_USED.add(i)
+        return v
+    if isinstance(v, list):
+        return [apply_fixes(x) for x in v]
+    if isinstance(v, dict):
+        return {k: apply_fixes(x) for k, x in v.items()}
+    return v
+
+
 def tr(v):
     """Wrap every Hebrew string (recursively) as a translatable text."""
     if isinstance(v, str):
@@ -131,7 +150,10 @@ def untr(v):
 
 
 if __name__ == "__main__":
-    raw = json.load(open(sys.argv[1], encoding="utf-8"))
+    raw = apply_fixes(json.load(open(sys.argv[1], encoding="utf-8")))
+    for i, (old, _) in enumerate(FIXES):
+        if i not in FIX_USED:
+            print("text-fix no longer matches (dashboard already fixed? delete it):", old)
     out_dir = sys.argv[2]
     os.makedirs(out_dir, exist_ok=True)
     for name, data in build(raw).items():

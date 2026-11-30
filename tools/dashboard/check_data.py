@@ -4,9 +4,9 @@ it, value by value, with the raw dump. Also prints a count report and the transl
 Run:  python3 tools/dashboard/check_data.py <dashboard-raw.json> <data_dir>
 """
 import json, os, sys, os
-from build_data import untr, TIER_NAMES
+from build_data import untr, TIER_NAMES, apply_fixes
 
-raw = json.load(open(sys.argv[1], encoding="utf-8"))
+raw = apply_fixes(json.load(open(sys.argv[1], encoding="utf-8")))  # same wording fixes as the build
 D = sys.argv[2]
 f = {n[:-5]: json.load(open(os.path.join(D, n), encoding="utf-8")) for n in os.listdir(D) if n.endswith(".json")}
 u = {k: untr(v) for k, v in f.items()}
