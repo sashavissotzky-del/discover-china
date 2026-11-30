@@ -250,21 +250,17 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
     <p class="small muted">{t(lang, 'tc.prices')}</p>
 
     {more && (
-      <form class="hsearch" data-trip={more.trip} data-areas={JSON.stringify(areas.map((a: any) => [a.name, a.search]))} data-area={more.area}>
-        <h3 class="hh">{t(lang, 'tc.moreHotels')}</h3>
+      <form class="hsearch" data-trip={more.trip} data-city={`${c.name}, China`}>
+        <h3 class="hh">{t(lang, 'tc.moreHotels')}<bdi lang="en">{c.name}</bdi></h3>
         <div class="hsf">
-          <label class="f-area"><span class="small muted">{t(lang, 'hs.where')}</span>
-            <select name="area">
-              {areas.length ? areas.map((a: any) => <option value={a.search} data-ll={a.ll.join(',')}>{a.name}</option>) : <option value={more.area}>{more.area}</option>}
-            </select></label>
           <label><span class="small muted">{t(lang, 'hs.in')}</span><input type="date" name="ci" /></label>
           <label><span class="small muted">{t(lang, 'hs.out')}</span><input type="date" name="co" /></label>
           <label class="f-num"><span class="small muted">{t(lang, 'hs.guests')}</span><input type="number" name="ad" min="1" max="12" value="4" /></label>
           <label class="f-num"><span class="small muted">{t(lang, 'hs.rooms')}</span><input type="number" name="rm" min="1" max="6" value="2" /></label>
         </div>
         <div class="acts">
-          <button type="submit" class="btn pri" value="booking">{t(lang, 'hs.search')} · Booking.com</button>
-          <button type="submit" class="btn" value="trip">Trip.com</button>
+          <button type="submit" class="btn pri" value="trip">{t(lang, 'hs.search')} · Trip.com</button>
+          <button type="submit" class="btn" value="booking">Booking.com</button>
         </div>
       </form>
     )}
@@ -372,19 +368,16 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   }
   showDay((inRoute[0] || tabs[0]).dataset.day!);
 
-  // "More hotels" search bar: opens Trip.com or Booking.com with the chosen area, dates and guests
+  // "More hotels" search bar: opens Trip.com (main) or Booking.com for the whole city, with dates and guests
   document.querySelector<HTMLFormElement>('.hsearch')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = e.currentTarget as HTMLFormElement, v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
-    const site = ((e as SubmitEvent).submitter as HTMLButtonElement)?.value || 'booking';
-    // Booking.com finds the neighbourhood from its name. Trip.com has no area field in its links: we pass the
-    // neighbourhood's coordinates, which it may use for "distance from"; otherwise it shows the whole city.
-    const ll = ((f.elements.namedItem('area') as HTMLSelectElement).selectedOptions[0]?.dataset.ll || '').split(',');
+    const site = ((e as SubmitEvent).submitter as HTMLButtonElement)?.value || 'trip';
     const ci = v('ci'), co = v('co'), ad = v('ad') || '2', rm = v('rm') || '1';
     const dates = ci && co && co > ci;
     const url = site === 'booking'
-      ? `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(v('area'))}` + (dates ? `&checkin=${ci}&checkout=${co}` : '') + `&group_adults=${ad}&no_rooms=${rm}&group_children=0`
-      : `https://www.trip.com/hotels/list?city=${f.dataset.trip}` + (dates ? `&checkIn=${ci}&checkOut=${co}` : '') + `&adult=${ad}&children=0&crn=${rm}` + (ll.length === 2 ? `&lat=${ll[0]}&lon=${ll[1]}` : '');
+      ? `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(f.dataset.city!)}` + (dates ? `&checkin=${ci}&checkout=${co}` : '') + `&group_adults=${ad}&no_rooms=${rm}&group_children=0`
+      : `https://www.trip.com/hotels/list?city=${f.dataset.trip}` + (dates ? `&checkIn=${ci}&checkOut=${co}` : '') + `&adult=${ad}&children=0&crn=${rm}`;
     window.open(url, '_blank', 'noopener');
   });
 
@@ -515,10 +508,10 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .hmore summary { cursor: pointer; color: var(--forest); font-weight: 600; width: fit-content; }
   .hmore ul { margin: 6px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: var(--muted); }
   .hsearch { margin-top: 16px; background: var(--bg); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
-  .hsf { display: grid; grid-template-columns: 2fr 1.3fr 1.3fr 0.8fr 0.8fr; gap: 8px; }
+  .hsf { display: grid; grid-template-columns: 1.3fr 1.3fr 0.8fr 0.8fr; gap: 8px; }
   .hsf label { display: grid; gap: 3px; }
   .hsf select, .hsf input { min-height: 42px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--sage-l); background: var(--card); color: var(--ink); font: 500 14px var(--f-body); width: 100%; box-sizing: border-box; }
-  @media (max-width: 700px) { .hsf { grid-template-columns: 1fr 1fr; } .hsf .f-area { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .hsf { grid-template-columns: 1fr 1fr; } }
   .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-bottom: 14px; }
   .sarea { background: var(--bg); border-radius: 14px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; }
   .sarea.pick { outline: 2px solid var(--forest); outline-offset: -2px; }
