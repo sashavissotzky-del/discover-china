@@ -1,0 +1,31 @@
+# Fill in photographer and licence for Wikimedia Commons images (run by hand: Actions → Image credits → Run workflow).
+# Opens a pull request with src/data/images-credits.json; merging it shows the credits on the site.
+name: Image credits
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  credits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: run
+        run: node tools/images/commons-credits.mjs | tee credits.log
+      - if: steps.run.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.run.outputs.summary }}
+        run: |
+          branch="credits-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "image-credits bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add src/data/images-credits.json
+          git commit -m "Image credits from Wikimedia Commons: $SUMMARY"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "קרדיט לתמונות מ-Wikimedia Commons" \
+            --body "$(printf 'צלם ורישיון לתמונות שהיה להן רק שם קובץ.\n\n%s\n\n```\n%s\n```' "$SUMMARY" "$(cat credits.log)")"
