@@ -758,7 +758,10 @@
     "en": null
    },
    "img": "sh1",
-   "mapQuery": "The Bund, Shanghai"
+   "mapQuery": "The Bund, Shanghai",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Shanghai Tower",
@@ -777,7 +780,10 @@
     "en": null
    },
    "img": "sh_tower",
-   "mapQuery": "Shanghai Tower"
+   "mapQuery": "Shanghai Tower",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Yu Garden",
@@ -796,7 +802,10 @@
     "en": null
    },
    "img": "sh_yu",
-   "mapQuery": "Yu Garden, Shanghai"
+   "mapQuery": "Yu Garden, Shanghai",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Nanjing Road",
@@ -815,7 +824,10 @@
     "en": null
    },
    "img": "sh_njr",
-   "mapQuery": "Nanjing Road Pedestrian Street, Shanghai"
+   "mapQuery": "Nanjing Road Pedestrian Street, Shanghai",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "West Nanjing Road",
@@ -834,7 +846,10 @@
     "en": null
    },
    "img": "sh_wnj",
-   "mapQuery": "West Nanjing Road, Shanghai"
+   "mapQuery": "West Nanjing Road, Shanghai",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "North Bund",
@@ -853,7 +868,10 @@
     "en": null
    },
    "img": "sh_nbund",
-   "mapQuery": "North Bund, Shanghai"
+   "mapQuery": "North Bund, Shanghai",
+   "area": [
+    "hk"
+   ]
   },
   {
    "name": "Oriental Pearl Tower",
@@ -869,7 +887,10 @@
    },
    "tips": "",
    "img": "sh_pearl",
-   "mapQuery": "Oriental Pearl Tower"
+   "mapQuery": "Oriental Pearl Tower",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Xintiandi",
@@ -885,7 +906,10 @@
    },
    "tips": "",
    "img": "sh_xtd",
-   "mapQuery": "Xintiandi, Shanghai"
+   "mapQuery": "Xintiandi, Shanghai",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Huaihai Road",
@@ -901,7 +925,11 @@
    },
    "tips": "",
    "img": "sh_huaihai",
-   "mapQuery": "淮海中路 陕西南路 上海"
+   "mapQuery": "淮海中路 陕西南路 上海",
+   "area": [
+    "hp",
+    "xh"
+   ]
   },
   {
    "name": "Tianzifang",
@@ -917,7 +945,10 @@
    },
    "tips": "",
    "img": "sh_tzf",
-   "mapQuery": "Tianzifang, Shanghai"
+   "mapQuery": "Tianzifang, Shanghai",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Wukang Road",
@@ -933,7 +964,10 @@
    },
    "tips": "",
    "img": "sh_wukang",
-   "mapQuery": "Wukang Mansion, Shanghai"
+   "mapQuery": "Wukang Mansion, Shanghai",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Jing'an Temple",
@@ -949,7 +983,10 @@
    },
    "tips": "",
    "img": "sh_jingan",
-   "mapQuery": "Jing'an Temple, Shanghai"
+   "mapQuery": "Jing'an Temple, Shanghai",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Lujiazui",
@@ -965,7 +1002,10 @@
    },
    "tips": "",
    "img": "sh_ljz",
-   "mapQuery": "Lujiazui, Shanghai"
+   "mapQuery": "Lujiazui, Shanghai",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Qingchun Perma",
@@ -984,7 +1024,10 @@
     "en": null
    },
    "img": "sh_qcpm",
-   "mapQuery": "Qingchun Perma Dongtaili, Shanghai"
+   "mapQuery": "Qingchun Perma Dongtaili, Shanghai",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Duli",
@@ -1003,7 +1046,10 @@
     "en": null
    },
    "img": "sh_duli",
-   "mapQuery": "Duli Yanping Road, Shanghai"
+   "mapQuery": "Duli Yanping Road, Shanghai",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Alimentari",
@@ -1022,7 +1068,11 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja",
+    "xh"
+   ]
   },
   {
    "name": "BOTTEGA",
@@ -1041,7 +1091,11 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja",
+    "xh"
+   ]
   },
   {
    "name": "Bella Napoli",
@@ -1060,7 +1114,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "SULTAN · Turkish",
@@ -1079,7 +1136,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "FATCOW Burger",
@@ -1098,7 +1158,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Bites & Brews",
@@ -1117,7 +1180,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "LA BARRA",
@@ -1136,7 +1202,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "SAKABA MALABAR",
@@ -1155,7 +1224,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "REVO Cocktail Bar",
@@ -1174,7 +1246,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "CUBIC3 Coffee",
@@ -1193,7 +1268,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "Money Shops",
@@ -1212,7 +1290,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "APOLI ITABAKERY",
@@ -1231,7 +1312,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "7 RIVERLIGHT",
@@ -1250,7 +1334,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "BLACKSHEEP ESPRESSO",
@@ -1269,7 +1356,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Plusone Coffee",
@@ -1288,7 +1378,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "FINE pancake & canteen",
@@ -1307,7 +1400,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Micang POP",
@@ -1326,7 +1422,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Matcha Wang",
@@ -1345,7 +1444,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Dingxing Road Egg Pancake",
@@ -1364,7 +1466,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Xibo · Xinjiang",
@@ -1383,7 +1488,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Sof garden",
@@ -1402,7 +1510,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "CAGES Sports Bar",
@@ -1421,7 +1532,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "La Suite",
@@ -1440,7 +1554,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "JZ Club",
@@ -1459,7 +1576,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Puyuwan SPA",
@@ -1478,7 +1598,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "ZEN MASSAGE",
@@ -1497,7 +1620,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "*"
+   ]
   },
   {
    "name": "YU MASSAGE",
@@ -1516,7 +1642,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "*"
+   ]
   },
   {
    "name": "HEYTEA (Hi Tea)",
@@ -1535,7 +1664,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "*"
+   ]
   },
   {
    "name": "O.P.S. CAFE",
@@ -1554,7 +1686,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "METAL HANDS",
@@ -1573,7 +1708,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Tea Valley",
@@ -1592,7 +1730,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Souffle Gege",
@@ -1611,7 +1752,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "Starbucks Reserve Roastery",
@@ -1630,7 +1774,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "W CAFÉ The Beats",
@@ -1649,7 +1796,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Weixiangzhai Noodles",
@@ -1668,7 +1818,10 @@
     "en": null
    },
    "img": "sh_wxz",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Gongyan · Imperial Banquet",
@@ -1687,7 +1840,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Foreign Languages Bookstore",
@@ -1706,7 +1862,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Shuifeng Potstickers",
@@ -1725,7 +1884,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "yp"
+   ]
   },
   {
    "name": "MOLLY TEA",
@@ -1744,7 +1906,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "*"
+   ]
   },
   {
    "name": "Zhangyuan",
@@ -1763,7 +1928,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Columbia Circle",
@@ -1782,7 +1950,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "M50 Art District",
@@ -1801,7 +1972,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pt"
+   ]
   },
   {
    "name": "Shanghai Zoo",
@@ -1820,7 +1994,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "Shanghai Wild Animal Park",
@@ -1839,7 +2016,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Shanghai Greenhouse Garden",
@@ -1858,7 +2038,10 @@
     "en": null
    },
    "img": "sh_gh",
-   "mapQuery": "世博文化公园上海温室花园"
+   "mapQuery": "世博文化公园上海温室花园",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "iAPM Mall",
@@ -1877,7 +2060,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Changning Raffles City",
@@ -1896,7 +2082,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "Cloud Nine (Longzhimeng)",
@@ -1915,7 +2104,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "cn"
+   ]
   },
   {
    "name": "UNIQLO Flagships",
@@ -1934,7 +2126,11 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp",
+    "ja"
+   ]
   },
   {
    "name": "H&M Huaihai Flagship",
@@ -1953,7 +2149,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "ZARA Flagships",
@@ -1972,7 +2171,11 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp",
+    "xh"
+   ]
   },
   {
    "name": "LEGO Flagship",
@@ -1991,7 +2194,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "M&M's World",
@@ -2010,7 +2216,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "POP MART City Flagship",
@@ -2029,7 +2238,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Nike House of Innovation 001",
@@ -2048,7 +2260,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "adidas Brand Center NJE800",
@@ -2067,7 +2282,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Arc'teryx Museum",
@@ -2086,7 +2304,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "HAUS NOWHERE (Gentle Monster)",
@@ -2105,7 +2326,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Apple Jing'an",
@@ -2124,7 +2348,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Wiggle Wiggle",
@@ -2143,7 +2370,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Leica Store & Gallery",
@@ -2162,7 +2392,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "xh"
+   ]
   },
   {
    "name": "Victoria's Secret Flagship",
@@ -2181,7 +2414,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Massimo Dutti Huaihai",
@@ -2200,7 +2436,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "HARMAY",
@@ -2219,7 +2458,11 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp",
+    "xh"
+   ]
   },
   {
    "name": "Disney Flagship Store",
@@ -2238,7 +2481,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "The Louis (Louis Vuitton)",
@@ -2257,7 +2503,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Bco",
@@ -2276,7 +2525,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Century Park",
@@ -2295,7 +2547,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Shanghai Science & Technology Museum",
@@ -2314,7 +2569,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Binjiang Forest Park",
@@ -2333,7 +2591,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Century Link Mall",
@@ -2352,7 +2613,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "A.P. Plaza (fake market)",
@@ -2371,7 +2635,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pd"
+   ]
   },
   {
    "name": "Shanghai Natural History Museum",
@@ -2390,7 +2657,10 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja"
+   ]
   },
   {
    "name": "Global Harbor",
@@ -2409,7 +2679,10 @@
     "en": null
    },
    "img": "sh_gport",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "pt"
+   ]
   },
   {
    "name": "Rourou Dami (hamburg steak)",
@@ -2428,7 +2701,11 @@
     "en": null
    },
    "img": "",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "ja",
+    "hp"
+   ]
   },
   {
    "name": "Pure K · KTV",
@@ -2447,7 +2724,10 @@
     "en": null
    },
    "img": "sh_ktv",
-   "mapQuery": ""
+   "mapQuery": "",
+   "area": [
+    "hp"
+   ]
   },
   {
    "name": "Shanghai Disneyland",

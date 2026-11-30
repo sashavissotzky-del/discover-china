@@ -50,6 +50,9 @@ def build(raw):
                           **({"zh": r[4]} if len(r) > 4 else {})} for r in d["DIST"][cid]["rows"]],
             },
         }
+        # Districts (only some cities): name, short hint, and which places are in each (see places[].area)
+        if cid in d.get("DSTN", {}):
+            cities[cid]["districts"] = {k: {"name": n, "hint": tr(d["DSTH"].get(k, ""))} for k, n in d["DSTN"][cid].items()}
     out["cities"] = cities
 
     # --- Places (the cards in "יעדים") ---------------------------------------
@@ -58,6 +61,7 @@ def build(raw):
         places[cid] = [{
             "name": p[0], "zh": p[1], "cat": p[2], "desc": tr(p[3]), "time": tr(p[4]),
             "tips": tr(p[5]), "img": p[6], **({"mapQuery": p[7]} if len(p) > 7 else {}),
+            **({"area": d["DSTP"][cid][p[0]].split(",")} if p[0] in d.get("DSTP", {}).get(cid, {}) else {}),
         } for p in d["P"][cid]]
     out["places"] = places
 

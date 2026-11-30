@@ -1029,6 +1029,58 @@
      "zh": "上海浦东国际机场"
     }
    ]
+  },
+  "districts": {
+   "hp": {
+    "name": "Huangpu 黄浦",
+    "hint": {
+     "he": "מרכז העיר · The Bund",
+     "en": null
+    }
+   },
+   "ja": {
+    "name": "Jing'an 静安",
+    "hint": "West Nanjing Rd"
+   },
+   "xh": {
+    "name": "Xuhui 徐汇",
+    "hint": "French Concession"
+   },
+   "cn": {
+    "name": "Changning 长宁",
+    "hint": {
+     "he": "מערב העיר",
+     "en": null
+    }
+   },
+   "pd": {
+    "name": "Pudong 浦东",
+    "hint": {
+     "he": "גורדי השחקים",
+     "en": null
+    }
+   },
+   "hk": {
+    "name": "Hongkou 虹口",
+    "hint": {
+     "he": "צפון ל־The Bund",
+     "en": null
+    }
+   },
+   "yp": {
+    "name": "Yangpu 杨浦",
+    "hint": {
+     "he": "צפון־מזרח, רחוק",
+     "en": null
+    }
+   },
+   "pt": {
+    "name": "Putuo 普陀",
+    "hint": {
+     "he": "צפון העיר · M50",
+     "en": null
+    }
+   }
   }
  }
 }
