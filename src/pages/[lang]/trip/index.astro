@@ -11,6 +11,7 @@ import dayplans from '../../../data/dayplans.json';
 import { cityDays, cnHolidayDates } from '../../../lib/closures';
 import transport from '../../../data/transport.json';
 import settings from '../../../data/settings.json';
+import fxLive from '../../../data/fx-live.json';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -23,7 +24,10 @@ const data = {
     legs: r.legs.map((k) => (transport.legs as any)[k]).filter((l: any) => l && !l.intl)
       .map((l: any) => { const md = l.modes.find((x: any) => x.rec) || l.modes[0]; return { from: l.from, to: l.to, m: md.m, pp: md.pp || 0, car: md.car || 0 }; }) })),
   hotelBase: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, (c as any).hotelBaseCNY as number])),
-  fx: { ...settings.fx, cnySrc: tx(settings.fx.cnySrc as any, lang) },
+  // Weekly-updated rates (tools/fx) win over the dashboard's rates when present
+  fx: (fxLive as any).usd
+    ? { usd: (fxLive as any).usd, cny: (fxLive as any).cny, cnyD: (fxLive as any).date, cnySrc: t(lang, 'cost.fxLiveSrc') }
+    : { ...settings.fx, cnySrc: tx(settings.fx.cnySrc as any, lang) },
   cal: Object.fromEntries(Object.keys(ui[lang]).filter((k) => k.startsWith('cal.')).map((k) => [k.slice(4), t(lang, k as any)])),
   planTxt: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text; title: Text }[] }>).map(([c, v]) =>
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => `${tx(d.tab, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')}: ${tx(d.title, lang)}`)])),
