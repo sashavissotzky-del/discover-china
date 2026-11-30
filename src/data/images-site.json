@@ -1,5 +1,5 @@
 {
- "_about": "Images chosen for the site itself, replacing dashboard images whose source was unknown (29.11.2026). Files live in public/img/site/ so re-extracting the dashboard never overwrites them. Credit format: Commons file name|author, licence. Downloaded from Wikimedia Commons, cropped to 3:2.",
+ "_about": "Images chosen for the site itself, replacing dashboard images whose source was unknown (29–30.11.2026). Files live in public/img/site/ so re-extracting the dashboard never overwrites them. Credit format: Commons file name|author, licence. Downloaded from Wikimedia Commons, cropped to 3:2.",
  "sh1": {
   "file": "img/site/sh1.webp",
   "credit": "Pudong_Shanghai_November_2017_panorama.jpg|King of Hearts, CC BY-SA 4.0"
@@ -19,5 +19,9 @@
  "ckg_liziba": {
   "file": "img/site/ckg_liziba.webp",
   "credit": "A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba.jpg|Chen Hualin, CC BY-SA 4.0"
+ },
+ "bj1": {
+  "file": "img/site/bj1.webp",
+  "credit": "Beijing_China_Forbidden-City-03.jpg|CEphoto, Uwe Aranas, CC BY-SA 3.0"
  }
 }
