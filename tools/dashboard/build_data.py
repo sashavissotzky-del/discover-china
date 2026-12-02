@@ -75,11 +75,13 @@ def build(raw):
     out["cities"] = cities
 
     # --- Places (the cards in "יעדים") ---------------------------------------
+    # Photos added on the site for places that have none in the dashboard (files in public/img/site/, see images-site.json)
+    PLACE_IMG = {"sh": {"7 RIVERLIGHT": "sh_7rl"}}
     places = {}
     for cid in d["DO"]:
         places[cid] = [{
             "name": p[0], "zh": p[1], "cat": p[2], "desc": tr(p[3]), "time": tr(p[4]),
-            "tips": tr(p[5]), "img": p[6], **({"mapQuery": p[7]} if len(p) > 7 else {}),
+            "tips": tr(p[5]), "img": p[6] or PLACE_IMG.get(cid, {}).get(p[0], ""), **({"mapQuery": p[7]} if len(p) > 7 else {}),
             **({"area": d["DSTP"][cid][p[0]].split(",")} if p[0] in d.get("DSTP", {}).get(cid, {}) else {}),
         } for p in d["P"][cid]]
     out["places"] = places
