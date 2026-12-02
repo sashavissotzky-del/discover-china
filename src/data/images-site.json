@@ -35,5 +35,9 @@
  "sh_fatcow": {
   "file": "img/site/sh_fatcow.webp",
   "credit": "@|אלכס, 12.2026"
+ },
+ "sh_micang": {
+  "file": "img/site/sh_micang.webp",
+  "credit": "@|אלכס, 12.2026"
  }
 }
