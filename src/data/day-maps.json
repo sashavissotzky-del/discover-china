@@ -3,10 +3,49 @@
   "bj": {
     "d1": {
       "points": [
-        { "stop": 1, "ll": [39.902721, 116.39144], "label": { "he": "Tiananmen Square", "en": "Tiananmen Square" } },
-        { "stop": 2, "ll": [39.912116, 116.391591], "label": { "he": "כניסה לעיר האסורה: Meridian Gate 午门", "en": "Forbidden City entrance: Meridian Gate 午门" } },
-        { "ll": [39.920936, 116.390573], "label": { "he": "יציאה: Gate of Divine Might 神武门", "en": "Exit: Gate of Divine Might 神武门" } },
-        { "stop": 3, "ll": [39.923522, 116.390493], "label": { "he": "Jingshan Park: הביתן בפסגה 万春亭", "en": "Jingshan Park: the hilltop pavilion 万春亭" } }
+        {
+          "stop": 1,
+          "ll": [
+            39.902721,
+            116.39144
+          ],
+          "label": {
+            "he": "Tiananmen Square",
+            "en": "Tiananmen Square"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            39.912116,
+            116.391591
+          ],
+          "label": {
+            "he": "כניסה לעיר האסורה: Meridian Gate 午门",
+            "en": "Forbidden City entrance: Meridian Gate 午门"
+          }
+        },
+        {
+          "ll": [
+            39.920936,
+            116.390573
+          ],
+          "label": {
+            "he": "יציאה: Gate of Divine Might 神武门",
+            "en": "Exit: Gate of Divine Might 神武门"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            39.923522,
+            116.390493
+          ],
+          "label": {
+            "he": "Jingshan Park · עולים לביתן בפסגה 万春亭",
+            "en": "Jingshan Park · climb to the hilltop pavilion 万春亭"
+          }
+        }
       ]
     }
   }

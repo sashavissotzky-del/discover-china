@@ -542,8 +542,10 @@ import { alertsFor, attrs, pick } from '../../../../lib/alerts';
   .dmbtn[aria-expanded='true'] .chev { transform: rotate(-135deg); margin-top: 3px; }
   .dmap { height: clamp(280px, 45vh, 420px); border-radius: 14px; overflow: hidden; margin: 6px 0; background: var(--sage-l); }
   .dmap[hidden] { display: none; }
-  :global(.dm-pin) { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--forest); color: #fff; font: 700 14px var(--f-body); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
-  :global(.dm-dot) { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; background: var(--terra); cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.35); padding: 0; }
+  /* The map itself is always light, so pins and popups use fixed colours (not the dark-mode ones) */
+  :global(.dm-pin) { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: #34483E; color: #fff; font: 700 14px var(--f-body); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  :global(.dm-dot) { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; background: #B5523B; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.35); padding: 0; }
+  .dmap :global(.maplibregl-popup-content) { color: #1F2A24; font: 600 13px var(--f-body); padding: 8px 12px; border-radius: 10px; }
   .dextra { margin: 6px 0 0; color: var(--muted); }
   .facts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; }
   .facts li { padding-inline-start: 14px; position: relative; }
