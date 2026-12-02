@@ -16,7 +16,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const C = cities as Record<string, { name: string; zh: string; color: string; images: string[] }>;
-type Mode = { m: string; n?: Text; t?: Text; st?: string; rec?: number; flag?: Text; steps?: Text[] };
+type Mode = { m: string; n?: Text; t?: Text; st?: string; rec?: number; h?: number; flag?: Text; steps?: Text[] };
 const L = transport.legs as Record<string, { from: string; to: string; intl?: number; modes: Mode[] }>;
 type R = { id: string; name: Text; tag: Text; col: string; ideal: number; why: Text; s12: [string, number][]; s14: [string, number][];
   legs: string[]; pros: Text[]; cons: Text[]; best: Text };
@@ -35,6 +35,18 @@ const regularDays = (c: string) => ((dayplans as Record<string, { days: DDay[] }
 const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
 import { routeName, routeTag, transfers } from '../../../lib/routes';
 import AskAlex from '../../../components/AskAlex.astro';
+import pitch from '../../../data/route-pitch.json';
+import { HE_CITY } from '../../../lib/cities';
+const nm = (c: string) => (lang === 'he' ? HE_CITY[c] : C[c].name);
+// The longest transfer on the route (by travel time of the recommended way), in words: helps choose more than "varied" does
+const hardest = (r: R) => {
+  const { dom, rec } = info(r);
+  const l = [...dom].sort((a, b) => (rec(b).h ?? 0) - (rec(a).h ?? 0))[0];
+  if (!l) return '';
+  const m = rec(l), n = tx(m.n, lang) || '', tt = tx(m.t, lang) || '';
+  const how = /[+·]/.test(tt) ? tt : `${n}, ${lang === 'en' ? tt.charAt(0).toLowerCase() + tt.slice(1) : tt}`;
+  return `${nm(l.from)} ${lang === 'he' ? '←' : '→'} ${nm(l.to)} · ${how}`;
+};
 ---
 <Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes">
   <h1 class="pt">{t(lang, 'routes.title')}</h1>
@@ -49,7 +61,7 @@ import AskAlex from '../../../components/AskAlex.astro';
     </div>
   </div>
 
-  <p class="cityf card" id="cityF" hidden data-tpl={t(lang, 'routes.withCity')} data-names={JSON.stringify(Object.fromEntries(Object.entries(C).map(([k, c]: any) => [k, c.name])))}>
+  <p class="cityf card" id="cityF" hidden data-tpl={t(lang, 'routes.withCity')} data-names={JSON.stringify(Object.fromEntries(Object.keys(C).map((k) => [k, nm(k)])))}>
     <span id="cityFt"></span>
     <button type="button" id="cityFx">{t(lang, 'routes.showAll')}</button>
   </p>
@@ -99,6 +111,8 @@ import AskAlex from '../../../components/AskAlex.astro';
           <div class="infocol">
             <h2><span class="rl big" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</h2>
             {routeTag(r.id, lang) ? <p class="rtag2">{routeTag(r.id, lang)}</p> : <T v={r.tag} lang={lang} as="p" class="rtag2" />}
+            <p class="pitch">{(pitch as any)[r.id][lang]}</p>
+            <p class="hard small"><b>{t(lang, 'routes.hardest')}</b> <span>{hardest(r)}</span></p>
 
             <div class="tiles">
               <div class="tile"><b><span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span></b><span>{t(lang, 'routes.nights')}</span></div>
@@ -109,7 +123,7 @@ import AskAlex from '../../../components/AskAlex.astro';
             <p class="small muted why"><b>{t(lang, 'routes.why')}:</b> <T v={r.why} lang={lang} /></p>
 
             <ol class="tl">
-              <li class="ends">{t(lang, 'routes.arrive')}<bdi lang="en">{C[order[0]].name}</bdi></li>
+              <li class="ends">{t(lang, 'routes.arrive')}<bdi>{nm(order[0])}</bdi></li>
               {order.map((c, k) => {
                 const leg = dom[k];
                 const m = leg && rec(leg);
@@ -119,7 +133,7 @@ import AskAlex from '../../../components/AskAlex.astro';
                     <li class="tcity card">
                       <img src={img(C[c].images[0], true)} alt="" loading="lazy" width="320" height="213" />
                       <div class="tcb">
-                        <h3><span class="cn" style={`--cc:${C[c].color}`}>{k + 1}</span> <bdi lang="en">{C[c].name}</bdi> <span class="zh" lang="zh">{C[c].zh}</span></h3>
+                        <h3><span class="cn" style={`--cc:${C[c].color}`}>{k + 1}</span> <bdi>{nm(c)}</bdi> <span class="zh" lang="zh">{C[c].zh}</span></h3>
                         <details class="tdays">
                           <summary class="small">
                             <span class="muted"><span class="bylen" data-len="12" hidden>{n12[c]} {nightsWord(n12[c])}</span><span class="bylen" data-len="14">{n14[c]} {nightsWord(n14[c])}</span></span>
@@ -140,9 +154,9 @@ import AskAlex from '../../../components/AskAlex.astro';
                               );
                             })}
                           </ol>
-                          <a class="tgo small dfull" href={`/${lang}/trip/${c}/`}>{t(lang, 'routes.fullPlan')}<bdi lang="en">{C[c].name}</bdi> {t(lang, 'arrow.fwd')}</a>
+                          <a class="tgo small dfull" href={`/${lang}/trip/${c}/`}>{t(lang, 'routes.fullPlan')}<bdi>{nm(c)}</bdi> {t(lang, 'arrow.fwd')}</a>
                         </details>
-                        <a class="tgo small" href={`/${lang}/destinations/${c}/`}>{t(lang, 'routes.open')}<bdi lang="en">{C[c].name}</bdi> {t(lang, 'arrow.fwd')}</a>
+                        <a class="tgo small" href={`/${lang}/destinations/${c}/`}>{t(lang, 'routes.open')}<bdi>{nm(c)}</bdi> {t(lang, 'arrow.fwd')}</a>
                       </div>
                     </li>
                     {leg && m && (
@@ -165,7 +179,7 @@ import AskAlex from '../../../components/AskAlex.astro';
                   </>
                 );
               })}
-              <li class="ends">{t(lang, 'routes.depart')}<bdi lang="en">{C[order[order.length - 1]].name}</bdi></li>
+              <li class="ends">{t(lang, 'routes.depart')}<bdi>{nm(order[order.length - 1])}</bdi></li>
             </ol>
 
             <div class="pc">
@@ -197,7 +211,7 @@ import AskAlex from '../../../components/AskAlex.astro';
                 const leg = dom[k]; const m = leg && rec(leg);
                 return (
                   <li>
-                    <span class="mc"><bdi lang="en"><b>{C[c].name}</b></bdi> <span class="zh" lang="zh">{C[c].zh}</span>
+                    <span class="mc"><bdi><b>{nm(c)}</b></bdi> <span class="zh" lang="zh">{C[c].zh}</span>
                       <span class="muted small"> · <span class="bylen" data-len="12" hidden>{n12[c]}</span><span class="bylen" data-len="14">{n14[c]}</span> {t(lang, 'routes.nights')}</span></span>
                     {m ? <span class={`mode ${m.m}`}><T v={m.t} lang={lang} /></span> : <span class="mode home">{t(lang, 'routes.home')}</span>}
                   </li>
@@ -228,7 +242,7 @@ import AskAlex from '../../../components/AskAlex.astro';
             const hours = Math.round(dom.reduce((a, l) => a + ((rec(l) as Mode & { h?: number }).h || 0), 0));
             return (
               <tr>
-                <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</a></th>
+                <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</a><T v={r.best} lang={lang} as="span" class="cbest" /></th>
                 <td>{r.s14.length}</td>
                 <td><span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span></td>
                 <td>{dom.length}</td><td>{flights}</td>
@@ -361,6 +375,10 @@ import AskAlex from '../../../components/AskAlex.astro';
   .lg.tr { border-color: #34483E; } .lg.fl { border-color: #9E5238; border-top-style: dotted; } .lg.bo { border-color: #467495; border-top-style: dashed; }
   .infocol h2 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
   .rtag2 { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--terra-ink); }
+  .cmp :global(.cbest) { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--muted); max-width: 220px; }
+  .pitch { margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
+  .hard { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--sage-l); color: var(--ink); line-height: 1.5; }
+  .hard b { color: var(--forest); }
   .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 8px; }
   .tile { background: var(--card); box-shadow: var(--shadow); border-radius: 14px; padding: 10px; text-align: center; display: grid; gap: 2px; }
   .tile b { font: 700 24px var(--f-head); color: var(--forest); }
