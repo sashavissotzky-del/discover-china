@@ -3,7 +3,17 @@
 // Status and notes are kept in this browser (localStorage "dc-book").
 
 export type Cat = 'fl' | 'ht' | 'tr' | 'mv' | 'tk' | 'pr';
-export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number };
+// k = what the date means: rec = recommended to book by · open = sales open on · chk = check on · by = sort out by
+export type Kind = 'rec' | 'open' | 'chk' | 'by';
+export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number; k?: Kind };
+const kindOf = (x: Item): Kind => {
+  if (x.id === 'tk_zfp' || x.id === 'tk_gdp') return 'chk';
+  if (['tk_gw', 'tk_tm'].includes(x.id) || x.cat === 'fl' || x.cat === 'ht') return 'rec';
+  if (['tk_prc', 'tk_rfc'].includes(x.id)) return 'by';
+  if (x.cat === 'tr' || x.cat === 'tk') return 'open';
+  if (x.cat === 'mv') return /Li River|שיט/.test(x.t) ? 'rec' : 'by';
+  return 'by';
+};
 export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string }>;
 
 // Which booking item a hotel card belongs to. In Zhangjiajie the town hotel near Tianmen is a separate booking.
@@ -106,7 +116,7 @@ export function bookItems(I: BookInput): Item[] {
   push({ id: 'ins', cat: 'pr', t: L('ביטוח נסיעות לכל הנוסעים', 'Travel insurance for every traveller'), due: add(I.start, -30), dn: '' });
   push({ id: 'esim', cat: 'pr', t: L('eSIM לסין (עם גישה ל־Google ו־WhatsApp)', 'eSIM for China (with access to Google and WhatsApp)'), due: add(I.start, -14), dn: '' });
   push({ id: 'apps', cat: 'pr', t: L('אפליקציות: Amap 高德, Trip.com, 12306, WeChat, Alipay', 'Apps: Amap 高德, Trip.com, 12306, WeChat, Alipay'), due: add(I.start, -14), dn: L('להתקין ולהירשם מראש', 'Install and register in advance') });
-  return it.sort((a, b) => a.due - b.due);
+  return it.map((x) => ({ ...x, k: kindOf(x) })).sort((a, b) => a.due - b.due);
 }
 
 const KEY = 'dc-book';

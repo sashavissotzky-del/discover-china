@@ -399,6 +399,8 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     downloadIcs(buildIcs(ev.all, ev.trip.title), `china-trip-route-${getTrip().route}.ics`);
   });
 
+  // What a booking date means (recommended / sales open / check / sort out by)
+  const kl = (x: Item) => { const l = { rec: B.kRec, open: B.kOpen, chk: B.kChk, by: B.kBy }[x.k || 'by']; return l.endsWith('־') ? l : l + ' '; };
   // "Next up" at the top of My trip: the one thing to do now (pick a date, or the nearest open booking)
   let nextAct: 'date' | 'book' = 'book';
   function paintNext(x: Item | null | undefined) {
@@ -410,7 +412,7 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     if (!x) { $('nextTxt').textContent = B.nextDate; return; }
     const n = daysTo(x.due);
     const when = n < 0 ? B.nextLate : n === 0 ? B.nextToday : B.nextIn.replace('{n}', String(n));
-    $('nextTxt').innerHTML = `${esc(x.t)} <span class="nd">· ${B.by} <bdi dir="ltr">${dueTxt(x.due)}</bdi> (${when})</span>`;
+    $('nextTxt').innerHTML = `${esc(x.t)} <span class="nd">· ${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi> (${when})</span>`;
   }
   $('nextGo').addEventListener('click', () => {
     if (nextAct === 'book') { showTab('book'); return; }
@@ -438,7 +440,7 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
       const s = S(x);
       return `<details class="br" data-id="${x.id}">
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
-          <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${B.by} <bdi dir="ltr">${dueTxt(x.due)}</bdi></span><i class="chev"></i></summary>
+          <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi></span><i class="chev"></i></summary>
         <div class="brx">${x.dn ? `<p>${esc(x.dn)}</p>` : ''}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
@@ -457,14 +459,14 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     }
     groups = groups.filter(([, l]) => l.length);
     const done = items.length - open.length;
+    const inProg = open.filter((x) => S(x) === 1).length;
     const marked = Object.values(st).filter((v) => v.s).length;
     $('bkBody').innerHTML = `
       <section class="card bnext">
-        <h2>${B.closeNow}</h2>
-        <div class="bar"><i style="width:${Math.round(100 * done / items.length)}%"></i></div>
-        <p class="small muted">${B.done.replace('{a}', String(done)).replace('{b}', String(items.length))}</p>
+        <h2>${urgent.length ? B.closeNow : B.progress}</h2>
+        <div class="bar"><i style="width:${Math.round(100 * done / items.length)}%"></i><i class="ip" style="width:${Math.round(100 * inProg / items.length)}%"></i></div>
+        <p class="small muted">${open.length ? [done && B.sDone.replace('{n}', String(done)), inProg && B.sProg.replace('{n}', String(inProg)), B.sTodo.replace('{n}', String(open.length - inProg))].filter(Boolean).join(' · ') : B.allDone}</p>
         ${urgent.length ? `<p class="urg">${B.urgent.replace('{n}', String(urgent.length))}</p>` : ''}
-        ${open.length ? `<ol class="nx">${open.slice(0, 3).map((x) => `<li><span>${esc(x.t)}</span><span class="brd">${B.by} <bdi dir="ltr">${dueTxt(x.due)}</bdi></span></li>`).join('')}</ol>` : `<p>${B.allDone}</p>`}
       </section>
       <div class="bkctl">
         <div class="seg">${(['todo', 'done', 'all'] as const).map((f) => `<button type="button" data-f="${f}" class="${f === bkFilter ? 'on' : ''}">${B[{ todo: 'fTodo', done: 'fDone', all: 'fAll' }[f]]}</button>`).join('')}</div>
@@ -566,8 +568,9 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
   .ngo { border: 0; background: var(--forest); color: var(--on-forest); font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
   #bkBody :global(.bnext) { padding: 16px; background: var(--sage-l); box-shadow: none; display: grid; gap: 6px; }
   #bkBody :global(.bnext h2) { font-size: 18px; color: var(--forest); }
-  #bkBody :global(.bar) { height: 6px; border-radius: 999px; background: var(--card); overflow: hidden; }
+  #bkBody :global(.bar) { height: 6px; border-radius: 999px; background: var(--card); overflow: hidden; display: flex; }
   #bkBody :global(.bar i) { display: block; height: 100%; background: var(--forest); }
+  #bkBody :global(.bar i.ip) { background: var(--sage-d); }
   #bkBody :global(.bnext p) { margin: 0; }
   #bkBody :global(.urg) { color: var(--terra-ink); font-weight: 700; font-size: 14px; }
   #bkBody :global(.nx) { margin: 4px 0 0; padding-inline-start: 20px; display: grid; gap: 4px; font-size: 14px; }

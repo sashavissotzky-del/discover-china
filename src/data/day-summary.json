@@ -1,5 +1,5 @@
 {
-  "_about": "One-line summary at the top of each day in the day-by-day plan (My trip → city). 'line' is the day's headline; 'hours' the time at the places (without breaks); 'move' how you get around. The number of stops and 'book ahead' are worked out from dayplans.json. Written for the site (not from the dashboard), so re-extracting the dashboard does not overwrite it.",
+  "_about": "One-line summary at the top of each day in the day-by-day plan (My trip → city). 'line' is the day's headline; 'hours' the time at the places (without breaks); 'move' how you get around. The number of stops and 'book ahead' are worked out from dayplans.json. Written for the site (not from the dashboard), so re-extracting the dashboard does not overwrite it. Optional 'stops' replaces the worked-out stop count (e.g. a landing day: one evening outing).",
   "bj": {
     "d1": {
       "line": {
@@ -27,6 +27,10 @@
       "move": {
         "he": "ברגל מהמלון",
         "en": "On foot from the hotel"
+      },
+      "stops": {
+        "he": "יציאה אחת בערב, בהליכה מהמלון",
+        "en": "One evening outing, on foot from the hotel"
       }
     },
     "d2": {
@@ -333,6 +337,10 @@
       "move": {
         "he": "ברגל מהמלון",
         "en": "On foot from the hotel"
+      },
+      "stops": {
+        "he": "יציאה אחת בערב, בהליכה מהמלון",
+        "en": "One evening outing, on foot from the hotel"
       }
     },
     "d1": {
