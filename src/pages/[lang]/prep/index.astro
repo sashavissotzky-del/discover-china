@@ -103,7 +103,13 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
       </section>
   </div>
 
-  <p class="small muted local">{t(lang, 'trip.local')}</p>
+  <p class="small muted local" id="saveNote" data-user={t(lang, 'trip.saveUser')}>{t(lang, 'trip.saveGuest')}</p>
+  <script>
+    // Where the ticks are saved: this browser (guest) or the account (signed in)
+    import { onSync } from '../../../scripts/sync';
+    const n = document.getElementById('saveNote')!, guest = n.textContent;
+    onSync((_, u) => { n.textContent = u ? n.dataset.user! : guest; });
+  </script>
 </Base>
 
 <script>

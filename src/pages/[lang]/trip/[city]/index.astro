@@ -424,7 +424,13 @@ import { routeName } from '../../../../lib/routes';
     more.hidden = false; more.textContent = D.txt.more.replace('{n}', extra.length) + ' ▾';
     more.addEventListener('click', () => { extra.forEach((b) => (b.hidden = false)); more.hidden = true; });
   }
-  showDay((inRoute[0] || tabs[0]).dataset.day!);
+  // A link to a specific day (#d1, e.g. from a home-page card) opens that day and scrolls to it
+  const want = tabs.find((b) => '#' + b.dataset.day === location.hash);
+  if (want) {
+    if (want.hidden) { extra.forEach((b) => (b.hidden = false)); more.hidden = true; }
+    showDay(want.dataset.day!);
+    requestAnimationFrame(() => want.scrollIntoView({ block: 'start' }));
+  } else showDay((inRoute[0] || tabs[0]).dataset.day!);
 
   // "More hotels" search bar: opens Trip.com (main) or Booking.com for the whole city, with dates and guests
   document.querySelector<HTMLFormElement>('.hsearch')?.addEventListener('submit', (e) => {

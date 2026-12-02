@@ -52,7 +52,7 @@ import { routeName } from '../../../lib/routes';
 ---
 <Base lang={lang} title={t(lang, 'trip.title')} path="trip/" section="trip">
   <h1 class="pt">{t(lang, 'trip.title')}</h1>
-  <p class="muted intro">{t(lang, 'trip.intro')}</p>
+  <p class="muted intro">{t(lang, 'trip.intro')} <span id="saveNote" data-user={t(lang, 'trip.saveUser')}>{t(lang, 'trip.saveGuest')}</span></p>
 
   <section id="empty" class="card empty" hidden>
     <h2>{t(lang, 'trip.none')}</h2>
@@ -163,7 +163,6 @@ import { routeName } from '../../../lib/routes';
     </details>
 
     </div>
-    <p class="small muted local">{t(lang, 'trip.local')}</p>
   </section>
 
   <script type="application/json" id="tripData" set:html={JSON.stringify(data)} />
@@ -173,6 +172,10 @@ import { routeName } from '../../../lib/routes';
 <script>
   import { getTrip, setTrip, getLen, setLen } from '../../../scripts/trip-store';
   import { bookItems, getBook, setBook, type Item, type BookState } from '../../../scripts/bookings';
+  import { onSync } from '../../../scripts/sync';
+  // One honest line about where the trip is saved: this browser (guest) or the account (signed in)
+  { const n = document.getElementById('saveNote')!, guest = n.textContent;
+    onSync((_, u) => { n.textContent = u ? n.dataset.user! : guest; }); }
   import { buildIcs, downloadIcs, gcalLink, type CalEvent } from '../../../scripts/calendar';
   type City = { name: string; zh: string; color: string; img: string };
   type Route = { id: string; name: string; tag: string; col: string; s12: [string, number][]; s14: [string, number][]; legs: { from: string; to: string; m: string; pp: number; car: number }[]; intl: number };
