@@ -2,6 +2,7 @@
 // Home — inspiration first: a captioned opening photo, three experiences to choose by feeling,
 // then how they fit into a route, and Alex's own note. A returning visitor with a chosen route
 // sees "Continue to my trip" at the top, so planning stays one click away.
+import { HE_CITY } from '../../lib/cities';
 import Base from '../../layouts/Base.astro';
 import { languages, t, type Lang, type UIKey } from '../../i18n/ui';
 import { img, imgSet, credit } from '../../lib/content';
@@ -52,11 +53,11 @@ const fwd = t(lang, 'arrow.fwd');
             <img src={img(e.pic)} srcset={imgSet(e.pic)} sizes="(max-width: 899px) 100vw, 340px" alt="" loading="lazy" width="800" height="533" />
           </a>
           <div class="eb">
-            <p class="ecity"><bdi lang="en">{C[e.c].name}</bdi> · <span lang="zh">{C[e.c].zh}</span></p>
+            <p class="ecity">{lang === 'he' && <>{HE_CITY[e.c]} · </>}<bdi lang="en">{C[e.c].name}</bdi> · <span lang="zh">{C[e.c].zh}</span></p>
             <h3><a class="eh" href={`/${lang}/trip/${e.c}/#${e.day}`}>{e.k('t')}</a></h3>
             <p class="muted">{e.k('d')}</p>
             <a class="ego" href={`/${lang}/trip/${e.c}/#${e.day}`}>{e.k('go')} {fwd}</a>
-            <a class="eall" href={`/${lang}/destinations/${e.c}/`}>{t(lang, 'home.allIn')}<bdi lang="en">{C[e.c].name}</bdi></a>
+            <a class="eall" href={`/${lang}/destinations/${e.c}/`}>{t(lang, 'home.allIn')}<bdi>{lang === 'he' ? HE_CITY[e.c] : C[e.c].name}</bdi></a>
             {e.cr && <a class="ecr" href={e.cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{e.cr.text}</bdi></a>}
           </div>
         </article>

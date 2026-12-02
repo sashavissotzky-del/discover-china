@@ -1,6 +1,8 @@
 ---
 // City page inside "My trip": day by day, where to stay, and moving on along the route.
 // Built for every city; the browser marks which days belong to the visitor's route and fills in dates.
+import hooks from '../../../../data/city-hooks.json';
+import { HE_CITY } from '../../../../lib/cities';
 import AskAlex from '../../../../components/AskAlex.astro';
 import Base from '../../../../layouts/Base.astro';
 import T from '../../../../components/T.astro';
@@ -61,23 +63,34 @@ const scoreWord = (v: number) => (v >= 9 ? t(lang, 'hs.w9') : v >= 8.5 ? t(lang,
 function hotelCard(h: any) {
   const rating = tx(h.rating, lang) || '', price = tx(h.price, lang) || '';
   const sc = rating.match(/(\d+(?:\.\d)?)\/10/);
-  const meta = rating.split(' · ').filter((x: string) => !/\/10/.test(x)).join(' · ');
-  const yen = [...price.matchAll(/¥([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, '')));
-  const checked = price.match(/(?:נבדק|checked) ([\d.]+)/i)?.[1];
   const f = hotelLL(id, h.name) ? locationFacts(id, hotelLL(id, h.name)!, mustList) : null;
   const s0 = f?.sights[0];
+  // One reference point per distance (review 2.12): a bare "310 m" says from what? Drop it; the line below names the place.
+  // And when the hotel's own facts already give a distance to the same place, don't add our estimate next to it.
+  const parts = rating.split(' · ').filter((x: string) => !/\/10/.test(x) && !/^[\d.,]+\s*(?:מ׳|ק״מ|m|km)$/.test(x.trim()));
+  const key = (n: string) => n.toLowerCase().split(/[\s(]/)[0];
+  const states = s0 && parts.some((x: string) => /\d/.test(x) && /(?:מ׳|ק״מ|דק׳|\bm\b|km|min)/.test(x) && x.toLowerCase().includes(key(s0.name)));
+  // Price: the lowest one with the night it was checked for, so it reads as a sample, not a quote for your dates
+  const pairs = [...price.matchAll(/¥([\d,]+)(?:[^¥(]*?(?:ב־|on )(\d{1,2}\.\d{1,2})(?:\.\d{4})?)?/g)].map((m) => ({ v: Number(m[1].replace(/,/g, '')), d: m[2] }));
+  const low = pairs.sort((a, b) => a.v - b.v)[0];
+  const checked = price.match(/(?:נבדק|checked) ([\d.]+)/i)?.[1];
+  const yen = low ? '¥' + low.v.toLocaleString('en') : '';
   return {
-    score: sc?.[1], word: sc ? scoreWord(Number(sc[1])) : '', meta,
-    loc: s0 ? (s0.walk ? t(lang, 'hs.locWalk').replace('{w}', String(s0.walk)) : t(lang, 'hs.locTaxi').replace('{m}', String(s0.taxi))).replace('{p}', `\u2068${s0.name}\u2069`) : '',
-    from: yen.length ? t(lang, 'hs.from').replace('{p}', '¥' + Math.min(...yen).toLocaleString('en')) : '',
+    score: sc?.[1], word: sc ? scoreWord(Number(sc[1])) : '', meta: parts,
+    loc: s0 && !states ? (s0.walk ? t(lang, 'hs.locWalk').replace('{w}', String(s0.walk)) : t(lang, 'hs.locTaxi').replace('{m}', String(s0.taxi))).replace('{p}', `\u2068${s0.name}\u2069`) : '',
+    sample: low?.d ? t(lang, 'hs.sample').replace('{d}', low.d) : '',
+    from: low ? t(lang, 'hs.from').replace('{p}', yen) : '',
     per: t(lang, 'hs.night') + (checked ? ` · ${t(lang, 'hs.checked')} ${checked}` : ''), full: price,
+    statedSight: states ? s0!.name : '',
   };
 }
-const hotelLocFull = (name: string) => { const ll = hotelLL(id, name); return ll ? locLine(locationFacts(id, ll, mustList, 2)) : []; };
+const hotelLocFull = (name: string, skip = '') => { const ll = hotelLL(id, name); if (!ll) return []; const fx = locationFacts(id, ll, mustList, 2); return locLine({ ...fx, sights: fx.sights.filter((x) => x.name !== skip) }); };
 const hotelLoc = (name: string) => { const ll = hotelLL(id, name); return ll ? locLine(locationFacts(id, ll, mustList)) : []; };
 const H = (hotels as Record<string, Record<string, { label: Text; name: string; rating: Text; price: Text; url: string; mapQuery: string }[]>>)[id];
 const tiers = ['budget', 'recommended', 'luxury'].filter((k) => H[k]?.length);
 const banner = c.images[0];
+// Share preview: the cities whose day is linked from the home page use that day's photo (Yulong raft, Jingshan view, the Bund)
+const SHARE_IMG: Record<string, string> = { bj: 'bj_js', ys: 'ys_yulong', sh: 'sh1' };
 const cr = credit(banner, lang);
 // Google Maps link for a whole day (from the day-routes list; HOTEL = the main street as a stand-in)
 const anchor = (cities as any)[id].mainStreet as string;
@@ -98,12 +111,12 @@ const dayRouteLabel = (i: number) => {
     ? t(lang, 'tc.dayRouteTo').replace('{x}', mid[0].replace(/^Yulonghe /, '')) : t(lang, 'tc.dayRouteCar');
 };
 const routeData = (routes as any[]).map((r) => ({ id: r.id, name: routeName(r.id, lang), col: r.col, s12: r.s12, s14: r.s14 }));
-const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name: v.name, color: v.color }]));
+const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name: lang === 'he' ? HE_CITY[k] || v.name : v.name, color: v.color }]));
 import Alerts from '../../../../components/Alerts.astro';
 import { alertsFor, attrs, pick } from '../../../../lib/alerts';
 import { routeName } from '../../../../lib/routes';
 ---
-<Base lang={lang} title={`${c.name} · ${t(lang, 'trip.title')}`} path={`trip/${id}/`} section="trip">
+<Base lang={lang} title={`${lang === 'he' ? HE_CITY[id] : c.name} · ${t(lang, 'trip.title')}`} path={`trip/${id}/`} section="trip" image={SHARE_IMG[id] || banner} description={(hooks as any)[id]?.[lang]}>
   <nav class="crumbs small">
     <a href={`/${lang}/trip/`}>{t(lang, 'arrow.back')} {t(lang, 'tc.back')}</a>
     <span class="muted" id="cityOf"></span>
@@ -112,14 +125,15 @@ import { routeName } from '../../../../lib/routes';
   <section class="cityban">
     <img src={img(banner)} srcset={imgSet(banner)} sizes="(max-width: 899px) 100vw, 1020px" alt={c.name} width="1600" height="900" fetchpriority="high" />
     <div class="cb-text">
-      <h1><span class="cnum" id="cnum" style={`--cc:${c.color}`} hidden></span><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></h1>
+      <h1><span class="cnum" id="cnum" style={`--cc:${c.color}`} hidden></span>{lang === 'he' ? HE_CITY[id] : <><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></>}</h1>
+      {lang === 'he' && <p class="cbnames"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p>}
       <p class="cbsub" id="cbsub"></p>
     </div>
     {cr && <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
   </section>
 
   <p class="notmine card" id="notMine" hidden>
-    {t(lang, 'tc.notMine').replace('{x}', c.name)} <a href={`/${lang}/routes/?city=${id}`}>{t(lang, 'tc.routesWith')}<bdi lang="en">{c.name}</bdi> {t(lang, 'arrow.fwd')}</a>
+    {t(lang, 'tc.notMine').replace('{x}', lang === 'he' ? HE_CITY[id] : c.name)} <a href={`/${lang}/routes/?city=${id}`}>{t(lang, 'tc.routesWith')}<bdi>{lang === 'he' ? HE_CITY[id] : c.name}</bdi> {t(lang, 'arrow.fwd')}</a>
   </p>
   {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
@@ -275,21 +289,21 @@ import { routeName } from '../../../../lib/routes';
               {c2.score && <span class="score"><b>{c2.score}</b>{c2.word && <span>{c2.word}</span>}</span>}
             </div>
             <h3><bdi lang="en">{h.name}</bdi></h3>
-            {c2.meta && <p class="small muted">{c2.meta}</p>}
+            {c2.meta.length > 0 && <p class="small muted">{c2.meta.map((m: string, i: number) => <>{i > 0 && ' · '}<bdi>{m}</bdi></>)}</p>}
             {c2.loc && <p class="hloc small"><Icon name="nav" size={14} /> {c2.loc}</p>}
-            <p class="hprice" title={c2.full}>{c2.from ? <><b>{c2.from}</b> <span class="small muted">{c2.per}</span></> : <span class="small muted">{c2.full}</span>}</p>
+            <p class="hprice" title={c2.full}>{c2.from ? <>{c2.sample && <span class="small muted">{c2.sample} </span>}<b>{c2.from}</b> <span class="small muted">{c2.per}</span></> : <span class="small muted">{c2.full}</span>}</p>
             <details class="hmore">
               <summary class="small">{t(lang, 'hs.more')}</summary>
               <ul class="small">
                 <li><T v={h.label} lang={lang} as="span" /></li>
                 <li><T v={h.rating} lang={lang} as="span" /></li>
-                {hotelLocFull(h.name).map((l) => <li>{l}</li>)}
+                {hotelLocFull(h.name, c2.statedSight).map((l) => <li>{l}</li>)}
                 <li><T v={h.price} lang={lang} as="span" /></li>
               </ul>
             </details>
             <p class="mine small" hidden>✓ {t(lang, 'tc.yourHotel')}</p>
             <div class="acts">
-              <a class="btn pri" href={h.url} target="_blank" rel="noopener">{t(lang, 'tc.bookIt')}</a>
+              <a class="btn pri hbook" href={h.url} target="_blank" rel="noopener">{t(lang, 'tc.bookIt')}</a>
               <button type="button" class="btn hbk" data-hb={h.name} aria-pressed="false" hidden><span class="box" aria-hidden="true"></span>{t(lang, 'tc.bookedHere')}</button>
               <a class="btn icon" href={gm(h.mapQuery || h.name)} target="_blank" rel="noopener" aria-label="Google Maps" title="Google Maps"><Icon name="pin" size={16} /></a>
             </div>
@@ -301,7 +315,7 @@ import { routeName } from '../../../../lib/routes';
 
     {more && (
       <form class="hsearch" data-trip={more.trip} data-city={`${c.name}, China`}>
-        <h3 class="hh">{t(lang, 'tc.moreHotels')}<bdi lang="en">{c.name}</bdi></h3>
+        <h3 class="hh">{t(lang, 'tc.moreHotels')}<bdi>{lang === 'he' ? HE_CITY[id] : c.name}</bdi></h3>
         <div class="hsf">
           <label><span class="small muted">{t(lang, 'hs.in')}</span><input type="date" name="ci" /></label>
           <label><span class="small muted">{t(lang, 'hs.out')}</span><input type="date" name="co" /></label>
@@ -326,7 +340,7 @@ import { routeName } from '../../../../lib/routes';
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), more1: t(lang, 'tc.more1'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
+      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
     hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
 </Base>
 
@@ -417,7 +431,7 @@ import { routeName } from '../../../../lib/routes';
     // previous / next
     const card = (k: number, label: string) => {
       const [c, n] = stops[k]; const ci = D.cities[c];
-      return `<a class="pnc" href="/${D.lang}/trip/${c}/" style="--cc:${ci.color}"><span class="small">${label}</span><b><bdi lang="en">${esc(ci.name)}</bdi></b><span class="small">${n} ${n === 1 ? D.txt.night : D.txt.nights}</span></a>`;
+      return `<a class="pnc" href="/${D.lang}/trip/${c}/" style="--cc:${ci.color}"><span class="small">${label}</span><b><bdi>${esc(ci.name)}</bdi></b><span class="small">${n} ${n === 1 ? D.txt.night : D.txt.nights}</span></a>`;
     };
     $('#pn').innerHTML = (idx > 0 ? card(idx - 1, `${D.txt.back} ${D.txt.prev}`) : '') + (idx < stops.length - 1 ? card(idx + 1, `${D.txt.next} ${D.txt.fwd}`) : '');
     $('#cont').hidden = false;
@@ -430,6 +444,22 @@ import { routeName } from '../../../../lib/routes';
       (hs.elements.namedItem('co') as HTMLInputElement).value = iso(add(start, nights));
       (hs.elements.namedItem('ad') as HTMLInputElement).value = String(Math.min(12, Math.max(1, Number(cs.pax) || 4)));
       (hs.elements.namedItem('rm') as HTMLInputElement).value = String(cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2));
+    }
+    // Hotel cards: the button checks the price for your own nights in this city (Trip.com opens with the dates filled in)
+    if (start != null) {
+      const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+      const dm = (t: number) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`; };
+      const a = start, b = add(start, nights);
+      const range = new Date(a).getUTCMonth() === new Date(b).getUTCMonth() ? `${new Date(a).getUTCDate()}–${dm(b)}` : `${dm(a)}–${dm(b)}`;
+      let cs: any = {}; try { cs = JSON.parse(localStorage.getItem('dc-cost') || '{}'); } catch {}
+      const ad = Math.min(12, Math.max(1, Number(cs.pax) || 4)), rm = cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2);
+      document.querySelectorAll<HTMLAnchorElement>('a.hbook').forEach((x) => {
+        if (!/trip\.com/.test(x.href)) return;
+        const u = new URL(x.href);
+        u.searchParams.set('checkIn', iso(a)); u.searchParams.set('checkOut', iso(b)); u.searchParams.set('adult', String(ad)); u.searchParams.set('crn', String(rm)); u.searchParams.set('children', '0');
+        x.href = u.toString();
+        x.textContent = D.txt.checkFor.replace('{r}', '\u2066' + range + '\u2069');
+      });
     }
   } else {
     // No route chosen yet (e.g. a first visit from the home page): this is a sample plan, not "not in your route"
@@ -532,6 +562,7 @@ import { routeName } from '../../../../lib/routes';
   .cb-text { position: absolute; inset-inline: 20px; bottom: 14px; z-index: 1; color: #fff; }
   .cb-text h1 { color: #fff; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
   .cb-text h1 .zh { font-size: .6em; opacity: .9; }
+  .cbnames { margin: 2px 0 4px; color: #fff; font-weight: 600; opacity: .92; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
   .cnum { width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--cc); font: 700 20px var(--f-head); border: 3px solid #fff; text-shadow: none; }
   .cbsub { margin: 4px 0 0; font-size: 14px; opacity: .92; }
   .cbcr { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 1; font-size: 12px; color: #fff; text-decoration: none; background: rgba(20,20,20,.45); padding: 3px 10px; border-radius: 999px; }

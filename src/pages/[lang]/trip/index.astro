@@ -1,6 +1,7 @@
 ---
 // My trip: the chosen route, trip length, landing date and calendar (with holidays).
 // Everything personal is kept in this browser (see src/scripts/trip-store.ts); the page is drawn in the browser.
+import { HE_CITY } from '../../../lib/cities';
 import Base from '../../../layouts/Base.astro';
 import { languages, t, ui, type Lang } from '../../../i18n/ui';
 import { img, tx, type Text } from '../../../lib/content';
@@ -34,7 +35,7 @@ const data = {
   planTxt: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text; title: Text }[] }>).map(([c, v]) =>
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => `${tx(d.tab, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')}: ${tx(d.title, lang)}`)])),
   cost: Object.fromEntries(Object.keys(ui[lang]).filter((k) => k.startsWith('cost.')).map((k) => [k.slice(5), t(lang, k as any)])),
-  cities: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, { name: c.name, zh: c.zh, color: c.color, img: img(c.images[0], true) }])),
+  cities: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, { name: c.name, local: lang === 'he' ? HE_CITY[id] || c.name : c.name, zh: c.zh, color: c.color, img: img(c.images[0], true) }])),
   holidays: Object.fromEntries(Object.entries(holidays as Record<string, any>).filter(([d]) => !d.startsWith('_'))
     .map(([d, list]) => [d, (list as { c: string; w?: number; he: string; en: string }[]).map((h) => ({ t: lang === 'en' ? h.en : h.he, c: h.c, w: h.w || 0 }))])),
   cnYears: (holidays as any)._about.cnYears as number[],
@@ -184,7 +185,7 @@ import { routeName } from '../../../lib/routes';
   { const n = document.getElementById('saveNote')!, guest = n.textContent;
     onSync((_, u) => { n.textContent = u ? n.dataset.user! : guest; }); }
   import { buildIcs, downloadIcs, gcalLink, type CalEvent } from '../../../scripts/calendar';
-  type City = { name: string; zh: string; color: string; img: string };
+  type City = { name: string; local: string; zh: string; color: string; img: string };
   type Route = { id: string; name: string; tag: string; col: string; s12: [string, number][]; s14: [string, number][]; legs: { from: string; to: string; m: string; pp: number; car: number }[]; intl: number };
   const D = JSON.parse(document.getElementById('tripData')!.textContent!) as {
     lang: string; routes: Route[]; cities: Record<string, City>;
@@ -220,7 +221,7 @@ import { routeName } from '../../../lib/routes';
     $('rName').textContent = r.name;
     $('rSub').textContent = `${total} ${D.txt.nights} · ${stops.length} ${D.txt.cities}${r.tag ? ' · ' + r.tag : ''}`;
     $('cityRow').innerHTML = stops.map(([c, n], i) =>
-      `<li><a href="/${D.lang}/trip/${c}/"><span class="cn" style="--cc:${D.cities[c].color}">${i + 1}</span><bdi lang="en">${esc(D.cities[c].name)}</bdi><span class="nn">${n}</span></a>${i < stops.length - 1 ? `<span class="arr">${D.txt.fwd}</span>` : ''}</li>`).join('');
+      `<li><a href="/${D.lang}/trip/${c}/"><span class="cn" style="--cc:${D.cities[c].color}">${i + 1}</span><bdi>${esc(D.cities[c].local)}</bdi><span class="nn">${n}</span></a>${i < stops.length - 1 ? `<span class="arr">${D.txt.fwd}</span>` : ''}</li>`).join('');
 
     // Settings
     document.querySelectorAll<HTMLButtonElement>('.settings .seg button').forEach((b) => {
@@ -238,7 +239,7 @@ import { routeName } from '../../../lib/routes';
       <li><a class="card tc" href="/${D.lang}/trip/${s.c}/">
         <img src="${s.c && D.cities[s.c].img}" alt="" loading="lazy" width="320" height="213">
         <div>
-          <h3><span class="cn" style="--cc:${D.cities[s.c].color}">${i + 1}</span> <bdi lang="en">${esc(D.cities[s.c].name)}</bdi> <span class="zh" lang="zh">${esc(D.cities[s.c].zh)}</span></h3>
+          <h3><span class="cn" style="--cc:${D.cities[s.c].color}">${i + 1}</span> <bdi>${esc(D.cities[s.c].local)}</bdi> <span class="zh" lang="zh">${esc(D.cities[s.c].zh)}</span></h3>
           <p class="small muted">${s.a != null ? `<bdi dir="ltr">${short(s.a)}–${short(s.b!)}</bdi> · ` : ''}${s.n} ${nightsWord(s.n)}${i === 0 ? ` · <b class="land">${D.txt.landDay}</b>` : ''}</p>
         </div>
       </a></li>`).join('');
@@ -249,7 +250,7 @@ import { routeName } from '../../../lib/routes';
       D.days[sp.c].slice(0, sp.n).forEach((d, k) => {
         const dt = addDays(sp.a!, k), key = iso(dt);
         if (new Date(dt).getUTCDay() === 1 && d.closedMon.length && !D.cnHol.includes(key)) {
-          const head = D.txt.wDay.replace('{city}', D.cities[sp.c].name).replace('{day}', D.dayTabs[sp.c][d.id] || d.id).replace('{date}', short(dt));
+          const head = D.txt.wDay.replace('{city}', D.cities[sp.c].local).replace('{day}', D.dayTabs[sp.c][d.id] || d.id).replace('{date}', short(dt));
           warns.push(`<li><a href="/${D.lang}/trip/${sp.c}/"><b>${esc(head)}</b><span>${d.closedMon.map((n) => esc(D.txt.wClosed.replace('{p}', n))).join(' · ')}</span></a></li>`);
         }
       });
@@ -277,7 +278,7 @@ import { routeName } from '../../../lib/routes';
       const cn = hs.find((h) => h.c === 'cn'), il = hs.some((h) => h.c === 'il');
       const cls = [dc ? 'in' : '', cn ? (cn.w ? 'hcnw' : 'hcn') : '', il ? 'hil' : '', key === iso(start) ? 'land' : '', key === iso(end) ? 'fly' : ''].join(' ');
       const style = dc ? ` style="--cc:${D.cities[dc.c].color}"` : '';
-      const title = [dc ? D.cities[dc.c].name : '', ...hs.map((h) => h.t)].filter(Boolean).join(' · ');
+      const title = [dc ? D.cities[dc.c].local : '', ...hs.map((h) => h.t)].filter(Boolean).join(' · ');
       const showMonth = t === from || dd === 1;
       const inTrip = dc || key === iso(end);
       cells += `<i class="${cls}"${style}${title ? ` title="${esc(title)}"` : ''}${inTrip ? ` data-k="${key}" role="button" tabindex="0"` : ''}>${showMonth ? `<small>${mShort(t)}</small>` : ''}${dd}</i>`;
@@ -290,7 +291,7 @@ import { routeName } from '../../../lib/routes';
       const head = `<b>${new Date(t).toLocaleDateString(D.lang === 'he' ? 'he-IL' : 'en-GB', { weekday: 'long', timeZone: 'UTC' })} <bdi dir="ltr">${short(t)}</bdi></b>`;
       if (!dc) { box.innerHTML = `<p>${head}</p><p>${esc(C2.dFly)}</p>`; box.hidden = false; return; }
       const s = spans[dc.i], n = Math.round((t - s.a!) / 86400000), list = D.daySum[dc.c] || [], day = list[n];
-      const name = `<bdi lang="en">${esc(D.cities[dc.c].name)}</bdi>`;
+      const name = `<bdi>${esc(D.cities[dc.c].local)}</bdi>`;
       box.innerHTML = `<p>${head} · ${C2.dIn.replace('{c}', name).replace('{n}', String(n + 1))}</p>
         <p class="cdl">${day ? esc(day[1]) : esc(C2.dFree)}</p>
         <p class="small muted">${C2.dSleep.replace('{c}', name)}</p>
@@ -305,7 +306,7 @@ import { routeName } from '../../../lib/routes';
     const todayKey = new Date().toISOString().slice(0, 10);
     if (dayCity.has(todayKey)) showCalDay(todayKey);
     $('calRange').textContent = months.length > 1 ? `· ${monthName(...months[0])} – ${monthName(...months[months.length - 1])}` : `· ${monthName(...months[0])}`;
-    $('legend').innerHTML = spans.map((s, i) => `<li><i class="sw" style="--cc:${D.cities[s.c].color}"></i>${i + 1} <bdi lang="en">${esc(D.cities[s.c].name)}</bdi></li>`).join('');
+    $('legend').innerHTML = spans.map((s, i) => `<li><i class="sw" style="--cc:${D.cities[s.c].color}"></i>${i + 1} <bdi>${esc(D.cities[s.c].local)}</bdi></li>`).join('');
     // Holidays in the weeks shown; consecutive days with the same name are joined (e.g. 1.10–7.10)
     const rows: { a: string; b: string; c: string; w: number; t: string }[] = [];
     Object.entries(D.holidays).filter(([d]) => d >= iso(from) && d <= iso(to)).sort()
@@ -406,11 +407,11 @@ import { routeName } from '../../../lib/routes';
       const a = addDays(start, off); off += n;
       const hs = hotelOf(c);
       return { c, uid: `city-${c}-${iso(a)}`, start: a, end: addDays(a, n), loc: `${D.cities[c].name}, China`,
-        title: C.cityT.replace('{city}', D.cities[c].name).replace('{zh}', D.cities[c].zh).replace('{n}', `${n} ${nightsWord(n)}`),
+        title: C.cityT.replace('{city}', D.cities[c].local).replace('{zh}', D.cities[c].zh).replace('{n}', `${n} ${nightsWord(n)}`),
         desc: [...hs.map((h) => C.hotel.replace('{h}', h)), ...(hs.length ? [''] : []), ...(D.planTxt[c] || []).slice(0, n)].join('\n') };
     });
     const tripEv: CalEvent = { uid: `trip-${r.id}-${trip.start}`, start, end: addDays(start, off), loc: 'China',
-      title: C.tripT.replace('{r}', r.id), desc: stops.map(([c, n]) => `${D.cities[c].name} ${n}`).join(' → ') };
+      title: C.tripT.replace('{r}', r.id), desc: stops.map(([c, n]) => `${D.cities[c].local} ${n}`).join(' → ') };
     const B = D.bk, status = (x: Item) => [B.s0, B.s1, B.s2][st[x.id]?.s || 0];
     const info = (x: Item) => [x.dn, C.status.replace('{s}', status(x)), st[x.id]?.note ? C.noteL.replace('{n}', st[x.id].note!) : ''].filter(Boolean).join('\n');
     const dated = items.filter((x) => x.on != null && x.cat !== 'ht').map((x) => ({ uid: `bk-${x.id}`, start: x.on!, end: x.end ?? addDays(x.on!, 1),
@@ -425,7 +426,7 @@ import { routeName } from '../../../lib/routes';
     $('calNoDate').hidden = !!ev; $('calBody').hidden = !ev;
     if (!ev) return;
     const a = (e: CalEvent, label: string, pri = false) => `<a class="btn${pri ? ' pri' : ''}" href="${esc(gcalLink(e))}" target="_blank" rel="noopener">${label}</a>`;
-    $('gLinks').innerHTML = a(ev.trip, esc(D.cal.whole), true) + ev.cities.map((e) => a(e, `<bdi lang="en">${esc(D.cities[e.c].name)}</bdi>`)).join('');
+    $('gLinks').innerHTML = a(ev.trip, esc(D.cal.whole), true) + ev.cities.map((e) => a(e, `<bdi>${esc(D.cities[e.c].local)}</bdi>`)).join('');
   }
   $('icsBtn').addEventListener('click', () => {
     const ev = calEvents(($('icsDue') as HTMLInputElement).checked); if (!ev) return;
@@ -482,7 +483,7 @@ import { routeName } from '../../../lib/routes';
     let groups: [string, Item[]][] = [];
     if (bkOrder === 'city') {
       const order = [...stops.map(([c]) => c), ''];
-      groups = order.map((c) => [c ? D.cities[c].name : B.gGeneral, shown.filter((x) => (x.city || '') === c)] as [string, Item[]]);
+      groups = order.map((c) => [c ? D.cities[c].local : B.gGeneral, shown.filter((x) => (x.city || '') === c)] as [string, Item[]]);
     } else if (bkOrder === 'type') {
       groups = CAT.map((c) => [catName(c), shown.filter((x) => x.cat === c)] as [string, Item[]]);
     } else {

@@ -2,13 +2,14 @@
 // Row of all cities, always in the same order and the same look (Design System: #destTabs).
 import cities from '../data/cities.json';
 import type { Lang } from '../i18n/ui';
+import { HE_CITY } from '../lib/cities';
 interface Props { lang: Lang; active?: string }
 const { lang, active } = Astro.props;
 ---
 <nav class="ctabs" aria-label="Cities">
   {Object.entries(cities).map(([id, c]) => (
     <a href={`/${lang}/destinations/${id}/`} aria-current={id === active ? 'page' : undefined}>
-      <bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span>
+      {lang === 'he' ? <span>{HE_CITY[id]}</span> : <bdi lang="en">{c.name}</bdi>} <span class="zh" lang="zh">{c.zh}</span>
     </a>
   ))}
 </nav>

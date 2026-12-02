@@ -3,3 +3,6 @@
 export const HE_CITY: Record<string, string> = {
   bj: 'בייג׳ינג', sh: 'שנגחאי', gz: 'גואנגג׳ואו', gl: 'גווילין', ys: 'יאנגשואו', ckg: 'צ׳ונגצ׳ינג', zjj: 'ג׳אנגג׳יאג׳יה',
 };
+
+/** The city's name for headings and text in the page language: Hebrew on Hebrew pages, English otherwise. */
+export const cityName = (id: string, en: string, lang: string) => (lang === 'he' && HE_CITY[id]) || en;

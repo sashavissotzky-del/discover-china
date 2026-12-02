@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Icon from '../components/Icon.astro';
 import Account from '../components/Account.astro';
 import { languages, t, type Lang } from '../i18n/ui';
+import { existsSync } from 'node:fs';
 
 interface Props {
   lang: Lang;
@@ -12,12 +13,18 @@ interface Props {
   path?: string;
   /** Which menu item is active */
   section?: 'home' | 'destinations' | 'routes' | 'trip' | 'prep';
+  /** Share preview (WhatsApp, Telegram, Facebook…): a photo id and one sentence. Defaults: the home photo and the site description. */
+  image?: string;
+  description?: string;
 }
 
-const { lang, title, path = '', section } = Astro.props;
+const { lang, title, path = '', section, image = 'hero_ct', description } = Astro.props;
 const dir = languages[lang].dir;
 const pageTitle = title ? `${title} · Discover China` : t(lang, 'site.title');
-const base = Astro.url.origin;
+const base = (Astro.site?.origin ?? Astro.url.origin);
+const desc = description || t(lang, 'site.description');
+// JPEG copies made for previews (tools/images/make_og.py): messaging apps don't always show WebP
+const shareImg = `${base}/img/og/${existsSync(`public/img/og/${image}.jpg`) ? image : 'hero_ct'}.jpg`;
 const nav = [
   { id: 'home', href: '', icon: 'home', label: t(lang, 'nav.home') },
   { id: 'destinations', href: 'destinations/', icon: 'pin', label: t(lang, 'nav.destinations') },
@@ -32,7 +39,17 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={t(lang, 'site.description')} />
+    <meta name="description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Discover China" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={`${base}/${lang}/${path}`} />
+    <meta property="og:image" content={shareImg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F7F5EF" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1B201D" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href={lang === 'he' ? '/fonts/assistant-hebrew-400-normal.woff2' : '/fonts/assistant-latin-400-normal.woff2'} as="font" type="font/woff2" crossorigin />
