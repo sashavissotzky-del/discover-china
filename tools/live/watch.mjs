@@ -33,7 +33,7 @@ function links(html, base) {
 // Bing News RSS (free, no key; Google News refuses GitHub's servers): recent items for a Chinese query,
 // only those from the last NEWS_DAYS days
 const NEWS_DAYS = 21;
-const newsUrl = (q) => `https://www.bing.com/news/search?${new URLSearchParams({ q, format: 'rss', setlang: 'zh-Hans', cc: 'CN', qft: 'sortbydate="1"' })}`;
+const newsUrl = (q) => `https://www.bing.com/news/search?${new URLSearchParams({ q, format: 'RSS' })}`;
 function newsItems(xml) {
   const out = [];
   for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
@@ -63,7 +63,7 @@ for (const s of sources) {
   // News items are keyed by title (the same story has several links); page links by link + text
   const all = s.news ? newsItems(r.html) : links(r.html, r.final || s.url).map((l) => ({ ...l, key: l.href + '|' + l.t }));
   const hits = [...new Map(all.filter((l) => NOTICE.test(l.t)).map((l) => [l.key, l])).values()];
-  probe.push(`${s.id}: OK ${r.html.length}b, ${all.length} links, ${hits.length} notice-like` + hits.slice(0, 12).map((h) => `\n    - ${h.t} → ${h.href}`).join(''));
+  probe.push(`${s.id}: OK ${r.html.length}b, ${all.length} links, ${hits.length} notice-like` + (s.news && PROBE ? `\n    [head] ${r.html.slice(0, 220).replace(/\s+/g, ' ')}\n    [items] ${(r.html.match(/<item>/g) || []).length}` : '') + hits.slice(0, 12).map((h) => `\n    - ${h.t} → ${h.href}`).join(''));
   const prev = state[s.id];
   const seen = new Set(prev?.seen || []);
   // First successful read of a source: remember what is there, report nothing (old notices are not news)
