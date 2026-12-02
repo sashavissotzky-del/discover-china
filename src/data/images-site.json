@@ -30,7 +30,11 @@
  },
  "sh_7rl": {
   "file": "img/site/sh_7rl.webp",
-  "credit": "@|אלכס, 12.2026"
+  "credit": "@|אלכס, 12.2026",
+  "more": [
+   "sh_7rl_2",
+   "sh_7rl_3"
+  ]
  },
  "sh_fatcow": {
   "file": "img/site/sh_fatcow.webp",
@@ -38,6 +42,14 @@
  },
  "sh_micang": {
   "file": "img/site/sh_micang.webp",
+  "credit": "@|אלכס, 12.2026"
+ },
+ "sh_7rl_2": {
+  "file": "img/site/sh_7rl_2.webp",
+  "credit": "@|אלכס, 12.2026"
+ },
+ "sh_7rl_3": {
+  "file": "img/site/sh_7rl_3.webp",
   "credit": "@|אלכס, 12.2026"
  }
 }

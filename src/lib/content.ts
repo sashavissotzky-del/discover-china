@@ -45,7 +45,7 @@ export function needsTranslation(v: Text): boolean {
   return typeof v === 'object' && v !== null && enOf(v) == null;
 }
 
-type ImgEntry = { file: string; credit?: string };
+type ImgEntry = { file: string; credit?: string; more?: string[] };
 const all: Record<string, ImgEntry> = {
   ...(images as Record<string, ImgEntry>),
   ...Object.fromEntries(Object.entries(extraCredits as Record<string, string>).map(([k, c]) => [k, { file: `img/${k}.webp`, credit: c }])),
@@ -54,6 +54,12 @@ const all: Record<string, ImgEntry> = {
   // Images chosen for the site (known author and licence) replace dashboard images with the same id
   ...Object.fromEntries(Object.entries(siteImages as Record<string, unknown>).filter(([k]) => !k.startsWith('_')) as [string, ImgEntry][]),
 };
+
+/** A place's photos: the main one, then any extra ones listed under `more` in images-site.json. */
+export function gallery(id: string): string[] {
+  if (!all[id]) return [];
+  return [id, ...(all[id].more ?? []).filter((k) => all[k])];
+}
 
 /** Image address; `thumb` gives the small 320px version. */
 export function img(id: string, thumb = false): string {

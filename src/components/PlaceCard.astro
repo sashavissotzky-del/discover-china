@@ -2,7 +2,7 @@
 // One place card: photo, name, category, time, description, collapsed practical info and map buttons.
 import T from './T.astro';
 import Icon from './Icon.astro';
-import { img, imgSet, credit, tx, type Text } from '../lib/content';
+import { img, imgSet, credit, gallery, tx, type Text } from '../lib/content';
 import { gm, am } from '../lib/maps';
 import { t, type Lang, type UIKey } from '../i18n/ui';
 import practical from '../data/practical.json';
@@ -25,12 +25,21 @@ const parts = [
   (hasTips || pr?.advice) && t(lang, 'dest.tips'),
 ].filter(Boolean);
 const cr = credit(p.img, lang);
+const pics = p.img ? gallery(p.img) : [];
 const zhParts = p.zh ? p.zh.split(/ ?· ?/) : [];
 const q = p.mapQuery || `${p.name}, ${cityName}`;
 ---
 <article class="pcard card" data-cat={p.cat} data-must={must ? '1' : undefined} data-area={((p as any).area || []).join(' ') || undefined}>
   <div class="pimg">
-    {p.img
+    {pics.length > 1 ? (
+      <>
+        <div class="gal" tabindex="0" aria-label={p.name}>
+          {pics.map((k, i) => <img src={img(k)} srcset={imgSet(k)} sizes="(max-width: 699px) 100vw, (max-width: 1199px) 50vw, 340px"
+            alt={`${p.name} ${i + 1}/${pics.length}`} loading="lazy" width="800" height="500" />)}
+        </div>
+        <span class="gcount" aria-hidden="true"><b>1</b>/{pics.length}</span>
+      </>
+    ) : p.img
       ? <img src={img(p.img)} srcset={imgSet(p.img)} sizes="(max-width: 699px) 100vw, (max-width: 1199px) 50vw, 340px"
           alt={p.name} loading="lazy" width="800" height="500" />
       : <div class="ph" aria-hidden="true"><Icon name={`c_${p.cat}` as any} size={44} /></div>}
@@ -41,7 +50,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
     {alerts.map((a) => <span class="atag" {...attrs(a)}>{t(lang, 'alert.title')}: {pick(a.short, lang)}</span>)}
     {zhParts.length > 0 && (
       <p class="zhl">{zhParts.map((z) => (
-        <span class="zhi"><span class="zh" lang="zh">{z}</span><button type="button" class="cp" data-cp={z} title={t(lang, 'common.copy')} aria-label={t(lang, 'common.copy')}>⧉</button></span>
+        <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}</span><button type="button" class="cp" data-cp={z} title={t(lang, 'common.copy')} aria-label={t(lang, 'common.copy')}>⧉</button></span>
       ))}</p>
     )}
     <p class="meta">{t(lang, `cat.${p.cat}` as UIKey)}{p.time && <> · <T v={p.time} lang={lang} /></>}</p>
@@ -52,7 +61,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
       <details class="pinfo">
         <summary><span class="pin-t">{t(lang, 'dest.practical')}</span> <span class="pin-s">{parts.join(' · ')}</span><i class="chev" aria-hidden="true"></i></summary>
         <div class="pin-b">
-          {loc && <div class="gnote">{t(lang, 'dest.locNote')} {loc.map((z) => <span class="zhi"><span class="zh" lang="zh">{z}</span><button type="button" class="cp" data-cp={z} aria-label={t(lang, 'common.copy')}>⧉</button></span>)}</div>}
+          {loc && <div class="gnote">{t(lang, 'dest.locNote')} {loc.map((z) => <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}</span><button type="button" class="cp" data-cp={z} aria-label={t(lang, 'common.copy')}>⧉</button></span>)}</div>}
           {pr?.hours && <div class="row"><b>{t(lang, 'dest.hours')}</b> <T v={pr.hours} lang={lang} /></div>}
           {pr?.booking && <div class="row"><b>{t(lang, 'dest.tickets')}</b> <T v={pr.booking} lang={lang} /></div>}
           {pr?.advice && <div class="row"><b>{t(lang, 'dest.tips')}</b> <T v={pr.advice} lang={lang} /></div>}
@@ -76,6 +85,12 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   .pcard { overflow: hidden; display: flex; flex-direction: column; }
   .pimg { position: relative; aspect-ratio: 16 / 10; background: var(--sage-l); }
   .pimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Several photos: swipe sideways; a small counter shows which one */
+  .gal { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .gal::-webkit-scrollbar { display: none; }
+  .gal img { position: static; flex: 0 0 100%; scroll-snap-align: start; }
+  .gcount { position: absolute; bottom: 10px; inset-inline-end: 10px; background: rgba(20, 28, 24, .62); color: #fff;
+    font-size: 12px; padding: 2px 9px; border-radius: 999px; direction: ltr; pointer-events: none; }
   /* No photo: a soft gradient with the category icon, as in the dashboard */
   .area { margin: 6px 0 0; }
   .area span { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--sage-l); color: var(--forest); font-size: 12px; font-weight: 700; }
@@ -113,3 +128,13 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   .atag { justify-self: start; align-self: start; width: fit-content; font-size: 11.5px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 2px 9px; border-radius: 999px; }
   .atag[hidden] { display: none; }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pcard .gal').forEach((g) => {
+    const n = g.parentElement?.querySelector('.gcount b');
+    if (!n) return;
+    g.addEventListener('scroll', () => {
+      n.textContent = String(Math.round(Math.abs(g.scrollLeft) / g.clientWidth) + 1);
+    }, { passive: true });
+  });
+</script>
