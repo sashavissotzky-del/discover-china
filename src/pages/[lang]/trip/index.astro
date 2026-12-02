@@ -60,12 +60,20 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
   </section>
 
   <section id="mine" hidden>
+    <p class="card nextc" id="nextBox" hidden>
+      <span class="nl">{t(lang, 'bk.nextT')}</span>
+      <span class="nt" id="nextTxt"></span>
+      <button type="button" class="ngo" id="nextGo"></button>
+    </p>
     <div class="mtabs" role="tablist">
       <button type="button" role="tab" data-tab="route" aria-selected="true">{t(lang, 'bk.tabRoute')}</button>
       <button type="button" role="tab" data-tab="book" aria-selected="false">{t(lang, 'bk.tabBook')} <span class="bkbadge" id="bkBadge" hidden></span></button>
     </div>
     <div id="bookPanel" hidden>
-      <p class="card bknodate" id="bkNoDate" hidden>{t(lang, 'bk.noDate')}</p>
+      <p class="card bknodate" id="bkNoDate" hidden>
+        <label><b>{t(lang, 'trip.landing')}</b> <input type="date" id="startIn2" min="2026-01-01" max="2030-12-31" /></label>
+        <span class="muted">{t(lang, 'bk.noDate')}</span>
+      </p>
       <div id="bkBody"></div>
     </div>
     <div id="routePanel">
@@ -285,7 +293,12 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
   document.querySelectorAll<HTMLButtonElement>('.settings .seg button').forEach((b) =>
     b.addEventListener('click', () => { setLen(b.dataset.len as '12' | '14'); render(); renderBook(); }));
   ($('startIn') as HTMLInputElement).addEventListener('change', (e) => {
-    const v = (e.target as HTMLInputElement).value; setTrip({ start: v || null }); render();
+    const v = (e.target as HTMLInputElement).value; setTrip({ start: v || null }); render(); renderBook();
+  });
+  // The same landing date can be set right in the Bookings tab (no need to switch tabs)
+  ($('startIn2') as HTMLInputElement).addEventListener('change', (e) => {
+    const v = (e.target as HTMLInputElement).value; if (!v) return;
+    setTrip({ start: v }); render(); renderBook();
   });
   document.querySelectorAll<HTMLButtonElement>('.wk').forEach((b) => b.addEventListener('click', () => {
     const s = getTrip().start; if (!s) return;
@@ -386,12 +399,30 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     downloadIcs(buildIcs(ev.all, ev.trip.title), `china-trip-route-${getTrip().route}.ics`);
   });
 
+  // "Next up" at the top of My trip: the one thing to do now (pick a date, or the nearest open booking)
+  let nextAct: 'date' | 'book' = 'book';
+  function paintNext(x: Item | null | undefined) {
+    const box = $('nextBox');
+    box.hidden = x === undefined;
+    if (x === undefined) return;
+    nextAct = x ? 'book' : 'date';
+    $('nextGo').textContent = x ? B.nextAll : B.nextPick;
+    if (!x) { $('nextTxt').textContent = B.nextDate; return; }
+    const n = daysTo(x.due);
+    const when = n < 0 ? B.nextLate : n === 0 ? B.nextToday : B.nextIn.replace('{n}', String(n));
+    $('nextTxt').innerHTML = `${esc(x.t)} <span class="nd">· ${B.by} <bdi dir="ltr">${dueTxt(x.due)}</bdi> (${when})</span>`;
+  }
+  $('nextGo').addEventListener('click', () => {
+    if (nextAct === 'book') { showTab('book'); return; }
+    showTab('route'); const i = $('startIn') as HTMLInputElement; i.scrollIntoView({ block: 'center' }); i.focus();
+  });
+
   function renderBook() {
     const trip = getTrip();
     const r = D.routes.find((x) => x.id === trip.route);
     if (!r) return;
     $('bkNoDate').hidden = !!trip.start;
-    if (!trip.start) { $('bkBody').innerHTML = ''; $('bkBadge').hidden = true; return; }
+    if (!trip.start) { $('bkBody').innerHTML = ''; $('bkBadge').hidden = true; paintNext(null); return; }
     const stops = getLen() === '12' ? r.s12 : r.s14;
     const items = bookItems({ lang: D.lang as 'he' | 'en', start: parse(trip.start), stops, legs: r.legs,
       cityName: Object.fromEntries(Object.entries(D.cities).map(([k, c]) => [k, c.name])), dayStops: D.dayStops });
@@ -399,6 +430,7 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
     const S = (x: Item) => st[x.id]?.s || 0;
     const open = items.filter((x) => S(x) !== 2);
     const urgent = open.filter((x) => daysTo(x.due) <= 30);
+    paintNext([...open].sort((a, b) => a.due - b.due)[0] || undefined);
     $('bkBadge').hidden = !urgent.length; $('bkBadge').textContent = String(urgent.length);
 
     const flag = (x: Item) => S(x) === 2 ? '' : daysTo(x.due) < 0 ? `<span class="flag">${B.late}</span>` : daysTo(x.due) <= 30 ? `<span class="flag">${B.daysLeft.replace('{n}', String(daysTo(x.due)))}</span>` : '';
@@ -524,7 +556,14 @@ const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳'
   .mtabs button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; background: var(--card); box-shadow: var(--shadow); font: 700 15px var(--f-body); color: var(--muted); cursor: pointer; }
   .mtabs button[aria-selected='true'] { background: var(--forest); color: var(--on-forest); }
   .bkbadge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--terra-solid); color: #fff; font-size: 12px; margin-inline-start: 4px; }
-  .bknodate { padding: 16px; }
+  .bknodate { padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .bknodate input { font: inherit; padding: 6px 10px; border: 1px solid var(--sage); border-radius: 10px; background: var(--card); color: var(--ink); }
+  .nextc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 12px 16px; margin: 0 0 14px; border-inline-start: 4px solid var(--terra); }
+  .nextc[hidden] { display: none; }
+  .nextc .nl { font-weight: 700; color: var(--terra-ink); }
+  .nextc .nt { flex: 1; min-width: 200px; }
+  .nextc .nd { color: var(--muted); }
+  .ngo { border: 0; background: var(--forest); color: var(--on-forest); font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
   #bkBody :global(.bnext) { padding: 16px; background: var(--sage-l); box-shadow: none; display: grid; gap: 6px; }
   #bkBody :global(.bnext h2) { font-size: 18px; color: var(--forest); }
   #bkBody :global(.bar) { height: 6px; border-radius: 999px; background: var(--card); overflow: hidden; }
