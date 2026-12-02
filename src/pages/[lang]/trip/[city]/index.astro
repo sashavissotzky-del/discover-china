@@ -228,7 +228,7 @@ import { routeName } from '../../../../lib/routes';
                       <span class="nl small">{t(lang, 'tc.navTo')}</span>
                       <span class="nz" lang="zh">{NAV[s.n].z}</span>
                       <button type="button" class="ncp" data-cp={NAV[s.n].z} data-ok={t(lang, 'tc.copied')}>{t(lang, 'tc.copyZh')}</button>
-                      <span class="nd small">{NAV[s.n][lang]}{NAV[s.n].src && <> · <a href={NAV[s.n].src} target="_blank" rel="noopener">{t(lang, 'dest.source')}</a></>}</span>
+                      <span class="nd small">{NAV[s.n][lang]}{NAV[s.n].src && (/^https?:/.test(NAV[s.n].src!) ? <> · <a href={NAV[s.n].src} target="_blank" rel="noopener">{t(lang, 'dest.source')}</a></> : <> · {t(lang, 'dest.source')}: {NAV[s.n].src}</>)}{NAV[s.n].checked && <> · {t(lang, 'dest.checked')} <bdi dir="ltr">{NAV[s.n].checked}</bdi></>}</span>
                     </div>
                   )}
                   {s.hl && (
