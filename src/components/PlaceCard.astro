@@ -7,10 +7,12 @@ import { gm, am } from '../lib/maps';
 import { t, type Lang, type UIKey } from '../i18n/ui';
 import practical from '../data/practical.json';
 import lookups from '../data/hotel-lookups.json';
+import { alertsFor, attrs, pick } from '../lib/alerts';
 
 interface Place { name: string; zh: string; cat: string; desc: Text; time: Text; tips: Text; img: string; mapQuery?: string }
-interface Props { p: Place; lang: Lang; must: boolean; cityName: string; cityZh: string; area?: string }
-const { p, lang, must, cityName, cityZh, area } = Astro.props;
+interface Props { p: Place; lang: Lang; must: boolean; cityName: string; cityZh: string; area?: string; city?: string }
+const { p, lang, must, cityName, cityZh, area, city } = Astro.props;
+const alerts = city ? alertsFor(city, p.name) : [];
 
 type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | null };
 const pr = (practical as Record<string, PR>)[p.name];
@@ -36,6 +38,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   </div>
   <div class="pb">
     <h3><bdi lang="en">{p.name}</bdi></h3>
+    {alerts.map((a) => <span class="atag" {...attrs(a)}>{t(lang, 'alert.title')}: {pick(a.short, lang)}</span>)}
     {zhParts.length > 0 && (
       <p class="zhl">{zhParts.map((z) => (
         <span class="zhi"><span class="zh" lang="zh">{z}</span><button type="button" class="cp" data-cp={z} title={t(lang, 'common.copy')} aria-label={t(lang, 'common.copy')}>⧉</button></span>
@@ -107,4 +110,6 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   .btn:hover { background: var(--forest); color: var(--on-forest); }
   .credit { margin: 0; font-size: 12px; color: var(--muted); }
   .credit a { color: inherit; }
+  .atag { justify-self: start; align-self: start; width: fit-content; font-size: 11.5px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 2px 9px; border-radius: 999px; }
+  .atag[hidden] { display: none; }
 </style>

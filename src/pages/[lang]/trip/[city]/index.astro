@@ -87,6 +87,8 @@ const dayRouteUrl = (i: number) => {
 };
 const routeData = (routes as any[]).map((r) => ({ id: r.id, name: tx(r.name, lang), col: r.col, s12: r.s12, s14: r.s14 }));
 const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name: v.name, color: v.color }]));
+import Alerts from '../../../../components/Alerts.astro';
+import { alertsFor, attrs, pick } from '../../../../lib/alerts';
 ---
 <Base lang={lang} title={`${c.name} · ${t(lang, 'trip.title')}`} path={`trip/${id}/`} section="trip">
   <nav class="crumbs small">
@@ -108,6 +110,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   </p>
   {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
+  <Alerts lang={lang} city={id} />
   <h2 class="sec">{t(lang, 'tc.days')}</h2>
   <p class="fromnote small" hidden></p>
   <div class="dtabs" role="tablist">
@@ -154,6 +157,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
                     <T v={s.slot} lang={lang} class="sslot small" strip />
                     <span class="fromh small" hidden></span>
                     {pr?.closedMonday && <span class="ctag">{t(lang, 'warn.tag')}</span>}
+                    {!s.hotel && alertsFor(id, s.n).map((a) => <span class="ctag atag" {...attrs(a)}>{pick(a.short, lang)}</span>)}
                   </span>
                   <i class="chev" aria-hidden="true"></i>
                 </summary>
@@ -471,6 +475,7 @@ const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name
   .dtab.warn::after { content: ' ⚠'; color: var(--terra-ink); }
   .dtab.warn[aria-selected='true']::after { color: inherit; }
   .dwarn { margin: 0 0 12px; background: var(--terra-solid); color: #fff; padding: 10px 12px; border-radius: 10px; display: grid; gap: 2px; }
+  .atag[hidden] { display: none; }
   .ctag { justify-self: start; font-size: 11px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 1px 8px; border-radius: 999px; }
   .notin { margin: 0 0 8px; background: var(--terra-l); color: var(--terra-ink); padding: 6px 10px; border-radius: 8px; font-weight: 700; }
   .dtitle { font-size: 20px; }

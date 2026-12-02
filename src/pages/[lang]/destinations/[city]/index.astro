@@ -32,6 +32,7 @@ const banner = c.images[0];
 const cr = credit(banner, lang);
 // Must-see places first, then the rest in their original order.
 const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !must.has(p.name))];
+import Alerts from '../../../../components/Alerts.astro';
 ---
 <Base lang={lang} title={c.name} path={`destinations/${id}/`} section="destinations">
   <CityTabs lang={lang} active={id} />
@@ -46,6 +47,7 @@ const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !
   </section>
 
   {lang === 'en' && translationPending && <p class="tr-note">{t(lang, 'common.translating')}</p>}
+  <Alerts lang={lang} city={id} />
 
   <h2 class="see">{t(lang, 'dest.see')}<bdi lang="en">{c.name}</bdi></h2>
   <div class="filters" role="group">
@@ -77,7 +79,7 @@ const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !
   </div>
 
   <div class="cards">
-    {sorted.map((p) => <PlaceCard p={p} lang={lang} must={must.has(p.name)} cityName={c.name} cityZh={c.zh} area={areaLabel(p)} />)}
+    {sorted.map((p) => <PlaceCard p={p} lang={lang} must={must.has(p.name)} cityName={c.name} cityZh={c.zh} area={areaLabel(p)} city={id} />)}
   </div>
   <p class="empty muted" hidden>{t(lang, 'dest.empty')}</p>
 </Base>

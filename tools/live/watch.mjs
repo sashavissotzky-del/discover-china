@@ -15,6 +15,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 // Notice words: closing, pausing, maintenance, changed hours / routes, weather alerts, reopening
 const NOTICE = /(闭馆|闭园|关闭|暂停|停运|停业|停开|检修|维护|调整|临时|恢复|通告|公告|提示|预警|限流|closure|closed|close|suspend|maintenance|reopen|notice|announcement|adjust|change)/i;
+const FINANCE = /(股|董事会|股东|证券|财报|营收|基金|上市公司)/;
 const decode = (s) => s.replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));
 
 function links(html, base) {
@@ -40,7 +41,9 @@ function newsItems(xml) {
     const g = (tag) => decode(((m[1].match(new RegExp(`<${tag}>([\\s\\S]*?)<\/${tag}>`)) || [])[1] || '').replace(/<!\[CDATA\[|\]\]>/g, '')).trim();
     const date = new Date(g('pubDate'));
     if (!(Date.now() - date < NEWS_DAYS * 864e5)) continue;
-    out.push({ t: `${g('title')} (${date.toISOString().slice(0, 10)})`, href: g('link'), key: g('title') });
+    // Bing wraps the article link in a click-tracking link: keep the article's own address
+    let href = g('link'); try { href = new URL(href).searchParams.get('url') || href; } catch {}
+    out.push({ t: `${g('title')} (${date.toISOString().slice(0, 10)})`, href, key: g('title') });
   }
   return out;
 }
@@ -62,7 +65,9 @@ for (const s of sources) {
   if (!r.ok) { rows.broken.push(`**${s.id}** (${s.places.join(', ')}): ${r.why} · ${url}`); probe.push(`${s.id}: FAIL ${r.why}`); continue; }
   // News items are keyed by title (the same story has several links); page links by link + text
   const all = s.news ? newsItems(r.html) : links(r.html, r.final || s.url).map((l) => ({ ...l, key: l.href + '|' + l.t }));
-  const hits = [...new Map(all.filter((l) => NOTICE.test(l.t)).map((l) => [l.key, l])).values()];
+  // News: the headline must name the site (the search alone is too loose) and not be stock-market news
+  const relevant = (l) => NOTICE.test(l.t) && (!s.news || (l.t.includes(s.news) && !FINANCE.test(l.t)));
+  const hits = [...new Map(all.filter(relevant).map((l) => [l.key, l])).values()];
   probe.push(`${s.id}: OK ${r.html.length}b, ${all.length} links, ${hits.length} notice-like` + (s.news && PROBE ? `\n    [head] ${r.html.slice(0, 220).replace(/\s+/g, ' ')}\n    [items] ${(r.html.match(/<item>/g) || []).length}` : '') + hits.slice(0, 12).map((h) => `\n    - ${h.t} → ${h.href}`).join(''));
   const prev = state[s.id];
   const seen = new Set(prev?.seen || []);

@@ -1,0 +1,33 @@
+{
+  "_about": "Official updates shown on the site (closures, suspended service, changed routes). Each one is approved by Alex before it is added. 'from'/'to' are dates (YYYY-MM-DD); 'to': null means until further notice. The site hides an update by itself the day after 'to'. 'short' is the tag on the place; 'text' the full line. 'source' is the official notice or the news item that quotes it.",
+  "alerts": [
+    {
+      "id": "ckg-cableway-2026-12",
+      "city": "ckg",
+      "places": ["Yangtze River Cableway"],
+      "from": "2026-12-07",
+      "to": "2026-12-21",
+      "short": { "he": "סגור 7–21.12", "en": "Closed 7–21 Dec" },
+      "text": {
+        "he": "סגור לתחזוקה שנתית מ־7 עד 21 בדצמבר 2026. הפתיחה מחדש צפויה ב־22 בדצמבר, לפי ההודעה הרשמית.",
+        "en": "Closed for annual maintenance from 7 to 21 December 2026. It is expected to reopen on 22 December, according to the official notice."
+      },
+      "source": "https://www.163.com/dy/article/LCLMHU70053469M5.html",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "zjj-tianmen-cableway-2026",
+      "city": "zjj",
+      "places": ["Tianmen Mountain"],
+      "from": "2026-10-13",
+      "to": null,
+      "short": { "he": "רכבל העיר סגור", "en": "City cableway closed" },
+      "text": {
+        "he": "הרכבל הארוך מהעיר סגור לשיפוץ מ־13 באוקטובר 2026, עד הודעה חדשה. פתוח רק מסלול C: נכנסים בשער ההר, עולים ויורדים ברכבל המהיר אל מערת Tianmen, ומשם מדרגות נעות לפסגה.",
+        "en": "The long cableway from the city is closed for an upgrade from 13 October 2026, until further notice. Only Route C is open: enter at the mountain gate, ride the express cableway up to Tianmen Cave and back, with escalators from the cave to the summit."
+      },
+      "source": "https://m.voc.com.cn/rmt/article/18128145.html",
+      "checked": "2026-12-02"
+    }
+  ]
+}
