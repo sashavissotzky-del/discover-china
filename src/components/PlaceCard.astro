@@ -14,7 +14,7 @@ interface Props { p: Place; lang: Lang; must: boolean; cityName: string; cityZh:
 const { p, lang, must, cityName, cityZh, area, city } = Astro.props;
 const alerts = city ? alertsFor(city, p.name) : [];
 
-type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | null };
+type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | Text | null };
 const pr = (practical as Record<string, PR>)[p.name];
 const loc = (lookups.locationNote as Record<string, string[]>)[p.name];
 const hasTips = typeof p.tips === 'string' ? p.tips.trim() !== '' : !!p.tips;
@@ -58,7 +58,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
           {pr?.advice && <div class="row"><b>{t(lang, 'dest.tips')}</b> <T v={pr.advice} lang={lang} /></div>}
           {hasTips && <T v={p.tips} lang={lang} as="div" class="row tips" />}
           {pr?.source && (
-            <div class="src">{t(lang, 'dest.source')}: <a href={pr.source} target="_blank" rel="noopener">{new URL(pr.source).hostname.replace(/^www\./, '')}</a>{pr.checked && <> · {tx(pr.checked, lang)}</>}</div>
+            <div class="src">{t(lang, 'dest.source')}: <a href={pr.source} target="_blank" rel="noopener">{new URL(pr.source).hostname.replace(/^www\./, '')}</a>{pr.checked && <> · {typeof pr.checked === 'string' ? `${t(lang, 'dest.checked')} ${pr.checked}` : tx(pr.checked, lang)}</>}</div>
           )}
         </div>
       </details>

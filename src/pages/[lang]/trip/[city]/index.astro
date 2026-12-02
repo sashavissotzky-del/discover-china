@@ -35,7 +35,7 @@ const droutes = (dayroutes as Record<string, { label: Text; stops: string[]; mod
 const P = (places as Record<string, { name: string; img: string }[]>)[id];
 const stopImg: Record<string, string> = settings.stopImages;
 const imgFor = (s: Stop) => stopImg[s.n] || P.find((p) => p.name === s.n)?.img || '';
-type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | null; closedMonday?: number };
+type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | Text | null; closedMonday?: number };
 const PRm = practical as Record<string, PR>;
 // "More hotels in the area": Trip.com city id (from trip.com/hotels/<city>-hotels-list-<id>/) and a Booking.com search phrase
 const MORE: Record<string, { trip: number; area: string }> = {
@@ -152,7 +152,7 @@ import { alertsFor, attrs, pick } from '../../../../lib/alerts';
                   <span class="sn">{k + 1}</span>
                   <span class="sp">{pic ? <img src={img(pic, true)} alt="" loading="lazy" width="320" height="213" /> : <i class="noimg" aria-hidden="true"></i>}</span>
                   <span class="st">
-                    <b>{s.hotel ? <span class="hname">{t(lang, 'tc.hotel')}</span> : <bdi lang="en">{s.n}</bdi>}</b>{s.z && <span class="zh" lang="zh"> {s.z}</span>}
+                    <b>{s.hotel ? <span class="hname">{t(lang, 'tc.hotel')}</span> : typeof s.n === 'string' ? <bdi lang="en">{s.n}</bdi> : <T v={s.n} lang={lang} strip />}</b>{s.z && <span class="zh" lang="zh"> {s.z}</span>}
                     <span class="sm small muted"><T v={s.cat} lang={lang} strip />{s.dur && <> · <T v={s.dur} lang={lang} strip /></>}</span>
                     <T v={s.slot} lang={lang} class="sslot small" strip />
                     <span class="fromh small" hidden></span>
@@ -165,7 +165,7 @@ import { alertsFor, attrs, pick } from '../../../../lib/alerts';
                   <T v={s.d} lang={lang} as="p" strip />
                   {s.hl && (
                     <div class="hl"><b>{s.hlT ? <T v={s.hlT} lang={lang} strip /> : t(lang, 'tc.highlights')}</b>
-                      <ul>{s.hl.map(([n, z, txt]) => <li><b><bdi lang="en">{n}</bdi></b>{z && <span class="zh" lang="zh"> {z}</span>} · <T v={txt} lang={lang} strip /></li>)}</ul>
+                      <ul>{s.hl.map(([n, z, txt]) => <li><b>{typeof n === 'string' ? <bdi lang="en">{n}</bdi> : <T v={n} lang={lang} strip />}</b>{z && <span class="zh" lang="zh"> {z}</span>} · <T v={txt} lang={lang} strip /></li>)}</ul>
                     </div>
                   )}
                   {s.tip && <T v={s.tip} lang={lang} as="p" class="tip small" strip />}
@@ -173,7 +173,7 @@ import { alertsFor, attrs, pick } from '../../../../lib/alerts';
                     <div class="prac small">
                       {pr.hours && <p><b>{t(lang, 'dest.hours')}:</b> <T v={pr.hours} lang={lang} /></p>}
                       {pr.booking && <p><b>{t(lang, 'dest.tickets')}:</b> <T v={pr.booking} lang={lang} /></p>}
-                      {pr.source && <p class="muted">{t(lang, 'dest.source')}: <a href={pr.source} target="_blank" rel="noopener">{new URL(pr.source).hostname.replace(/^www\./, '')}</a>{pr.checked && <> · {t(lang, 'dest.checked')} <bdi dir="ltr">{pr.checked}</bdi></>}</p>}
+                      {pr.source && <p class="muted">{t(lang, 'dest.source')}: <a href={pr.source} target="_blank" rel="noopener">{new URL(pr.source).hostname.replace(/^www\./, '')}</a>{pr.checked && <> · {typeof pr.checked === 'string' ? <>{t(lang, 'dest.checked')} <bdi dir="ltr">{pr.checked}</bdi></> : <T v={pr.checked} lang={lang} strip />}</>}</p>}
                     </div>
                   )}
                   {!s.hotel && (
