@@ -34,6 +34,7 @@ type DDay = { id: string; tab: Text; title: Text; stops: DStop[] };
 const regularDays = (c: string) => ((dayplans as Record<string, { days: DDay[] }>)[c]?.days || []).filter((d) => !d.id.startsWith('x'));
 const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
 import { routeName, routeTag, transfers } from '../../../lib/routes';
+import AskAlex from '../../../components/AskAlex.astro';
 ---
 <Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes">
   <h1 class="pt">{t(lang, 'routes.title')}</h1>
@@ -240,6 +241,7 @@ import { routeName, routeTag, transfers } from '../../../lib/routes';
       </table>
     </div>
   </section>
+  <AskAlex lang={lang} />
 </Base>
 
 <script>

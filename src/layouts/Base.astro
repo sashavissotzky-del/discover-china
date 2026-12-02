@@ -65,7 +65,7 @@ const nav = [
         </div>
       </header>
       <main><slot /></main>
-      <footer class="foot"><bdi dir="ltr">© {new Date().getFullYear()} Discover China</bdi></footer>
+      <footer class="foot"><a href={`/${lang}/contact/`}>{t(lang, 'contact.nav')}</a> · <a href={`/${lang}/privacy/`}>{t(lang, 'contact.privLink')}</a> · <bdi dir="ltr">© {new Date().getFullYear()} Discover China</bdi></footer>
     </div>
 
     <script>
@@ -92,6 +92,7 @@ const nav = [
       .topbar .logo { display: none; margin-inline-end: auto; }
       main { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 32px 32px; }
       .foot { text-align: center; padding: 24px; color: var(--muted); font-size: 14px; }
+      .foot a { color: inherit; }
 
       .lang-switch { display: flex; gap: 4px; background: var(--card); padding: 4px; border-radius: 999px; box-shadow: var(--shadow); }
       .lang-switch a { min-width: 40px; min-height: 32px; display: grid; place-items: center; padding: 0 12px;

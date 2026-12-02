@@ -1,0 +1,22 @@
+---
+// A quiet invitation to write to Alex, at the end of pages where questions come up (routes, a city's days).
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; city?: string }
+const { lang, city } = Astro.props;
+const href = `/${lang}/contact/${city ? `?city=${city}` : ''}`;
+---
+<aside class="ask card">
+  <div>
+    <p class="at">{t(lang, 'contact.nudge.t')}</p>
+    <p class="ad">{t(lang, 'contact.nudge.d')}</p>
+  </div>
+  <a class="ago" href={href}>{t(lang, 'contact.nudge.go')}</a>
+</aside>
+
+<style>
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 18px; margin: 24px 0 8px; }
+  .at { margin: 0; font: 700 16px var(--f-head); }
+  .ad { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .ago { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--forest); color: var(--on-forest); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .ago:hover { filter: brightness(1.08); }
+</style>

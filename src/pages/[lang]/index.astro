@@ -75,6 +75,7 @@ const fwd = t(lang, 'arrow.fwd');
   <section class="why">
     <h2>{t(lang, 'home.why.t')}</h2>
     <p>{t(lang, 'home.why.d')}</p>
+    <a class="wask" href={`/${lang}/contact/`}>{t(lang, 'contact.nudge.go')} {fwd}</a>
   </section>
 
   <p class="more">
@@ -97,6 +98,7 @@ const fwd = t(lang, 'arrow.fwd');
 <style>
   .cont { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 12px 16px; margin: 0 0 14px; }
   .cont[hidden] { display: none; }
+  .wask { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--forest); font-weight: 700; text-decoration: none; }
   .cont a { color: var(--forest); font-weight: 700; text-decoration: none; }
 
   /* Photo behind, text in normal flow on top: the caption can never slide under the buttons */

@@ -10,32 +10,34 @@ const lang = Astro.params.lang as Lang;
 const he = lang === 'he';
 const T = he ? {
   title: 'פרטיות',
-  updated: 'עודכן 29.11.2026',
+  updated: 'עודכן 2.12.2026',
   s1: 'מה נשמר בלי חשבון',
   p1: 'המסלול שבחרתם, התאריכים, סימוני ההזמנות וההערות, אומדן העלות ורשימות ההכנות נשמרים רק בדפדפן שלכם (localStorage). הם לא נשלחים אלינו. מחיקת נתוני האתר בדפדפן מוחקת אותם.',
   s2: 'מה נשמר כשמתחברים',
   p2: 'כשמתחברים עם Google, אנחנו מקבלים מ־Google רק את השם, כתובת האימייל ותמונת הפרופיל. את אותם נתוני טיול שמפורטים למעלה אנחנו שומרים בחשבון, כדי להציג אותם בכל מכשיר שבו תתחברו. אין לנו גישה לסיסמה, לאימייל או לשום מידע אחר בחשבון Google שלכם.',
   s3: 'איפה זה נשמר',
-  p3: 'הנתונים נשמרים במסד הנתונים של \u2066Cloudflare (D1)\u2069. עוגייה אחת (\u2066dc_sid\u2069) שומרת אתכם מחוברים עד 180 יום. אין באתר פרסומות, אין מעקב ואין שיתוף של מידע עם אף אחד.',
+  p3: 'הנתונים נשמרים במסד הנתונים של \u2066Cloudflare (D1)\u2069. עוגייה אחת (\u2066dc_sid\u2069) שומרת אתכם מחוברים עד 180 יום. אין באתר פרסומות ואין מעקב, ואין שיתוף של מידע עם אף אחד, מלבד שירות המיילים שמעביר אליי הודעות מהטופס (ראו בהמשך).',
   s4: 'מחיקת החשבון',
   p4: 'אפשר למחוק את החשבון בכל רגע. המחיקה מוחקת לצמיתות את פרטי החשבון ואת כל נתוני הטיול שנשמרו בו. מה שנשמר בדפדפן הזה נשאר בו.',
   del: 'מחיקת החשבון שלי', confirm: 'למחוק את החשבון ואת כל הנתונים שבו? אי אפשר לבטל.', yes: 'כן, למחוק', no: 'ביטול',
   done: 'החשבון נמחק.', err: 'המחיקה לא הצליחה. אפשר לנסות שוב.', signedOut: 'צריך להתחבר כדי למחוק חשבון.',
-  s5: 'שאלות', p5: 'לכל שאלה על המידע שלכם אפשר לפנות דרך עמוד הפרויקט ב־GitHub.',
+  s6: 'הודעות בטופס יצירת הקשר', p6: 'כשכותבים לי בטופס, נשמרים השם, האימייל, השאלה ופרטי הטיול שמילאתם, כדי שאוכל לענות. ההודעה נשלחת אליי במייל דרך שירות המיילים \u2066Resend\u2069, ונשמרת גם במסד הנתונים של האתר. לא נשמרת כתובת ה־IP עצמה, רק קוד חד־כיווני שלה, כדי לחסום הצפה. אפשר לבקש ממני למחוק הודעה בכל רגע, בתשובה למייל.',
+  s5: 'שאלות', p5: 'לכל שאלה על המידע שלכם אפשר לכתוב לי דרך',
 } : {
   title: 'Privacy',
-  updated: 'Updated 29.11.2026',
+  updated: 'Updated 2.12.2026',
   s1: 'What is kept without an account',
   p1: 'Your chosen route, dates, booking marks and notes, cost estimate and prep checklists are kept only in your browser (localStorage). They are not sent to us. Clearing this site\'s data in your browser deletes them.',
   s2: 'What is kept when you sign in',
   p2: 'When you sign in with Google, we receive only your name, email address and profile picture from Google. We keep the same trip data listed above in your account, so it shows on every device you sign in on. We have no access to your password, your email or anything else in your Google account.',
   s3: 'Where it is kept',
-  p3: 'The data is kept in Cloudflare\'s database (D1). One cookie (dc_sid) keeps you signed in for up to 180 days. The site has no ads, no tracking and shares no information with anyone.',
+  p3: 'The data is kept in Cloudflare\'s database (D1). One cookie (dc_sid) keeps you signed in for up to 180 days. The site has no ads and no tracking, and shares no information with anyone, except the email service that delivers contact-form messages to me (see below).',
   s4: 'Deleting your account',
   p4: 'You can delete your account at any time. This permanently deletes your account details and all trip data saved in it. What is saved in this browser stays in it.',
   del: 'Delete my account', confirm: 'Delete your account and all its data? This cannot be undone.', yes: 'Yes, delete', no: 'Cancel',
   done: 'Your account has been deleted.', err: 'Deleting did not work. Please try again.', signedOut: 'Sign in to delete your account.',
-  s5: 'Questions', p5: 'For any question about your data, get in touch through the project page on GitHub.',
+  s6: 'Messages sent through the contact form', p6: 'When you write to me through the form, your name, email, question and any trip details you filled in are kept so I can reply. The message reaches me by email through the Resend email service, and is also kept in the site\'s database. Your IP address itself is not kept, only a one-way code of it, to block flooding. You can ask me to delete a message at any time by replying to my email.',
+  s5: 'Questions', p5: 'For any question about your data, write to me through the',
 };
 ---
 <Base lang={lang} title={T.title} path="privacy/">
@@ -56,7 +58,8 @@ const T = he ? {
     </div>
     <p class="small muted" id="delOut" hidden>{T.signedOut}</p>
     <p class="msg" id="delMsg" role="status" hidden></p>
-    <h2>{T.s5}</h2><p>{T.p5} <a href="https://github.com/sashavissotzky-del/discover-china" target="_blank" rel="noopener">GitHub</a></p>
+    <h2>{T.s6}</h2><p>{T.p6}</p>
+    <h2>{T.s5}</h2><p>{T.p5} <a href={`/${lang}/contact/`}>{he ? 'טופס יצירת הקשר' : 'contact form'}</a>.</p>
   </article>
   <div hidden id="pt" data-done={T.done} data-err={T.err}></div>
 </Base>

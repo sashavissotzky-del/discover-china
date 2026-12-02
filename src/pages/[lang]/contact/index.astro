@@ -1,0 +1,154 @@
+---
+// Contact: a short form that reaches Alex by email (worker/index.ts → /api/contact).
+// Trip details are filled in from the visitor's own trip when there is one, and can be changed.
+import Base from '../../../layouts/Base.astro';
+import { languages, t, type Lang } from '../../../i18n/ui';
+import cities from '../../../data/cities.json';
+import routes from '../../../data/routes.json';
+import { HE_CITY } from '../../../lib/cities';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const C = cities as Record<string, { name: string; zh: string }>;
+const order = ['bj', 'sh', 'zjj', 'ckg', 'gl', 'ys', 'gz'].filter((c) => C[c]);
+const routeCities = Object.fromEntries((routes as any[]).map((r) => [r.id, { '12': r.s12.map((x: any) => x[0]), '14': r.s14.map((x: any) => x[0]) }]));
+---
+<Base lang={lang} title={t(lang, 'contact.nav')} path="contact/">
+  <article class="card cbox">
+    <h1>{t(lang, 'contact.title')}</h1>
+    <p class="lead">{t(lang, 'contact.lead')}</p>
+
+    <form id="cf" novalidate data-routes={JSON.stringify(routeCities)}>
+      <div class="two">
+        <label>{t(lang, 'contact.name')}<input name="name" autocomplete="name" maxlength="80" required /></label>
+        <label>{t(lang, 'contact.email')}<input name="email" type="email" autocomplete="email" maxlength="120" required dir="ltr" /></label>
+      </div>
+      <label>{t(lang, 'contact.q')}<textarea name="question" rows="5" maxlength="3000" required placeholder={t(lang, 'contact.qPh')}></textarea></label>
+
+      <details class="more" id="more">
+        <summary>{t(lang, 'contact.more')}<i class="chev" aria-hidden="true"></i></summary>
+        <label>{t(lang, 'contact.dates')}<input name="dates" maxlength="80" placeholder={t(lang, 'contact.datesPh')} /></label>
+        <fieldset>
+          <legend>{t(lang, 'contact.cities')}</legend>
+          <div class="chips">
+            {order.map((c) => (
+              <label class="chip"><input type="checkbox" name="cities" value={c} /><span>{lang === 'he' ? HE_CITY[c] : C[c].name}</span></label>
+            ))}
+          </div>
+        </fieldset>
+      </details>
+
+      <!-- Spam trap: hidden from people, bots fill it in -->
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+      <div class="send">
+        <button type="submit" id="go" data-busy={t(lang, 'contact.sending')}>{t(lang, 'contact.send')}</button>
+        <p class="small muted">{t(lang, 'contact.priv')} <a href={`/${lang}/privacy/`}>{t(lang, 'contact.privLink')}</a></p>
+      </div>
+      <p class="msg" id="msg" role="status" hidden
+        data-bad={t(lang, 'contact.bad')} data-err={t(lang, 'contact.err')} data-many={t(lang, 'contact.many')}></p>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <p>{t(lang, 'contact.ok')}</p>
+    </div>
+  </article>
+</Base>
+
+<script>
+  import { getTrip, getLen } from '../../../scripts/trip-store';
+  const f = document.getElementById('cf') as HTMLFormElement;
+  const msg = document.getElementById('msg')!;
+  const go = document.getElementById('go') as HTMLButtonElement;
+  const opened = Date.now();
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'he';
+  const params = new URLSearchParams(location.search);
+  // The page the visitor came from, so the email says what they were looking at
+  let from = '';
+  try { const r = document.referrer && new URL(document.referrer); if (r && r.origin === location.origin && r.pathname !== location.pathname) from = r.pathname + r.hash; } catch {}
+
+  // Fill in what we already know: the city asked about, or the cities and dates of the visitor's own trip
+  const box = (c: string) => f.querySelector<HTMLInputElement>(`input[name="cities"][value="${c}"]`);
+  const routesMap = JSON.parse(f.dataset.routes!);
+  const trip = getTrip();
+  const cityQ = params.get('city');
+  let filled = false;
+  if (cityQ && box(cityQ)) { box(cityQ)!.checked = true; filled = true; }
+  else if (trip.route && routesMap[trip.route]) {
+    for (const c of routesMap[trip.route][getLen()]) { const b = box(c); if (b) { b.checked = true; filled = true; } }
+  }
+  if (trip.start) {
+    const [y, m, d] = trip.start.split('-');
+    (f.elements.namedItem('dates') as HTMLInputElement).value = `${+d}.${+m}.${y} · ${getLen()} ${lang === 'he' ? 'לילות' : 'nights'}`;
+    filled = true;
+  }
+  if (filled) (document.getElementById('more') as HTMLDetailsElement).open = true;
+
+  // Signed in: name and email are already known
+  fetch('/api/me', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    const u = d?.user; if (!u) return;
+    const n = f.elements.namedItem('name') as HTMLInputElement, e = f.elements.namedItem('email') as HTMLInputElement;
+    if (!n.value) n.value = u.name || ''; if (!e.value) e.value = u.email || '';
+  }).catch(() => {});
+
+  const show = (k: string) => { msg.textContent = msg.dataset[k]!; msg.hidden = false; };
+
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    msg.hidden = true;
+    const fd = new FormData(f);
+    const body = {
+      name: String(fd.get('name') || '').trim(), email: String(fd.get('email') || '').trim(),
+      question: String(fd.get('question') || '').trim(), dates: String(fd.get('dates') || '').trim(),
+      cities: fd.getAll('cities'), website: String(fd.get('website') || ''), t: opened, lang, page: from || location.pathname,
+    };
+    if (!body.name || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email) || body.question.length < 5) { show('bad'); return; }
+    const label = go.textContent; go.disabled = true; go.textContent = go.dataset.busy!;
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json', 'x-dc': '1' }, body: JSON.stringify(body) });
+      if (r.ok) { f.hidden = true; document.getElementById('done')!.hidden = false; return; }
+      show(r.status === 429 ? 'many' : r.status === 400 ? 'bad' : 'err');
+    } catch { show('err'); }
+    go.disabled = false; go.textContent = label;
+  });
+</script>
+
+<style>
+  .cbox { max-width: 720px; padding: clamp(18px, 4vw, 32px); }
+  .cbox h1 { font-size: clamp(26px, 4.5vw, 34px); margin: 0 0 8px; }
+  .lead { margin: 0 0 20px; color: var(--muted); }
+  form { display: grid; gap: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+  input, textarea { font: 400 16px var(--f-body); color: var(--ink); background: var(--bg); border: 1.5px solid var(--sage-l); border-radius: 12px; padding: 10px 12px; min-height: 44px; width: 100%; box-sizing: border-box; }
+  textarea { resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: 2px solid var(--forest); outline-offset: 1px; border-color: transparent; }
+  input[type='email'] { text-align: start; }
+  :global([dir='rtl']) input[type='email'] { text-align: right; }
+  .more { border-top: 1px solid var(--sage-l); padding-top: 8px; }
+  .more summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 40px; font-weight: 700; color: var(--forest); }
+  .more summary::-webkit-details-marker { display: none; }
+  .more[open] { display: grid; gap: 14px; }
+  .chev { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-bottom: 4px; }
+  .more[open] .chev { transform: rotate(-135deg); margin-bottom: -2px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { font-weight: 700; font-size: 14px; margin-bottom: 8px; padding: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; font-weight: 600; cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+  .chip span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; background: var(--sage-l); color: var(--forest); }
+  .chip input:checked + span { background: var(--forest); color: var(--on-forest); }
+  .chip input:focus-visible + span { outline: 2px solid var(--forest); outline-offset: 2px; }
+  .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .send p { margin: 0; }
+  .send a { color: inherit; }
+  #go { min-height: 46px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--forest); color: var(--on-forest); font: 700 16px var(--f-body); cursor: pointer; }
+  #go:disabled { opacity: .6; cursor: default; }
+  .msg { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--terra-l); color: var(--ink); }
+  .msg[hidden], .done[hidden], form[hidden] { display: none; }
+  .done p { margin: 0; padding: 16px; border-radius: 12px; background: var(--sage-l); color: var(--ink); font-weight: 600; }
+  @media (max-width: 599px) { .two { grid-template-columns: 1fr; } }
+</style>

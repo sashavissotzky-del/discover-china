@@ -1,6 +1,7 @@
 ---
 // City page inside "My trip": day by day, where to stay, and moving on along the route.
 // Built for every city; the browser marks which days belong to the visitor's route and fills in dates.
+import AskAlex from '../../../../components/AskAlex.astro';
 import Base from '../../../../layouts/Base.astro';
 import T from '../../../../components/T.astro';
 import Icon from '../../../../components/Icon.astro';
@@ -320,6 +321,7 @@ import { routeName } from '../../../../lib/routes';
     <h2>{t(lang, 'tc.continue')}</h2>
     <div class="pn" id="pn"></div>
   </section>
+  <AskAlex lang={lang} city={id} />
 
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), more1: t(lang, 'tc.more1'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),

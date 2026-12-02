@@ -4,6 +4,8 @@
 // Settings (Cloudflare dashboard → the Worker → Settings → Variables and Secrets):
 //   GOOGLE_CLIENT_ID      plain variable, from Google Cloud → Credentials → OAuth client
 //   GOOGLE_CLIENT_SECRET  secret, from the same place (never in the code or in chat)
+//   RESEND_API_KEY        secret, from resend.com → API Keys (sends the contact-form emails)
+//   CONTACT_TO            secret, the address the contact-form messages go to (Alex's email; kept out of the public code)
 // Local testing only (.dev.vars, never in production): DEV_LOGIN=1 enables /api/dev-login.
 
 export interface Env {
@@ -12,6 +14,8 @@ export interface Env {
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   DEV_LOGIN?: string;
+  RESEND_API_KEY?: string;
+  CONTACT_TO?: string;
 }
 
 // The browser keys that follow the user between devices (see src/scripts/sync.ts)
@@ -26,6 +30,9 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, created INTEGER, expires INTEGER)`,
   `CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`,
   `CREATE TABLE IF NOT EXISTS state (user_id TEXT NOT NULL, key TEXT NOT NULL, value TEXT, t INTEGER NOT NULL, PRIMARY KEY (user_id, key))`,
+  // Contact form: every message is kept here too, so nothing is lost if the email fails
+  `CREATE TABLE IF NOT EXISTS messages (id INTEGER PRIMARY KEY AUTOINCREMENT, created INTEGER, name TEXT, email TEXT, question TEXT, dates TEXT, cities TEXT, lang TEXT, page TEXT, user_id TEXT, ip_hash TEXT, emailed INTEGER DEFAULT 0)`,
+  `CREATE INDEX IF NOT EXISTS messages_ip ON messages(ip_hash, created)`,
 ];
 let schemaReady = false;
 async function ensureSchema(db: D1Database) {
@@ -162,6 +169,56 @@ async function googleCallback(req: Request, url: URL, env: Env) {
   return new Response(null, { status: 302, headers: h });
 }
 
+// ---------- contact form ----------
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+const CITY_IDS = new Set(['bj', 'sh', 'gz', 'gl', 'ys', 'zjj', 'ckg']);
+
+async function contact(req: Request, url: URL, env: Env): Promise<Response> {
+  if (!sameOrigin(req, url)) return json({ error: 'forbidden' }, 403);
+  let b: Record<string, unknown>;
+  try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
+  // Spam traps: a hidden field people never fill in, and a form sent less than 3 seconds after the page opened
+  if (clip(b.website, 200) || !(Number(b.t) > 0 && Date.now() - Number(b.t) > 3000)) return json({ ok: true });
+  const name = clip(b.name, 80), email = clip(b.email, 120), question = clip(b.question, 3000);
+  const dates = clip(b.dates, 80), lang = b.lang === 'en' ? 'en' : 'he', page = clip(b.page, 200);
+  const cities = (Array.isArray(b.cities) ? b.cities : []).filter((c): c is string => typeof c === 'string' && CITY_IDS.has(c)).join(',');
+  if (!name || !EMAIL_RE.test(email) || question.length < 5) return json({ error: 'invalid' }, 400);
+
+  const ip = req.headers.get('cf-connecting-ip') || '';
+  const ipHash = ip ? (await sha256('contact:' + ip)).slice(0, 32) : '';
+  const now = Date.now();
+  if (ipHash) {
+    const r = await env.DB.prepare(`SELECT COUNT(*) AS n FROM messages WHERE ip_hash = ? AND created > ?`).bind(ipHash, now - 3600_000).first<{ n: number }>();
+    if ((r?.n ?? 0) >= 5) return json({ error: 'too many' }, 429);
+  }
+  const user = await currentUser(req, env);
+  const ins = await env.DB.prepare(
+    `INSERT INTO messages (created, name, email, question, dates, cities, lang, page, user_id, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  ).bind(now, name, email, question, dates, cities, lang, page, user?.id ?? null, ipHash).run();
+
+  let emailed = false;
+  if (env.RESEND_API_KEY && env.CONTACT_TO) {
+    const head = [`שם: ${name}`, `אימייל: ${email}`, dates && `תאריכים: ${dates}`, cities && `ערים: ${cities}`,
+      `שפה: ${lang === 'he' ? 'עברית' : 'English'}`, page && `נשלח מהעמוד: ${url.origin}${page}`].filter(Boolean);
+    const text = `${head.join('\n')}\n\n${question}\n\n—\nאפשר פשוט להשיב למייל הזה, והתשובה תגיע ישירות לשולח.`;
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          from: 'Discover China <onboarding@resend.dev>', to: [env.CONTACT_TO], reply_to: email,
+          subject: `Discover China · שאלה חדשה מ־${name}`, text,
+        }),
+      });
+      emailed = r.ok;
+      if (!r.ok) console.error('resend', r.status, await r.text());
+    } catch (e) { console.error('resend', e); }
+    if (emailed) await env.DB.prepare(`UPDATE messages SET emailed = 1 WHERE id = ?`).bind(ins.meta.last_row_id).run();
+  }
+  return json({ ok: true });
+}
+
 // ---------- API ----------
 async function api(req: Request, url: URL, env: Env): Promise<Response> {
   const path = url.pathname;
@@ -185,6 +242,8 @@ async function api(req: Request, url: URL, env: Env): Promise<Response> {
     const u = await currentUser(req, env);
     return json({ user: u ? { name: u.name, email: u.email, picture: u.picture } : null, signInReady: !!env.GOOGLE_CLIENT_ID });
   }
+
+  if (path === '/api/contact' && req.method === 'POST') return contact(req, url, env);
 
   if (path === '/api/logout' && req.method === 'POST') {
     if (!sameOrigin(req, url)) return json({ error: 'forbidden' }, 403);
