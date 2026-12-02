@@ -1,0 +1,24 @@
+{
+  "_about": "One-line summary at the top of each day in the day-by-day plan (My trip → city). 'line' is the day's headline; 'hours' the time at the places (without breaks); 'move' how you get around. The number of stops and 'book ahead' are worked out from dayplans.json. Written for the site (not from the dashboard), so re-extracting the dashboard does not overwrite it.",
+  "bj": {
+    "d1": {
+      "line": { "he": "מהכיכר אל גגות העיר האסורה", "en": "From the square to the Forbidden City roofs" },
+      "hours": { "he": "כ־5–6 שעות ביקור, לפני הפסקות ובידוק", "en": "About 5–6 hours at the sites, before breaks and security checks" },
+      "move": { "he": "כמעט הכול ברגל, מונית בחזרה למלון", "en": "Almost all on foot, a taxi back to the hotel" }
+    }
+  },
+  "ys": {
+    "d2": {
+      "line": { "he": "בבוקר על רפסודת במבוק, אחר הצהריים על אופניים בין הכפרים", "en": "A bamboo raft in the morning, bikes between the villages in the afternoon" },
+      "hours": { "he": "כ־4–5 שעות בנהר ובכפרים, ועוד הערב", "en": "About 4–5 hours on the river and in the villages, plus the evening" },
+      "move": { "he": "רפסודה, שאטל חזרה, אופניים או קטנוע, ומונית בערב", "en": "Raft, a shuttle back, bike or scooter, and a taxi in the evening" }
+    }
+  },
+  "sh": {
+    "d1": {
+      "line": { "he": "מרחוב הקניות אל הנהר, עד שהאורות נדלקים", "en": "From the shopping street to the river, until the lights come on" },
+      "hours": { "he": "כ־3–4 שעות, אחר הצהריים וערב", "en": "About 3–4 hours, afternoon and evening" },
+      "move": { "he": "כולו ברגל", "en": "All on foot" }
+    }
+  }
+}
