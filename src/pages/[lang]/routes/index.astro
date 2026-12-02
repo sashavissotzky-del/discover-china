@@ -55,16 +55,15 @@ import { routeName, routeTag, transfers } from '../../../lib/routes';
   <div class="rtabs" role="tablist">
     {R.map((r, i) => (
       <button type="button" role="tab" class="rt card" data-r={r.id} data-cities={r.s14.map(([c]: any) => c).join(',')} aria-selected={i === 0 ? 'true' : 'false'} style={`--rc:${r.col}`}>
-        <span class="rtop"><span class="rl">{r.id}</span>{routeTag(r.id, lang) ? <span class="rtag">{routeTag(r.id, lang)}</span> : <T v={r.tag} lang={lang} class="rtag" />}</span>
+        <span class="rtop"><span class="rl">{r.id}</span><span class="rn">{routeName(r.id, lang)}</span></span>
+        {routeTag(r.id, lang) ? <span class="rtag">{routeTag(r.id, lang)}</span> : <T v={r.tag} lang={lang} class="rtag" />}
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
-        <span class="rn">{routeName(r.id, lang)}</span>
         <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span>
-        <span class="small muted">{t(lang, 'routes.ideal')}{r.ideal} {t(lang, 'routes.nights')}</span>
+        <span class="small muted rbest">{t(lang, 'routes.ideal')}{lang === 'en' ? ' ' : ''}{r.ideal} {t(lang, 'routes.nights')}</span>
       </button>
     ))}
     <button type="button" role="tab" class="rt card rcmp" data-r="cmp" aria-selected="false">
-      <span class="rl cmpi" aria-hidden="true">◎</span>
-      <span class="rn">{t(lang, 'routes.compareTab')}</span>
+      <span class="rtop"><span class="rl cmpi" aria-hidden="true">◎</span><span class="rn">{t(lang, 'routes.compareTab')}</span></span>
       <span class="small muted">{t(lang, 'routes.allRoutes')}</span>
     </button>
   </div>
@@ -321,20 +320,24 @@ import { routeName, routeTag, transfers } from '../../../lib/routes';
   .seg button { border: 0; background: none; min-height: 36px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; }
   .seg button.on { background: var(--forest); color: var(--on-forest); }
 
-  .rtabs { display: grid; grid-template-columns: repeat(6, minmax(140px, 1fr)); gap: 10px; overflow-x: auto; padding: 4px 2px 12px; scroll-margin-top: 12px; }
-  .rt { border: 2px solid transparent; text-align: start; padding: 12px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; color: var(--ink); }
+  .rtabs { display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; padding: 14px 2px 12px; scroll-margin-top: 12px; }
+  /* Every route card has the same rows in the same place: letter + name, tag, cities · transfers, best length, (mine) */
+  .rt { border: 2px solid transparent; text-align: start; padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; color: var(--ink); font: inherit; }
   .rt[aria-selected='true'] { border-color: var(--forest); }
   .rl { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--rc); color: #fff; font: 700 16px var(--f-head); }
   .rl.big { width: 36px; height: 36px; font-size: 20px; vertical-align: middle; }
-  .rn { font: 600 16px var(--f-head); }
-  .rtag { font-size: 12px; font-weight: 700; color: var(--terra-ink); }
-  .rtop { display: flex; align-items: center; gap: 8px; }
+  .rn { font: 700 15px/1.25 var(--f-head); }
+  .rt :global(.rtag) { display: block; font-size: 12px; line-height: 1.35; min-height: 2.7em; font-weight: 600; color: var(--muted); }
+  .rt[data-r='A'] :global(.rtag) { color: var(--terra-ink); font-weight: 700; }
+  .rtop { display: flex; align-items: flex-start; gap: 8px; min-height: 38px; }
+  .rtop .rl { flex: none; }
+  .rbest { margin-top: auto; white-space: nowrap; font-size: 13px; }
   .rt.off { opacity: .4; }
   .cityf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 14px; margin: 0 0 10px; font-weight: 600; }
   .cityf[hidden] { display: none; }
   .cityf button { border: 0; background: none; color: var(--forest); font: 700 14px var(--f-body); cursor: pointer; text-decoration: underline; }
   .rtop .rl { width: 24px; height: 24px; font-size: 13px; border-radius: 7px; }
-  .rmeta { font-weight: 600; color: var(--ink); }
+  .rmeta { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
 
   .chooser { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; margin-bottom: 12px; }
   .chooser label { font-weight: 700; }
@@ -345,7 +348,8 @@ import { routeName, routeTag, transfers } from '../../../lib/routes';
   .pick { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--forest); color: var(--on-forest); font: 700 14px var(--f-body); cursor: pointer; }
   .isme { color: var(--forest); font-weight: 700; font-size: 14px; }
   .openmine { margin-inline-start: auto; color: var(--forest); font-weight: 700; font-size: 14px; text-decoration: none; }
-  .minebadge { font-size: 11px; font-weight: 700; color: var(--on-forest); background: var(--forest); padding: 1px 8px; border-radius: 999px; align-self: flex-start; }
+  .rt { position: relative; }
+  .minebadge { position: absolute; top: -10px; inset-inline-end: 10px; font-size: 11px; font-weight: 700; color: var(--on-forest); background: var(--forest); padding: 1px 8px; border-radius: 999px; align-self: flex-start; }
   .rpanel { margin-top: 8px; }
   .rgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
   .mapcol { position: sticky; top: 16px; }
@@ -432,7 +436,7 @@ import { routeName, routeTag, transfers } from '../../../lib/routes';
   .mtiles span { font-size: 12px; color: var(--muted); }
 
   @media (max-width: 899px) {
-    .rtabs { grid-template-columns: repeat(6, 140px); }
+    .rtabs { grid-template-columns: repeat(6, 172px); }
     .rgrid { grid-template-columns: 1fr; }
     .pc { grid-template-columns: 1fr; }
     .mapcol { position: static; }
