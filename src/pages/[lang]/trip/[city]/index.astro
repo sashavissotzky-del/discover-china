@@ -87,10 +87,11 @@ const dayRouteUrl = (i: number) => {
   const w = pts.slice(1, -1);
   return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(pts[0])}&destination=${encodeURIComponent(pts[pts.length - 1])}${w.length ? `&waypoints=${encodeURIComponent(w.join('|'))}` : ''}&travelmode=${r.mode || 'walking'}`;
 };
-const routeData = (routes as any[]).map((r) => ({ id: r.id, name: tx(r.name, lang), col: r.col, s12: r.s12, s14: r.s14 }));
+const routeData = (routes as any[]).map((r) => ({ id: r.id, name: routeName(r.id, lang), col: r.col, s12: r.s12, s14: r.s14 }));
 const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name: v.name, color: v.color }]));
 import Alerts from '../../../../components/Alerts.astro';
 import { alertsFor, attrs, pick } from '../../../../lib/alerts';
+import { routeName } from '../../../../lib/routes';
 ---
 <Base lang={lang} title={`${c.name} · ${t(lang, 'trip.title')}`} path={`trip/${id}/`} section="trip">
   <nav class="crumbs small">

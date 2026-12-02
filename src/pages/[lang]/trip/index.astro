@@ -20,7 +20,7 @@ const lang = Astro.params.lang as Lang;
 type R = { id: string; name: Text; tag: Text; col: string; s12: [string, number][]; s14: [string, number][] };
 const data = {
   lang,
-  routes: (routes as unknown as (R & { legs: string[]; intl: number })[]).map((r) => ({ id: r.id, name: tx(r.name, lang), tag: tx(r.tag, lang), col: r.col, s12: r.s12, s14: r.s14, intl: r.intl,
+  routes: (routes as unknown as (R & { legs: string[]; intl: number })[]).map((r) => ({ id: r.id, name: routeName(r.id, lang), tag: tx(r.tag, lang), col: r.col, s12: r.s12, s14: r.s14, intl: r.intl,
     legs: r.legs.map((k) => (transport.legs as any)[k]).filter((l: any) => l && !l.intl)
       .map((l: any) => { const md = l.modes.find((x: any) => x.rec) || l.modes[0]; return { from: l.from, to: l.to, m: md.m, pp: md.pp || 0, car: md.car || 0 }; }) })),
   hotelBase: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, (c as any).hotelBaseCNY as number])),
@@ -48,6 +48,7 @@ const data = {
   },
 };
 const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+import { routeName } from '../../../lib/routes';
 ---
 <Base lang={lang} title={t(lang, 'trip.title')} path="trip/" section="trip">
   <h1 class="pt">{t(lang, 'trip.title')}</h1>

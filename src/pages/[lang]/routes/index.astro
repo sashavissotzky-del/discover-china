@@ -33,6 +33,7 @@ type DStop = { n: string; hotel?: number };
 type DDay = { id: string; tab: Text; title: Text; stops: DStop[] };
 const regularDays = (c: string) => ((dayplans as Record<string, { days: DDay[] }>)[c]?.days || []).filter((d) => !d.id.startsWith('x'));
 const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
+import { routeName, transfers } from '../../../lib/routes';
 ---
 <Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes">
   <h1 class="pt">{t(lang, 'routes.title')}</h1>
@@ -50,10 +51,10 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
   <div class="rtabs" role="tablist">
     {R.map((r, i) => (
       <button type="button" role="tab" class="rt card" data-r={r.id} aria-selected={i === 0 ? 'true' : 'false'} style={`--rc:${r.col}`}>
-        <span class="rl">{r.id}</span>
+        <span class="rtop"><span class="rl">{r.id}</span><T v={r.tag} lang={lang} class="rtag" /></span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
-        <span class="rn">{typeof r.name === 'string' ? <bdi lang="en">{r.name}</bdi> : <T v={r.name} lang={lang} />}</span>
-        <T v={r.tag} lang={lang} class="rtag" />
+        <span class="rn">{routeName(r.id, lang)}</span>
+        <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span>
         <span class="small muted">{t(lang, 'routes.ideal')}{r.ideal} {t(lang, 'routes.nights')}</span>
       </button>
     ))}
@@ -67,7 +68,7 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
   <div class="chooser card" data-choose={t(lang, 'mine.choose')}>
     <span class="mlbl">{t(lang, 'mine.label')}:</span>
     <span class="mname" data-none={t(lang, 'mine.none')}>
-      {R.map((r) => <span data-m={r.id} hidden><b class="mbadge" style={`--rc:${r.col}`}>{r.id}</b> {tx(r.name, lang)}</span>)}
+      {R.map((r) => <span data-m={r.id} hidden><b class="mbadge" style={`--rc:${r.col}`}>{r.id}</b> {routeName(r.id, lang)}</span>)}
       <span data-m="" class="muted">{t(lang, 'mine.none')}</span>
     </span>
     <button type="button" class="pick" hidden></button>
@@ -92,7 +93,7 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
           </div>
 
           <div class="infocol">
-            <h2><span class="rl big" style={`--rc:${r.col}`}>{r.id}</span> {typeof r.name === 'string' ? <bdi lang="en">{r.name}</bdi> : <T v={r.name} lang={lang} />}</h2>
+            <h2><span class="rl big" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</h2>
             <T v={r.tag} lang={lang} as="p" class="rtag2" />
 
             <div class="tiles">
@@ -186,7 +187,7 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
         return (
           <a class="mcard card" href={`#${r.id}`} data-go={r.id}>
             <MiniMap stops={order} legs={r.legs} />
-            <h3><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {typeof r.name === 'string' ? <bdi lang="en">{r.name}</bdi> : <T v={r.name} lang={lang} />} <T v={r.tag} lang={lang} class="mtag" /></h3>
+            <h3><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)} <T v={r.tag} lang={lang} class="mtag" /></h3>
             <ul class="mrows">
               {order.map((c, k) => {
                 const leg = dom[k]; const m = leg && rec(leg);
@@ -223,7 +224,7 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
             const hours = Math.round(dom.reduce((a, l) => a + ((rec(l) as Mode & { h?: number }).h || 0), 0));
             return (
               <tr>
-                <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {typeof r.name === 'string' ? <bdi lang="en">{r.name}</bdi> : <T v={r.name} lang={lang} />}</a></th>
+                <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</a></th>
                 <td>{r.s14.length}</td>
                 <td><span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span></td>
                 <td>{dom.length}</td><td>{flights}</td>
@@ -306,6 +307,9 @@ const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
   .rl.big { width: 36px; height: 36px; font-size: 20px; vertical-align: middle; }
   .rn { font: 600 16px var(--f-head); }
   .rtag { font-size: 12px; font-weight: 700; color: var(--terra-ink); }
+  .rtop { display: flex; align-items: center; gap: 8px; }
+  .rtop .rl { width: 24px; height: 24px; font-size: 13px; border-radius: 7px; }
+  .rmeta { font-weight: 600; color: var(--ink); }
 
   .chooser { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; margin-bottom: 12px; }
   .chooser label { font-weight: 700; }
