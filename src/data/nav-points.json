@@ -1,0 +1,13 @@
+{
+  "_about": "Where exactly to navigate for a stop: the entrance itself, in Chinese, to paste into Amap or show a taxi driver. Only points that were checked; 'src' is where. Keyed by city, then the stop's English name (dayplans.json 'n').",
+  "bj": {
+    "Wangfujing Street": { "z": "王府井步行街", "he": "רחוב ההולכים, בהליכה מהמלונות באזור", "en": "The pedestrian street, a walk from the hotels in the area", "checked": "3.12.2026" },
+    "Tiananmen Square": { "z": "天安门东", "he": "תחנת המטרו Tiananmen East (קו 1). נקודת הבידוק הקובעת היא זו שבהזמנה, ושתיים מהקרובות לצפון הכיכר נמצאות בכמה דקות הליכה מהתחנה הזו", "en": "Tiananmen East metro station (Line 1). The checkpoint that counts is the one in your booking; two of those nearest the north of the square are a few minutes' walk from this station", "src": "https://www.travelchinaguide.com/package/beijingtour4.htm", "checked": "3.12.2026" },
+    "Forbidden City": { "z": "故宫午门", "he": "שער Meridian, הכניסה בדרום. לא \"故宫\" בלבד, שמוביל לשער הצפוני, שהוא יציאה בלבד", "en": "Meridian Gate, the south entrance. Not just \"故宫\", which leads to the north gate, an exit only", "checked": "3.12.2026" },
+    "Jingshan Park": { "z": "景山公园南门", "he": "השער הדרומי, ממש מול היציאה מהעיר האסורה (神武门). חוצים את הכביש", "en": "The south gate, right across the road from the Forbidden City exit (神武门)", "src": "https://nz.trip.com/review/jingshan-park-76610-166174881", "checked": "3.12.2026" },
+    "Great Wall · Mutianyu": { "z": "慕田峪长城游客中心", "he": "מרכז המבקרים בכניסה הראשית. משם שאטל של כ־7 דקות לבסיס החומה (¥15 הלוך ושוב)", "en": "The visitor centre at the main entrance. From there a shuttle of about 7 minutes to the base of the wall (¥15 return)", "src": "https://www.trip.com/blog/mutianyu-great-wall", "checked": "3.12.2026" },
+    "Summer Palace": { "z": "颐和园北宫门", "he": "השער הצפוני (מטרו קו 4). משם המסלול החד־כיווני עד 新建宫门", "en": "The north gate (Metro Line 4). The one-way route starts here and ends at 新建宫门", "checked": "3.12.2026" },
+    "Shichahai": { "z": "银锭桥", "he": "גשר Yinding, בין Qianhai ל־Houhai: לב האזור, ומסלולי הריקשה עוברים בו", "en": "Yinding Bridge, between Qianhai and Houhai: the heart of the area, on the rickshaw routes", "src": "https://travelchinaguide.com/package/beijing/half-day-hutong.htm", "checked": "3.12.2026" },
+    "Temple of Heaven": { "z": "天坛公园东门", "he": "השער המזרחי, ליד יציאה A של תחנת המטרו 天坛东门 (קו 5). יוצאים מהשער הדרומי", "en": "The east gate, by Exit A of 天坛东门 station (Line 5). Leave by the south gate", "src": "https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/", "checked": "3.12.2026" }
+  }
+}
