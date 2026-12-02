@@ -1,0 +1,18 @@
+name: News probe (temporary)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          enc() { python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$1"; }
+          for q in "天门山索道" "天门山 索道" "故宫" "张家界" "Tianmen Mountain cable car" "Forbidden City closed"; do
+            e=$(enc "$q")
+            for u in "https://www.bing.com/news/search?q=$e&format=RSS" "https://www.bing.com/news/search?q=$e&format=RSS&mkt=zh-CN" "https://www.bing.com/news/search?q=$e&format=RSS&setmkt=zh-CN&setlang=zh-CN" "https://cn.bing.com/news/search?q=$e&format=RSS"; do
+              n=$(curl -s -m 20 -A "Mozilla/5.0" "$u" | grep -o "<item>" | wc -l); echo "$n  $q  ${u#https://}" | cut -c1-140
+            done
+          done
+          echo "--- sogou / baidu / so.com / toutiao"
+          for u in "https://www.sogou.com/web?query=$(enc 天门山索道)" "https://news.baidu.com/ns?word=$(enc 天门山索道)&tn=newsrss" "https://www.baidu.com/s?wd=$(enc 天门山索道)&tn=news&rtt=1" "https://news.so.com/ns?q=$(enc 天门山索道)" "https://m.voc.com.cn/" "https://zjj.voc.com.cn/" "https://rsshub.app/thepaper/featured"; do
+            r=$(curl -s -m 20 -A "Mozilla/5.0" -w " HTTP%{http_code}" "$u"); echo "$(echo "$r" | tail -c 9) $(echo "$r" | wc -c)b  hits:$(echo "$r" | grep -o 天门山 | wc -l)  $u" | cut -c1-160
+          done
