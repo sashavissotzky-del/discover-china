@@ -8,6 +8,8 @@ import routes from '../../../data/routes.json';
 import cities from '../../../data/cities.json';
 import holidays from '../../../data/calendar-holidays.json';
 import dayplans from '../../../data/dayplans.json';
+import daySummary from '../../../data/day-summary.json';
+import dayMaps from '../../../data/day-maps.json';
 import { cityDays, cnHolidayDates } from '../../../lib/closures';
 import transport from '../../../data/transport.json';
 import settings from '../../../data/settings.json';
@@ -39,6 +41,11 @@ const data = {
   days: cityDays(), cnHol: cnHolidayDates(),
   dayStops: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; title: Text; stops: { n: string }[] }[] }>).map(([c, v]) =>
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [...d.stops.map((x) => x.n), tx(d.title, 'he')])])),
+  daySum: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text; title: Text }[] }>).map(([c, v]) =>
+    [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => {
+      const sm = (daySummary as any)[c]?.[d.id];
+      return [d.id, sm ? tx(sm.line, lang) : tx(d.title, lang), (dayMaps as any)[c]?.[d.id] ? 1 : 0];
+    })])),
   bk: Object.fromEntries(Object.keys(ui[lang]).filter((k) => k.startsWith('bk.')).map((k) => [k.slice(3), t(lang, k as any)])),
   dayTabs: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text }[] }>).map(([c, v]) => [c, Object.fromEntries(v.days.map((d) => [d.id, tx(d.tab, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')]))])),
   txt: {
@@ -184,7 +191,7 @@ import { routeName } from '../../../lib/routes';
     holidays: Record<string, { t: string; c: string; w: number }[]>; cnYears: number[]; txt: Record<string, string>;
     days: Record<string, { id: string; closedMon: string[] }[]>; cnHol: string[]; dayTabs: Record<string, Record<string, string>>;
     dayStops: Record<string, string[][]>; bk: Record<string, string>;
-    hotelBase: Record<string, number>; cal: Record<string, string>; planTxt: Record<string, string[]>; fx: { usd: number; cny: number; cnyD: string; cnySrc: string }; cost: Record<string, string>;
+    hotelBase: Record<string, number>; cal: Record<string, string>; daySum: Record<string, [string, string, number][]>; planTxt: Record<string, string[]>; fx: { usd: number; cny: number; cnyD: string; cnySrc: string }; cost: Record<string, string>;
   };
   const WD: string[] = JSON.parse(document.getElementById('wd')!.dataset.days!);
   const $ = (id: string) => document.getElementById(id)!;
@@ -272,9 +279,31 @@ import { routeName } from '../../../lib/routes';
       const style = dc ? ` style="--cc:${D.cities[dc.c].color}"` : '';
       const title = [dc ? D.cities[dc.c].name : '', ...hs.map((h) => h.t)].filter(Boolean).join(' · ');
       const showMonth = t === from || dd === 1;
-      cells += `<i class="${cls}"${style}${title ? ` title="${esc(title)}"` : ''}>${showMonth ? `<small>${mShort(t)}</small>` : ''}${dd}</i>`;
+      const inTrip = dc || key === iso(end);
+      cells += `<i class="${cls}"${style}${title ? ` title="${esc(title)}"` : ''}${inTrip ? ` data-k="${key}" role="button" tabindex="0"` : ''}>${showMonth ? `<small>${mShort(t)}</small>` : ''}${dd}</i>`;
     }
-    $('cals').innerHTML = `<div class="cal"><div class="wd">${WD.map((w) => `<b>${w}</b>`).join('')}</div><div class="days">${cells}</div></div>`;
+    $('cals').innerHTML = `<div class="cal"><div class="wd">${WD.map((w) => `<b>${w}</b>`).join('')}</div><div class="days">${cells}</div></div><div class="calday" id="calDay" hidden></div>`;
+    // A day of the trip, at a click: where you are, what the day is about, where you sleep, and a link to that day
+    const showCalDay = (key: string) => {
+      const box = $('calDay'), t = parse(key), dc = dayCity.get(key), C2 = D.cal;
+      $('cals').querySelectorAll('.days i').forEach((c) => c.classList.toggle('sel', (c as HTMLElement).dataset.k === key));
+      const head = `<b>${new Date(t).toLocaleDateString(D.lang === 'he' ? 'he-IL' : 'en-GB', { weekday: 'long', timeZone: 'UTC' })} <bdi dir="ltr">${short(t)}</bdi></b>`;
+      if (!dc) { box.innerHTML = `<p>${head}</p><p>${esc(C2.dFly)}</p>`; box.hidden = false; return; }
+      const s = spans[dc.i], n = Math.round((t - s.a!) / 86400000), list = D.daySum[dc.c] || [], day = list[n];
+      const name = `<bdi lang="en">${esc(D.cities[dc.c].name)}</bdi>`;
+      box.innerHTML = `<p>${head} · ${C2.dIn.replace('{c}', name).replace('{n}', String(n + 1))}</p>
+        <p class="cdl">${day ? esc(day[1]) : esc(C2.dFree)}</p>
+        <p class="small muted">${C2.dSleep.replace('{c}', name)}</p>
+        <a class="btnp" href="/${D.lang}/trip/${dc.c}/${day ? '#' + day[0] : ''}">${day ? (day[2] ? C2.dGoMap : C2.dGo) : C2.dGoCity} ${D.txt.fwd}</a>`;
+      box.hidden = false;
+    };
+    $('cals').querySelectorAll<HTMLElement>('.days i[data-k]').forEach((c) => {
+      c.addEventListener('click', () => showCalDay(c.dataset.k!));
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCalDay(c.dataset.k!); } });
+    });
+    // During the trip, open on today; otherwise nothing is open until a click
+    const todayKey = new Date().toISOString().slice(0, 10);
+    if (dayCity.has(todayKey)) showCalDay(todayKey);
     $('calRange').textContent = months.length > 1 ? `· ${monthName(...months[0])} – ${monthName(...months[months.length - 1])}` : `· ${monthName(...months[0])}`;
     $('legend').innerHTML = spans.map((s, i) => `<li><i class="sw" style="--cc:${D.cities[s.c].color}"></i>${i + 1} <bdi lang="en">${esc(D.cities[s.c].name)}</bdi></li>`).join('');
     // Holidays in the weeks shown; consecutive days with the same name are joined (e.g. 1.10–7.10)
@@ -629,6 +658,13 @@ import { routeName } from '../../../lib/routes';
   .cals :global(.days i.in) { background: color-mix(in srgb, var(--cc) 22%, transparent); color: var(--ink); font-weight: 700; }
   .cals :global(.days i.land) { background: var(--cc); color: #fff; }
   .cals :global(.days i.fly) { outline: 2px dashed var(--muted); outline-offset: -2px; }
+  .cals :global(.days i[data-k]) { cursor: pointer; }
+  .cals :global(.days i.sel) { box-shadow: 0 0 0 2px var(--ink); }
+  .cals :global(.calday) { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--sage-l); display: grid; gap: 4px; justify-items: start; }
+  .cals :global(.calday[hidden]) { display: none; }
+  .cals :global(.calday p) { margin: 0; }
+  .cals :global(.calday .cdl) { font: 600 16px var(--f-head); }
+  .cals :global(.calday a) { margin-top: 6px; display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; background: var(--forest); color: var(--on-forest); font-weight: 700; text-decoration: none; }
   .cals :global(.days i.hcn) { box-shadow: inset 0 0 0 2px #C0392B; }
   .cals :global(.days i.hcnw) { outline: 2px dashed #C0392B; outline-offset: -2px; }
   .cals :global(.days i.hil) { box-shadow: inset 0 0 0 2px #2F6FB0; }

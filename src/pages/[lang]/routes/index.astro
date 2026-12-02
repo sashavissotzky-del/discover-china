@@ -48,9 +48,13 @@ import { routeName, transfers } from '../../../lib/routes';
     </div>
   </div>
 
+  <p class="cityf card" id="cityF" hidden data-tpl={t(lang, 'routes.withCity')} data-names={JSON.stringify(Object.fromEntries(Object.entries(C).map(([k, c]: any) => [k, c.name])))}>
+    <span id="cityFt"></span>
+    <button type="button" id="cityFx">{t(lang, 'routes.showAll')}</button>
+  </p>
   <div class="rtabs" role="tablist">
     {R.map((r, i) => (
-      <button type="button" role="tab" class="rt card" data-r={r.id} aria-selected={i === 0 ? 'true' : 'false'} style={`--rc:${r.col}`}>
+      <button type="button" role="tab" class="rt card" data-r={r.id} data-cities={r.s14.map(([c]: any) => c).join(',')} aria-selected={i === 0 ? 'true' : 'false'} style={`--rc:${r.col}`}>
         <span class="rtop"><span class="rl">{r.id}</span><T v={r.tag} lang={lang} class="rtag" /></span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
         <span class="rn">{routeName(r.id, lang)}</span>
@@ -273,10 +277,27 @@ import { routeName, transfers } from '../../../lib/routes';
   };
   document.querySelectorAll<HTMLElement>('.rt').forEach((b) => b.addEventListener('click', () => show(b.dataset.r!)));
   document.querySelectorAll<HTMLElement>('.mcard, .cmpbtn').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); show(b.dataset.go!, true); }));
+  // Coming from a city's day plan (?city=ys): highlight the routes that pass through that city
+  const cityQ = new URLSearchParams(location.search).get('city');
+  const fBox = document.getElementById('cityF')!;
+  const names: Record<string, string> = JSON.parse(fBox.dataset.names!);
+  let firstWith: string | null = null;
+  if (cityQ && names[cityQ]) {
+    const tabsR = [...document.querySelectorAll<HTMLElement>('.rt[data-cities]')];
+    const withC = tabsR.filter((b) => b.dataset.cities!.split(',').includes(cityQ));
+    tabsR.forEach((b) => b.classList.toggle('off', !withC.includes(b)));
+    firstWith = withC[0]?.dataset.r || null;
+    document.getElementById('cityFt')!.textContent = fBox.dataset.tpl!.replace('{n}', String(withC.length)).replace('{m}', String(tabsR.length)).replace('{x}', names[cityQ]);
+    fBox.hidden = false;
+    document.getElementById('cityFx')!.addEventListener('click', () => {
+      tabsR.forEach((b) => b.classList.remove('off')); fBox.hidden = true; history.replaceState(null, '', location.pathname + location.hash);
+    });
+  }
   const h = location.hash.slice(1);
   // Open on the route in the address, else on the visitor's own route, so the tabs and "My route" agree
   const mineNow = getTrip().route;
   if (h && document.querySelector(`.rpanel[data-r="${h}"]`)) show(h);
+  else if (firstWith && !(mineNow && document.querySelector(`.rt[data-r="${mineNow}"]:not(.off)`))) show(firstWith);
   else if (mineNow && document.querySelector(`.rpanel[data-r="${mineNow}"]`)) show(mineNow);
 
   const setLen = (len: string, save = true) => {
@@ -288,7 +309,7 @@ import { routeName, transfers } from '../../../lib/routes';
   };
   document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => setLen(b.dataset.len!)));
   setLen(getLen(), false);
-  if (!h) { const m = getTrip().route; if (m) show(m); }
+  if (!h && !firstWith) { const m = getTrip().route; if (m) show(m); }
   refreshMine();
 </script>
 
@@ -308,6 +329,10 @@ import { routeName, transfers } from '../../../lib/routes';
   .rn { font: 600 16px var(--f-head); }
   .rtag { font-size: 12px; font-weight: 700; color: var(--terra-ink); }
   .rtop { display: flex; align-items: center; gap: 8px; }
+  .rt.off { opacity: .4; }
+  .cityf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 14px; margin: 0 0 10px; font-weight: 600; }
+  .cityf[hidden] { display: none; }
+  .cityf button { border: 0; background: none; color: var(--forest); font: 700 14px var(--f-body); cursor: pointer; text-decoration: underline; }
   .rtop .rl { width: 24px; height: 24px; font-size: 13px; border-radius: 7px; }
   .rmeta { font-weight: 600; color: var(--ink); }
 

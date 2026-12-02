@@ -109,7 +109,7 @@ import { routeName } from '../../../../lib/routes';
   </section>
 
   <p class="notmine card" id="notMine" hidden>
-    {t(lang, 'tc.notMine').replace('{x}', c.name)} <a href={`/${lang}/destinations/${id}/`}>{t(lang, 'tc.allPlaces')}<bdi lang="en">{c.name}</bdi> {t(lang, 'arrow.fwd')}</a>
+    {t(lang, 'tc.notMine').replace('{x}', c.name)} <a href={`/${lang}/routes/?city=${id}`}>{t(lang, 'tc.routesWith')}<bdi lang="en">{c.name}</bdi> {t(lang, 'arrow.fwd')}</a>
   </p>
   {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
@@ -128,6 +128,7 @@ import { routeName } from '../../../../lib/routes';
   {days.map((d, i) => (
     <section class="dpanel card" data-day={d.id} hidden={i !== 0}>
       <p class="notin small" hidden>{t(lang, 'tc.notInRoute')}</p>
+      <p class="dwhen small" hidden></p>
       <div class="dwarn" hidden data-closed={JSON.stringify([...new Set(d.stops.filter((x) => PRm[x.n]?.closedMonday).map((x) => x.n))])}>
         <b></b><span class="small">{t(lang, 'warn.hint')}</span>
       </div>
@@ -314,7 +315,7 @@ import { routeName } from '../../../../lib/routes';
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
+      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
     hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
 </Base>
 
@@ -381,6 +382,8 @@ import { routeName } from '../../../../lib/routes';
     if (start != null) inRoute.forEach((b, k) => {
       const dt = add(start, k);
       b.querySelector('.ddate')!.textContent = ' · ' + short(dt);
+      const wh = panels.find((p) => p.dataset.day === b.dataset.day)?.querySelector<HTMLElement>('.dwhen');
+      if (wh) { wh.innerHTML = D.txt.when.replace('{d}', `<bdi dir="ltr">${short(dt)}</bdi>`); wh.hidden = false; }
       // Closing-day warning: a place in this day is closed on Mondays (unless it is a holiday in China)
       const panel = panels.find((p) => p.dataset.day === b.dataset.day)!;
       const w = panel.querySelector<HTMLElement>('.dwarn')!;
@@ -535,6 +538,8 @@ import { routeName } from '../../../../lib/routes';
   .ctag { justify-self: start; font-size: 11px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 1px 8px; border-radius: 999px; }
   .notin { margin: 0 0 8px; background: var(--terra-l); color: var(--terra-ink); padding: 6px 10px; border-radius: 8px; font-weight: 700; }
   .dtitle { font-size: 20px; }
+  .dwhen { margin: 0 0 6px; font-weight: 700; color: var(--terra-ink); }
+  .dwhen[hidden] { display: none; }
   .dsum { display: grid; gap: 2px; margin-bottom: 12px; }
   .dsum :global(p) { margin: 0; }
   .dsum .dtitle { margin: 0; }
