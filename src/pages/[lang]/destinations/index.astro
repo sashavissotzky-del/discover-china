@@ -7,6 +7,7 @@ import { img, imgSet } from '../../../lib/content';
 import cities from '../../../data/cities.json';
 import places from '../../../data/places.json';
 import hooks from '../../../data/city-hooks.json';
+import { HE_CITY } from '../../../lib/cities';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -21,7 +22,9 @@ const lang = Astro.params.lang as Lang;
       <a class="city card" href={`/${lang}/destinations/${id}/`}>
         <div class="ci"><img src={img(c.images[0])} srcset={imgSet(c.images[0])} sizes="(max-width: 699px) 100vw, 340px" alt="" loading="lazy" width="800" height="500" /></div>
         <div class="cb">
-          <h2><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></h2>
+          {lang === 'he'
+            ? <><h2>{HE_CITY[id]}</h2><p class="names"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p></>
+            : <h2><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></h2>}
           {(hooks as any)[id] && <p class="hook">{(hooks as any)[id][lang]}</p>}
           <p class="muted meta">{(places as Record<string, unknown[]>)[id].length} {t(lang, 'dest.inGuide')} · <bdi dir="ltr">{c.weather.temp}</bdi> {t(lang, 'dest.season')}</p>
         </div>
@@ -41,6 +44,7 @@ const lang = Astro.params.lang as Lang;
   .cb h2 { font-size: 20px; }
   .cb h2 .zh { color: var(--muted); font-size: 16px; }
   .cb p { margin: 4px 0 0; font-size: 14px; }
+  .cb .names { margin: 0; font-size: 13px; color: var(--muted); }
   .cb .hook { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--ink); }
   .cb .meta { margin-top: 8px; font-size: 13px; }
 </style>

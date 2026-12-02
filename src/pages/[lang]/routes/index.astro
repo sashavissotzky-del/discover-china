@@ -33,7 +33,7 @@ type DStop = { n: string; hotel?: number };
 type DDay = { id: string; tab: Text; title: Text; stops: DStop[] };
 const regularDays = (c: string) => ((dayplans as Record<string, { days: DDay[] }>)[c]?.days || []).filter((d) => !d.id.startsWith('x'));
 const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
-import { routeName, transfers } from '../../../lib/routes';
+import { routeName, routeTag, transfers } from '../../../lib/routes';
 ---
 <Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes">
   <h1 class="pt">{t(lang, 'routes.title')}</h1>
@@ -55,7 +55,7 @@ import { routeName, transfers } from '../../../lib/routes';
   <div class="rtabs" role="tablist">
     {R.map((r, i) => (
       <button type="button" role="tab" class="rt card" data-r={r.id} data-cities={r.s14.map(([c]: any) => c).join(',')} aria-selected={i === 0 ? 'true' : 'false'} style={`--rc:${r.col}`}>
-        <span class="rtop"><span class="rl">{r.id}</span><T v={r.tag} lang={lang} class="rtag" /></span>
+        <span class="rtop"><span class="rl">{r.id}</span>{routeTag(r.id, lang) ? <span class="rtag">{routeTag(r.id, lang)}</span> : <T v={r.tag} lang={lang} class="rtag" />}</span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
         <span class="rn">{routeName(r.id, lang)}</span>
         <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span>
@@ -98,7 +98,7 @@ import { routeName, transfers } from '../../../lib/routes';
 
           <div class="infocol">
             <h2><span class="rl big" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</h2>
-            <T v={r.tag} lang={lang} as="p" class="rtag2" />
+            {routeTag(r.id, lang) ? <p class="rtag2">{routeTag(r.id, lang)}</p> : <T v={r.tag} lang={lang} as="p" class="rtag2" />}
 
             <div class="tiles">
               <div class="tile"><b><span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span></b><span>{t(lang, 'routes.nights')}</span></div>
@@ -191,7 +191,7 @@ import { routeName, transfers } from '../../../lib/routes';
         return (
           <a class="mcard card" href={`#${r.id}`} data-go={r.id}>
             <MiniMap stops={order} legs={r.legs} />
-            <h3><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)} <T v={r.tag} lang={lang} class="mtag" /></h3>
+            <h3><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)} {routeTag(r.id, lang) ? <span class="mtag">{routeTag(r.id, lang)}</span> : <T v={r.tag} lang={lang} class="mtag" />}</h3>
             <ul class="mrows">
               {order.map((c, k) => {
                 const leg = dom[k]; const m = leg && rec(leg);

@@ -13,3 +13,9 @@ const NAMES: Record<string, { he: string; en: string }> = {
 export const routeName = (id: string, lang: Lang) => NAMES[id]?.[lang] ?? id;
 const LEGS = transport.legs as Record<string, { intl?: number }>;
 export const transfers = (legs: string[]) => legs.filter((l) => LEGS[l] && !LEGS[l].intl).length;
+
+// Tag next to the name: the dashboard's "★ מומלץ" does not say for whom; this does
+const TAGS: Record<string, { he: string; en: string }> = {
+  A: { he: '★ מומלץ · הכי מגוון', en: '★ Recommended · the most varied' },
+};
+export const routeTag = (id: string, lang: Lang) => TAGS[id]?.[lang];
