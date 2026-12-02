@@ -281,7 +281,7 @@ import { alertsFor, attrs, pick } from '../../../../lib/alerts';
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
+      closed: t(lang, 'warn.closed'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
     hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
 </Base>
 
@@ -363,7 +363,10 @@ import { alertsFor, attrs, pick } from '../../../../lib/alerts';
       (hs.elements.namedItem('rm') as HTMLInputElement).value = String(cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2));
     }
   } else {
-    $('#notMine').hidden = false;
+    // No route chosen yet (e.g. a first visit from the home page): this is a sample plan, not "not in your route"
+    const nm = $('#notMine');
+    if (!trip.route) nm.firstChild!.textContent = D.txt.sample + ' ';
+    nm.hidden = false;
   }
   // Days outside the route are folded behind "N more days"
   const extra = tabs.filter((b) => !inRoute.includes(b));

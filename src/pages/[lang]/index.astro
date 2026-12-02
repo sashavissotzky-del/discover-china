@@ -1,67 +1,142 @@
 ---
-// Home — explains and leads to the three steps (same idea as "מתחילים כאן" in the dashboard).
+// Home — inspiration first: a captioned opening photo, three experiences to choose by feeling,
+// then how they fit into a route, and Alex's own note. A returning visitor with a chosen route
+// sees "Continue to my trip" at the top, so planning stays one click away.
 import Base from '../../layouts/Base.astro';
-import { languages, t, type Lang } from '../../i18n/ui';
+import { languages, t, type Lang, type UIKey } from '../../i18n/ui';
 import { img, imgSet, credit } from '../../lib/content';
+import cities from '../../data/cities.json';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
 const hero = credit('hero_ct', lang);
-const steps = [
-  { n: 1, href: 'destinations/', pic: 'sh1', title: t(lang, 'home.s1.title'), desc: t(lang, 'home.s1.desc') },
-  { n: 2, href: 'routes/', pic: 'gl1', title: t(lang, 'home.s2.title'), desc: t(lang, 'home.s2.desc') },
-  { n: 3, href: 'prep/', pic: 'zjj1', title: t(lang, 'home.s3.title'), desc: t(lang, 'home.s3.desc') },
-];
+const C = cities as Record<string, { name: string; zh: string }>;
+const exp = [
+  { c: 'bj', pic: 'bj_js' },
+  { c: 'ys', pic: 'ys_yulong' },
+  { c: 'sh', pic: 'sh1' },
+].map((e) => ({ ...e, cr: credit(e.pic, lang), k: (s: string) => t(lang, `home.${e.c}.${s}` as UIKey) }));
+const fwd = t(lang, 'arrow.fwd');
 ---
 <Base lang={lang} section="home">
-  <section class="hx">
-    <h1>{t(lang, 'home.title')}</h1>
-    <p class="sub muted">{t(lang, 'home.subtitle')}</p>
-    <figure class="pic">
-      <img src={img('hero_ct')} srcset={imgSet('hero_ct')} sizes="(max-width: 899px) 100vw, 1020px" alt={t(lang, 'home.photo')} width="1600" height="900" fetchpriority="high" />
-      <figcaption>
-        <span>{t(lang, 'home.photo')}</span>
-        {hero && <a href={hero.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{hero.text}</bdi></a>}
-      </figcaption>
-    </figure>
+  <p class="cont card" id="cont" data-t={t(lang, 'home.cont')} hidden>
+    <span id="contTxt"></span>
+    <a href={`/${lang}/trip/`}>{t(lang, 'home.contGo')} {fwd}</a>
+  </p>
+
+  <section class="hero">
+    <img src={img('hero_ct')} srcset={imgSet('hero_ct')} sizes="(max-width: 899px) 100vw, 1020px" alt={t(lang, 'home.photo')} width="1600" height="900" fetchpriority="high" />
+    <div class="ht">
+      <h1>{t(lang, 'home.title')}</h1>
+      <p>{t(lang, 'home.subtitle')}</p>
+      <div class="hb">
+        <a class="b1" href="#discover">{t(lang, 'home.discover')}</a>
+        <a class="b2" href={`/${lang}/routes/`}>{t(lang, 'home.plan')}</a>
+      </div>
+    </div>
+    <p class="cap">
+      <span>{t(lang, 'home.photo')}</span>
+      {hero && <a href={hero.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{hero.text}</bdi></a>}
+    </p>
   </section>
 
-  <section class="sx-wrap">
-    <h2>{t(lang, 'home.start')}</h2>
-    <div class="sx-grid">
-      {steps.map((s) => (
-        <a class="sx card" href={`/${lang}/${s.href}`}>
-          <div class="sx-img"><img src={img(s.pic)} srcset={imgSet(s.pic)} sizes="(max-width: 899px) 100vw, 340px" alt="" loading="lazy" width="800" height="533" /><span class="sx-n">{s.n}</span></div>
-          <div class="sx-b">
-            <h3>{s.title}</h3>
-            <p class="muted">{s.desc}</p>
-            <span class="sx-cta">{t(lang, 'arrow.fwd')}</span>
+  <section class="exp" id="discover">
+    <h2>{t(lang, 'home.exp')}</h2>
+    <div class="eg">
+      {exp.map((e) => (
+        <article class="ec card">
+          <a class="ei" href={`/${lang}/destinations/${e.c}/`} tabindex="-1" aria-hidden="true">
+            <img src={img(e.pic)} srcset={imgSet(e.pic)} sizes="(max-width: 899px) 100vw, 340px" alt="" loading="lazy" width="800" height="533" />
+          </a>
+          <div class="eb">
+            <p class="ecity"><bdi lang="en">{C[e.c].name}</bdi> · <span lang="zh">{C[e.c].zh}</span></p>
+            <h3>{e.k('t')}</h3>
+            <p class="muted">{e.k('d')}</p>
+            <a class="ego" href={`/${lang}/trip/${e.c}/`}>{e.k('go')} {fwd}</a>
+            {e.cr && <a class="ecr" href={e.cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{e.cr.text}</bdi></a>}
           </div>
-        </a>
+        </article>
       ))}
     </div>
   </section>
+
+  <section class="band">
+    <div>
+      <h2>{t(lang, 'home.routes.t')}</h2>
+      <p>{t(lang, 'home.routes.d')}</p>
+    </div>
+    <a class="b1" href={`/${lang}/routes/`}>{t(lang, 'home.routes.go')}</a>
+  </section>
+
+  <section class="why">
+    <h2>{t(lang, 'home.why.t')}</h2>
+    <p>{t(lang, 'home.why.d')}</p>
+  </section>
+
+  <p class="more">
+    <a href={`/${lang}/destinations/`}>{t(lang, 'home.all')}</a> · <a href={`/${lang}/prep/`}>{t(lang, 'home.prep')}</a>
+  </p>
 </Base>
 
+<script>
+  // Returning visitor with a chosen route: offer to continue planning
+  import { getTrip } from '../../scripts/trip-store';
+  const r = getTrip().route;
+  const box = document.getElementById('cont')!;
+  if (r) {
+    const txt = document.getElementById('contTxt')!;
+    txt.textContent = box.dataset.t!.replace('{r}', r);
+    box.hidden = false;
+  }
+</script>
+
 <style>
-  .hx h1 { color: var(--forest); }
-  .sub { margin: 8px 0 24px; font-size: 20px; max-width: 640px; }
-  .pic { position: relative; margin: 0; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); background: var(--sage); }
-  .pic img { width: 100%; height: clamp(220px, 38vw, 340px); object-fit: cover; object-position: center 30%; }
-  .pic figcaption { position: absolute; inset-inline: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
-  .pic figcaption > * { background: rgba(20, 20, 20, .5); color: #fff; padding: 4px 10px; border-radius: 999px; text-decoration: none; backdrop-filter: blur(4px); }
-  .sx-wrap { margin-top: 40px; }
-  .sx-wrap h2 { margin-bottom: 16px; }
-  .sx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .sx { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; transition: transform .15s; }
-  .sx:hover { transform: translateY(-2px); }
-  .sx-img { position: relative; height: 120px; background: var(--sage); }
-  .sx-img img { width: 100%; height: 100%; object-fit: cover; }
-  .sx-n { position: absolute; bottom: 10px; inset-inline-start: 12px; width: 32px; height: 32px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--forest); color: var(--on-forest); font: 700 16px var(--f-head); }
-  .sx-b { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-  .sx-b p { margin: 0; font-size: 14px; }
-  .sx-cta { margin-top: auto; padding-top: 8px; font-size: 20px; color: var(--forest); font-weight: 700; }
+  .cont { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 12px 16px; margin: 0 0 14px; }
+  .cont[hidden] { display: none; }
+  .cont a { color: var(--forest); font-weight: 700; text-decoration: none; }
+
+  .hero { position: relative; border-radius: 20px; overflow: hidden; background: var(--sage); box-shadow: var(--shadow); }
+  .hero img { display: block; width: 100%; height: clamp(380px, 46vw, 470px); object-fit: cover; object-position: center 40%; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 14, 12, .72), rgba(10, 14, 12, .15) 60%, transparent); pointer-events: none; }
+  .ht { position: absolute; inset-inline: clamp(18px, 4vw, 40px); bottom: clamp(48px, 6vw, 60px); z-index: 1; color: #fff; max-width: 620px; }
+  .ht h1 { color: #fff; margin: 0 0 8px; font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; }
+  .ht p { margin: 0 0 18px; font-size: clamp(16px, 2vw, 19px); line-height: 1.5; text-shadow: 0 1px 8px rgba(0, 0, 0, .4); }
+  .hb { display: flex; flex-wrap: wrap; gap: 10px; }
+  .b1, .b2 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .b1 { background: var(--forest); color: var(--on-forest); }
+  .hero .b1 { background: #fff; color: var(--forest); }
+  .b2 { border: 1.5px solid rgba(255, 255, 255, .85); color: #fff; }
+  .cap { position: absolute; z-index: 1; inset-inline: 12px; bottom: 10px; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: rgba(255, 255, 255, .85); }
+  .cap a { color: inherit; }
+  @media (max-width: 699px) {
+    .hero img { height: 520px; }
+    .ht { bottom: 64px; }
+  }
+
+  .exp { margin-top: 44px; scroll-margin-top: 16px; }
+  .exp h2, .why h2 { margin-bottom: 16px; }
+  .eg { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .ec { display: flex; flex-direction: column; overflow: hidden; }
+  .ei { position: relative; display: block; aspect-ratio: 16 / 10; background: var(--sage); }
+  .ei img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .eb { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .ecity { margin: 0; font-size: 13px; font-weight: 700; color: var(--terra-ink); }
+  .eb h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+  .eb p.muted { margin: 0; font-size: 15px; line-height: 1.5; }
+  .ego { margin-top: auto; padding-top: 10px; color: var(--forest); font-weight: 700; text-decoration: none; }
+  .ego:hover { text-decoration: underline; }
+  .ecr { font-size: 11px; color: var(--muted); }
+
+  .band { margin-top: 36px; padding: clamp(20px, 3vw, 30px); border-radius: 20px; background: var(--forest); color: var(--on-forest);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .band h2 { color: var(--on-forest); margin: 0 0 6px; }
+  .band p { margin: 0; max-width: 560px; opacity: .9; }
+  .band .b1 { background: #fff; color: var(--forest); }
+
+  .why { margin-top: 40px; max-width: 680px; }
+  .why p { font-size: 17px; line-height: 1.7; margin: 0; }
+  .more { margin: 32px 0 8px; color: var(--muted); }
+  .more a { color: var(--forest); font-weight: 700; }
 </style>
