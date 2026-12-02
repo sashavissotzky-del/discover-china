@@ -1,5 +1,5 @@
 {
- "_about": "Pages the live-updates robot reads every day. 'url': an official page (links whose text looks like a notice are kept). 'news': a Bing News search (Chinese) for recent notices that sites post on WeChat and the press republishes. Official sites in China that do not open from GitHub's servers (US) are covered by the news search instead.",
+ "_about": "Pages the live-updates robot reads every day. 'url': an official page (links whose text looks like a notice are kept). 'news': a Bing News search (Chinese) for recent notices that sites post on WeChat and the press republishes. Official sites in China that do not open from GitHub's servers (US) are covered by the news search instead. News queries must be short and plain (no OR): Bing's RSS returns nothing for longer ones; the robot filters the headlines itself.",
  "sources": [
   {
    "id": "dpm",
@@ -47,7 +47,7 @@
    "places": [
     "Forbidden City"
    ],
-   "news": "故宫 闭馆 OR 停止开放"
+   "news": "故宫"
   },
   {
    "id": "n-mutianyu",
@@ -55,7 +55,7 @@
    "places": [
     "Great Wall · Mutianyu"
    ],
-   "news": "慕田峪长城 关闭 OR 暂停 OR 闭园"
+   "news": "慕田峪长城"
   },
   {
    "id": "n-universal",
@@ -63,17 +63,23 @@
    "places": [
     "Universal Studios Beijing"
    ],
-   "news": "北京环球影城 闭园 OR 暂停"
+   "news": "北京环球度假区"
   },
   {
-   "id": "n-bjparks",
+   "id": "n-summer",
    "city": "bj",
    "places": [
-    "Temple of Heaven",
-    "Summer Palace",
-    "Jingshan Park"
+    "Summer Palace"
    ],
-   "news": "北京 景区 关闭 暴雨 OR 闭园 颐和园 OR 天坛"
+   "news": "颐和园"
+  },
+  {
+   "id": "n-tiantan",
+   "city": "bj",
+   "places": [
+    "Temple of Heaven"
+   ],
+   "news": "天坛公园"
   },
   {
    "id": "n-disney",
@@ -81,16 +87,15 @@
    "places": [
     "Shanghai Disneyland"
    ],
-   "news": "上海迪士尼 闭园 OR 暂停开放"
+   "news": "上海迪士尼"
   },
   {
    "id": "n-pearl",
    "city": "sh",
    "places": [
-    "Oriental Pearl Tower",
-    "Shanghai Tower"
+    "Oriental Pearl Tower"
    ],
-   "news": "东方明珠 OR 上海中心 观光 暂停 OR 闭馆"
+   "news": "东方明珠"
   },
   {
    "id": "n-tianmen",
@@ -98,7 +103,7 @@
    "places": [
     "Tianmen Mountain"
    ],
-   "news": "天门山 索道 停运 OR 恢复"
+   "news": "天门山索道"
   },
   {
    "id": "n-zjjpark",
@@ -106,7 +111,7 @@
    "places": [
     "Zhangjiajie Forest Park"
    ],
-   "news": "张家界国家森林公园 闭园 OR 暂停 OR 预约"
+   "news": "张家界国家森林公园"
   },
   {
    "id": "n-glass",
@@ -114,45 +119,55 @@
    "places": [
     "Grand Canyon Glass Bridge"
    ],
-   "news": "张家界大峡谷 玻璃桥 暂停 OR 闭园"
+   "news": "张家界大峡谷"
   },
   {
    "id": "n-lijiang",
    "city": "gl",
    "places": [
-    "Li River cruise",
-    "Reed Flute Cave",
-    "Elephant Trunk Hill"
+    "Li River cruise"
    ],
-   "news": "漓江 游船 停航 OR 停运"
+   "news": "漓江游船"
+  },
+  {
+   "id": "n-reedflute",
+   "city": "gl",
+   "places": [
+    "Reed Flute Cave"
+   ],
+   "news": "芦笛岩"
   },
   {
    "id": "n-ys",
    "city": "ys",
    "places": [
-    "Yulong River",
-    "Xingping old town"
+    "Yulong River"
    ],
-   "news": "阳朔 遇龙河 OR 兴坪 停航 OR 暂停"
+   "news": "遇龙河"
   },
   {
-   "id": "n-ckg",
+   "id": "n-ckg-cable",
    "city": "ckg",
    "places": [
-    "Yangtze River Cableway",
-    "Hongyadong",
-    "Liziba Station"
+    "Yangtze River Cableway"
    ],
-   "news": "长江索道 OR 洪崖洞 暂停 OR 限流 OR 停运"
+   "news": "长江索道"
+  },
+  {
+   "id": "n-hongyadong",
+   "city": "ckg",
+   "places": [
+    "Hongyadong"
+   ],
+   "news": "洪崖洞"
   },
   {
    "id": "n-gz",
    "city": "gz",
    "places": [
-    "Canton Tower",
-    "Pearl River Night Cruise"
+    "Canton Tower"
    ],
-   "news": "广州塔 OR 珠江夜游 暂停 OR 停航"
+   "news": "广州塔"
   }
  ]
 }
