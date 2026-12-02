@@ -132,14 +132,17 @@ import { alertsFor, attrs, pick } from '../../../../lib/alerts';
       {(() => {
         // Day summary: headline, order of the day, then stops · hours · how you move, and what to book ahead
         const sm = (daySummary as any)[id]?.[d.id];
-        const count = (v?: string) => d.stops.filter((x) => !x.hotel && (!x.v || x.v === v)).length;
+        // Stops = places to visit (not the hotel, a drive or a change of hotel)
+        const cat = (x: Stop) => tx(x.cat as Text, 'he') || '';
+        const notPlace = (x: Stop) => x.hotel || /^(מעבר|מלון)$/.test(cat(x)) || (cat(x) === 'נסיעה' && typeof x.n !== 'string');
+        const count = (v?: string) => d.stops.filter((x) => !notPlace(x) && (!x.v || x.v === v)).length;
         const counts = d.variants ? d.variants.map(([v]) => [v, count(v)] as const) : [[undefined, count()] as const];
         return sm ? (
           <div class="dsum">
             <T v={sm.line} lang={lang} as="h3" class="dtitle" />
             <T v={d.title} lang={lang} as="p" class="dorder small" strip />
             <p class="dmeta small">
-              {counts.map(([v, n], k) => <span class="dcount" data-v={v} hidden={k > 0}>{t(lang, 'tc.stops').replace('{n}', String(n))} · </span>)}
+              {counts.map(([v, n], k) => <span class="dcount" data-v={v} hidden={k > 0}>{n === 1 ? t(lang, 'tc.stop1') : t(lang, 'tc.stops').replace('{n}', String(n))} · </span>)}
               <T v={sm.hours} lang={lang} />
             </p>
             <T v={sm.move} lang={lang} as="p" class="dmeta small" />

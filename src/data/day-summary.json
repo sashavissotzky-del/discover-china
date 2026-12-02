@@ -2,23 +2,394 @@
   "_about": "One-line summary at the top of each day in the day-by-day plan (My trip → city). 'line' is the day's headline; 'hours' the time at the places (without breaks); 'move' how you get around. The number of stops and 'book ahead' are worked out from dayplans.json. Written for the site (not from the dashboard), so re-extracting the dashboard does not overwrite it.",
   "bj": {
     "d1": {
-      "line": { "he": "מהכיכר אל גגות העיר האסורה", "en": "From the square to the Forbidden City roofs" },
-      "hours": { "he": "כ־5–6 שעות ביקור, לפני הפסקות ובידוק", "en": "About 5–6 hours at the sites, before breaks and security checks" },
-      "move": { "he": "כמעט הכול ברגל, מונית בחזרה למלון", "en": "Almost all on foot, a taxi back to the hotel" }
+      "line": {
+        "he": "מהכיכר אל גגות העיר האסורה",
+        "en": "From the square to the Forbidden City roofs"
+      },
+      "hours": {
+        "he": "כ־5–6 שעות ביקור, לפני הפסקות ובידוק",
+        "en": "About 5–6 hours at the sites, before breaks and security checks"
+      },
+      "move": {
+        "he": "כמעט הכול ברגל, מונית בחזרה למלון",
+        "en": "Almost all on foot, a taxi back to the hotel"
+      }
+    },
+    "a": {
+      "line": {
+        "he": "נוחתים, נחים, ויוצאים לערב ראשון ב־Wangfujing",
+        "en": "Land, rest, and a first evening on Wangfujing"
+      },
+      "hours": {
+        "he": "ערב קצר, בלי שעות קבועות",
+        "en": "A short evening, no fixed times"
+      },
+      "move": {
+        "he": "ברגל מהמלון",
+        "en": "On foot from the hotel"
+      }
+    },
+    "d2": {
+      "line": {
+        "he": "יום על החומה הסינית",
+        "en": "A day on the Great Wall"
+      },
+      "hours": {
+        "he": "כ־3–4 שעות על החומה, ועוד כשעה וחצי נסיעה לכל כיוון",
+        "en": "About 3–4 hours on the Wall, plus about 1.5 hours' drive each way"
+      },
+      "move": {
+        "he": "נהג ליום, שאטל, ורכבל או מגלשה על ההר",
+        "en": "A driver for the day, a shuttle, and a cable car or toboggan on the mountain"
+      }
+    },
+    "d3": {
+      "line": {
+        "he": "ארמון ואגם בבוקר, סמטאות וריקשה אחר הצהריים",
+        "en": "A palace and a lake in the morning, alleys and a rickshaw in the afternoon"
+      },
+      "hours": {
+        "he": "כ־6–7 שעות, ועוד הערב",
+        "en": "About 6–7 hours, plus the evening"
+      },
+      "move": {
+        "he": "מוניות בין האזורים, ברגל ובריקשה בתוכם",
+        "en": "Taxis between areas, on foot and by rickshaw within them"
+      }
+    },
+    "d4": {
+      "line": {
+        "he": "טאי צ׳י בפארק המקדש, ובערב הצד המודרני של בייג׳ינג",
+        "en": "Tai chi in the temple park, and modern Beijing in the evening"
+      },
+      "hours": {
+        "he": "כ־4–5 שעות, ועוד הערב",
+        "en": "About 4–5 hours, plus the evening"
+      },
+      "move": {
+        "he": "מוניות בין האזורים",
+        "en": "Taxis between areas"
+      }
+    },
+    "x1": {
+      "line": {
+        "he": "יום שלם בפארק השעשועים",
+        "en": "A full day at the theme park"
+      },
+      "hours": {
+        "he": "יום שלם, מהפתיחה ב־9:00",
+        "en": "A full day, from opening at 9:00"
+      },
+      "move": {
+        "he": "מטרו קו 7, או כשעה ברכב",
+        "en": "Metro line 7, or about an hour by car"
+      }
     }
   },
   "ys": {
     "d2": {
-      "line": { "he": "בבוקר על רפסודת במבוק, אחר הצהריים על אופניים בין הכפרים", "en": "A bamboo raft in the morning, bikes between the villages in the afternoon" },
-      "hours": { "he": "כ־4–5 שעות בנהר ובכפרים, ועוד הערב", "en": "About 4–5 hours on the river and in the villages, plus the evening" },
-      "move": { "he": "רפסודה, שאטל חזרה, אופניים או קטנוע, ומונית בערב", "en": "Raft, a shuttle back, bike or scooter, and a taxi in the evening" }
+      "line": {
+        "he": "בוקר על רפסודת במבוק, אחר הצהריים על אופניים בין הכפרים",
+        "en": "A bamboo raft in the morning, bikes between the villages in the afternoon"
+      },
+      "hours": {
+        "he": "כ־4–5 שעות בנהר ובכפרים, ועוד הערב",
+        "en": "About 4–5 hours on the river and in the villages, plus the evening"
+      },
+      "move": {
+        "he": "רפסודה, שאטל חזרה, אופניים או קטנוע, ומונית בערב",
+        "en": "Raft, a shuttle back, bike or scooter, and a taxi in the evening"
+      }
+    },
+    "d1": {
+      "line": {
+        "he": "מגיעים ליאנגשואו על המים",
+        "en": "Arriving in Yangshuo by water"
+      },
+      "hours": {
+        "he": "כ־4–4.5 שעות שיט, ועוד הערב",
+        "en": "About 4–4.5 hours on the boat, plus the evening"
+      },
+      "move": {
+        "he": "שייט, ואחריו הכול ברגל",
+        "en": "A boat, then everything on foot"
+      }
+    },
+    "d3": {
+      "line": {
+        "he": "עיירה עתיקה ונוף שטר ה־20 יואן",
+        "en": "An old town and the 20-yuan note view"
+      },
+      "hours": {
+        "he": "כ־3–4 שעות, ועוד כשעה נסיעה בחזרה",
+        "en": "About 3–4 hours, plus about an hour back"
+      },
+      "move": {
+        "he": "רכב או קטנוע, רפסודה חשמלית וקצת ברגל",
+        "en": "A car or scooter, an electric raft and some walking"
+      }
+    },
+    "x1": {
+      "line": {
+        "he": "יום בטרסות האורז של Longji",
+        "en": "A day in the Longji rice terraces"
+      },
+      "hours": {
+        "he": "יום שלם, עם כ־3 שעות נסיעה לכל כיוון",
+        "en": "A full day, with about 3 hours' drive each way"
+      },
+      "move": {
+        "he": "רכב פרטי, והליכה בין הטרסות",
+        "en": "A private car, and walking among the terraces"
+      }
     }
   },
   "sh": {
     "d1": {
-      "line": { "he": "מרחוב הקניות אל הנהר, עד שהאורות נדלקים", "en": "From the shopping street to the river, until the lights come on" },
-      "hours": { "he": "כ־3–4 שעות, אחר הצהריים וערב", "en": "About 3–4 hours, afternoon and evening" },
-      "move": { "he": "כולו ברגל", "en": "All on foot" }
+      "line": {
+        "he": "מרחוב הקניות אל הנהר, עד שהאורות נדלקים",
+        "en": "From the shopping street to the river, until the lights come on"
+      },
+      "hours": {
+        "he": "כ־3–4 שעות, אחר הצהריים וערב",
+        "en": "About 3–4 hours, afternoon and evening"
+      },
+      "move": {
+        "he": "כולו ברגל",
+        "en": "All on foot"
+      }
+    },
+    "d2": {
+      "line": {
+        "he": "גן קלאסי בבוקר, גורדי שחקים בשקיעה",
+        "en": "A classical garden in the morning, skyscrapers at sunset"
+      },
+      "hours": {
+        "he": "כ־5–6 שעות, ועוד הערב",
+        "en": "About 5–6 hours, plus the evening"
+      },
+      "move": {
+        "he": "מעבורת או מטרו מעבר לנהר, ומוניות קצרות",
+        "en": "A ferry or the metro across the river, and short taxi rides"
+      }
+    },
+    "d3": {
+      "line": {
+        "he": "רחובות עם עצי דולב והבתים של הרובע הצרפתי",
+        "en": "Plane-tree streets and the houses of the French Concession"
+      },
+      "hours": {
+        "he": "כ־4–5 שעות",
+        "en": "About 4–5 hours"
+      },
+      "move": {
+        "he": "בעיקר ברגל, ומונית קצרה",
+        "en": "Mostly on foot, and a short taxi ride"
+      }
+    },
+    "x1": {
+      "line": {
+        "he": "עיירת תעלות עתיקה ליד שנגחאי",
+        "en": "An old canal town near Shanghai"
+      },
+      "hours": {
+        "he": "כ־3 שעות בעיירה, ועוד כשעתיים לכל כיוון",
+        "en": "About 3 hours in the town, plus about 2 hours each way"
+      },
+      "move": {
+        "he": "מטרו קו 17 ואוטובוס, או כ־70 דק׳ במונית",
+        "en": "Metro line 17 and a bus, or about 70 minutes by taxi"
+      }
+    },
+    "x2": {
+      "line": {
+        "he": "יום שלם בדיסנילנד",
+        "en": "A full day at Disneyland"
+      },
+      "hours": {
+        "he": "יום שלם, מלפני הפתיחה",
+        "en": "A full day, from before opening"
+      },
+      "move": {
+        "he": "מטרו קו 11 עד תחנת Disney, או מונית",
+        "en": "Metro line 11 to Disney station, or a taxi"
+      }
+    }
+  },
+  "gz": {
+    "l": {
+      "line": {
+        "he": "ערב ראשון: מדרחוב ושיט על נהר הפנינה",
+        "en": "A first evening: a pedestrian street and a cruise on the Pearl River"
+      },
+      "hours": {
+        "he": "כ־3 שעות בערב",
+        "en": "About 3 hours in the evening"
+      },
+      "move": {
+        "he": "ברגל מהמלון ועד המזח",
+        "en": "On foot from the hotel to the pier"
+      }
+    },
+    "d2": {
+      "line": {
+        "he": "העיר הישנה בבוקר, המגדל בשקיעה",
+        "en": "The old city in the morning, the tower at sunset"
+      },
+      "hours": {
+        "he": "כ־3–4 שעות בבוקר ועוד כ־2 שעות בערב, עם מנוחה בצהריים",
+        "en": "About 3–4 hours in the morning and 2 in the evening, with a midday rest"
+      },
+      "move": {
+        "he": "מטרו ומוניות קצרות, וקצת ברגל",
+        "en": "Metro and short taxi rides, and some walking"
+      }
+    }
+  },
+  "gl": {
+    "d1": {
+      "line": {
+        "he": "סמטאות, גבעת החדק בשקיעה ושיט בין האגמים המוארים",
+        "en": "Alleys, Elephant Trunk Hill at sunset and a cruise on the lit-up lakes"
+      },
+      "hours": {
+        "he": "כ־4–5 שעות, מאחר הצהריים עד הלילה",
+        "en": "About 4–5 hours, from the afternoon into the night"
+      },
+      "move": {
+        "he": "ברגל ובמוניות קצרות",
+        "en": "On foot and short taxi rides"
+      }
+    },
+    "x1": {
+      "line": {
+        "he": "יום בטרסות האורז של Longji",
+        "en": "A day in the Longji rice terraces"
+      },
+      "hours": {
+        "he": "יום שלם, עם כשעתיים עד שעתיים וחצי נסיעה לכל כיוון",
+        "en": "A full day, with about 2–2.5 hours' drive each way"
+      },
+      "move": {
+        "he": "רכב פרטי או סיור יומי, והליכה בין הטרסות",
+        "en": "A private car or day tour, and walking among the terraces"
+      }
+    }
+  },
+  "ckg": {
+    "d1": {
+      "line": {
+        "he": "ערב ראשון בעיר ההררית, מול Hongyadong המואר",
+        "en": "A first evening in the mountain city, facing lit-up Hongyadong"
+      },
+      "hours": {
+        "he": "כ־3–4 שעות, אחר הצהריים וערב",
+        "en": "About 3–4 hours, afternoon and evening"
+      },
+      "move": {
+        "he": "ברגל ובמונית קצרה, עם הרבה מדרגות",
+        "en": "On foot and a short taxi ride, with many stairs"
+      }
+    },
+    "d2": {
+      "line": {
+        "he": "רכבת שעוברת דרך בניין, עיירה עתיקה ורכבל מעל הנהר",
+        "en": "A train through a building, an old town and a cable car over the river"
+      },
+      "hours": {
+        "he": "כ־5–6 שעות, ועוד הערב",
+        "en": "About 5–6 hours, plus the evening"
+      },
+      "move": {
+        "he": "מוניות בין האזורים, רכבל ושיט בערב",
+        "en": "Taxis between areas, a cable car and an evening cruise"
+      }
+    },
+    "x1": {
+      "line": {
+        "he": "יום בגשרים הטבעיים של Wulong",
+        "en": "A day at the Wulong natural bridges"
+      },
+      "hours": {
+        "he": "יום שלם, עם כ־3 שעות נסיעה לכל כיוון",
+        "en": "A full day, with about 3 hours' drive each way"
+      },
+      "move": {
+        "he": "רכב, שאטל של האתר והליכה בקניון",
+        "en": "A car, the site shuttle and walking in the gorge"
+      }
+    }
+  },
+  "zjj": {
+    "a": {
+      "line": {
+        "he": "מגיעים ל־Wulingyuan וערב רגוע",
+        "en": "Arriving in Wulingyuan, a quiet evening"
+      },
+      "hours": {
+        "he": "ערב קצר, בלי שעות קבועות",
+        "en": "A short evening, no fixed times"
+      },
+      "move": {
+        "he": "ברגל מהמלון",
+        "en": "On foot from the hotel"
+      }
+    },
+    "d1": {
+      "line": {
+        "he": "בין עמודי הסלע של הרי ה״אווטאר״",
+        "en": "Among the stone pillars of the 'Avatar' mountains"
+      },
+      "hours": {
+        "he": "יום שלם בפארק, מ־7:00 ועד אמצע אחר הצהריים",
+        "en": "A full day in the park, from 7:00 to mid-afternoon"
+      },
+      "move": {
+        "he": "שאטלים של הפארק, מעלית, רכבל והרבה הליכה",
+        "en": "Park shuttles, a lift, a cable car and plenty of walking"
+      }
+    },
+    "d2": {
+      "line": {
+        "he": "Tianmen Mountain, ובערב עוברים לעיר",
+        "en": "Tianmen Mountain, then moving into the city"
+      },
+      "hours": {
+        "he": "כ־4–6 שעות על ההר",
+        "en": "About 4–6 hours on the mountain"
+      },
+      "move": {
+        "he": "מונית, רכבל ומדרגות נעות",
+        "en": "A taxi, a cable car and escalators"
+      }
+    },
+    "x1": {
+      "line": {
+        "he": "הליכה לאורך נחל Golden Whip",
+        "en": "A walk along Golden Whip Stream"
+      },
+      "hours": {
+        "he": "כחצי יום, כ־3 שעות הליכה",
+        "en": "About half a day, about 3 hours' walk"
+      },
+      "move": {
+        "he": "ברגל, בשביל שטוח",
+        "en": "On foot, on a flat path"
+      }
+    },
+    "x2": {
+      "line": {
+        "he": "קניון וגשר זכוכית מעליו",
+        "en": "A canyon with a glass bridge above it"
+      },
+      "hours": {
+        "he": "כחצי יום, ועוד כשעה נסיעה לכל כיוון",
+        "en": "About half a day, plus about an hour each way"
+      },
+      "move": {
+        "he": "רכב, והליכה בקניון",
+        "en": "A car, and walking in the canyon"
+      }
     }
   }
 }
