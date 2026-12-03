@@ -199,16 +199,24 @@ async function contact(req: Request, url: URL, env: Env): Promise<Response> {
 
   let emailed = false;
   if (env.RESEND_API_KEY && env.CONTACT_TO) {
-    const head = [`שם: ${name}`, `אימייל: ${email}`, dates && `תאריכים: ${dates}`, cities && `ערים: ${cities}`,
-      `שפה: ${lang === 'he' ? 'עברית' : 'English'}`, page && `נשלח מהעמוד: ${url.origin}${page}`].filter(Boolean);
-    const text = `${head.join('\n')}\n\n${question}\n\n—\nאפשר פשוט להשיב למייל הזה, והתשובה תגיע ישירות לשולח.`;
+    const CN: Record<string, string> = { bj: 'בייג׳ינג Beijing', sh: 'שנגחאי Shanghai', gz: 'גואנגג׳ואו Guangzhou', gl: 'גווילין Guilin', ys: 'יאנגשואו Yangshuo', zjj: 'ג׳אנגג׳יאג׳יה Zhangjiajie', ckg: 'צ׳ונגצ׳ינג Chongqing' };
+    const cityNames = cities ? cities.split(',').map((c) => CN[c] || c).join(', ') : '';
+    const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    const rows: [string, string][] = [['שם', name], ['אימייל', email], ...(dates ? [['תאריכים', dates]] as [string, string][] : []),
+      ...(cityNames ? [['ערים', cityNames]] as [string, string][] : []), ['שפה', lang === 'he' ? 'עברית' : 'English'],
+      ...(page ? [['נשלח מהעמוד', `${url.origin}${page}`]] as [string, string][] : [])];
+    const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\n${question}\n\n—\nאפשר פשוט להשיב למייל הזה, והתשובה תגיע ישירות לשולח.`;
+    const html = `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#1F2A24">
+<table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:2px 0 2px 12px;color:#5b6b62;white-space:nowrap"><b>${k}</b></td><td style="padding:2px 0"><bdi>${esc(v)}</bdi></td></tr>`).join('')}</table>
+<div style="margin:16px 0;padding:12px 14px;background:#EEF2EF;border-radius:10px;white-space:pre-wrap">${esc(question)}</div>
+<div style="color:#5b6b62;font-size:13px">אפשר פשוט להשיב למייל הזה, והתשובה תגיע ישירות לשולח.</div></div>`;
     try {
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
         body: JSON.stringify({
           from: 'Discover China <onboarding@resend.dev>', to: [env.CONTACT_TO], reply_to: email,
-          subject: `Discover China · שאלה חדשה מ־${name}`, text,
+          subject: `\u2067שאלה חדשה באתר מ־\u2068${name}\u2069\u2069 · Discover China`, text, html,
         }),
       });
       emailed = r.ok;

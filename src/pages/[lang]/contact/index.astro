@@ -139,13 +139,17 @@ const routeCities = Object.fromEntries((routes as any[]).map((r) => [r.id, { '12
   .chip { display: inline-flex; font-weight: 600; cursor: pointer; }
   .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
   .chip span { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; background: var(--sage-l); color: var(--forest); }
-  .chip input:checked + span { background: var(--forest); color: var(--on-forest); }
+  /* A chosen city: outlined with a tick, so it never looks like the send button */
+  .chip span { border: 1.5px solid transparent; }
+  .chip input:checked + span { background: var(--card); color: var(--forest); border-color: var(--forest); }
+  .chip input:checked + span::before { content: '✓'; margin-inline-end: 6px; font-weight: 700; }
   .chip input:focus-visible + span { outline: 2px solid var(--forest); outline-offset: 2px; }
   .hp { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .send { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   .send p { margin: 0; }
   .send a { color: inherit; }
-  #go { min-height: 46px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--forest); color: var(--on-forest); font: 700 16px var(--f-body); cursor: pointer; }
+  #go { min-height: 50px; min-width: 160px; padding: 0 32px; border: 0; border-radius: 14px; background: var(--terra-solid); color: #fff; font: 700 17px var(--f-body); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  #go:hover:not(:disabled) { filter: brightness(1.07); }
   #go:disabled { opacity: .6; cursor: default; }
   .msg { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--terra-l); color: var(--ink); }
   .msg[hidden], .done[hidden], form[hidden] { display: none; }
