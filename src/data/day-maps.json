@@ -1,5 +1,5 @@
 {
-  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026 (bj d2, d3: 3.12.2026). 'v' = shown only in that variant of the day (with / without the show). 'via' = the line passes here but no marker (e.g. the shuttle back to the start). Points taken from Amap are converted from GCJ-02 to WGS-84 first. 'title' (optional, per variant, or '*' for a day without variants) names a map that covers only part of the day, so the count on the button matches what the map shows.",
+  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026 (bj d2, d3: 3.12.2026). 'v' = shown only in that variant of the day (with / without the show). 'via' = the line passes here but no marker (e.g. the shuttle back to the start). Points taken from Amap are converted from GCJ-02 to WGS-84 first. 'title' (optional, per variant, or '*' for a day without variants) names a map that covers only part of the day, so the count on the button matches what the map shows. Days marked 'auto' were made by tools/geo/auto-daymaps.py from geo.json (OpenStreetMap, reviewed by hand); their pins mark the place, not a specific gate. Replace them with hand-made points when there are Amap links.",
   "bj": {
     "d1": {
       "points": [
@@ -148,6 +148,76 @@
           }
         }
       ]
+    },
+    "a": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 2,
+          "ll": [
+            39.906665,
+            116.405264
+          ],
+          "label": {
+            "he": "Wangfujing Street 王府井大街",
+            "en": "Wangfujing Street 王府井大街"
+          }
+        }
+      ]
+    },
+    "d4": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            39.879907,
+            116.402872
+          ],
+          "label": {
+            "he": "Temple of Heaven 天坛公园",
+            "en": "Temple of Heaven 天坛公园"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            39.991404,
+            116.390286
+          ],
+          "label": {
+            "he": "Olympic Park 奥林匹克公园",
+            "en": "Olympic Park 奥林匹克公园"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            39.93225,
+            116.44832
+          ],
+          "label": {
+            "he": "Sanlitun 三里屯",
+            "en": "Sanlitun 三里屯"
+          }
+        }
+      ]
+    },
+    "x1": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            39.8481,
+            116.676828
+          ],
+          "label": {
+            "he": "Universal Studios Beijing 北京环球影城",
+            "en": "Universal Studios Beijing 北京环球影城"
+          }
+        }
+      ]
     }
   },
   "ys": {
@@ -211,6 +281,488 @@
           "en": "Morning and afternoon map"
         }
       }
+    }
+  },
+  "gz": {
+    "d2": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            23.129828,
+            113.240133
+          ],
+          "label": {
+            "he": "Chen Clan Ancestral Hall 陈家祠",
+            "en": "Chen Clan Ancestral Hall 陈家祠"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            23.117503,
+            113.232901
+          ],
+          "label": {
+            "he": "Yongqingfang 永庆坊",
+            "en": "Yongqingfang 永庆坊"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            23.109474,
+            113.239309
+          ],
+          "label": {
+            "he": "Shamian Island 沙面",
+            "en": "Shamian Island 沙面"
+          }
+        },
+        {
+          "stop": 5,
+          "ll": [
+            23.109015,
+            113.319148
+          ],
+          "label": {
+            "he": "Canton Tower 广州塔",
+            "en": "Canton Tower 广州塔"
+          }
+        },
+        {
+          "stop": 6,
+          "ll": [
+            23.110682,
+            113.313555
+          ],
+          "label": {
+            "he": "Haixin Bridge 海心桥",
+            "en": "Haixin Bridge 海心桥"
+          }
+        }
+      ]
+    }
+  },
+  "gl": {
+    "d1": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            25.276607,
+            110.292867
+          ],
+          "label": {
+            "he": "Zhengyang Street 正阳步行街",
+            "en": "Zhengyang Street 正阳步行街"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            25.281637,
+            110.29446
+          ],
+          "label": {
+            "he": "Dongxi Xiang 东西巷",
+            "en": "Dongxi Xiang 东西巷"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            25.2667,
+            110.297
+          ],
+          "label": {
+            "he": "Elephant Trunk Hill 象鼻山",
+            "en": "Elephant Trunk Hill 象鼻山"
+          }
+        },
+        {
+          "stop": 4,
+          "ll": [
+            25.269782,
+            110.289404
+          ],
+          "label": {
+            "he": "Two Rivers & Four Lakes 两江四湖",
+            "en": "Two Rivers & Four Lakes 两江四湖"
+          }
+        }
+      ]
+    }
+  },
+  "ckg": {
+    "d1": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            29.560108,
+            106.573367
+          ],
+          "label": {
+            "he": "Jiefangbei 解放碑",
+            "en": "Jiefangbei 解放碑"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            29.553766,
+            106.569624
+          ],
+          "label": {
+            "he": "Shibati 十八梯",
+            "en": "Shibati 十八梯"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            29.565074,
+            106.575343
+          ],
+          "label": {
+            "he": "Hongyadong 洪崖洞",
+            "en": "Hongyadong 洪崖洞"
+          }
+        }
+      ]
+    },
+    "d2": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            29.555683,
+            106.533875
+          ],
+          "label": {
+            "he": "Liziba Station 李子坝单轨穿楼观景平台",
+            "en": "Liziba Station 李子坝单轨穿楼观景平台"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            29.55246,
+            106.53204
+          ],
+          "label": {
+            "he": "Eling Park 鹅岭公园",
+            "en": "Eling Park 鹅岭公园"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            29.58334,
+            106.446649
+          ],
+          "label": {
+            "he": "Ciqikou 磁器口",
+            "en": "Ciqikou 磁器口"
+          }
+        },
+        {
+          "stop": 4,
+          "ll": [
+            29.55804,
+            106.584438
+          ],
+          "label": {
+            "he": "Yangtze River Cableway 长江索道",
+            "en": "Yangtze River Cableway 长江索道"
+          }
+        }
+      ]
+    }
+  },
+  "zjj": {
+    "a": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 2,
+          "ll": [
+            29.347245,
+            110.552511
+          ],
+          "label": {
+            "he": "Xibu Street 溪布街",
+            "en": "Xibu Street 溪布街"
+          }
+        }
+      ]
+    },
+    "d1": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            29.349,
+            110.538
+          ],
+          "label": {
+            "he": "Zhangjiajie Forest Park 张家界国家森林公园",
+            "en": "Zhangjiajie Forest Park 张家界国家森林公园"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            29.350121,
+            110.435534
+          ],
+          "label": {
+            "he": "Yuanjiajie & Bailong Elevator 百龙天梯",
+            "en": "Yuanjiajie & Bailong Elevator 百龙天梯"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            29.360753,
+            110.424568
+          ],
+          "label": {
+            "he": "Yuanjiajie 袁家界",
+            "en": "Yuanjiajie 袁家界"
+          }
+        },
+        {
+          "stop": 4,
+          "ll": [
+            29.394142,
+            110.494764
+          ],
+          "label": {
+            "he": "Tianzi Mountain 天子山",
+            "en": "Tianzi Mountain 天子山"
+          }
+        }
+      ]
+    },
+    "d2": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 2,
+          "ll": [
+            29.1045,
+            110.474
+          ],
+          "label": {
+            "he": "Tianmen Mountain 天门山",
+            "en": "Tianmen Mountain 天门山"
+          }
+        }
+      ]
+    },
+    "x1": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            29.333867,
+            110.438904
+          ],
+          "label": {
+            "he": "Golden Whip Stream 金鞭溪",
+            "en": "Golden Whip Stream 金鞭溪"
+          }
+        }
+      ]
+    }
+  },
+  "sh": {
+    "d1": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            31.2355,
+            121.48
+          ],
+          "label": {
+            "he": "Nanjing Road 南京路步行街",
+            "en": "Nanjing Road 南京路步行街"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            31.241958,
+            121.485624
+          ],
+          "label": {
+            "he": "North Bund 北外滩",
+            "en": "North Bund 北外滩"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            31.235336,
+            121.487632
+          ],
+          "label": {
+            "he": "The Bund 外滩",
+            "en": "The Bund 外滩"
+          }
+        }
+      ]
+    },
+    "d2": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            31.228927,
+            121.487975
+          ],
+          "label": {
+            "he": "Yu Garden 豫园",
+            "en": "Yu Garden 豫园"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            31.241946,
+            121.49526
+          ],
+          "label": {
+            "he": "Oriental Pearl Tower 东方明珠",
+            "en": "Oriental Pearl Tower 东方明珠"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            31.23565,
+            121.501254
+          ],
+          "label": {
+            "he": "Shanghai Tower 上海中心大厦",
+            "en": "Shanghai Tower 上海中心大厦"
+          }
+        },
+        {
+          "stop": 4,
+          "ll": [
+            31.221931,
+            121.470437
+          ],
+          "label": {
+            "he": "Xintiandi 新天地",
+            "en": "Xintiandi 新天地"
+          }
+        },
+        {
+          "stop": 5,
+          "ll": [
+            31.21034,
+            121.464104
+          ],
+          "label": {
+            "he": "Tianzifang 田子坊",
+            "en": "Tianzifang 田子坊"
+          }
+        }
+      ]
+    },
+    "d3": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            31.230467,
+            121.457953
+          ],
+          "label": {
+            "he": "West Nanjing Road 南京西路",
+            "en": "West Nanjing Road 南京西路"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            31.225215,
+            121.440792
+          ],
+          "label": {
+            "he": "Jing'an Temple 静安寺",
+            "en": "Jing'an Temple 静安寺"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            31.216921,
+            121.471227
+          ],
+          "label": {
+            "he": "Huaihai Road 淮海中路",
+            "en": "Huaihai Road 淮海中路"
+          }
+        },
+        {
+          "stop": 4,
+          "ll": [
+            31.207963,
+            121.434582
+          ],
+          "label": {
+            "he": "Wukang Road 武康大楼",
+            "en": "Wukang Road 武康大楼"
+          }
+        }
+      ]
+    },
+    "x1": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            31.10565,
+            121.041558
+          ],
+          "label": {
+            "he": "Zhujiajiao 朱家角",
+            "en": "Zhujiajiao 朱家角"
+          }
+        }
+      ]
+    },
+    "x2": {
+      "auto": true,
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            31.146252,
+            121.656283
+          ],
+          "label": {
+            "he": "Shanghai Disneyland 上海迪士尼乐园",
+            "en": "Shanghai Disneyland 上海迪士尼乐园"
+          }
+        }
+      ]
     }
   }
 }
