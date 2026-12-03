@@ -115,6 +115,7 @@ const dayRouteLabel = (i: number) => {
 const routeData = (routes as any[]).map((r) => ({ id: r.id, name: routeName(r.id, lang), col: r.col, s12: r.s12, s14: r.s14 }));
 const cityData = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, { name: lang === 'he' ? HE_CITY[k] || v.name : v.name, color: v.color }]));
 import Alerts from '../../../../components/Alerts.astro';
+import bookLinks from '../../../../data/book-links.json';
 import { alertsFor, attrs, pick } from '../../../../lib/alerts';
 import { routeName } from '../../../../lib/routes';
 ---
@@ -189,7 +190,7 @@ import { routeName } from '../../../../lib/routes';
                 <div class="dmap" hidden></div>
               </>;
             })()}
-            <p class="dbook small"><b>{t(lang, 'tc.bookAhead')}</b> {d.book.length ? d.book.map((b, k) => <span class="vf" data-v={vOf(d, b)} hidden={!!vOf(d, b) && d.variants?.[0][0] !== 'show'}>{k > 0 && ' · '}<T v={b} lang={lang} strip /></span>) : t(lang, 'tc.bookNone')}</p>
+            <p class="dbook small"><b>{t(lang, 'tc.bookAhead')}</b> {d.book.length ? d.book.map((b, k) => <span class="vf" data-v={vOf(d, b)} hidden={!!vOf(d, b) && d.variants?.[0][0] !== 'show'}>{k > 0 && ' · '}{(bookLinks as any)[tx(b, 'he')] ? <a class="blink" href={(bookLinks as any)[tx(b, 'he')]} target="_blank" rel="noopener"><T v={b} lang={lang} strip /></a> : <T v={b} lang={lang} strip />}</span>) : t(lang, 'tc.bookNone')}</p>
           </div>
         ) : <T v={d.title} lang={lang} as="h3" class="dtitle" strip />;
       })()}
@@ -634,6 +635,7 @@ import { routeName } from '../../../../lib/routes';
   .dorder + .dmeta { margin-top: 4px; }
   .dbook { margin: 0; }
   .dbook b { color: var(--terra-ink); }
+  .dbook .blink { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .dmbtn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 2px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
     background: var(--sage-l); color: var(--forest); font: 700 13px var(--f-body); cursor: pointer; }
   .dmbtn .chev { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -3px; transition: transform .15s; }
