@@ -44,7 +44,7 @@ import Alerts from '../../../../components/Alerts.astro';
     <div class="cb-text">
       <h1>{lang === 'he' ? HE_CITY[id] : <><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></>}</h1>
       {lang === 'he' && <p class="cbnames"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p>}
-      <p class="cbwx">{t(lang, 'dest.weather')} · <bdi dir="ltr">{c.weather.temp}</bdi> · <T v={c.weather.desc} lang={lang} /></p>
+      <p class="cbwx"><span data-wx={id}>{t(lang, 'dest.weather')} · <bdi dir="ltr">{c.weather.temp}</bdi> · <T v={c.weather.desc} lang={lang} /></span></p>
     </div>
     {cr && <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
   </section>
@@ -87,6 +87,10 @@ import Alerts from '../../../../components/Alerts.astro';
   <p class="empty muted" hidden>{t(lang, 'dest.empty')}</p>
 </Base>
 
+<script>
+  import { fillWeather } from '../../../../scripts/weather';
+  fillWeather(document.documentElement.lang === 'he' ? 'he' : 'en');
+</script>
 <script>
   // Filters, as in the dashboard: Type and Area menus (they combine) and a Must-see toggle
   const cards = document.querySelectorAll<HTMLElement>('.cards .pcard');
@@ -151,6 +155,7 @@ import Alerts from '../../../../components/Alerts.astro';
   .cb-text h1 { color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
   .cb-text h1 .zh { font-size: .6em; opacity: .9; }
   .cbnames { margin: 2px 0 4px; color: #fff; font-weight: 600; opacity: .92; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+  .cbwx :global(.wxsrc) { opacity: .8; font-size: 12px; }
   .cbwx { margin: 4px 0 0; font-size: 14px; opacity: .92; text-shadow: 0 1px 6px rgba(0,0,0,.4); }
   .cbcr { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 1; font-size: 12px; color: #fff; text-decoration: none;
     background: rgba(20,20,20,.45); padding: 3px 10px; border-radius: 999px; }

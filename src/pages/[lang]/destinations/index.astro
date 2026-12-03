@@ -26,12 +26,16 @@ const lang = Astro.params.lang as Lang;
             ? <><h2>{HE_CITY[id]}</h2><p class="names"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p></>
             : <h2><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></h2>}
           {(hooks as any)[id] && <p class="hook">{(hooks as any)[id][lang]}</p>}
-          <p class="muted meta">{(places as Record<string, unknown[]>)[id].length} {t(lang, 'dest.inGuide')} · <bdi dir="ltr">{c.weather.temp}</bdi> {t(lang, 'dest.season')}</p>
+          <p class="muted meta">{(places as Record<string, unknown[]>)[id].length} {t(lang, 'dest.inGuide')} · <span data-wx={id} data-wx-form="short"><bdi dir="ltr">{c.weather.temp}</bdi> {t(lang, 'dest.season')}</span></p>
         </div>
       </a>
     ))}
   </div>
 </Base>
+<script>
+  import { fillWeather } from '../../../scripts/weather';
+  fillWeather(document.documentElement.lang === 'he' ? 'he' : 'en');
+</script>
 <style>
   .pt { color: var(--forest); }
   .intro { margin: 8px 0 24px; max-width: 640px; }

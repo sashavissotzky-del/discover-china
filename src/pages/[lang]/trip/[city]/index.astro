@@ -131,6 +131,7 @@ import { routeName } from '../../../../lib/routes';
       <h1><span class="cnum" id="cnum" style={`--cc:${c.color}`} hidden></span>{lang === 'he' ? HE_CITY[id] : <><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></>}</h1>
       {lang === 'he' && <p class="cbnames"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p>}
       <p class="cbsub" id="cbsub"></p>
+      <p class="cbsub cbwx"><span data-wx={id} data-wx-form="trip"></span></p>
     </div>
     {cr && <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
   </section>
@@ -372,6 +373,8 @@ import { routeName } from '../../../../lib/routes';
 
 <script>
   import { getTrip, getLen } from '../../../../scripts/trip-store';
+  import { fillWeather } from '../../../../scripts/weather';
+  fillWeather(document.documentElement.lang === 'he' ? 'he' : 'en');
   import { getBook, setBook, hotelBookId } from '../../../../scripts/bookings';
   import { km, walkMin, taxiMin, type LL } from '../../../../lib/distance';
   const D = JSON.parse(document.getElementById('tcData')!.textContent!);
@@ -634,6 +637,7 @@ import { routeName } from '../../../../lib/routes';
   .cb-text h1 .zh { font-size: .6em; opacity: .9; }
   .cbnames { margin: 2px 0 4px; color: #fff; font-weight: 600; opacity: .92; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
   .cnum { width: 40px; height: 40px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--cc); font: 700 20px var(--f-head); border: 3px solid #fff; text-shadow: none; }
+  .cbwx :global(.wxsrc) { opacity: .8; font-size: 12px; }
   .cbsub { margin: 4px 0 0; font-size: 14px; opacity: .92; }
   .cbcr { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 1; font-size: 12px; color: #fff; text-decoration: none; background: rgba(20,20,20,.45); padding: 3px 10px; border-radius: 999px; }
   .notmine { padding: 12px 16px; margin: 12px 0 0; }
