@@ -1,0 +1,220 @@
+{
+  "_about": "Alex's own walks ('My walks'): a story in Alex's voice, the facts, numbered stops, and food stops that point at places in places.json. Story drafts by Claude from Alex's own words (3.12.2026), to be approved by Alex before publishing. Map points in WGS-84 (Amap, converted).",
+  "sh-bund": {
+    "city": "sh",
+    "day": "d1",
+    "img": "sh1",
+    "title": {
+      "he": "מכיכר העם עד הבונד, ברגל",
+      "en": "From People's Square to the Bund, on foot"
+    },
+    "hook": {
+      "he": "ככה אני הייתי עושה את Nanjing Road: מתחילה באזור People's Square, והולכת לאט לאורך הטיילת לכיוון הבונד. אוכלים משהו בדרך, ומגיעים לנהר בדיוק כשהאורות נדלקים.",
+      "en": "This is how I'd do Nanjing Road: start around People's Square and walk slowly along the promenade towards the Bund. Eat something on the way, and reach the river just as the lights come on."
+    },
+    "facts": {
+      "start": {
+        "he": "People's Square 人民广场 · מטרו",
+        "en": "People's Square 人民广场 · metro"
+      },
+      "end": {
+        "he": "The Bund 外滩",
+        "en": "The Bund 外滩"
+      },
+      "dist": {
+        "he": "כ־2 ק״מ",
+        "en": "About 2 km"
+      },
+      "time": {
+        "he": "3–4 שעות, אחר הצהריים וערב",
+        "en": "3–4 hours, afternoon and evening"
+      }
+    },
+    "stops": [
+      {
+        "n": "People's Square",
+        "z": "人民广场",
+        "ll": [
+          31.235601,
+          121.469729
+        ],
+        "text": {
+          "he": "אני אוהבת להתחיל כאן, ביציאה מהמטרו, בקצה המערבי של הטיילת. מכאן פשוט הולכים ישר מזרחה, בלי למהר, עד הנהר.",
+          "en": "I like to start here, out of the metro, at the western end of the promenade. From here you just walk straight east, no rush, all the way to the river."
+        },
+        "food": [
+          {
+            "place": "Beigel Tree",
+            "what": {
+              "he": "עצירה קטנה ראשונה: בייגל שעועית אדומה עם חמאה, או בצל ירוק וגבינה",
+              "en": "A first little stop: red bean and butter, or spring onion and cheese"
+            }
+          },
+          {
+            "place": "Qiba Lengmian · Korean",
+            "what": {
+              "he": "ואם כבר רעבים: אטריות קרות קוריאניות שנלחצות במקום",
+              "en": "And if you're hungry already: Korean cold noodles pressed to order"
+            }
+          }
+        ]
+      },
+      {
+        "n": "Nanjing Road East",
+        "z": "南京东路步行街",
+        "text": {
+          "he": "הטיילת הכי חיה בשנגחאי: חנויות, שלטים מוארים והמון אנשים. אני נותנת לה לקחת אותי, ועוצרת איפה שבא לי.",
+          "en": "Shanghai's liveliest promenade: shops, lit signs and crowds. I let it carry me along, and stop wherever I feel like it."
+        }
+      },
+      {
+        "n": "The Bund",
+        "z": "外滩",
+        "ll": [
+          31.24208,
+          121.486847
+        ],
+        "text": {
+          "he": "ופתאום הנהר. ממול, קו הרקיע של Pudong. אני אוהבת להגיע בסביבות 19:00, בדיוק כשהאורות נדלקים בבת אחת.",
+          "en": "And suddenly, the river. Across it, the Pudong skyline. I like to arrive around 19:00, just as the lights all come on at once."
+        },
+        "food": [
+          {
+            "place": "Roof · The EDITION",
+            "what": {
+              "he": "לסיום: קוקטייל על הגג בקומה 29, מול הבונד",
+              "en": "To finish: a cocktail on the 29th-floor roof, facing the Bund"
+            }
+          },
+          {
+            "place": "Lost Heaven (Bund)",
+            "what": {
+              "he": "או ארוחת ערב ממטבח יונאן, ממש ליד",
+              "en": "Or dinner from Yunnan, just nearby"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "sh-wukang": {
+    "city": "sh",
+    "day": "d3",
+    "img": "sh_wukang",
+    "title": {
+      "he": "מתחת לעצים: ⁨Wukang Road⁩ ו־⁨Anfu Road⁩",
+      "en": "Under the trees: Wukang Road and Anfu Road"
+    },
+    "hook": {
+      "he": "מתחילים במאפה ב־APOLI, אוכלים גלידה בדרך, שותים מאצ'ה, ומגיעים ל־RAC. משם adidas ו־HARMAY. אווירה רגועה וקסומה מתחת לעצים.",
+      "en": "Start with a pastry at APOLI, have ice cream on the way, a matcha, and arrive at RAC. Then adidas and HARMAY. A calm, magical feel under the trees."
+    },
+    "facts": {
+      "start": {
+        "he": "Wukang Mansion 武康大楼 · מטרו Jiaotong University, יציאה 7",
+        "en": "Wukang Mansion 武康大楼 · metro Jiaotong University, exit 7"
+      },
+      "end": {
+        "he": "Anfu Road 安福路",
+        "en": "Anfu Road 安福路"
+      },
+      "dist": {
+        "he": "כ־1.5 ק״מ (אומדן)",
+        "en": "About 1.5 km (estimate)"
+      },
+      "time": {
+        "he": "חצי יום, מהבוקר",
+        "en": "Half a day, from the morning"
+      }
+    },
+    "stops": [
+      {
+        "n": "Wukang Mansion",
+        "z": "武康大楼",
+        "ll": [
+          31.207236,
+          121.43455
+        ],
+        "text": {
+          "he": "אני מתחילה מול הבניין בצורת ספינה, בפינת הרחוב, ועם משהו מתוק לבוקר.",
+          "en": "I start in front of the ship-shaped building on the corner, with something sweet for the morning."
+        },
+        "food": [
+          {
+            "place": "APOLI ITABAKERY",
+            "what": {
+              "he": "עצירה קטנה ראשונה: מאפים איטלקיים לפתיחת הבוקר",
+              "en": "A first little stop: Italian pastries to start the morning"
+            }
+          }
+        ]
+      },
+      {
+        "n": "Wukang Road",
+        "z": "武康路",
+        "text": {
+          "he": "משם הולכים לאט צפונה, בין וילות ובתי דירות מימי הזיכיון הצרפתי. הרחוב שקט, והעצים נסגרים מעליו כמו גג.",
+          "en": "From there, walk slowly north, past villas and apartment houses from the French Concession. The street is quiet, and the trees close over it like a roof."
+        },
+        "food": [
+          {
+            "place": "FLUFFY ICE CREAM",
+            "what": {
+              "he": "גלידה בדרך, רכה וצבעונית",
+              "en": "Ice cream on the way, soft and colourful"
+            }
+          },
+          {
+            "place": "THE MATCHA TOKYO",
+            "what": {
+              "he": "ואז מאצ'ה: לאטה מאצ'ה קרה",
+              "en": "Then matcha: an iced matcha latte"
+            }
+          },
+          {
+            "place": "To Summer (Guanxia)",
+            "what": {
+              "he": "ואם רוצים מתנה קטנה: חנות הבשמים הסינית",
+              "en": "And for a little gift: the Chinese perfume house"
+            }
+          }
+        ]
+      },
+      {
+        "n": "Anfu Road",
+        "z": "安福路",
+        "ll": [
+          31.215167,
+          121.435356
+        ],
+        "text": {
+          "he": "בקצה הרחוב פונים ל־Anfu Road. כאן אני הכי אוהבת: בתי קפה, חנויות קטנות, ואווירה רגועה וקסומה מתחת לעצים.",
+          "en": "At the end of the street, turn into Anfu Road. This is the part I love most: cafés, small shops, and a calm, magical feel under the trees."
+        },
+        "food": [
+          {
+            "place": "RAC (Anfu Road)",
+            "what": {
+              "he": "צהריים: גלט כוסמת עם פטריות, בייקון וביצה",
+              "en": "Lunch: a buckwheat galette with mushrooms, bacon and egg"
+            }
+          },
+          {
+            "place": "adidas Originals Anfu Road",
+            "what": {
+              "he": "חנות הדגל של adidas, בבניין של קולנוע ישן",
+              "en": "The adidas flagship, in an old cinema building"
+            }
+          },
+          {
+            "place": "HARMAY",
+            "what": {
+              "he": "ולסיום, חנות היופי המעוצבת",
+              "en": "And to finish, the designer beauty store"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

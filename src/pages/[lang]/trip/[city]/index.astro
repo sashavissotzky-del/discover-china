@@ -19,6 +19,7 @@ import stayAreas from '../../../../data/stay-areas.json';
 import { locationFacts, hotelLL, placeLL, type LL } from '../../../../lib/geo';
 import winterData from '../../../../data/place-winter.json';
 import hotelLinks from '../../../../data/hotel-links.json';
+import walks from '../../../../data/walks.json';
 import hotels from '../../../../data/hotels.json';
 import practical from '../../../../data/practical.json';
 import daySummary from '../../../../data/day-summary.json';
@@ -202,6 +203,9 @@ import { routeName } from '../../../../lib/routes';
               </span></p>
               <p><Icon name="nav" size={16} /><T v={sm.move} lang={lang} /></p>
             </div>
+            {Object.entries(walks as Record<string, any>).filter(([k, w]) => w.city === id && w.day === d.id).map(([k]) => (
+              <a class="dwalk" href={`/${lang}/walks/${k}/`}>{t(lang, 'walk.story')} {t(lang, 'arrow.fwd')}</a>
+            ))}
             {(dayMaps as any)[id]?.[d.id] && (() => {
               const pts = (dayMaps as any)[id][d.id].points.map((p: any) => ({ stop: p.stop, ll: p.ll, v: p.v, via: p.via, label: p.label ? tx(p.label, lang) : '' }));
               const v0 = d.variants?.[0][0];
@@ -707,6 +711,8 @@ import { routeName } from '../../../../lib/routes';
   .dsum :global(p) { margin: 0; }
   .dsum .dtitle { margin: 0; }
   .dfacts { display: grid; gap: 6px; margin: 4px 0 8px; padding: 10px 12px; background: var(--sage-l); border-radius: 12px; max-width: 62ch; }
+  .dwalk { justify-self: start; color: var(--terra-ink); font-weight: 700; text-decoration: none; margin: 0 0 4px; }
+  .dwalk:hover { text-decoration: underline; }
   .dfacts p { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
   .dfacts :global(.ico) { flex: none; margin-top: 2px; color: var(--forest); }
   .dmeta { margin: 0; }

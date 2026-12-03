@@ -1,0 +1,139 @@
+---
+// "My walks": one of Alex's own routes, told as a story. Facts first (start, end, distance, time),
+// then numbered stops with food stops in between (each one points at its place card data), a map, and a way back to the day plan.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { languages, t, type Lang } from '../../../i18n/ui';
+import { img, imgSet, credit, tx, type Text } from '../../../lib/content';
+import { HE_CITY } from '../../../lib/cities';
+import walks from '../../../data/walks.json';
+import places from '../../../data/places.json';
+import cities from '../../../data/cities.json';
+
+type Food = { place: string; what: Text };
+type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[] };
+type Walk = { city: string; day: string; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
+const W = walks as unknown as Record<string, Walk>;
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap((lang) => Object.keys(walks).filter((k) => !k.startsWith('_')).map((id) => ({ params: { lang, id } })));
+}
+const lang = Astro.params.lang as Lang;
+const id = Astro.params.id!;
+const w = W[id];
+const C = (cities as any)[w.city];
+const cityName = lang === 'he' ? HE_CITY[w.city as keyof typeof HE_CITY] : C.name;
+const P = (places as Record<string, any[]>)[w.city];
+const place = (n: string) => P.find((p) => p.name === n);
+const cr = credit(w.img, lang);
+// Map: numbered pins only for stops with a point (pin number = stop number)
+const pts = w.stops.map((s, k) => s.ll ? { stop: k + 1, ll: s.ll, label: `${s.n} ${s.z}` } : null).filter(Boolean);
+const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(C.zh)}`;
+---
+<Base lang={lang} title={tx(w.title, lang)} path={`walks/${id}/`} section="destinations" image={w.img} description={tx(w.hook, lang)}>
+  <p class="crumbs small"><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · {t(lang, 'walk.mine')}</p>
+
+  <article class="walk card">
+    <div class="wban">
+      <img src={img(w.img)} srcset={imgSet(w.img)} sizes="(max-width: 899px) 100vw, 860px" alt="" width="1600" height="900" fetchpriority="high" />
+      <h1>{tx(w.title, lang)}</h1>
+      {cr && <a class="wcr small" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
+    </div>
+
+    <div class="wbody">
+      <blockquote class="hook">{tx(w.hook, lang)}<footer class="small">{t(lang, 'walk.by')}</footer></blockquote>
+
+      <div class="wfacts small">
+        <p><Icon name="pin" size={16} /><span><b>{t(lang, 'walk.start')}</b> {tx(w.facts.start, lang)}</span></p>
+        <p><Icon name="check" size={16} /><span><b>{t(lang, 'walk.end')}</b> {tx(w.facts.end, lang)}</span></p>
+        <p><Icon name="route" size={16} /><span>{tx(w.facts.dist, lang)}</span></p>
+        <p><Icon name="clock" size={16} /><span>{tx(w.facts.time, lang)}</span></p>
+      </div>
+
+      <ol class="wstops">
+        {w.stops.map((s, k) => (
+          <li>
+            <div class="ws">
+              <span class="wn">{k + 1}</span>
+              <div>
+                <h2><bdi lang="en">{s.n}</bdi> <span class="zh" lang="zh">{s.z}</span></h2>
+                <p>{tx(s.text, lang)}</p>
+              </div>
+            </div>
+            {s.food && (
+              <ul class="wfood">
+                {s.food.map((f) => { const p = place(f.place); return (
+                  <li>
+                    {p?.img ? <img src={img(p.img, true)} alt="" loading="lazy" width="320" height="213" /> : <span class="noimg" aria-hidden="true"><Icon name="c_cafe" size={20} /></span>}
+                    <span class="wf">
+                      <b><bdi lang="en">{f.place.replace(/ · Korean$/, '').replace(/\s*\((Anfu Road|Bund|Guanxia)\)$/, '').replace(/ Anfu Road$/, '')}</bdi></b>
+                      <span>{tx(f.what, lang)}</span>
+                      {p && <a class="small" href={am(p.mapQuery || `${p.zh} ${C.zh}`)} target="_blank" rel="noopener">Amap 高德</a>}
+                    </span>
+                  </li>
+                ); })}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      {pts.length > 1 && <>
+        <button type="button" class="dmbtn" data-pts={JSON.stringify(pts)} aria-expanded="false">{t(lang, 'walk.map')}<i class="chev" aria-hidden="true"></i></button>
+        <div class="dmap" hidden></div>
+      </>}
+
+      <p class="wnext"><a class="btn" href={`/${lang}/trip/${w.city}/#${w.day}`}>{t(lang, 'walk.inPlan')} {t(lang, 'arrow.fwd')}</a></p>
+    </div>
+  </article>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.dmbtn').forEach((b) => b.addEventListener('click', async () => {
+    const box = b.nextElementSibling as HTMLElement;
+    const open = box.hidden;
+    box.hidden = !open; b.setAttribute('aria-expanded', String(open));
+    if (!open) return;
+    const { openDayMap } = await import('../../../scripts/day-map');
+    openDayMap(box, JSON.parse(b.dataset.pts!), (n) => {
+      document.querySelectorAll<HTMLElement>('.wstops > li')[n - 1]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }));
+</script>
+
+<style>
+  .crumbs { margin: 0 0 10px; }
+  .crumbs a { color: var(--forest); font-weight: 700; text-decoration: none; }
+  .walk { overflow: hidden; padding: 0; max-width: 860px; }
+  .wban { position: relative; }
+  .wban img { width: 100%; height: clamp(180px, 32vw, 300px); object-fit: cover; display: block; }
+  .wban::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent 55%); }
+  .wban h1 { position: absolute; z-index: 1; inset-inline: 20px; bottom: 16px; margin: 0; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .wcr { position: absolute; z-index: 1; top: 10px; inset-inline-end: 12px; color: #fff; opacity: .85; }
+  .wbody { padding: 18px 20px 22px; display: grid; gap: 16px; }
+  .hook { margin: 0; font-size: 18px; line-height: 1.7; color: var(--ink); border-inline-start: 3px solid var(--terra); padding-inline-start: 14px; }
+  .hook footer { margin-top: 6px; color: var(--muted); font-size: 13px; }
+  .wfacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 6px 14px; padding: 10px 12px; background: var(--sage-l); border-radius: 12px; }
+  .wfacts p { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+  .wfacts :global(.ico) { flex: none; margin-top: 2px; color: var(--forest); }
+  .wstops { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .ws { display: flex; gap: 12px; }
+  .wn { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--on-forest); font-weight: 700; }
+  .ws h2 { font-size: 17px; margin: 2px 0 4px; }
+  .ws p { margin: 0; line-height: 1.65; }
+  .zh { color: var(--muted); font-weight: 400; font-size: .85em; }
+  .wfood { list-style: none; margin: 10px 0 0; padding: 0; padding-inline-start: 40px; display: grid; gap: 8px; }
+  .wfood li { display: flex; gap: 10px; align-items: center; background: var(--terra-l); border-radius: 12px; padding: 8px; }
+  .wfood img, .wfood .noimg { flex: none; width: 64px; height: 48px; border-radius: 8px; object-fit: cover; display: grid; place-items: center; background: var(--card); color: var(--terra-ink); }
+  .wf { display: grid; gap: 1px; }
+  .wf b { color: var(--terra-ink); }
+  .wf a { color: var(--forest); font-weight: 600; width: fit-content; }
+  .dmbtn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--sage-l); color: var(--forest); font: 700 14px var(--f-body); cursor: pointer; }
+  .dmbtn .chev { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -3px; }
+  .dmbtn[aria-expanded='true'] .chev { transform: rotate(-135deg); margin-top: 3px; }
+  .dmap { height: clamp(280px, 45vh, 420px); border-radius: 14px; overflow: hidden; background: var(--sage-l); }
+  .dmap[hidden] { display: none; }
+  :global(.dm-pin) { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: #34483E; color: #fff; font: 700 14px var(--f-body); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .dmap :global(.maplibregl-popup-content) { color: #1F2A24; font: 600 13px var(--f-body); padding: 8px 12px; border-radius: 10px; }
+  .wnext { margin: 0; }
+</style>
