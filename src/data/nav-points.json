@@ -91,5 +91,32 @@
       "src": "https://touch.travel.qunar.com/poi/7644153",
       "checked": "3.12.2026"
     }
+  },
+  "sh": {
+    "Nanjing Road": {
+      "z": "人民广场",
+      "he": "תחנת המטרו People's Square (קווים 1, 2, 8). משם עולים לראש הטיילת והולכים מזרחה עד הבונד",
+      "en": "People's Square metro station (Lines 1, 2, 8). From there head up to the start of the pedestrian street and walk east to the Bund",
+      "checked": "3.12.2026"
+    },
+    "Shanghai Tower": {
+      "z": "上海之巅观光厅",
+      "he": "הכניסה לתצפית בקומה 118. מטרו קו 2 או 14 עד Lujiazui, ומשם כ־10 דקות הליכה",
+      "en": "The entrance to the 118th-floor observatory. Metro Line 2 or 14 to Lujiazui, then about a 10-minute walk",
+      "src": "https://gs.ctrip.com/html5/you/travels/2/4109496.html",
+      "checked": "3.12.2026"
+    },
+    "Zhujiajiao": {
+      "z": "朱家角古镇",
+      "he": "העיירה העתיקה עצמה, ולא כל האזור. במטרו: קו 17 עד תחנת 朱家角, ומשם הליכה או מונית קצרה",
+      "en": "The old town itself, not the whole district. By metro: Line 17 to 朱家角 station, then a walk or a short taxi",
+      "checked": "3.12.2026"
+    },
+    "Shanghai Disneyland": {
+      "z": "迪士尼站",
+      "he": "תחנת המטרו Disney Resort (קו 11), כמה דקות הליכה מהשער",
+      "en": "Disney Resort metro station (Line 11), a few minutes' walk from the gate",
+      "checked": "3.12.2026"
+    }
   }
 }
