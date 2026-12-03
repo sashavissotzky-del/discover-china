@@ -932,6 +932,17 @@
             "he": "Wukang Mansion 武康大楼",
             "en": "Wukang Mansion 武康大楼"
           }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            31.215167,
+            121.435356
+          ],
+          "label": {
+            "he": "Anfu Road · RAC בפינת Wukang Road 安福路322号",
+            "en": "Anfu Road · RAC on the corner of Wukang Road 安福路322号"
+          }
         }
       ]
     },
