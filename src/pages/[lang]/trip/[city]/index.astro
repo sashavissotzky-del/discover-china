@@ -225,7 +225,7 @@ import { routeName } from '../../../../lib/routes';
       {d.extra && <T v={d.extra} lang={lang} as="p" class="dextra small" strip />}
       {(d.anchors.length > 0 || (d.book.length > 0 && !(daySummary as any)[id]?.[d.id])) && (
         <ul class="facts small">
-          {d.anchors.map((a) => <li class="vf" data-v={vOf(d, a)}><T v={a} lang={lang} strip /></li>)}
+          {d.anchors.map((a) => <li class="vf" data-v={vOf(d, a)}>{(bookLinks as any)[tx(a, 'he')] ? <a class="blink alink" href={(bookLinks as any)[tx(a, 'he')]} target="_blank" rel="noopener"><T v={a} lang={lang} strip /></a> : <T v={a} lang={lang} strip />}</li>)}
           {/* With a summary, "book ahead" is already in it; the details (when sales open) stay here */}
           {!(daySummary as any)[id]?.[d.id] && d.book.map((b) => <li class="bk"><b>{t(lang, 'tc.book')}:</b> <T v={b} lang={lang} strip /></li>)}
         </ul>
@@ -721,6 +721,8 @@ import { routeName } from '../../../../lib/routes';
   .dbook b { color: var(--terra-ink); }
   .dbook .bvia { color: var(--muted); font-size: 12px; }
   .dbook .blink { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .alink { color: var(--forest); font-weight: 600; text-decoration: none; }
+  .alink:hover { text-decoration: underline; }
   .dmbtn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 2px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
     background: var(--sage-l); color: var(--forest); font: 700 13px var(--f-body); cursor: pointer; }
   .dmbtn .chev { width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -3px; transition: transform .15s; }

@@ -9,7 +9,7 @@ export type Item = { id: string; cat: Cat; city?: string; t: string; due: number
 const kindOf = (x: Item): Kind => {
   if (x.id === 'tk_zfp' || x.id === 'tk_gdp') return 'chk';
   if (['tk_gw', 'tk_tm'].includes(x.id) || x.cat === 'fl' || x.cat === 'ht') return 'rec';
-  if (['tk_ubj', 'tk_dis'].includes(x.id)) return 'rec';
+  if (['tk_ubj', 'tk_dis', 'tk_ylr'].includes(x.id)) return 'rec';
   if (['tk_prc', 'tk_ct', 'tk_2r4l', 'tk_ckgn', 'tk_wl', 'tk_yug'].includes(x.id)) return 'by';
   if (x.cat === 'tr' || x.cat === 'tk') return 'open';
   if (x.cat === 'mv') return /Li River|שיט/.test(x.t) ? 'rec' : 'by';
@@ -131,7 +131,7 @@ export function bookItems(I: BookInput): Item[] {
   tk('tk_gb', 'zjj', /Glass Bridge|Grand Canyon/, 'גשר הזכוכית', 'Glass Bridge', 30, 'נפתח 30 יום מראש, חלון של שעתיים', 'Opens 30 days ahead, two-hour slots');
   tk('tk_tm', 'zjj', /Tianmen/, 'Tianmen Mountain', 'Tianmen Mountain', 10, 'שבוע ומעלה מראש בעונה', 'A week or more ahead in season');
   tk('tk_gdp', 'ys', /Golden Dragon/, '金龙巡游 Golden Dragon Parade', '金龙巡游 Golden Dragon Parade', 30, 'בדרך כלל רק בשישי ושבת. לבדוק תאריכים חודש מראש ולהזמין ב־i游阳朔', 'Usually Fridays and Saturdays only. Check dates a month ahead and book in i游阳朔');
-  tk('tk_ylr', 'ys', /Yulong|Xiatang/, 'רפסודה Yulong 夏棠码头 → 骥马码头', 'Yulong bamboo raft 夏棠码头 → 骥马码头', 1, 'אונליין, נפתח ב־08:00 (לפי פוסטים), נגמר מהר בעונה', 'Online, opens 08:00 (according to posts), sells out fast in season');
+  tk('tk_ylr', 'ys', /Yulong|Xiatang/, 'רפסודה Yulong 夏棠码头 → 骥马码头', 'Yulong bamboo raft 夏棠码头 → 骥马码头', 3, 'להזמין ב־Trip.com כמה ימים לפני. באפליקציה הרשמית המכירה נפתחת ב־20:00 בערב שלפני, ורק עם תעודה סינית. נגמר מהר בעונה', 'Book on Trip.com a few days ahead. In the official app, sales open at 20:00 the evening before and need a Chinese ID. Sells out fast in season');
   // Every "book ahead" item in the day plans has a booking here (tools/qa/bookcheck.mjs checks that each rule finds its day)
   tk('tk_ct', 'gz', /Canton Tower/, 'Canton Tower', 'Canton Tower', 2, 'אם עולים: בסוף שבוע כדאי להזמין מראש', 'If you go up: book ahead at weekends');
   tk('tk_2r4l', 'gl', /Two Rivers/, 'שיט Two Rivers & Four Lakes', 'Two Rivers & Four Lakes cruise', 1, 'מומלץ אונליין, יציאה בסביבות 20:30', 'Best online, departs around 20:30');

@@ -15,6 +15,7 @@ They need `playwright` installed and Chrome at `/usr/bin/google-chrome`.
 | `intro.cjs` | Day openings, light and dark |
 | `card.cjs "<name>" <city>` | Screenshot of one place card (needs both arguments; without them it crashes — not a site error) |
 | `all.sh` | **Run this.** Builds, starts the local server if it stopped, runs every check below; prints ALL PASSED or which failed |
+| `raft.cjs` | Yangshuo raft: the day line links to Trip.com, and the Bookings row says "best booked by" 3 days before |
 | `home.cjs [tag]` | Home page hero and experience cards, 390/1280, light/dark, he/en, overflow |
 | `rcards.cjs` | Route cards on /routes: screenshots at 390/1280, light/dark, he/en, and horizontal overflow |
 
