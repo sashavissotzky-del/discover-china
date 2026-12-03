@@ -1,0 +1,18 @@
+# QA scripts (Playwright)
+
+Run after `npm run build` with the site served locally: `npx serve dist -l 4321`.
+They need `playwright` installed and Chrome at `/usr/bin/google-chrome`.
+
+| Script | What it checks |
+|---|---|
+| `t10.cjs` | 21 pages load without JavaScript errors |
+| `t3.cjs` | "Booked here" on every hotel card, saved and shown in the Bookings tab |
+| `hcard.cjs` | Hotel cards identical in all 7 cities (phone and desktop), no area-search links |
+| `allmaps.cjs` | Every day-map pin matches its stop number |
+| `wint.cjs` | "In winter" notes only on winter dates |
+| `wx.cjs` | Weather by dates (mocked Open-Meteo) |
+| `grid.cjs` | Place cards of equal height |
+| `intro.cjs` | Day openings, light and dark |
+| `card.cjs "<name>" <city>` | Screenshot of one place card |
+
+Any shared component change is checked in all 7 cities, at 390 and 1280 px, light and dark, Hebrew and English.
