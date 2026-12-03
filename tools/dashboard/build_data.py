@@ -79,11 +79,13 @@ def build(raw):
     PLACE_IMG = {"sh": {"7 RIVERLIGHT": "sh_7rl", "FATCOW Burger": "sh_fatcow", "Micang POP": "sh_micang", "APOLI ITABAKERY": "sh_apoli", "Shanghai Wild Animal Park": "sh_wildpark"}}
     # Alex's own photo instead of the dashboard one
     PLACE_IMG_OVERRIDE = {"sh": {"Shanghai Disneyland": "sh_disney"}}
+    # Alex's own tip instead of the dashboard one, for one place only (text-fixes.json would change every place with the same text)
+    PLACE_TIP = {"sh": {"Nanjing Road": "הכי נוח להתחיל ב־People's Square וללכת מזרחה לאורך הטיילת עד הבונד, כ־2 ק״מ. בדרך: Rourou Dami, Beigel Tree ו־Qiba Lengmian. בערב אפשר לעלות לגג של EDITION לנוף ולקוקטייל. המלונות המומלצים בהליכה."}}
     places = {}
     for cid in d["DO"]:
         places[cid] = [{
             "name": p[0], "zh": p[1], "cat": p[2], "desc": tr(p[3]), "time": tr(p[4]),
-            "tips": tr(p[5]), "img": PLACE_IMG_OVERRIDE.get(cid, {}).get(p[0]) or p[6] or PLACE_IMG.get(cid, {}).get(p[0], ""), **({"mapQuery": p[7]} if len(p) > 7 else {}),
+            "tips": tr(PLACE_TIP.get(cid, {}).get(p[0]) or p[5]), "img": PLACE_IMG_OVERRIDE.get(cid, {}).get(p[0]) or p[6] or PLACE_IMG.get(cid, {}).get(p[0], ""), **({"mapQuery": p[7]} if len(p) > 7 else {}),
             **({"area": d["DSTP"][cid][p[0]].split(",")} if p[0] in d.get("DSTP", {}).get(cid, {}) else {}),
         } for p in d["P"][cid]]
     # Places added on the site only (places-extra.json): appended, so a new dashboard export keeps them

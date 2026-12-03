@@ -88,6 +88,94 @@
       "area": [
         "hp"
       ]
+    },
+    {
+      "name": "Beigel Tree",
+      "zh": "贝果树",
+      "cat": "cafe",
+      "desc": {
+        "he": "בייגלס בסגנון ניו יורק, ממש על טיילת Nanjing East. הכי מוזמנים: בייגל שעועית אדומה עם חמאה, ובייגל בצל ירוק, עירית וגבינה.",
+        "en": "New York-style bagels right on the Nanjing East pedestrian street. Most ordered: red bean and butter, and scallion, chive and cheese."
+      },
+      "time": {
+        "he": "עצירה קצרה · כ־¥41 לאדם",
+        "en": "A quick stop · about ¥41 per person"
+      },
+      "tips": {
+        "he": "08:30–22:00. 黄浦区南京东路800号, בניין 第一百货 C, קומת קרקע, בצד של People's Square. בייגל שעועית אדומה ¥30, שוקולד מריר ¥20, ורדים וגבינה ¥19, לאטה ¥36. דירוג 4.5 (133 ביקורות, Amap 12.2026).",
+        "en": "08:30–22:00. 黄浦区南京东路800号, 第一百货 building C, ground floor, at the People's Square end. Red bean bagel ¥30, dark chocolate ¥20, rose and cheese ¥19, latte ¥36. Rated 4.5 (133 reviews, Amap 12.2026)."
+      },
+      "img": "",
+      "mapQuery": "BEIGEL TREE 贝果树 南京东路800号 上海",
+      "area": [
+        "hp"
+      ]
+    },
+    {
+      "name": "Qiba Lengmian · Korean",
+      "zh": "七八冷面·朝鲜米酒屋",
+      "cat": "eat",
+      "desc": {
+        "he": "מסעדה קוריאנית קטנה על הטיילת. המנה שלהם: אטריות קרות שנלחצות במקום. יש גם ביבימבאפ בסיר אבן, ברביקיו ויין אורז קוריאני.",
+        "en": "A small Korean restaurant on the pedestrian street. Their dish: cold noodles pressed fresh in-house. Also stone-pot bibimbap, barbecue and Korean rice wine."
+      },
+      "time": {
+        "he": "ארוחה · כ־¥56 לאדם",
+        "en": "A meal · about ¥56 per person"
+      },
+      "tips": {
+        "he": "10:00–22:00. בקניון 悦荟广场 (南京东路353号), קומה 1, בצד של רחוב 九江路, מול בנק 建设银行. אפשר להזמין שולחן ב־Amap. דירוג 4.4 (60 ביקורות, Amap 12.2026).",
+        "en": "10:00–22:00. In 悦荟广场 mall (南京东路353号), 1st floor, on the 九江路 side, opposite 建设银行 bank. Tables can be booked on Amap. Rated 4.4 (60 reviews, Amap 12.2026)."
+      },
+      "img": "",
+      "mapQuery": "七八冷面 悦荟广场 南京东路 上海",
+      "area": [
+        "hp"
+      ]
+    },
+    {
+      "name": "Roof · The EDITION",
+      "zh": "Roof顶层酒吧 (上海艾迪逊酒店)",
+      "cat": "eat",
+      "desc": {
+        "he": "בר על גג מלון EDITION בקומה 29, פתוח לאוויר, עם נוף מלא על הבונד ועל קו הרקיע של Pudong. מקום לקוקטייל בערב, אחרי ההליכה בטיילת.",
+        "en": "An open-air rooftop bar on the 29th floor of the EDITION hotel, with the whole Bund and the Pudong skyline in view. A place for an evening cocktail after the walk."
+      },
+      "time": {
+        "he": "ערב · כ־¥187 לאדם",
+        "en": "Evening · about ¥187 per person"
+      },
+      "tips": {
+        "he": "14:30–17:00 ו־17:30–24:00. 黄浦区南京东路199号, קומה 29. הכניסה בשער המזרחי של המלון, 江西中路271号. שולחנות בערב מזמינים בטלפון דרך Amap. בר, מתאים בעיקר לערב של מבוגרים. דירוג 4.7 (20 ביקורות, Amap 12.2026).",
+        "en": "14:30–17:00 and 17:30–24:00. 黄浦区南京东路199号, 29th floor. Enter by the hotel's east gate, 江西中路271号. Evening tables are booked by phone via Amap. A bar, best for a grown-ups' evening. Rated 4.7 (20 reviews, Amap 12.2026)."
+      },
+      "img": "",
+      "mapQuery": "The Shanghai EDITION Roof 南京东路199号",
+      "area": [
+        "hp"
+      ]
+    },
+    {
+      "name": "Lost Heaven (Bund)",
+      "zh": "花马天堂 (外滩店)",
+      "cat": "eat",
+      "desc": {
+        "he": "מטבח של מחוז יונאן בדרום־מערב סין, באווירה חמימה ומעומעמת ליד הבונד. המנות הבולטות: עוף בצל ירוק ופלפל בסגנון Dali, ופנקייק עשבי בר.",
+        "en": "Food from Yunnan in south-west China, in a warm, dimly lit room by the Bund. Standouts: Dali-style scallion and pepper chicken, and the wild-herb pancake."
+      },
+      "time": {
+        "he": "ארוחה · כ־¥142 לאדם",
+        "en": "A meal · about ¥142 per person"
+      },
+      "tips": {
+        "he": "11:30–14:00 ו־17:30–23:00. 黄浦区延安东路17号甲. כדאי להזמין שולחן לערב, אפשר ב־Amap. עוף בצל ירוק ¥86, 云南大救驾 (עוגת אורז מוקפצת) ¥86, שרימפס חמוץ־חריף ¥188. דירוג 4.6 (52 ביקורות, Amap 12.2026).",
+        "en": "11:30–14:00 and 17:30–23:00. 黄浦区延安东路17号甲. Book a table for the evening, possible on Amap. Scallion chicken ¥86, 云南大救驾 (Yunnan stir-fried rice cake) ¥86, sour-and-spicy prawns ¥188. Rated 4.6 (52 reviews, Amap 12.2026)."
+      },
+      "img": "",
+      "mapQuery": "Lost Heaven 延安东路17号 上海",
+      "area": [
+        "hp"
+      ]
     }
   ]
 }
