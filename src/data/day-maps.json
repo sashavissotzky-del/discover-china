@@ -914,17 +914,6 @@
         {
           "stop": 1,
           "ll": [
-            31.224613,
-            121.444232
-          ],
-          "label": {
-            "he": "West Nanjing Road · ליד Jing'an Kerry Centre 静安嘉里中心",
-            "en": "West Nanjing Road · by Jing'an Kerry Centre 静安嘉里中心"
-          }
-        },
-        {
-          "stop": 2,
-          "ll": [
             31.225067,
             121.441652
           ],
@@ -934,18 +923,7 @@
           }
         },
         {
-          "stop": 3,
-          "ll": [
-            31.221973,
-            121.463282
-          ],
-          "label": {
-            "he": "Huaihai Road · HAI550",
-            "en": "Huaihai Road · HAI550"
-          }
-        },
-        {
-          "stop": 4,
+          "stop": 2,
           "ll": [
             31.207236,
             121.43455

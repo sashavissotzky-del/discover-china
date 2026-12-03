@@ -430,12 +430,13 @@
     "he": "יום 1",
     "en": null
    },
-   "summary": "Nanjing Road {南京路} → The Bund {外滩} → North Bund {北外滩} at sunset → back to hotel",
+   "summary": "People's Square {人民广场} → Nanjing Road East {南京东路} → North Bund {北外滩} at sunset → The Bund {外滩} → back to hotel",
    "stops": [
     "HOTEL",
+    "People's Square, Shanghai",
     "Nanjing Road Pedestrian Street, Shanghai",
-    "The Bund, Shanghai",
     "North Bund, Shanghai",
+    "The Bund, Shanghai",
     "HOTEL"
    ],
    "mode": "walking",
@@ -464,16 +465,15 @@
     "he": "יום 3",
     "en": null
    },
-   "summary": "West Nanjing Road {南京西路} → Jing'an Temple {静安寺} → Huaihai Road {淮海路} → Wukang Road {武康路} → back to hotel",
+   "summary": "Jing'an Temple {静安寺} → Wukang Road {武康路} → Anfu Road {安福路} → back to hotel",
    "stops": [
     "HOTEL",
-    "West Nanjing Road, Shanghai",
     "Jing'an Temple, Shanghai",
-    "淮海中路 陕西南路 上海",
     "Wukang Mansion, Shanghai",
+    "Anfu Road, Shanghai",
     "HOTEL"
    ],
-   "mode": "driving",
+   "mode": "walking",
    "extra": {}
   },
   {

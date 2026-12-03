@@ -2578,16 +2578,16 @@
     "id": "d1",
     "tab": {
      "he": "יום 1 · The Bund",
-     "en": null
+     "en": "Day 1 · The Bund"
     },
     "title": {
-     "he": "Nanjing Road, The Bund ו־North Bund בשקיעה",
-     "en": null
+     "he": "מ־People's Square לאורך Nanjing Road עד הבונד, ו־North Bund בשקיעה",
+     "en": "From People's Square along Nanjing Road to the Bund, and the North Bund at sunset"
     },
     "anchors": [
      {
       "he": "The Bund: להגיע בסביבות 19:00 לאורות",
-      "en": null
+      "en": "The Bund: arrive around 19:00 for the lights"
      }
     ],
     "book": [],
@@ -2596,81 +2596,125 @@
       "ic": "🛍",
       "cat": {
        "he": "מדרחוב",
-       "en": null
+       "en": "Pedestrian street"
       },
       "slot": {
        "he": "אחר הצהריים",
-       "en": null
+       "en": "Afternoon"
       },
       "n": "Nanjing Road",
       "z": "南京路步行街",
       "g": "Nanjing Road Pedestrian Street, Shanghai",
       "dur": {
-       "he": "כשעה",
-       "en": null
+       "he": "1–2 שעות",
+       "en": "1–2 hours"
       },
       "d": {
-       "he": "רחוב הקניות שמתחבר ל־The Bund.",
-       "en": null
+       "he": "מתחילים ב־People's Square 人民广场 והולכים מזרחה לאורך הטיילת עד הבונד, כ־2 ק״מ.",
+       "en": "Start at People's Square 人民广场 and walk east along the promenade to the Bund, about 2 km."
       },
       "tr": {
-       "he": "🚶 הולכים מזרחה עד הנהר",
-       "en": null
-      }
+       "he": "🚶 ממשיכים מזרחה עד הנהר",
+       "en": "🚶 Keep going east to the river"
+      },
+      "hlT": {
+       "he": "עצירות בדרך",
+       "en": "Stops on the way"
+      },
+      "hl": [
+       [
+        "Beigel Tree",
+        "贝果树",
+        {
+         "he": "בייגלס בסגנון ניו יורק על הטיילת",
+         "en": "New York-style bagels on the promenade"
+        }
+       ],
+       [
+        "Qiba Lengmian",
+        "七八冷面",
+        {
+         "he": "אטריות קרות קוריאניות שנלחצות במקום",
+         "en": "Korean cold noodles pressed to order"
+        }
+       ]
+      ]
      },
      {
       "ic": "🌇",
       "cat": {
        "he": "תצפית",
-       "en": null
+       "en": "Viewpoint"
       },
       "slot": {
        "he": "שקיעה",
-       "en": null
+       "en": "Sunset"
       },
       "n": "North Bund",
       "z": "北外滩",
       "g": "North Bund, Shanghai",
       "dur": {
        "he": "כשעה",
-       "en": null
+       "en": "About an hour"
       },
       "d": {
        "he": "הטיילת שמצפון ל־The Bund, עם נוף על Pudong ועל הבניינים ההיסטוריים.",
-       "en": null
+       "en": "The promenade north of The Bund, with a view of Pudong and the historic buildings."
       },
       "tip": {
        "he": "מטיילים: ״פחות אנשים, נוף יפה״. בדרך ל־The Bund עוברים בגשר הפלדה Waibaidu 外白渡桥.",
-       "en": null
+       "en": "Travellers say: \"fewer people, a beautiful view\". On the way to The Bund you cross the Waibaidu 外白渡桥 steel bridge."
       },
       "rn": 1,
       "tr": {
        "he": "🚶 כ־15 דק׳ לאורך הנהר (אומדן)",
-       "en": null
+       "en": "🚶 About 15 min along the river (estimate)"
       }
      },
      {
       "ic": "✨",
       "cat": {
        "he": "טיילת",
-       "en": null
+       "en": "Promenade"
       },
       "slot": {
        "he": "ערב",
-       "en": null
+       "en": "Evening"
       },
       "n": "The Bund",
       "z": "外滩",
       "g": "The Bund, Shanghai",
       "dur": {
        "he": "1–2 שעות",
-       "en": null
+       "en": "1–2 hours"
       },
       "d": {
        "he": "הטיילת ההיסטורית מול קו הרקיע המואר של Pudong.",
-       "en": null
+       "en": "The historic promenade facing Pudong's lit-up skyline."
       },
-      "rn": 1
+      "rn": 1,
+      "hlT": {
+       "he": "בערב",
+       "en": "In the evening"
+      },
+      "hl": [
+       [
+        "Roof · The EDITION",
+        "Roof顶层酒吧",
+        {
+         "he": "קוקטייל בגג בקומה 29, עם נוף לבונד ול־Pudong",
+         "en": "A cocktail on the 29th-floor roof, with a view of the Bund and Pudong"
+        }
+       ],
+       [
+        "Lost Heaven",
+        "花马天堂",
+        {
+         "he": "ארוחת ערב ממטבח יונאן, ליד הבונד",
+         "en": "Dinner from Yunnan, near the Bund"
+        }
+       ]
+      ]
      }
     ]
    },
@@ -2838,118 +2882,160 @@
     "id": "d3",
     "tab": {
      "he": "יום 3 · הרובע הצרפתי",
-     "en": null
+     "en": "Day 3 · The French Concession"
     },
     "title": {
-     "he": "West Nanjing Road, Jing'an Temple ו־Wukang Road",
-     "en": null
+     "he": "Jing'an Temple בבוקר, ואז ברגל ב־Wukang Road וב־Anfu Road",
+     "en": "Jing'an Temple in the morning, then on foot along Wukang Road and Anfu Road"
     },
     "anchors": [],
     "book": [],
     "stops": [
      {
-      "ic": "🛍",
-      "cat": {
-       "he": "רחוב",
-       "en": null
-      },
-      "slot": {
-       "he": "בוקר",
-       "en": null
-      },
-      "n": "West Nanjing Road",
-      "z": "南京西路",
-      "g": "West Nanjing Road, Shanghai",
-      "dur": {
-       "he": "כשעה",
-       "en": null
-      },
-      "d": {
-       "he": "שדרת הקניות היוקרתית של העיר.",
-       "en": null
-      },
-      "tr": {
-       "he": "🚶 ממשיכים מערבה",
-       "en": null
-      }
-     },
-     {
       "ic": "🛕",
       "cat": {
        "he": "מקדש",
-       "en": null
+       "en": "Temple"
       },
       "slot": {
-       "he": "צהריים",
-       "en": null
+       "he": "בוקר",
+       "en": "Morning"
       },
       "n": "Jing'an Temple",
       "z": "静安寺",
       "g": "Jing'an Temple, Shanghai",
       "dur": {
        "he": "כשעה",
-       "en": null
+       "en": "About an hour"
       },
       "d": {
        "he": "מקדש בודהיסטי עם גגות מוזהבים, בין גורדי שחקים.",
-       "en": null
+       "en": "A Buddhist temple with golden roofs, among skyscrapers."
       },
       "tr": {
-       "he": "🚕 כ־10 דק׳ במונית (אומדן)",
-       "en": null
-      }
-     },
-     {
-      "ic": "🛒",
-      "cat": {
-       "he": "רחוב",
-       "en": null
-      },
-      "slot": {
-       "he": "אחר הצהריים",
-       "en": null
-      },
-      "n": "Huaihai Road",
-      "z": "淮海中路",
-      "g": "Middle Huaihai Road, Shanghai",
-      "dur": {
-       "he": "כשעה",
-       "en": null
-      },
-      "d": {
-       "he": "רחוב קניות מרכזי ברובע הצרפתי.",
-       "en": null
-      },
-      "tr": {
-       "he": "🚕 / 🚶 ל־Wukang Road (אומדן)",
-       "en": null
+       "he": "🚕 כ־10 דק׳ במונית ל־Wukang Road (אומדן)",
+       "en": "🚕 About 10 min by taxi to Wukang Road (estimate)"
       }
      },
      {
       "ic": "🌳",
       "cat": {
        "he": "רחוב",
-       "en": null
+       "en": "Street"
       },
       "slot": {
-       "he": "אחר הצהריים",
-       "en": null
+       "he": "סוף הבוקר",
+       "en": "Late morning"
       },
       "n": "Wukang Road",
       "z": "武康大楼",
       "g": "Wukang Mansion, Shanghai",
       "dur": {
        "he": "1–2 שעות",
-       "en": null
+       "en": "1–2 hours"
       },
       "d": {
-       "he": "רחוב עם עצים ובתים מהתקופה הקולוניאלית, ו־Wukang Mansion בפינה. מול הבניין: בית Soong Ching-ling.",
-       "en": null
+       "he": "רחוב שקט מתחת לעצי הדולב, בין וילות ובתי דירות מימי הזיכיון הצרפתי (בעיקר שנות ה־20 וה־30). Wukang Mansion בפינה, וחנויות קטנות לאורך הדרך.",
+       "en": "A quiet street under the plane trees, between villas and apartment houses from the French Concession (mostly the 1920s and 30s). Wukang Mansion stands at the corner, with small shops along the way."
       },
       "tip": {
        "he": "מטרו: תחנת Jiaotong University, יציאה 7. ממשיכים ל־Anfu Road 安福路 הסמוכה.",
-       "en": null
+       "en": "Metro: Jiaotong University station, exit 7. Carry on to nearby Anfu Road 安福路."
       },
+      "hlT": {
+       "he": "עצירות בדרך, לפי הסדר",
+       "en": "Stops on the way, in order"
+      },
+      "hl": [
+       [
+        "APOLI ITABAKERY",
+        "AP意大利料理面包坊",
+        {
+         "he": "מתחילים במאפים",
+         "en": "Start with pastries"
+        }
+       ],
+       [
+        "FLUFFY ICE CREAM",
+        "武康路105号",
+        {
+         "he": "גלידה רכה בעיצובים צבעוניים",
+         "en": "Colourful soft-serve"
+        }
+       ],
+       [
+        "THE MATCHA TOKYO",
+        "武康路115号",
+        {
+         "he": "לאטה מאצ׳ה",
+         "en": "A matcha latte"
+        }
+       ],
+       [
+        "To Summer",
+        "观夏",
+        {
+         "he": "חנות הבשמים הסינית, למתנה",
+         "en": "The Chinese perfume house, for a gift"
+        }
+       ]
+      ],
+      "tr": {
+       "he": "🚶 בקצה הרחוב פונים ל־Anfu Road",
+       "en": "🚶 At the end of the street, turn into Anfu Road"
+      }
+     },
+     {
+      "ic": "🌳",
+      "cat": {
+       "he": "רחוב",
+       "en": "Street"
+      },
+      "slot": {
+       "he": "צהריים ואחר הצהריים",
+       "en": "Lunch and afternoon"
+      },
+      "n": "Anfu Road",
+      "z": "安福路",
+      "g": "Anfu Road, Shanghai",
+      "dur": {
+       "he": "1–2 שעות",
+       "en": "1–2 hours"
+      },
+      "d": {
+       "he": "רחוב קטן ושקט עם בתי קפה, חנויות מעצבים ואווירה רגועה וקסומה מתחת לעצים.",
+       "en": "A small, quiet street of cafés and designer shops, calm and magical under the trees."
+      },
+      "hlT": {
+       "he": "עצירות בדרך",
+       "en": "Stops on the way"
+      },
+      "hl": [
+       [
+        "RAC",
+        "安福路322号",
+        {
+         "he": "צהריים: קרפים וגלטים בחצר פנימית",
+         "en": "Lunch: crêpes and galettes in an inner courtyard"
+        }
+       ],
+       [
+        "adidas Originals",
+        "安福路旗舰店",
+        {
+         "he": "חנות הדגל, בבניין של קולנוע ישן",
+         "en": "The flagship store, in an old cinema building"
+        }
+       ],
+       [
+        "HARMAY",
+        "话梅",
+        {
+         "he": "חנות היופי המעוצבת",
+         "en": "The designer beauty store"
+        }
+       ]
+      ],
       "rn": 1
      }
     ]

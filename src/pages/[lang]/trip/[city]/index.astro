@@ -18,6 +18,7 @@ import dayroutes from '../../../../data/day-routes.json';
 import stayAreas from '../../../../data/stay-areas.json';
 import { locationFacts, hotelLL, placeLL, type LL } from '../../../../lib/geo';
 import winterData from '../../../../data/place-winter.json';
+import hotelLinks from '../../../../data/hotel-links.json';
 import hotels from '../../../../data/hotels.json';
 import practical from '../../../../data/practical.json';
 import daySummary from '../../../../data/day-summary.json';
@@ -46,6 +47,12 @@ type PR = { hours: Text; booking: Text; advice: Text; source: string | null; che
 const WD = winterData as unknown as Record<string, { he: string; en: string }> & { _alias: Record<string, string> };
 const WIN = (n: string) => WD[WD._alias[n] || n] && !n.startsWith('_') ? WD[WD._alias[n] || n] : null;
 const PRm = practical as Record<string, PR>;
+// Hotel booking: every hotel card offers Trip.com and Booking.com, each opening the hotel itself (dates and guests are added on the page when known).
+// IDs and slugs in src/data/hotel-links.json; a hotel we could not match opens a search by its name, never a street or area search.
+const HL = hotelLinks as Record<string, { trip: string | null; bk: string | null }>;
+const hotelTrip = (h: { name: string }) => HL[h.name]?.trip ? `https://www.trip.com/hotels/detail/?hotelId=${HL[h.name].trip}` : `https://www.trip.com/hotels/list?keyword=${encodeURIComponent(h.name.replace(/\s*\(.*?\)/g, '') + ' ' + c.name)}`;
+const hotelBk = (h: { name: string }) => HL[h.name]?.bk ? `https://www.booking.com${HL[h.name].bk}` : `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name.replace(/\s*\(.*?\)/g, '') + ', ' + c.name)}`;
+
 // "More hotels in the area": Trip.com city id (from trip.com/hotels/<city>-hotels-list-<id>/) and a Booking.com search phrase
 const MORE: Record<string, { trip: number; area: string }> = {
   bj: { trip: 1, area: 'Wangfujing, Beijing' }, sh: { trip: 2, area: 'Nanjing Road East, Shanghai' },
@@ -336,8 +343,15 @@ import { routeName } from '../../../../lib/routes';
             </details>
             <p class="mine small" hidden>✓ {t(lang, 'tc.yourHotel')}</p>
             <div class="acts">
-              <a class="btn pri hbook" href={h.url} target="_blank" rel="noopener">{t(lang, 'tc.bookIt')}</a>
-              <button type="button" class="btn hbk" data-hb={h.name} aria-pressed="false" hidden><span class="box" aria-hidden="true"></span>{t(lang, 'tc.bookedHere')}</button>
+              <details class="bkm">
+                <summary class="btn pri">{t(lang, 'tc.bookIt')}</summary>
+                <div class="bkmenu">
+                  <p class="bkd small" hidden></p>
+                  <a class="bko" data-p="trip" href={hotelTrip(h)} target="_blank" rel="noopener">Trip.com</a>
+                  <a class="bko" data-p="bk" href={hotelBk(h)} target="_blank" rel="noopener">Booking.com</a>
+                </div>
+              </details>
+              <button type="button" class="btn hbk" data-hb={h.name} aria-pressed="false"><span class="box" aria-hidden="true"></span>{t(lang, 'tc.bookedHere')}</button>
               <a class="btn icon" href={gm(h.mapQuery || h.name)} target="_blank" rel="noopener" aria-label="Google Maps" title="Google Maps"><Icon name="pin" size={16} /></a>
             </div>
           </article>
@@ -373,7 +387,7 @@ import { routeName } from '../../../../lib/routes';
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { freeTab1: t(lang, 'tc.freeTab1'), xFree: t(lang, 'tc.xFree'), freeTabN: t(lang, 'tc.freeTabN'), cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), more1: t(lang, 'tc.more1'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
+      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), bkFor: t(lang, 'hs.bkFor'), winterTag: t(lang, 'dest.winter'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
     hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
 </Base>
 
@@ -484,6 +498,10 @@ import { routeName } from '../../../../lib/routes';
       // Winter (November–March): show what changes at the day's places
       const winterDay = [10, 11, 0, 1, 2].includes(new Date(dt).getUTCMonth());
       panel.querySelectorAll<HTMLElement>('[data-wint]').forEach((e) => (e.hidden = !winterDay));
+      // ...and say so on the day's tab, before the day is opened
+      const hasWin = winterDay && !!panel.querySelector('[data-wint]');
+      b.querySelector('.dwin')?.remove();
+      if (hasWin) { const w0 = document.createElement('span'); w0.className = 'dwin'; w0.textContent = D.txt.winterTag; b.append(w0); }
       const w = panel.querySelector<HTMLElement>('.dwarn')!;
       const closed: string[] = JSON.parse(w.dataset.closed || '[]');
       const isoDay = new Date(dt).toISOString().slice(0, 10);
@@ -510,7 +528,7 @@ import { routeName } from '../../../../lib/routes';
       (hs.elements.namedItem('ad') as HTMLInputElement).value = String(Math.min(12, Math.max(1, Number(cs.pax) || 4)));
       (hs.elements.namedItem('rm') as HTMLInputElement).value = String(cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2));
     }
-    // Hotel cards: the button checks the price for your own nights in this city (Trip.com opens with the dates filled in)
+    // Hotel cards: both booking links open the hotel with your nights in this city and your travellers
     if (start != null) {
       const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
       const dm = (t: number) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`; };
@@ -518,13 +536,13 @@ import { routeName } from '../../../../lib/routes';
       const range = new Date(a).getUTCMonth() === new Date(b).getUTCMonth() ? `${new Date(a).getUTCDate()}–${dm(b)}` : `${dm(a)}–${dm(b)}`;
       let cs: any = {}; try { cs = JSON.parse(localStorage.getItem('dc-cost') || '{}'); } catch {}
       const ad = Math.min(12, Math.max(1, Number(cs.pax) || 4)), rm = cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2);
-      document.querySelectorAll<HTMLAnchorElement>('a.hbook').forEach((x) => {
-        if (!/trip\.com/.test(x.href)) return;
+      document.querySelectorAll<HTMLAnchorElement>('a.bko').forEach((x) => {
         const u = new URL(x.href);
-        u.searchParams.set('checkIn', iso(a)); u.searchParams.set('checkOut', iso(b)); u.searchParams.set('adult', String(ad)); u.searchParams.set('crn', String(rm)); u.searchParams.set('children', '0');
+        if (x.dataset.p === 'trip') { u.searchParams.set('checkIn', iso(a)); u.searchParams.set('checkOut', iso(b)); u.searchParams.set('adult', String(ad)); u.searchParams.set('crn', String(rm)); u.searchParams.set('children', '0'); }
+        else { u.searchParams.set('checkin', iso(a)); u.searchParams.set('checkout', iso(b)); u.searchParams.set('group_adults', String(ad)); u.searchParams.set('no_rooms', String(rm)); u.searchParams.set('group_children', '0'); }
         x.href = u.toString();
-        x.textContent = D.txt.checkFor.replace('{r}', '\u2066' + range + '\u2069');
       });
+      document.querySelectorAll<HTMLElement>('.bkd').forEach((p) => { p.textContent = D.txt.bkFor.replace('{r}', '\u2066' + range + '\u2069').replace('{n}', String(ad)); p.hidden = false; });
     }
   } else {
     // No route chosen yet (e.g. a first visit from the home page): this is a sample plan, not "not in your route"
@@ -571,7 +589,7 @@ import { routeName } from '../../../../lib/routes';
     window.open(url, '_blank', 'noopener');
   });
 
-  // "Booked here" on hotel cards: shown only when this city is in the chosen route, linked to the Bookings tab.
+  // "Booked here" on hotel cards: on every card in every city (same card everywhere), linked to the Bookings tab.
   const hbBtns = [...document.querySelectorAll<HTMLButtonElement>('.hbk')];
   const showTier = (tier: string) => {
     document.querySelectorAll('.sleep .seg button').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.tier === tier));
@@ -609,8 +627,7 @@ import { routeName } from '../../../../lib/routes';
       b.closest('.hotel')!.classList.toggle('booked', on);
     });
   };
-  if (idx >= 0) {
-    hbBtns.forEach((b) => (b.hidden = false));
+  {
     paintHb();
     // Open the tier that holds the booked hotel
     const booked = hbBtns.find((b) => b.classList.contains('on'));
@@ -625,6 +642,12 @@ import { routeName } from '../../../../lib/routes';
       clearTimeout(tt); tt = window.setTimeout(() => (tEl.hidden = true), 3500);
     }));
   }
+  // Booking menu: one open at a time; a click outside or Esc closes it
+  document.addEventListener('click', (e) => {
+    const inMenu = (e.target as HTMLElement).closest('.bkm');
+    document.querySelectorAll<HTMLDetailsElement>('.bkm[open]').forEach((d) => { if (d !== inMenu) d.open = false; });
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll<HTMLDetailsElement>('.bkm[open]').forEach((d) => (d.open = false)); });
   // "Navigate to": copy the Chinese name for Amap or a taxi app
   document.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.ncp');
@@ -659,6 +682,8 @@ import { routeName } from '../../../../lib/routes';
   .dtab.xt { border: 2px dashed var(--sage); }
   .dmore { color: var(--forest); background: var(--sage-l); box-shadow: none; }
   .ddate { opacity: .75; font-weight: 600; }
+  .dwin { margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--terra-l); color: var(--terra-ink); }
+  .dtab[aria-selected='true'] .dwin { background: rgba(255,255,255,.2); color: inherit; }
   .dpanel { padding: 16px; }
   .fromnote { margin: -4px 0 10px; color: var(--muted); }
   .fromnote bdi { color: var(--ink); font-weight: 700; }
@@ -781,6 +806,13 @@ import { routeName } from '../../../../lib/routes';
   .moreh p { margin: 0; }
   .hotel.booked { outline: 2px solid var(--forest); outline-offset: -2px; }
   .mine { margin: 0; color: var(--forest); font-weight: 700; }
+  .bkm { position: relative; }
+  .bkm > summary { list-style: none; cursor: pointer; }
+  .bkm > summary::-webkit-details-marker { display: none; }
+  .bkmenu { position: absolute; z-index: 5; inset-inline-start: 0; top: calc(100% + 6px); min-width: 200px; background: var(--card, #fff); border-radius: 14px; box-shadow: var(--shadow); padding: 6px; display: grid; gap: 2px; }
+  .bkmenu .bkd { margin: 4px 10px 6px; color: var(--muted); }
+  .bko { display: block; padding: 10px 12px; border-radius: 10px; color: var(--ink); font-weight: 700; text-decoration: none; }
+  .bko:hover, .bko:focus-visible { background: var(--sage); }
   .hbk { gap: 6px; cursor: pointer; border: 0; font-family: inherit; }
   .hbk .box { width: 14px; height: 14px; border: 2px solid currentColor; border-radius: 4px; display: inline-grid; place-items: center; font-size: 11px; line-height: 1; }
   .hbk.on { background: var(--forest); color: var(--on-forest); border-color: var(--forest); }

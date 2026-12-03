@@ -118,9 +118,20 @@ def build(raw):
 
     # --- Day plans --------------------------------------------------------------
     out["dayplans"] = {cid: tr(d["DV"][cid]) for cid in d["DO"]}
+    # Days rewritten on the site (dayplans-extra.json) replace the exported day with the same id
+    dx = json.load(open(os.path.join(os.path.dirname(__file__), "dayplans-extra.json"), encoding="utf-8"))
+    for cid, days in dx.items():
+        if cid.startswith("_"):
+            continue
+        for k, day in enumerate(out["dayplans"][cid]["days"]):
+            if day["id"] in days:
+                out["dayplans"][cid]["days"][k] = days[day["id"]]
     out["day-routes"] = {cid: [{
         "label": tr(r[0]), "summary": r[1], "stops": r[2], "mode": r[3], "extra": tr(r[4]),
     } for r in d["DAYS"][cid]] for cid in d["DO"]}
+    for cid, rs in dx.get("_routes", {}).items():
+        for k, patch in rs.items():
+            out["day-routes"][cid][int(k)].update(patch)
 
     # --- Routes and transport ---------------------------------------------------
     out["routes"] = tr(d["R"])

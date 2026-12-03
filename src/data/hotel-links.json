@@ -1,0 +1,255 @@
+{
+  "_about": "Hotel pages for the 'Book' menu on hotel cards: Trip.com hotelId and Booking.com path, matched by name and checked against the hotel's coordinates (Trip.com keyword search, Booking.com hotel page; 3.12.2026). null = not matched with confidence: the menu opens a search by the hotel's name instead.",
+  "Renaissance Beijing Wangfujing Hotel": {
+    "trip": "1171705",
+    "bk": "/hotel/cn/renaissance-beijing-wangfujing.html"
+  },
+  "Park Plaza Beijing Wangfujing": {
+    "trip": "425031",
+    "bk": "/hotel/cn/park-plaza-beijing-wangfujing.html"
+  },
+  "Hilton Beijing Wangfujing": {
+    "trip": "347308",
+    "bk": "/hotel/cn/hilton-beijing-wangfujing.html"
+  },
+  "Youfang Hotel": {
+    "trip": "2175163",
+    "bk": "/hotel/cn/youfang-beijing-tian-anmen-wangfujing-store.html"
+  },
+  "Happy Dragon Garden Courtyard (Lama Temple)": {
+    "trip": "122742099",
+    "bk": null
+  },
+  "Sunworld Hotel Beijing": {
+    "trip": "443694",
+    "bk": null
+  },
+  "Grand Hyatt Beijing at Oriental Plaza": {
+    "trip": "347426",
+    "bk": null
+  },
+  "Grand Hotel Beijing": {
+    "trip": "429158",
+    "bk": null
+  },
+  "Regent Beijing": {
+    "trip": "369700",
+    "bk": "/hotel/cn/the-regent-beijing.html"
+  },
+  "Mercure Guangzhou Beijing Road Pedestrian Street": {
+    "trip": "110021953",
+    "bk": null
+  },
+  "Gionee Light Guangzhou Beijing Road": {
+    "trip": "123086781",
+    "bk": null
+  },
+  "CityNote Hotel (Beijing Road)": {
+    "trip": "50446754",
+    "bk": "/hotel/cn/xi-nuo-jiu-dian-bei-jing-lu-bu-xing-jie-dian-guangzhou.html"
+  },
+  "Yimi Hotel (Big Buddha Temple)": {
+    "trip": "112040611",
+    "bk": null
+  },
+  "Orange Hotel (Beijing Road)": {
+    "trip": null,
+    "bk": null
+  },
+  "JI Hotel (Beijing Road Dade Road)": {
+    "trip": null,
+    "bk": null
+  },
+  "White Swan Hotel": {
+    "trip": "2382175",
+    "bk": "/hotel/cn/bai-tian-e-bin-guan.html"
+  },
+  "Conrad Guangzhou": {
+    "trip": "7530310",
+    "bk": "/hotel/cn/conrad-guangzhou.html"
+  },
+  "Rosewood Guangzhou": {
+    "trip": "45572060",
+    "bk": null
+  },
+  "Atour Hotel (Two Rivers & Four Lakes)": {
+    "trip": "86225381",
+    "bk": null
+  },
+  "Holiday Inn Express Guilin City Center": {
+    "trip": "29422206",
+    "bk": "/hotel/cn/holiday-inn-express-guilin-city-center.html"
+  },
+  "GangShe Rooftop View Hotel": {
+    "trip": "2921527",
+    "bk": null
+  },
+  "Xiangbishan Port House": {
+    "trip": "452288",
+    "bk": null
+  },
+  "The Wing Hotel": {
+    "trip": "97715578",
+    "bk": null
+  },
+  "Lijiang Letu Boutique Hotel (Dongxi Xiang)": {
+    "trip": "846621",
+    "bk": null
+  },
+  "Sheraton Guilin Hotel": {
+    "trip": "404795",
+    "bk": null
+  },
+  "Li River CIAO Hotel (Elephant Trunk Hill)": {
+    "trip": "70477064",
+    "bk": null
+  },
+  "Shangri-La Guilin": {
+    "trip": "397571",
+    "bk": "/hotel/cn/shangri-la-guilin.html"
+  },
+  "Yangshuo Percent Hotel": {
+    "trip": "437412",
+    "bk": "/hotel/cn/li-an-pu-xian-wen-lu-jiu-dian-percent.html"
+  },
+  "Lijing Resort Hotel (West Street)": {
+    "trip": "114055781",
+    "bk": null
+  },
+  "Yangshuo Yuyuan Resort (Yulong River)": {
+    "trip": "5897034",
+    "bk": null
+  },
+  "BO Hotel Yangshuo West Street": {
+    "trip": "131705283",
+    "bk": null
+  },
+  "Xitang River View Holiday Hotel": {
+    "trip": "659879",
+    "bk": null
+  },
+  "Orange Hotel (Yangshuo West Street)": {
+    "trip": "117012927",
+    "bk": "/hotel/cn/jie-zi-jiu-dian-gui-lin-yang-shuo-xi-jie-dian.html"
+  },
+  "voco Guilin Yangshuo by IHG": {
+    "trip": "127626304",
+    "bk": "/hotel/cn/voco-guilin-yangshuo.html"
+  },
+  "Shixi Landscape Hotel": {
+    "trip": "82628649",
+    "bk": null
+  },
+  "Four Seasons Yunqi Resort (Yulong River)": {
+    "trip": "24036581",
+    "bk": null
+  },
+  "ASPERA High Garden Panoramic Hotel": {
+    "trip": "78470411",
+    "bk": null
+  },
+  "Mercure Chongqing Jiefangbei Hongya Cave": {
+    "trip": "101052804",
+    "bk": null
+  },
+  "Niccolo Chongqing": {
+    "trip": "11290129",
+    "bk": "/hotel/cn/zhong-qing-ni-yi-ge-luo-jiu-dian.html"
+  },
+  "Qianhe Zhixuan High-View Hotel (Jiefangbei Hongyadong)": {
+    "trip": "103758568",
+    "bk": null
+  },
+  "Holiday Riverside View Hotel Chongqing": {
+    "trip": "127526279",
+    "bk": null
+  },
+  "Country Inn & Suites by Radisson (Jiefangbei)": {
+    "trip": "116722616",
+    "bk": null
+  },
+  "The Lixury Hotel Chongqing (Unbound Collection by Hyatt)": {
+    "trip": "33344529",
+    "bk": "/hotel/cn/the-lixury.html"
+  },
+  "The Westin Chongqing Liberation Square": {
+    "trip": "853869",
+    "bk": "/hotel/cn/zhong-qing-jie-fang-bei-wei-si-ting-jiu-dian.html"
+  },
+  "JW Marriott Hotel Chongqing": {
+    "trip": "1502444",
+    "bk": "/hotel/cn/jw-marriott-hotel-chongqing.html"
+  },
+  "Wulingyuan Hotel": {
+    "trip": "533566",
+    "bk": null
+  },
+  "Pullman Zhangjiajie Wulingyuan": {
+    "trip": "430198",
+    "bk": null
+  },
+  "JI Hotel Tianmen Mountain Cableway": {
+    "trip": "128977265",
+    "bk": "/hotel/cn/quan-ji-zhang-jia-jie-tian-men-shan-suo-dao-zhan-tian-men-lu-j-zhang-jia-jie-shi.html"
+  },
+  "Yishu Yihua Inn (Forest Park Landmark)": {
+    "trip": "18055296",
+    "bk": null
+  },
+  "Beian Qingshe Holiday Inn (Wulingyuan)": {
+    "trip": "22942205",
+    "bk": null
+  },
+  "Manyuan Resort Hotel": {
+    "trip": "39080925",
+    "bk": null
+  },
+  "Hilton Garden Inn Zhangjiajie Wulingyuan": {
+    "trip": "127627506",
+    "bk": "/hotel/cn/hilton-garden-inn-zhangjiajie-wulingyuan.html"
+  },
+  "Muzitang Travel Photography Resort Hotel": {
+    "trip": "7000028",
+    "bk": null
+  },
+  "Zhangjiajie Celestial Valley": {
+    "trip": "122204206",
+    "bk": null
+  },
+  "Shanghai Elong Hotel": {
+    "trip": "72966849",
+    "bk": null
+  },
+  "Crowne Plaza Shanghai Nanjing Road": {
+    "trip": "375528",
+    "bk": "/hotel/cn/crowne-plaza-shanghai-nanjing-road-an-ihg.html"
+  },
+  "Atour Hotel Nanjing East Road, on the Bund": {
+    "trip": "444194",
+    "bk": null
+  },
+  "The Yitel Premium (People's Square Nanjing Road)": {
+    "trip": "16197084",
+    "bk": null
+  },
+  "Blossom House on the Bund": {
+    "trip": "69314532",
+    "bk": null
+  },
+  "Treasure Hotel": {
+    "trip": null,
+    "bk": null
+  },
+  "Waldorf Astoria Shanghai on the Bund": {
+    "trip": "346395",
+    "bk": "/hotel/cn/waldorf-astoria-shanghai-on-the-bund.html"
+  },
+  "Fairmont Peace Hotel": {
+    "trip": "375539",
+    "bk": "/hotel/cn/fairmont-peace.html"
+  },
+  "Shanghai Marriott Marquis City Centre": {
+    "trip": "345827",
+    "bk": "/hotel/cn/marriott-shanghai-city-centre.html"
+  }
+}

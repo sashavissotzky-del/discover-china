@@ -159,8 +159,8 @@
   "sh": {
     "d1": {
       "line": {
-        "he": "מרחוב הקניות אל הנהר, עד שהאורות נדלקים",
-        "en": "From the shopping street to the river, until the lights come on"
+        "he": "מ־People's Square לאורך רחוב הקניות עד הנהר, עד שהאורות נדלקים",
+        "en": "From People's Square along the shopping street to the river, until the lights come on"
       },
       "hours": {
         "he": "כ־3–4 שעות, אחר הצהריים וערב",
@@ -191,16 +191,16 @@
     },
     "d3": {
       "line": {
-        "he": "רחובות עם עצי דולב והבתים של הרובע הצרפתי",
-        "en": "Plane-tree streets and the houses of the French Concession"
+        "he": "מקדש בבוקר, ואחר כך ברגל ברחובות עם עצי הדולב",
+        "en": "A temple in the morning, then on foot along the plane-tree streets"
       },
       "hours": {
         "he": "כ־4–5 שעות",
         "en": "About 4–5 hours"
       },
       "move": {
-        "he": "בעיקר ברגל, ומונית קצרה",
-        "en": "Mostly on foot, and a short taxi ride"
+        "he": "מונית קצרה, ואחר כך ברגל",
+        "en": "A short taxi ride, then on foot"
       }
     },
     "x1": {
