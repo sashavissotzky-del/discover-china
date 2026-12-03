@@ -5,6 +5,14 @@
     "short": {
       "he": "★ מומלץ · למי שרוצה הכול",
       "en": "★ Recommended · for those who want it all"
+    },
+    "gain": {
+      "he": "ערים, כפרים והרים, עם טיסת פנים אחת",
+      "en": "Cities, villages and mountains, with one domestic flight"
+    },
+    "give": {
+      "he": "בלי בייג׳ינג",
+      "en": "No Beijing"
     }
   },
   "B": {
@@ -13,6 +21,14 @@
     "short": {
       "he": "למי שרוצה להחליף פחות מלונות",
       "en": "For fewer hotel changes"
+    },
+    "gain": {
+      "he": "הכי מעט זמן בדרכים",
+      "en": "The least time on the move"
+    },
+    "give": {
+      "he": "בלי הנהרות והכפרים של גווילין ויאנגשואו",
+      "en": "No rivers and villages of Guilin and Yangshuo"
     }
   },
   "C": {
@@ -21,6 +37,14 @@
     "short": {
       "he": "למי שרוצה יותר טבע וכפרים",
       "en": "For more nature and villages"
+    },
+    "gain": {
+      "he": "נהר, אופניים וכפרים, עם מעט מדרגות",
+      "en": "River, bikes and villages, with few stairs"
+    },
+    "give": {
+      "he": "בלי הרי אווטאר",
+      "en": "No Avatar mountains"
     }
   },
   "E": {
@@ -29,6 +53,14 @@
     "short": {
       "he": "המסלול שחברות הטיולים מציעות",
       "en": "The route tour companies sell"
+    },
+    "gain": {
+      "he": "בייג׳ינג, הרי אווטאר ונהר הלי",
+      "en": "Beijing, the Avatar mountains and the Li River"
+    },
+    "give": {
+      "he": "בלי צ׳ונגצ׳ינג, ויום רכבת ארוך אחד",
+      "en": "No Chongqing, and one long train day"
     }
   },
   "D": {
@@ -37,6 +69,14 @@
     "short": {
       "he": "למי שרוצה לראות כמה שיותר",
       "en": "To see as much as possible"
+    },
+    "gain": {
+      "he": "שש ערים, הכי הרבה גיוון",
+      "en": "Six cities, the most variety"
+    },
+    "give": {
+      "he": "קצב מהיר ושתי טיסות פנים",
+      "en": "A fast pace and two domestic flights"
     }
   }
 }

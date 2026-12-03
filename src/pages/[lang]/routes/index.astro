@@ -93,6 +93,8 @@ const hardest = (r: R) => {
         <span class="rtag">{(pitch as any)[r.id].short[lang]}</span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
         <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span><span class="small rmeta"><Fragment set:html={t(lang, 'routes.nHotels').replace('{n}', byLen(hotelChanges(r.s12), hotelChanges(r.s14)))} /></span>
+        <span class="small rmeta">{t(lang, 'routes.about')}{Math.round(info(r).dom.reduce((a, l) => a + legH(l), 0))} {t(lang, 'routes.hours')} {t(lang, 'routes.onMove')}</span>
+        <span class="rgg"><span class="rg"><b aria-hidden="true">+</b>{(pitch as any)[r.id].gain[lang]}</span><span class="rv"><b aria-hidden="true">−</b>{(pitch as any)[r.id].give[lang]}</span></span>
         <span class="small muted rbest">{t(lang, 'routes.ideal')}{lang === 'en' ? ' ' : ''}{r.ideal} {t(lang, 'routes.nights')}</span>
       </button>
     ))}
@@ -376,6 +378,12 @@ const hardest = (r: R) => {
   .cityf button { border: 0; background: none; color: var(--forest); font: 700 14px var(--f-body); cursor: pointer; text-decoration: underline; }
   .rtop .rl { width: 24px; height: 24px; font-size: 13px; border-radius: 7px; }
   .rmeta { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .rgg { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; line-height: 1.35; padding-top: 6px; border-top: 1px solid var(--sage-l); }
+  .rgg > span { display: flex; gap: 5px; }
+  .rgg b { flex: none; width: 10px; font-weight: 800; }
+  .rg b { color: var(--forest); }
+  .rv { color: var(--muted); }
+  .rv b { color: var(--terra-ink); }
 
   .chooser { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; margin-bottom: 12px; }
   .chooser label { font-weight: 700; }

@@ -13,6 +13,7 @@ They need `playwright` installed and Chrome at `/usr/bin/google-chrome`.
 | `wx.cjs` | Weather by dates (mocked Open-Meteo) |
 | `grid.cjs` | Place cards of equal height |
 | `intro.cjs` | Day openings, light and dark |
-| `card.cjs "<name>" <city>` | Screenshot of one place card |
+| `card.cjs "<name>" <city>` | Screenshot of one place card (needs both arguments; without them it crashes — not a site error) |
+| `rcards.cjs` | Route cards on /routes: screenshots at 390/1280, light/dark, he/en, and horizontal overflow |
 
 Any shared component change is checked in all 7 cities, at 390 and 1280 px, light and dark, Hebrew and English.
