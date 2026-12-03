@@ -1,109 +1,113 @@
 {
- "_about": "Images chosen for the site itself, replacing dashboard images whose source was unknown (29–30.11.2026). Files live in public/img/site/ so re-extracting the dashboard never overwrites them. Credit format: Commons file name|author, licence. Downloaded from Wikimedia Commons, cropped to 3:2. Alex's own photos use the credit '@|אלכס' (shown as 'Discover China').",
- "sh1": {
-  "file": "img/site/sh1.webp",
-  "credit": "Pudong_Shanghai_November_2017_panorama.jpg|King of Hearts, CC BY-SA 4.0"
- },
- "ckg1": {
-  "file": "img/site/ckg1.webp",
-  "credit": "Chongqing_Nightscape.jpg|Jay Huang, CC BY 2.0"
- },
- "zjj1": {
-  "file": "img/site/zjj1.webp",
-  "credit": "1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg|chensiyuan, CC BY-SA 4.0"
- },
- "gl1": {
-  "file": "img/site/gl1.webp",
-  "credit": "Guilin_Elephant_Hill_Park_桂林象山公園_-_panoramio.jpg|lienyuan lee, CC BY 3.0"
- },
- "ckg_liziba": {
-  "file": "img/site/ckg_liziba.webp",
-  "credit": "A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba.jpg|Chen Hualin, CC BY-SA 4.0"
- },
- "bj1": {
-  "file": "img/bj1.webp",
-  "credit": "@|Su Jun · Pixabay"
- },
- "sh_jingan": {
-  "file": "img/site/sh_jingan.webp",
-  "credit": "@|אלכס, 11.2026"
- },
- "sh_7rl": {
-  "file": "img/site/sh_7rl.webp",
-  "credit": "@|אלכס, 12.2026",
-  "more": [
-   "sh_7rl_2",
-   "sh_7rl_3"
-  ]
- },
- "sh_fatcow": {
-  "file": "img/site/sh_fatcow.webp",
-  "credit": "@|אלכס, 12.2026"
- },
- "sh_micang": {
-  "file": "img/site/sh_micang.webp",
-  "credit": "@|אלכס, 12.2026"
- },
- "sh_7rl_2": {
-  "file": "img/site/sh_7rl_2.webp",
-  "credit": "@|אלכס, 12.2026"
- },
- "sh_7rl_3": {
-  "file": "img/site/sh_7rl_3.webp",
-  "credit": "@|אלכס, 12.2026"
- },
- "sh_yu": {
-  "file": "img/site/sh_yu.webp",
-  "credit": "@|אלכס, 03.2025"
- },
- "sh_pearl": {
-  "file": "img/site/sh_pearl.webp",
-  "credit": "@|אלכס, 11.2024"
- },
- "sh_wukang": {
-  "file": "img/site/sh_wukang.webp",
-  "credit": "@|אלכס, 12.2024"
- },
- "sh_guangfulin": {
-  "file": "img/site/sh_guangfulin.webp",
-  "credit": "@|אלכס"
- },
- "sh_disney": {
-  "file": "img/site/sh_disney.webp",
-  "credit": "@|אלכס",
-  "more": [
-   "sh_disney_2"
-  ]
- },
- "sh_disney_2": {
-  "file": "img/site/sh_disney_2.webp",
-  "credit": "@|אלכס"
- },
- "sh_apoli": {
-  "file": "img/site/sh_apoli.webp",
-  "credit": "@|אלכס"
- },
- "sh_dadong": {
-  "file": "img/site/sh_dadong.webp",
-  "credit": "@|אלכס",
-  "more": [
-   "sh_dadong_2"
-  ]
- },
- "sh_dadong_2": {
-  "file": "img/site/sh_dadong_2.webp",
-  "credit": "@|אלכס, 11.2024"
- },
- "sh_omills": {
-  "file": "img/site/sh_omills.webp",
-  "credit": "@|אלכס, 11.2024"
- },
- "sh_wildpark": {
-  "file": "img/site/sh_wildpark.webp",
-  "credit": "@|אלכס, 10.2024"
- },
- "sh_podian": {
-  "file": "img/site/sh_podian.webp",
-  "credit": "@|אלכס, 10.2025"
- }
+  "_about": "Images chosen for the site itself, replacing dashboard images whose source was unknown (29–30.11.2026). Files live in public/img/site/ so re-extracting the dashboard never overwrites them. Credit format: Commons file name|author, licence. Downloaded from Wikimedia Commons, cropped to 3:2. Alex's own photos use the credit '@|אלכס' (shown as 'Discover China').",
+  "sh1": {
+    "file": "img/site/sh1.webp",
+    "credit": "Pudong_Shanghai_November_2017_panorama.jpg|King of Hearts, CC BY-SA 4.0"
+  },
+  "ckg1": {
+    "file": "img/site/ckg1.webp",
+    "credit": "Chongqing_Nightscape.jpg|Jay Huang, CC BY 2.0"
+  },
+  "zjj1": {
+    "file": "img/site/zjj1.webp",
+    "credit": "1_zhangjiajie_huangshizhai_wulingyuan_panorama_2012.jpg|chensiyuan, CC BY-SA 4.0"
+  },
+  "gl1": {
+    "file": "img/site/gl1.webp",
+    "credit": "Guilin_Elephant_Hill_Park_桂林象山公園_-_panoramio.jpg|lienyuan lee, CC BY 3.0"
+  },
+  "ckg_liziba": {
+    "file": "img/site/ckg_liziba.webp",
+    "credit": "A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba.jpg|Chen Hualin, CC BY-SA 4.0"
+  },
+  "bj1": {
+    "file": "img/bj1.webp",
+    "credit": "@|Su Jun · Pixabay"
+  },
+  "sh_jingan": {
+    "file": "img/site/sh_jingan.webp",
+    "credit": "@|אלכס, 11.2026"
+  },
+  "sh_7rl": {
+    "file": "img/site/sh_7rl.webp",
+    "credit": "@|אלכס, 12.2026",
+    "more": [
+      "sh_7rl_2",
+      "sh_7rl_3"
+    ]
+  },
+  "sh_fatcow": {
+    "file": "img/site/sh_fatcow.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_micang": {
+    "file": "img/site/sh_micang.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_7rl_2": {
+    "file": "img/site/sh_7rl_2.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_7rl_3": {
+    "file": "img/site/sh_7rl_3.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_yu": {
+    "file": "img/site/sh_yu.webp",
+    "credit": "@|אלכס, 03.2025"
+  },
+  "sh_pearl": {
+    "file": "img/site/sh_pearl.webp",
+    "credit": "@|אלכס, 11.2024"
+  },
+  "sh_wukang": {
+    "file": "img/site/sh_wukang.webp",
+    "credit": "@|אלכס, 12.2024"
+  },
+  "sh_guangfulin": {
+    "file": "img/site/sh_guangfulin.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_disney": {
+    "file": "img/site/sh_disney.webp",
+    "credit": "@|אלכס",
+    "more": [
+      "sh_disney_2"
+    ]
+  },
+  "sh_disney_2": {
+    "file": "img/site/sh_disney_2.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_apoli": {
+    "file": "img/site/sh_apoli.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_dadong": {
+    "file": "img/site/sh_dadong.webp",
+    "credit": "@|אלכס",
+    "more": [
+      "sh_dadong_2"
+    ]
+  },
+  "sh_dadong_2": {
+    "file": "img/site/sh_dadong_2.webp",
+    "credit": "@|אלכס, 11.2024"
+  },
+  "sh_omills": {
+    "file": "img/site/sh_omills.webp",
+    "credit": "@|אלכס, 11.2024"
+  },
+  "sh_wildpark": {
+    "file": "img/site/sh_wildpark.webp",
+    "credit": "@|אלכס, 10.2024"
+  },
+  "sh_podian": {
+    "file": "img/site/sh_podian.webp",
+    "credit": "@|אלכס, 10.2025"
+  },
+  "sh_zhujiajiao": {
+    "file": "img/site/sh_zhujiajiao.webp",
+    "credit": "@|אלכס, 03.2025"
+  }
 }

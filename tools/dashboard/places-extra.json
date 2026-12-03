@@ -176,6 +176,25 @@
       "area": [
         "hp"
       ]
+    },
+    {
+      "name": "Zhujiajiao Water Town",
+      "zh": "朱家角古镇",
+      "cat": "sight",
+      "desc": {
+        "he": "עיירת מים עתיקה בפאתי שנגחאי: תעלות, גשרי אבן, בתים לבנים עם גגות רעפים וסירות שחותרות בעמידה. נמצאת בתוך שנגחאי, כך שלא צריך לנסוע לעיר אחרת, וטובה לחצי יום רגוע.",
+        "en": "An old water town on the edge of Shanghai: canals, stone bridges, white houses with tiled roofs and boats rowed standing up. It is inside Shanghai, so there is no need to travel to another city, and it makes a relaxed half day."
+      },
+      "time": {
+        "he": "חצי יום",
+        "en": "Half a day"
+      },
+      "tips": {
+        "he": "העיירה פתוחה 24 שעות והכניסה חינם. שייט בסירה ושלושה אתרים בפנים (כרטיס משולב, נמכר ב־Amap) בתשלום נפרד; את המחירים לא בדקנו. 青浦区朱家角镇课植园路555号. מטרו קו 17 עד תחנת 朱家角, או כשעה ברכב מהמרכז. בסופי שבוע ובחגים עמוס, ובערב שקט ויפה יותר. דירוג 4.7 (4,546 ביקורות, Amap 12.2026).",
+        "en": "The town is open 24 hours and free to enter. Boat rides and three sites inside (a combined ticket, sold on Amap) cost extra; we have not checked the prices. 青浦区朱家角镇课植园路555号. Metro Line 17 to 朱家角 station, or about an hour by car from the centre. Crowded at weekends and holidays, quieter and prettier in the evening. Rated 4.7 (4,546 reviews, Amap 12.2026)."
+      },
+      "img": "sh_zhujiajiao",
+      "mapQuery": "Zhujiajiao Ancient Town, Qingpu, Shanghai"
     }
   ]
 }
