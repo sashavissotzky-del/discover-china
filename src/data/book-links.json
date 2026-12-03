@@ -1,4 +1,7 @@
 {
   "_about": "Where to book an item in a day's 'Book ahead' line. Keyed by the item's Hebrew text (dayplans.json 'book'); the value is the booking page itself, official where there is one. Checked 3.12.2026.",
-  "כרטיס Mutianyu אונליין (QR)": "https://en.mutianyugreatwall.com/reservation-center/tickets"
+  "כרטיס Mutianyu אונליין (QR)": "https://en.mutianyugreatwall.com/reservation-center/tickets",
+  "Summer Palace (1–7 ימים מראש, באתר הרשמי או ב־WeChat)": "https://www.bjgyol.com.cn",
+  "Temple of Heaven (1–7 ימים מראש, באתר הרשמי או ב־WeChat)": "https://www.bjgyol.com.cn",
+  "העיר האסורה (נפתח 7 ימים מראש ב־20:00 שעון בייג׳ינג)": "https://intl.dpm.org.cn/index.html?l=en"
 }
