@@ -400,7 +400,7 @@ import { routeName } from '../../../lib/routes';
     const C = D.cal, st = getBook(), start = parse(trip.start);
     const stops = getLen() === '12' ? r.s12 : r.s14;
     const items = bookItems({ lang: D.lang as 'he' | 'en', start, stops, legs: r.legs,
-      cityName: Object.fromEntries(Object.entries(D.cities).map(([k, c]) => [k, c.name])), dayStops: D.dayStops });
+      cityName: Object.fromEntries(Object.entries(D.cities).map(([k, c]) => [k, c.local !== c.name ? `${c.local} (${c.name})` : c.name])), dayStops: D.dayStops });
     const hotelOf = (c: string) => items.filter((x) => x.cat === 'ht' && x.city === c).map((x) => st[x.id]?.s === 2 && st[x.id]?.h ? st[x.id].h! : '').filter(Boolean);
     let off = 0;
     const cities = stops.map(([c, n]) => {
@@ -461,7 +461,7 @@ import { routeName } from '../../../lib/routes';
     if (!trip.start) { $('bkBody').innerHTML = ''; $('bkBadge').hidden = true; paintNext(null); return; }
     const stops = getLen() === '12' ? r.s12 : r.s14;
     const items = bookItems({ lang: D.lang as 'he' | 'en', start: parse(trip.start), stops, legs: r.legs,
-      cityName: Object.fromEntries(Object.entries(D.cities).map(([k, c]) => [k, c.name])), dayStops: D.dayStops });
+      cityName: Object.fromEntries(Object.entries(D.cities).map(([k, c]) => [k, c.local !== c.name ? `${c.local} (${c.name})` : c.name])), dayStops: D.dayStops });
     const st = getBook();
     const S = (x: Item) => st[x.id]?.s || 0;
     const open = items.filter((x) => S(x) !== 2);
