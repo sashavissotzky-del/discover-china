@@ -9,7 +9,8 @@ export type Item = { id: string; cat: Cat; city?: string; t: string; due: number
 const kindOf = (x: Item): Kind => {
   if (x.id === 'tk_zfp' || x.id === 'tk_gdp') return 'chk';
   if (['tk_gw', 'tk_tm'].includes(x.id) || x.cat === 'fl' || x.cat === 'ht') return 'rec';
-  if (['tk_prc', 'tk_rfc'].includes(x.id)) return 'by';
+  if (['tk_ubj', 'tk_dis'].includes(x.id)) return 'rec';
+  if (['tk_prc', 'tk_ct', 'tk_2r4l', 'tk_ckgn', 'tk_wl', 'tk_yug'].includes(x.id)) return 'by';
   if (x.cat === 'tr' || x.cat === 'tk') return 'open';
   if (x.cat === 'mv') return /Li River|שיט/.test(x.t) ? 'rec' : 'by';
   return 'by';
@@ -47,7 +48,14 @@ const LINKS: Record<string, string> = {
   "tk_gb": "https://www.trip.com/travel-guide/attraction/cili/zhangjiajie-grand-canyon-22544507",
   "tk_tm": "https://www.trip.com/travel-guide/attraction/zhangjiajie/tianmen-mountain-national-forest-park-10558650",
   "tk_ylr": "https://www.trip.com/travel-guide/attraction/yangshuo/yulong-river-bamboo-rafting-10758988",
-  "tk_prc": "https://www.trip.com/travel-guide/attraction/guangzhou/pearl-river-night-cruise-tianzi-pier-10758762"
+  "tk_prc": "https://www.trip.com/travel-guide/attraction/guangzhou/pearl-river-night-cruise-tianzi-pier-10758762",
+  "tk_ct": "https://www.trip.com/travel-guide/attraction/guangzhou/canton-tower-90706",
+  "tk_2r4l": "https://www.trip.com/travel-guide/attraction/guilin/two-rivers-and-four-lakes-scenic-area-76822",
+  "tk_ckgn": "https://www.trip.com/travel-guide/attraction/chongqing/chaotianmen-two-rivers-night-cruise-69571118",
+  "tk_wl": "https://www.trip.com/travel-guide/attraction/chongqing/three-natural-bridges-82315",
+  "tk_yug": "https://www.trip.com/travel-guide/attraction/shanghai/yu-garden-75615",
+  "tk_ubj": "https://www.universalbeijingresort.com/en/tickets-offers",
+  "tk_dis": "https://www.shanghaidisneyresort.com/en/"
 };
 
 export function bookItems(I: BookInput): Item[] {
@@ -97,7 +105,7 @@ export function bookItems(I: BookInput): Item[] {
       const lg = I.legs[j - 1];
       const nm = he ? `${N[lg.from]} ← ${N[lg.to]}` : `${N[lg.from]} → ${N[lg.to]}`;
       const id = `lg_${lg.from}_${lg.to}`;
-      if (lg.m === 'train') push({ id, cat: 'tr', city: c, t: L(`רכבת ${nm} · ${fd(a)}`, `Train ${nm} · ${fd(a)}`), due: add(a, -15), dn: L(`נפתח למכירה ב־${fd(add(a, -15))} (15 יום לפני) ב־12306 או Trip.com`, `Sales open ${fd(add(a, -15))} (15 days before) on 12306 or Trip.com`), on: a });
+      if (lg.m === 'train') push({ id, cat: 'tr', city: c, t: L(`רכבת ${nm} · ${fd(a)}`, `Train ${nm} · ${fd(a)}`), due: add(a, -14), dn: L(`המכירה צפויה להיפתח ב־${fd(add(a, -14))} (חלון של 15 ימים כולל יום הנסיעה) ב־12306 או Trip.com`, `Sales expected to open ${fd(add(a, -14))} (a 15-day window including the travel day) on 12306 or Trip.com`), on: a });
       else if (lg.m === 'flight') push({ id, cat: 'fl', city: c, t: L(`טיסת פנים ${nm} · ${fd(a)}`, `Domestic flight ${nm} · ${fd(a)}`), due: add(a, -60), dn: L('מומלץ חודשיים לפני', 'Best about two months ahead'), on: a });
       else if (lg.m === 'boat') push({ id, cat: 'mv', city: c, t: L(`שיט Li River ${nm} · ${fd(a)}`, `Li River cruise ${nm} · ${fd(a)}`), due: add(a, -14), dn: L('להזמין מראש. לבדוק תחזית 3 ימים לפני (עונת גשמים)', 'Book ahead. Check the forecast 3 days before (rainy season)'), on: a });
       else push({ id, cat: 'mv', city: c, t: L(`הסעה ${nm} · ${fd(a)}`, `Transfer ${nm} · ${fd(a)}`), due: add(a, -3), dn: L('נהג או מונית, כמה ימים לפני', 'Driver or taxi, a few days before'), on: a });
@@ -123,8 +131,15 @@ export function bookItems(I: BookInput): Item[] {
   tk('tk_gb', 'zjj', /Glass Bridge|Grand Canyon/, 'גשר הזכוכית', 'Glass Bridge', 30, 'נפתח 30 יום מראש, חלון של שעתיים', 'Opens 30 days ahead, two-hour slots');
   tk('tk_tm', 'zjj', /Tianmen/, 'Tianmen Mountain', 'Tianmen Mountain', 10, 'שבוע ומעלה מראש בעונה', 'A week or more ahead in season');
   tk('tk_gdp', 'ys', /Golden Dragon/, '金龙巡游 Golden Dragon Parade', '金龙巡游 Golden Dragon Parade', 30, 'בדרך כלל רק בשישי ושבת. לבדוק תאריכים חודש מראש ולהזמין ב־i游阳朔', 'Usually Fridays and Saturdays only. Check dates a month ahead and book in i游阳朔');
-  tk('tk_ylr', 'ys', /Yulong/, 'רפסודה Yulong 夏棠码头 → 骥马码头', 'Yulong bamboo raft 夏棠码头 → 骥马码头', 1, 'אונליין, נפתח ב־08:00 (לפי פוסטים), נגמר מהר בעונה', 'Online, opens 08:00 (according to posts), sells out fast in season');
-  tk('tk_rfc', 'gl', /Reed Flute/, 'Reed Flute Cave', 'Reed Flute Cave', 1, 'אונליין, לפחות שעה לפני', 'Online, at least an hour before');
+  tk('tk_ylr', 'ys', /Yulong|Xiatang/, 'רפסודה Yulong 夏棠码头 → 骥马码头', 'Yulong bamboo raft 夏棠码头 → 骥马码头', 1, 'אונליין, נפתח ב־08:00 (לפי פוסטים), נגמר מהר בעונה', 'Online, opens 08:00 (according to posts), sells out fast in season');
+  // Every "book ahead" item in the day plans has a booking here (tools/qa/bookcheck.mjs checks that each rule finds its day)
+  tk('tk_ct', 'gz', /Canton Tower/, 'Canton Tower', 'Canton Tower', 2, 'אם עולים: בסוף שבוע כדאי להזמין מראש', 'If you go up: book ahead at weekends');
+  tk('tk_2r4l', 'gl', /Two Rivers/, 'שיט Two Rivers & Four Lakes', 'Two Rivers & Four Lakes cruise', 1, 'מומלץ אונליין, יציאה בסביבות 20:30', 'Best online, departs around 20:30');
+  tk('tk_ckgn', 'ckg', /Night Cruise/, 'שיט לילה Two Rivers', 'Two Rivers night cruise', 3, '1–3 ימים מראש', '1–3 days ahead');
+  tk('tk_wl', 'ckg', /Wulong/, 'Wulong Karst', 'Wulong Karst', 1, 'לפחות שעתיים מראש', 'At least two hours ahead');
+  tk('tk_yug', 'sh', /Yu Garden/, 'Yu Garden', 'Yu Garden', 2, 'אונליין', 'Online');
+  tk('tk_ubj', 'bj', /Universal/, 'Universal Studios Beijing', 'Universal Studios Beijing', 30, 'כרטיס מתוארך; Universal Express לפי הצורך', 'Dated ticket; Universal Express if you want it');
+  tk('tk_dis', 'sh', /Disneyland/, 'Shanghai Disneyland', 'Shanghai Disneyland', 30, 'כרטיס מתוארך, המחיר לפי היום', 'Dated ticket, price depends on the day');
   if ('gz' in arr) push({ id: 'tk_prc', cat: 'tk', city: 'gz', t: L(`שיט ערב Pearl River · ${fd(arr.gz)}`, `Pearl River night cruise · ${fd(arr.gz)}`), due: add(arr.gz, -2), dn: L('WeChat ״珠江夜游״ או בקופה. דרכון', 'WeChat “珠江夜游” or at the ticket office. Passport'), on: arr.gz });
 
   push({ id: 'pay', cat: 'pr', t: L('Alipay ו־WeChat Pay עם כרטיס אשראי זר', 'Alipay and WeChat Pay with a foreign credit card'), due: add(I.start, -30), dn: L('להגדיר ולבדוק לפני הטיסה', 'Set up and test before you fly') });

@@ -11,8 +11,8 @@
         "en": null
       },
       "when": {
-        "he": "חובה לכל נוסע · לפני הטיסה",
-        "en": null
+        "he": "מומלץ למלא לפני הטיסה · אפשר גם בהגעה",
+        "en": "Best filled in before you fly · can also be done on arrival"
       },
       "url": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
       "go": {
@@ -27,6 +27,10 @@
         {
           "he": "לכל נוסע, כולל ילדים: כל אחד ממלא כרטיס נפרד (אומת 23.11.2026).",
           "en": null
+        },
+        {
+          "he": "מי פטור: מחזיקי תעודת תושב קבע זר בסין, נוסעים בויזה קבוצתית, טרנזיט ישיר עד 24 שעות בלי לצאת מאזור הנמל, נוסעי קרוז שנכנסים ויוצאים באותה אונייה, מי שנכנס במסלול המהיר (E-channel), ואנשי צוות של כלי התחבורה (נבדק 3.12.2026).",
+          "en": "Who is exempt: holders of a Chinese Foreign Permanent Resident ID card, group-visa travellers, direct transit within 24 hours without leaving the port area, cruise passengers entering and leaving on the same ship, travellers using the fast lane (E-channel), and crew of the transport (checked 3.12.2026)."
         }
       ],
       "sources": [
@@ -41,6 +45,13 @@
           "t": {
             "he": "קונסוליית סין",
             "en": "Chinese Consulate"
+          },
+          "u": "https://melbourne.china-consulate.gov.cn/eng/tz/202511/t20251128_11762317.htm"
+        },
+        {
+          "t": {
+            "he": "שגרירות סין במלבורן: ממלאים מראש או בהגעה, ומי פטור",
+            "en": "Chinese Consulate in Melbourne: fill in ahead or on arrival, and who is exempt"
           },
           "u": "https://melbourne.china-consulate.gov.cn/eng/tz/202511/t20251128_11762317.htm"
         }
