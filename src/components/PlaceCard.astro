@@ -44,6 +44,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
           alt={p.name} loading="lazy" width="800" height="500" />
       : <div class="ph" aria-hidden="true"><Icon name={`c_${p.cat}` as any} size={44} /></div>}
     {must && <span class="mustb">{t(lang, 'dest.must')}</span>}
+    {cr && <p class="credit">{t(lang, 'common.photo')}: {cr.href ? <a href={cr.href} target="_blank" rel="noopener"><bdi>{cr.text}</bdi></a> : <bdi>{cr.text}</bdi>}</p>}
   </div>
   <div class="pb">
     <h3><bdi lang="en">{p.name}</bdi></h3>
@@ -77,7 +78,6 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
       {zhParts[0] && <a class="btn" href={am(zhParts[0], cityZh)} target="_blank" rel="noopener">Amap 高德</a>}
       <a class="btn" href={gm(q)} target="_blank" rel="noopener">Google Maps</a>
     </div>
-    {cr && <p class="credit">{t(lang, 'common.photo')}: {cr.href ? <a href={cr.href} target="_blank" rel="noopener"><bdi>{cr.text}</bdi></a> : <bdi>{cr.text}</bdi>}</p>}
   </div>
 </article>
 
@@ -123,13 +123,32 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   .btn { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px;
     background: var(--sage-l); color: var(--forest); text-decoration: none; font-weight: 700; font-size: 14px; }
   .btn:hover { background: var(--forest); color: var(--on-forest); }
-  .credit { margin: 0; font-size: 12px; color: var(--muted); }
+  /* Photo credit sits on the photo, so every card ends with its buttons at the same height */
+  .credit { position: absolute; bottom: 8px; inset-inline-start: 10px; margin: 0; max-width: 70%; font-size: 11px; color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .credit a { color: inherit; }
+  /* Same height for every card in a row: the description shows 3 lines (tap for the rest), the Chinese name one line */
+  .desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .desc.open { display: block; -webkit-line-clamp: unset; }
+  .zhl { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+  .zhi { min-width: 0; }
+  .zhi .zh { overflow: hidden; text-overflow: ellipsis; }
   .atag { justify-self: start; align-self: start; width: fit-content; font-size: 11.5px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 2px 9px; border-radius: 999px; }
   .atag[hidden] { display: none; }
 </style>
 
 <script>
+  // A description cut at 3 lines opens in place on tap
+  // (checked on tap, because cards hidden by a filter have no size when the page loads)
+  document.querySelectorAll<HTMLElement>('.pcard .desc').forEach((d) => {
+    d.tabIndex = 0;
+    const go = () => {
+      if (!d.classList.contains('open') && d.scrollHeight <= d.clientHeight + 2) return;
+      d.classList.toggle('open');
+    };
+    d.addEventListener('click', go);
+    d.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
   document.querySelectorAll<HTMLElement>('.pcard .gal').forEach((g) => {
     const n = g.parentElement?.querySelector('.gcount b');
     if (!n) return;
