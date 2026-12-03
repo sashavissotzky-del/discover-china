@@ -281,6 +281,133 @@
           "en": "Morning and afternoon map"
         }
       }
+    },
+    "d1": {
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            25.150281,
+            110.427524
+          ],
+          "label": {
+            "he": "עולים לשייט: Mopanshan Pier 磨盘山码头",
+            "en": "Board the cruise: Mopanshan Pier 磨盘山码头"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            24.924861,
+            110.479832
+          ],
+          "label": {
+            "he": "השייט על ה־Li River · ליד 九马画山 (נקודה מייצגת)",
+            "en": "Li River cruise · by 九马画山 (a representative point)"
+          }
+        },
+        {
+          "ll": [
+            24.784076,
+            110.493639
+          ],
+          "label": {
+            "he": "יורדים מהשייט ב־Yangshuo: 龙头山码头",
+            "en": "Off the cruise in Yangshuo: 龙头山码头"
+          }
+        },
+        {
+          "stop": 4,
+          "ll": [
+            24.778173,
+            110.490461
+          ],
+          "label": {
+            "he": "West Street 西街",
+            "en": "West Street 西街"
+          }
+        },
+        {
+          "stop": 5,
+          "ll": [
+            24.780285,
+            110.49294
+          ],
+          "label": {
+            "he": "Wangjianglou 望江楼餐吧, על הנהר",
+            "en": "Wangjianglou 望江楼餐吧, on the river"
+          }
+        }
+      ]
+    },
+    "d3": {
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            24.919088,
+            110.521545
+          ],
+          "label": {
+            "he": "Xingping 兴坪古镇",
+            "en": "Xingping old town 兴坪古镇"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            24.924757,
+            110.51497
+          ],
+          "label": {
+            "he": "רפסודה חשמלית: 朝板山码头",
+            "en": "Electric raft: 朝板山码头"
+          }
+        },
+        {
+          "ll": [
+            24.945977,
+            110.485655
+          ],
+          "label": {
+            "he": "九马画山 · שם הרפסודה מסתובבת (בערך)",
+            "en": "九马画山 · where the raft turns back (roughly)"
+          }
+        },
+        {
+          "via": true,
+          "ll": [
+            24.924757,
+            110.51497
+          ]
+        },
+        {
+          "stop": 3,
+          "ll": [
+            24.92544,
+            110.516455
+          ],
+          "label": {
+            "he": "הנוף של שטר ה־20 יואן: 20元人民币背景观景台",
+            "en": "The 20-yuan note view: 20元人民币背景观景台"
+          }
+        }
+      ]
+    },
+    "x1": {
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            25.759111,
+            110.120016
+          ],
+          "label": {
+            "he": "Longji · טרסות Ping'an 平安寨",
+            "en": "Longji · Ping'an terraces 平安寨"
+          }
+        }
+      ]
     }
   },
   "gz": {
@@ -343,6 +470,32 @@
           }
         }
       ]
+    },
+    "l": {
+      "points": [
+        {
+          "stop": 2,
+          "ll": [
+            23.12073,
+            113.264656
+          ],
+          "label": {
+            "he": "Beijing Road 北京路步行街",
+            "en": "Beijing Road 北京路步行街"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            23.116458,
+            113.266271
+          ],
+          "label": {
+            "he": "שיט הלילה: 天字码头",
+            "en": "Night cruise: 天字码头"
+          }
+        }
+      ]
     }
   },
   "gl": {
@@ -391,6 +544,21 @@
           "label": {
             "he": "Two Rivers & Four Lakes 两江四湖",
             "en": "Two Rivers & Four Lakes 两江四湖"
+          }
+        }
+      ]
+    },
+    "x1": {
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            25.759111,
+            110.120016
+          ],
+          "label": {
+            "he": "Longji · טרסות Ping'an 平安寨",
+            "en": "Longji · Ping'an terraces 平安寨"
           }
         }
       ]
@@ -481,6 +649,42 @@
             "he": "Yangtze River Cableway 长江索道",
             "en": "Yangtze River Cableway 长江索道"
           }
+        },
+        {
+          "stop": 5,
+          "ll": [
+            29.568978,
+            106.586752
+          ],
+          "label": {
+            "he": "שיט הלילה: מזח 朝天门",
+            "en": "Night cruise: 朝天门 pier"
+          }
+        }
+      ]
+    },
+    "x1": {
+      "points": [
+        {
+          "ll": [
+            29.420693,
+            107.763159
+          ],
+          "label": {
+            "he": "מרכז המבקרים 武隆喀斯特旅游区游客中心 · משם אוטובוס של האתר",
+            "en": "Visitor centre 武隆喀斯特旅游区游客中心 · the site's bus from here"
+          }
+        },
+        {
+          "stop": 1,
+          "ll": [
+            29.435481,
+            107.801283
+          ],
+          "label": {
+            "he": "Tiansheng Sanqiao 天生三桥",
+            "en": "Three Natural Bridges 天生三桥"
+          }
         }
       ]
     }
@@ -555,6 +759,16 @@
       "auto": true,
       "points": [
         {
+          "ll": [
+            29.115255,
+            110.477641
+          ],
+          "label": {
+            "he": "תחנת הרכבל בעיר 天门山索道下站",
+            "en": "City cable car station 天门山索道下站"
+          }
+        },
+        {
           "stop": 2,
           "ll": [
             29.1045,
@@ -579,6 +793,31 @@
           "label": {
             "he": "Golden Whip Stream 金鞭溪",
             "en": "Golden Whip Stream 金鞭溪"
+          }
+        }
+      ]
+    },
+    "x2": {
+      "points": [
+        {
+          "ll": [
+            29.39888,
+            110.694382
+          ],
+          "label": {
+            "he": "מרכז המבקרים 张家界大峡谷游客接待中心",
+            "en": "Visitor centre 张家界大峡谷游客接待中心"
+          }
+        },
+        {
+          "stop": 1,
+          "ll": [
+            29.397678,
+            110.696802
+          ],
+          "label": {
+            "he": "גשר הזכוכית 张家界大峡谷玻璃桥",
+            "en": "Glass bridge 张家界大峡谷玻璃桥"
           }
         }
       ]
