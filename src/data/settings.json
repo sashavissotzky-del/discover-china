@@ -62,7 +62,8 @@
   "Eling Park": "ckg_eling",
   "Nanluoguxiang": "bj_nlgx",
   "Olympic Park": "bj_oly",
-  "Zhujiajiao": "sh_zjj"
+  "Zhujiajiao": "sh_zjj",
+  "People's Square": "sh_peoplespark"
  },
  "stopIconColors": {
   "⛴": "#467495",

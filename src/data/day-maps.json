@@ -822,19 +822,19 @@
             121.469729
           ],
           "label": {
-            "he": "Nanjing Road · מתחילים ב־People's Square 人民广场",
-            "en": "Nanjing Road · start at People's Square 人民广场"
+            "he": "People's Square 人民广场",
+            "en": "People's Square 人民广场"
           }
         },
         {
           "stop": 2,
           "ll": [
-            31.249759,
-            121.495268
+            31.2355,
+            121.48
           ],
           "label": {
-            "he": "North Bund 北外滩滨江绿地",
-            "en": "North Bund 北外滩滨江绿地"
+            "he": "Nanjing Road East 南京东路",
+            "en": "Nanjing Road East 南京东路"
           }
         },
         {

@@ -430,12 +430,11 @@
     "he": "יום 1",
     "en": null
    },
-   "summary": "People's Square {人民广场} → Nanjing Road East {南京东路} → North Bund {北外滩} at sunset → The Bund {外滩} → back to hotel",
+   "summary": "People's Square {人民广场} → Nanjing Road East {南京东路} → The Bund {外滩} → back to hotel",
    "stops": [
     "HOTEL",
     "People's Square, Shanghai",
     "Nanjing Road Pedestrian Street, Shanghai",
-    "North Bund, Shanghai",
     "The Bund, Shanghai",
     "HOTEL"
    ],

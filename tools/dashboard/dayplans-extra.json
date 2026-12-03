@@ -8,8 +8,8 @@
         "en": "Day 1 · The Bund"
       },
       "title": {
-        "he": "מ־People's Square לאורך Nanjing Road עד הבונד, ו־North Bund בשקיעה",
-        "en": "From People's Square along Nanjing Road to the Bund, and the North Bund at sunset"
+        "he": "מ־People's Square לאורך Nanjing Road עד הבונד",
+        "en": "From People's Square along Nanjing Road to the Bund"
       },
       "anchors": [
         {
@@ -19,6 +19,32 @@
       ],
       "book": [],
       "stops": [
+        {
+          "ic": "🌳",
+          "cat": {
+            "he": "פארק וכיכר",
+            "en": "Park and square"
+          },
+          "slot": {
+            "he": "צהריים",
+            "en": "Midday"
+          },
+          "n": "People's Square",
+          "z": "人民广场",
+          "g": "People's Square, Shanghai",
+          "dur": {
+            "he": "כשעה",
+            "en": "About an hour"
+          },
+          "d": {
+            "he": "מתחילים מהצהריים בטיול בפארק People's Park 人民公园, ליד היציאה מהמטרו.",
+            "en": "Start around midday with a stroll in People's Park 人民公园, by the metro exit."
+          },
+          "tr": {
+            "he": "🚶 ממשיכים לקצה המערבי של הטיילת",
+            "en": "🚶 On to the western end of the promenade"
+          }
+        },
         {
           "ic": "🛍",
           "cat": {
@@ -37,12 +63,12 @@
             "en": "1–2 hours"
           },
           "d": {
-            "he": "מתחילים ב־People's Square 人民广场 והולכים מזרחה לאורך הטיילת עד הבונד, כ־2 ק״מ.",
-            "en": "Start at People's Square 人民广场 and walk east along the promenade to the Bund, about 2 km."
+            "he": "הולכים מזרחה לאורך הטיילת עד הבונד, כ־2 ק״מ.",
+            "en": "Walk east along the promenade to the Bund, about 2 km."
           },
           "tr": {
-            "he": "🚶 ממשיכים מזרחה עד הנהר",
-            "en": "🚶 Keep going east to the river"
+            "he": "🚶 בסוף הטיילת מגיעים לנהר",
+            "en": "🚶 At the end of the promenade you reach the river"
           },
           "hlT": {
             "he": "עצירות בדרך",
@@ -68,37 +94,6 @@
           ]
         },
         {
-          "ic": "🌇",
-          "cat": {
-            "he": "תצפית",
-            "en": "Viewpoint"
-          },
-          "slot": {
-            "he": "שקיעה",
-            "en": "Sunset"
-          },
-          "n": "North Bund",
-          "z": "北外滩",
-          "g": "North Bund, Shanghai",
-          "dur": {
-            "he": "כשעה",
-            "en": "About an hour"
-          },
-          "d": {
-            "he": "הטיילת שמצפון ל־The Bund, עם נוף על Pudong ועל הבניינים ההיסטוריים.",
-            "en": "The promenade north of The Bund, with a view of Pudong and the historic buildings."
-          },
-          "tip": {
-            "he": "מטיילים: ״פחות אנשים, נוף יפה״. בדרך ל־The Bund עוברים בגשר הפלדה Waibaidu 外白渡桥.",
-            "en": "Travellers say: \"fewer people, a beautiful view\". On the way to The Bund you cross the Waibaidu 外白渡桥 steel bridge."
-          },
-          "rn": 1,
-          "tr": {
-            "he": "🚶 כ־15 דק׳ לאורך הנהר (אומדן)",
-            "en": "🚶 About 15 min along the river (estimate)"
-          }
-        },
-        {
           "ic": "✨",
           "cat": {
             "he": "טיילת",
@@ -119,7 +114,6 @@
             "he": "הטיילת ההיסטורית מול קו הרקיע המואר של Pudong.",
             "en": "The historic promenade facing Pudong's lit-up skyline."
           },
-          "rn": 1,
           "hlT": {
             "he": "בערב",
             "en": "In the evening"
@@ -141,7 +135,11 @@
                 "en": "Dinner from Yunnan, near the Bund"
               }
             ]
-          ]
+          ],
+          "tip": {
+            "he": "למטיבי לכת, או למי שמעדיף פחות עומס: North Bund 北外滩, כ־15 דק׳ הליכה צפונה לאורך הנהר (אומדן). גם משם יש תצפית יפה על Pudong ועל הבונד, עם הרבה פחות אנשים.",
+            "en": "For keen walkers, or if you'd rather avoid the crowds: North Bund 北外滩, about 15 min on foot north along the river (estimate). It has a lovely view of Pudong and the Bund too, with far fewer people."
+          }
         }
       ]
     },
@@ -311,12 +309,11 @@
   "_routes": {
     "sh": {
       "0": {
-        "summary": "People's Square {人民广场} → Nanjing Road East {南京东路} → North Bund {北外滩} at sunset → The Bund {外滩} → back to hotel",
+        "summary": "People's Square {人民广场} → Nanjing Road East {南京东路} → The Bund {外滩} → back to hotel",
         "stops": [
           "HOTEL",
           "People's Square, Shanghai",
           "Nanjing Road Pedestrian Street, Shanghai",
-          "North Bund, Shanghai",
           "The Bund, Shanghai",
           "HOTEL"
         ],
@@ -334,5 +331,8 @@
         "mode": "walking"
       }
     }
+  },
+  "_stopImages": {
+    "People's Square": "sh_peoplespark"
   }
 }

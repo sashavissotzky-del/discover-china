@@ -155,7 +155,7 @@ def build(raw):
     out["holidays"] = tr(d["_HOL"])
     out["settings"] = {
         "cityOrder": d["DO"], "fx": tr(d["FX"]), "categories": tr(d["CAT"]),
-        "stopImages": d["STOPIMG"], "stopIconColors": d["DVCOL"],
+        "stopImages": {**d["STOPIMG"], **json.load(open(os.path.join(os.path.dirname(__file__), "dayplans-extra.json"), encoding="utf-8")).get("_stopImages", {})}, "stopIconColors": d["DVCOL"],
         "mapInsets": tr(d["CITYX"]["INSET"]), "allPlacesQuery": d["CITYX"]["ALLQ"],
         "bookingLabels": tr(d["BKLBL"]), "bookingColors": d["BKC5"], "bookingFilters": tr(d["BKCF"]),
         "hebrewWeekdays": d["HEB_D"],
