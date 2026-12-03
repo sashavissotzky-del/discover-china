@@ -180,10 +180,11 @@ import { routeName } from '../../../../lib/routes';
               const pts = (dayMaps as any)[id][d.id].points.map((p: any) => ({ stop: p.stop, ll: p.ll, v: p.v, via: p.via, label: p.label ? tx(p.label, lang) : '' }));
               const v0 = d.variants?.[0][0];
               const cnt = (v?: string) => pts.filter((p: any) => p.stop && (!p.v || p.v === v)).length;
-              const lbl = (n: number) => `${t(lang, 'tc.dayMap')} · ${n === 1 ? t(lang, 'tc.stop1') : t(lang, 'tc.stops').replace('{n}', String(n))}`;
-              const byV = d.variants ? Object.fromEntries(d.variants.map(([v]) => [v, lbl(cnt(v))])) : undefined;
+              const ttl = (dayMaps as any)[id][d.id].title || {};
+              const lbl = (n: number, v?: string) => `${v && ttl[v] ? tx(ttl[v], lang) : t(lang, 'tc.dayMap')} · ${n === 1 ? t(lang, 'tc.stop1') : t(lang, 'tc.stops').replace('{n}', String(n))}`;
+              const byV = d.variants ? Object.fromEntries(d.variants.map(([v]) => [v, lbl(cnt(v), v)])) : undefined;
               return <>
-                <button type="button" class="dmbtn" data-pts={JSON.stringify(pts)} data-lbl={byV ? JSON.stringify(byV) : undefined} aria-expanded="false"><span class="dml">{lbl(cnt(v0))}</span><i class="chev" aria-hidden="true"></i></button>
+                <button type="button" class="dmbtn" data-pts={JSON.stringify(pts)} data-lbl={byV ? JSON.stringify(byV) : undefined} aria-expanded="false"><span class="dml">{lbl(cnt(v0), v0)}</span><i class="chev" aria-hidden="true"></i></button>
                 <div class="dmap" hidden></div>
               </>;
             })()}

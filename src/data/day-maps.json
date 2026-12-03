@@ -1,5 +1,5 @@
 {
-  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026. 'v' = shown only in that variant of the day (with / without the show). 'via' = the line passes here but no marker (e.g. the shuttle back to the start). Points taken from Amap are converted from GCJ-02 to WGS-84 first.",
+  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026. 'v' = shown only in that variant of the day (with / without the show). 'via' = the line passes here but no marker (e.g. the shuttle back to the start). Points taken from Amap are converted from GCJ-02 to WGS-84 first. 'title' (optional, per variant) names a map that covers only part of the day, so the count on the button matches what the map shows.",
   "bj": {
     "d1": {
       "points": [
@@ -103,7 +103,13 @@
             "en": "Yulong Bridge 遇龙桥 · the evening show"
           }
         }
-      ]
+      ],
+      "title": {
+        "noshow": {
+          "he": "מפת הבוקר והצהריים",
+          "en": "Morning and afternoon map"
+        }
+      }
     }
   }
 }

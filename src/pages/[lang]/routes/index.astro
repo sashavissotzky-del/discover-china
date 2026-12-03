@@ -28,20 +28,30 @@ const info = (r: R) => {
   return { dom, rec, flights: dom.filter((l) => rec(l).m === 'flight').length };
 };
 const nightsWord = (n: number) => (n === 1 ? t(lang, 'routes.night') : t(lang, 'routes.nights'));
+// "לילה אחד" / "3 לילות", "טיסה אחת" / "2 טיסות": numbers read as words, not "1 לילות" or "2 טיסה"
+const nightsTxt = (n: number) => (lang === 'he' ? (n === 1 ? 'לילה אחד' : `${n} לילות`) : `${n} ${n === 1 ? 'night' : 'nights'}`);
+const countTxt = (n: number, k: 'flight' | 'train' | 'boat') => {
+  const he = { flight: ['טיסה אחת', 'טיסות'], train: ['רכבת אחת', 'רכבות'], boat: ['שיט אחד', 'שיטים'] }[k];
+  const en = { flight: ['flight', 'flights'], train: ['train', 'trains'], boat: ['boat', 'boats'] }[k];
+  return lang === 'he' ? (n === 1 ? he[0] : `${n} ${he[1]}`) : `${n} ${n === 1 ? en[0] : en[1]}`;
+};
 // Day-by-day plan for a city on the route: the first N regular days, as in "My trip" (optional "x" days are left out)
 type DStop = { n: string; hotel?: number };
 type DDay = { id: string; tab: Text; title: Text; stops: DStop[] };
 const regularDays = (c: string) => ((dayplans as Record<string, { days: DDay[] }>)[c]?.days || []).filter((d) => !d.id.startsWith('x'));
 const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
-import { routeName, routeTag, transfers } from '../../../lib/routes';
+import { routeName, transfers } from '../../../lib/routes';
 import AskAlex from '../../../components/AskAlex.astro';
 import pitch from '../../../data/route-pitch.json';
+import legHours from '../../../data/leg-hours.json';
 import { HE_CITY } from '../../../lib/cities';
 const nm = (c: string) => (lang === 'he' ? HE_CITY[c] : C[c].name);
+// Hours of a transfer as written next to it (leg-hours.json), falling back to the dashboard figure
+const legH = (l: any) => (legHours as any)[`${l.from}_${l.to}`] ?? (l.modes.find((m: any) => m.rec) || l.modes[0]).h ?? 0;
 // The longest transfer on the route (by travel time of the recommended way), in words: helps choose more than "varied" does
 const hardest = (r: R) => {
   const { dom, rec } = info(r);
-  const l = [...dom].sort((a, b) => (rec(b).h ?? 0) - (rec(a).h ?? 0))[0];
+  const l = [...dom].sort((a, b) => legH(b) - legH(a))[0];
   if (!l) return '';
   const m = rec(l), n = tx(m.n, lang) || '', tt = tx(m.t, lang) || '';
   const how = /[+·]/.test(tt) ? tt : `${n}, ${lang === 'en' ? tt.charAt(0).toLowerCase() + tt.slice(1) : tt}`;
@@ -59,6 +69,7 @@ const hardest = (r: R) => {
       <button type="button" data-len="12" aria-pressed="false">12 {t(lang, 'routes.nights')}</button>
       <button type="button" data-len="14" aria-pressed="true" class="on">14 {t(lang, 'routes.nights')}</button>
     </div>
+    <button type="button" role="tab" class="rt rcmpb" data-r="cmp" aria-selected="false">{t(lang, 'routes.compareAll').replace('{n}', String(R.length))}</button>
   </div>
 
   <p class="cityf card" id="cityF" hidden data-tpl={t(lang, 'routes.withCity')} data-names={JSON.stringify(Object.fromEntries(Object.keys(C).map((k) => [k, nm(k)])))}>
@@ -69,16 +80,12 @@ const hardest = (r: R) => {
     {R.map((r, i) => (
       <button type="button" role="tab" class="rt card" data-r={r.id} data-cities={r.s14.map(([c]: any) => c).join(',')} aria-selected={i === 0 ? 'true' : 'false'} style={`--rc:${r.col}`}>
         <span class="rtop"><span class="rl">{r.id}</span><span class="rn">{routeName(r.id, lang)}</span></span>
-        {routeTag(r.id, lang) ? <span class="rtag">{routeTag(r.id, lang)}</span> : <T v={r.tag} lang={lang} class="rtag" />}
+        <span class="rtag">{(pitch as any)[r.id].short[lang]}</span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
         <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span>
         <span class="small muted rbest">{t(lang, 'routes.ideal')}{lang === 'en' ? ' ' : ''}{r.ideal} {t(lang, 'routes.nights')}</span>
       </button>
     ))}
-    <button type="button" role="tab" class="rt card rcmp" data-r="cmp" aria-selected="false">
-      <span class="rtop"><span class="rl cmpi" aria-hidden="true">◎</span><span class="rn">{t(lang, 'routes.compareTab')}</span></span>
-      <span class="small muted">{t(lang, 'routes.allRoutes')}</span>
-    </button>
   </div>
 
   <div class="chooser card" data-choose={t(lang, 'mine.choose')}>
@@ -110,7 +117,7 @@ const hardest = (r: R) => {
 
           <div class="infocol">
             <h2><span class="rl big" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</h2>
-            {routeTag(r.id, lang) ? <p class="rtag2">{routeTag(r.id, lang)}</p> : <T v={r.tag} lang={lang} as="p" class="rtag2" />}
+            <p class="rtag2">{(pitch as any)[r.id].short[lang]}</p>
             <p class="pitch">{(pitch as any)[r.id][lang]}</p>
             <p class="hard small"><b>{t(lang, 'routes.hardest')}</b> <span>{hardest(r)}</span></p>
 
@@ -201,18 +208,18 @@ const hardest = (r: R) => {
         const n12 = Object.fromEntries(r.s12), n14 = Object.fromEntries(r.s14);
         const tot = (st: [string, number][]) => st.reduce((a, [, n]) => a + n, 0);
         const count = (m: string) => dom.filter((l) => rec(l).m === m).length;
-        const hours = Math.round(dom.reduce((a, l) => a + ((rec(l) as Mode & { h?: number }).h || 0), 0));
+        const hours = Math.round(dom.reduce((a, l) => a + legH(l), 0));
         return (
           <a class="mcard card" href={`#${r.id}`} data-go={r.id}>
             <MiniMap stops={order} legs={r.legs} />
-            <h3><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)} {routeTag(r.id, lang) ? <span class="mtag">{routeTag(r.id, lang)}</span> : <T v={r.tag} lang={lang} class="mtag" />}</h3>
+            <h3><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)} <span class="mtag">{(pitch as any)[r.id].short[lang]}</span></h3>
             <ul class="mrows">
               {order.map((c, k) => {
                 const leg = dom[k]; const m = leg && rec(leg);
                 return (
                   <li>
-                    <span class="mc"><bdi><b>{nm(c)}</b></bdi> <span class="zh" lang="zh">{C[c].zh}</span>
-                      <span class="muted small"> · <span class="bylen" data-len="12" hidden>{n12[c]}</span><span class="bylen" data-len="14">{n14[c]}</span> {t(lang, 'routes.nights')}</span></span>
+                    <span class="mc"><bdi><b>{nm(c)}</b></bdi> <bdi class="zh" lang="zh">{C[c].zh}</bdi>
+                      <span class="muted small"> · <bdi class="bylen" data-len="12" hidden>{nightsTxt(n12[c])}</bdi><bdi class="bylen" data-len="14">{nightsTxt(n14[c])}</bdi></span></span>
                     {m ? <span class={`mode ${m.m}`}><T v={m.t} lang={lang} /></span> : <span class="mode home">{t(lang, 'routes.home')}</span>}
                   </li>
                 );
@@ -220,7 +227,7 @@ const hardest = (r: R) => {
             </ul>
             <p class="msum small"><b>{order.length} {t(lang, 'routes.cities')} · <span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span> {t(lang, 'routes.nights')}</b></p>
             <div class="mtiles">
-              <div><b>{flights > 0 && <>{flights} {t(lang, 'mode.flight')}</>}{flights > 0 && (count('train') || count('boat') || count('car')) ? ' · ' : ''}{count('train') > 0 && <>{count('train')} {t(lang, 'mode.train')}</>}{(count('boat') + count('car')) > 0 && <> · {count('boat') + count('car')} {t(lang, 'mode.boat')}</>}</b><span>{t(lang, 'routes.transfers')}</span></div>
+              <div><b>{[flights > 0 && countTxt(flights, 'flight'), count('train') > 0 && countTxt(count('train'), 'train'), (count('boat') + count('car')) > 0 && countTxt(count('boat') + count('car'), 'boat')].filter(Boolean).join(' · ')}</b><span>{t(lang, 'routes.transfers')}</span></div>
               <div><b>{t(lang, 'routes.about')}{hours} {t(lang, 'routes.hours')}</b><span>{t(lang, 'routes.netTravel')}</span></div>
             </div>
           </a>
@@ -239,7 +246,7 @@ const hardest = (r: R) => {
           {R.map((r) => {
             const { dom, rec, flights } = info(r);
             const tot = (st: [string, number][]) => st.reduce((a, [, n]) => a + n, 0);
-            const hours = Math.round(dom.reduce((a, l) => a + ((rec(l) as Mode & { h?: number }).h || 0), 0));
+            const hours = Math.round(dom.reduce((a, l) => a + legH(l), 0));
             return (
               <tr>
                 <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</a><T v={r.best} lang={lang} as="span" class="cbest" /></th>
@@ -331,12 +338,17 @@ const hardest = (r: R) => {
 <style>
   .pt { color: var(--forest); }
   .intro { margin: 8px 0 8px; max-width: 680px; }
-  .lenbar { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+  .lenbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+  /* Compare: a clear action next to the trip length, not a sixth route card (review 3.12) */
+  .rt.rcmpb { display: inline-flex; align-items: center; justify-content: center; margin-inline-start: auto; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--forest);
+    background: var(--card); color: var(--forest); font: 700 15px var(--f-body); cursor: pointer; }
+  .rt.rcmpb[aria-selected='true'] { background: var(--forest); color: var(--on-forest); }
+  @media (max-width: 599px) { .rt.rcmpb { margin-inline-start: 0; width: 100%; } }
   .seg { display: inline-flex; background: var(--card); box-shadow: var(--shadow); border-radius: 999px; padding: 4px; }
   .seg button { border: 0; background: none; min-height: 36px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; }
   .seg button.on { background: var(--forest); color: var(--on-forest); }
 
-  .rtabs { display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; padding: 14px 2px 12px; scroll-margin-top: 12px; }
+  .rtabs { display: grid; grid-template-columns: repeat(5, minmax(150px, 1fr)); gap: 10px; overflow-x: auto; padding: 14px 2px 12px; scroll-margin-top: 12px; }
   /* Every route card has the same rows in the same place: letter + name, tag, cities · transfers, best length, (mine) */
   .rt { border: 2px solid transparent; text-align: start; padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; color: var(--ink); font: inherit; }
   .rt[aria-selected='true'] { border-color: var(--forest); }
@@ -445,9 +457,10 @@ const hardest = (r: R) => {
   .mtag { font-size: 12px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 2px 8px; border-radius: 999px; }
   .mrows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-size: 14px; }
   .mrows li { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .mc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mc { flex: 1; min-width: 0; line-height: 1.4; }
   .mc .zh { color: var(--muted); }
-  .mrows .mode { flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Long transfer times wrap to a second line instead of being cut with '…' (review 3.12) */
+  .mrows .mode { flex: none; max-width: 52%; white-space: normal; line-height: 1.35; text-align: start; border-radius: 10px; }
   .mode.home { background: var(--sage-l); color: var(--muted); }
   .msum { margin: 2px 0 0; }
   .mtiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -456,7 +469,7 @@ const hardest = (r: R) => {
   .mtiles span { font-size: 12px; color: var(--muted); }
 
   @media (max-width: 899px) {
-    .rtabs { grid-template-columns: repeat(6, 172px); }
+    .rtabs { grid-template-columns: repeat(5, 172px); }
     .rgrid { grid-template-columns: 1fr; }
     .pc { grid-template-columns: 1fr; }
     .mapcol { position: static; }
