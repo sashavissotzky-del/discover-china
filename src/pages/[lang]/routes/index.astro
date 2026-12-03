@@ -39,6 +39,16 @@ const countTxt = (n: number, k: 'flight' | 'train' | 'boat') => {
 type DStop = { n: string; hotel?: number };
 type DDay = { id: string; tab: Text; title: Text; stops: DStop[] };
 const regularDays = (c: string) => ((dayplans as Record<string, { days: DDay[] }>)[c]?.days || []).filter((d) => !d.id.startsWith('x'));
+// Zhangjiajie: the Tianmen day is slept near it in town, so a stay longer than that day's place in the plan means a second hotel (as in "My trip" bookings)
+const ZJJ_TM = regularDays('zjj').findIndex((d) => d.stops.some((s) => typeof s.n === 'string' && /Tianmen/.test(s.n)));
+const zjjSplit = (n: number) => (ZJJ_TM > 0 && n > ZJJ_TM ? [ZJJ_TM, n - ZJJ_TM] : null);
+const hotelChanges = (st: [string, number][]) => st.length - 1 + (st.some(([c, n]) => c === 'zjj' && zjjSplit(n)) ? 1 : 0);
+const byLen = (a: string | number, b: string | number) => (String(a) === String(b) ? String(b) : `<span class="bylen" data-len="12" hidden>${a}</span><span class="bylen" data-len="14">${b}</span>`);
+// The pitch sentence, with {hc} (hotel changes) and {<city>} (nights there) filled for 12 and 14 nights
+const fillPitch = (r: { s12: [string, number][]; s14: [string, number][] }, txt: string) => {
+  const n12 = Object.fromEntries(r.s12), n14 = Object.fromEntries(r.s14);
+  return txt.replace(/\{hc\}/g, byLen(hotelChanges(r.s12), hotelChanges(r.s14))).replace(/\{(\w+)\}/g, (_, c) => (c in n14 ? byLen(nightsTxt(n12[c] ?? 0), nightsTxt(n14[c])) : _));
+};
 const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
 import { routeName, transfers } from '../../../lib/routes';
 import AskAlex from '../../../components/AskAlex.astro';
@@ -82,7 +92,7 @@ const hardest = (r: R) => {
         <span class="rtop"><span class="rl">{r.id}</span><span class="rn">{routeName(r.id, lang)}</span></span>
         <span class="rtag">{(pitch as any)[r.id].short[lang]}</span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
-        <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span>
+        <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span><span class="small rmeta"><Fragment set:html={t(lang, 'routes.nHotels').replace('{n}', byLen(hotelChanges(r.s12), hotelChanges(r.s14)))} /></span>
         <span class="small muted rbest">{t(lang, 'routes.ideal')}{lang === 'en' ? ' ' : ''}{r.ideal} {t(lang, 'routes.nights')}</span>
       </button>
     ))}
@@ -118,13 +128,13 @@ const hardest = (r: R) => {
           <div class="infocol">
             <h2><span class="rl big" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</h2>
             <p class="rtag2">{(pitch as any)[r.id].short[lang]}</p>
-            <p class="pitch">{(pitch as any)[r.id][lang]}</p>
+            <p class="pitch" set:html={fillPitch(r, (pitch as any)[r.id][lang])}></p>
             <p class="hard small"><b>{t(lang, 'routes.hardest')}</b> <span>{hardest(r)}</span></p>
 
             <div class="tiles">
               <div class="tile"><b><span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span></b><span>{t(lang, 'routes.nights')}</span></div>
-              <div class="tile"><b>{order.length}</b><span>{t(lang, 'routes.cities')}</span></div>
               <div class="tile"><b>{dom.length}</b><span>{t(lang, 'routes.transfers')}</span></div>
+              <div class="tile"><b set:html={byLen(hotelChanges(r.s12), hotelChanges(r.s14))}></b><span>{t(lang, 'routes.hotelCh')}</span></div>
               <div class="tile"><b>{flights}</b><span>{t(lang, 'routes.flights')}</span></div>
             </div>
             <p class="small muted why"><b>{t(lang, 'routes.why')}:</b> <T v={r.why} lang={lang} /></p>
@@ -143,7 +153,7 @@ const hardest = (r: R) => {
                         <h3><span class="cn" style={`--cc:${C[c].color}`}>{k + 1}</span> <bdi>{nm(c)}</bdi> <span class="zh" lang="zh">{C[c].zh}</span></h3>
                         <details class="tdays">
                           <summary class="small">
-                            <span class="muted"><span class="bylen" data-len="12" hidden>{n12[c]} {nightsWord(n12[c])}</span><span class="bylen" data-len="14">{n14[c]} {nightsWord(n14[c])}</span></span>
+                            <span class="muted"><span class="bylen" data-len="12" hidden>{n12[c]} {nightsWord(n12[c])}</span><span class="bylen" data-len="14">{n14[c]} {nightsWord(n14[c])}</span></span>{c === 'zjj' && (zjjSplit(n12[c]) || zjjSplit(n14[c])) && <span class="small muted zsplit" set:html={' · ' + byLen(zjjSplit(n12[c]) ? t(lang, 'routes.zjjSplit').replace('{a}', nightsTxt(zjjSplit(n12[c])![0])).replace('{b}', nightsTxt(zjjSplit(n12[c])![1])) : '', zjjSplit(n14[c]) ? t(lang, 'routes.zjjSplit').replace('{a}', nightsTxt(zjjSplit(n14[c])![0])).replace('{b}', nightsTxt(zjjSplit(n14[c])![1])) : '')} />}
                             <span class="tdl">{t(lang, 'routes.dayPlan')}</span><i class="chev" aria-hidden="true"></i>
                           </summary>
                           <ol class="dlist">
