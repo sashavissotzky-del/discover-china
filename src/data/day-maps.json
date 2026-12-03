@@ -113,14 +113,41 @@
             "he": "יוצאים בשער 新建宫门, ליד גשר 17 הקשתות",
             "en": "Leave by 新建宫门 gate, by the Seventeen-Arch Bridge"
           }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            39.937598,
+            116.387094
+          ],
+          "label": {
+            "he": "Shichahai · גשר Yinding 银锭桥, בין Qianhai ל־Houhai",
+            "en": "Shichahai · Yinding Bridge 银锭桥, between Qianhai and Houhai"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
+            39.932239,
+            116.396868
+          ],
+          "label": {
+            "he": "Nanluoguxiang · הכניסה הדרומית 南锣鼓巷(南门), ליד המטרו",
+            "en": "Nanluoguxiang · south entrance 南锣鼓巷(南门), by the metro"
+          }
+        },
+        {
+          "stop": 4,
+          "ll": [
+            39.894749,
+            116.397653
+          ],
+          "label": {
+            "he": "Qianmen Street 前门大街 · רחוב הולכי רגל, ובצדו המערבי סמטאות Dashilar",
+            "en": "Qianmen Street 前门大街 · pedestrian street, with the Dashilar lanes on its west side"
+          }
         }
-      ],
-      "title": {
-        "*": {
-          "he": "מפת ארמון הקיץ",
-          "en": "Summer Palace map"
-        }
-      }
+      ]
     }
   },
   "ys": {
