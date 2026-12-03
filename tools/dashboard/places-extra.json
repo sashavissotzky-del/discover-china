@@ -1,0 +1,21 @@
+{
+  "_about": "Places added on the site that are not in the dashboard. build_data.py appends them to places.json on every re-extraction, so they are never lost. Same fields as places.json; 'en' can be filled here directly.",
+  "sh": [
+    {
+      "name": "Guangfulin Cultural Relics Park",
+      "zh": "广富林文化遗址",
+      "cat": "sight",
+      "desc": {
+        "he": "פארק ארכאולוגי ב־Songjiang, בפאתי שנגחאי: מבני מוזיאון עם גגות משופעים ששוקעים באגם, והתערוכה עצמה מתחת למים. הסיפור של שנגחאי מכפר עתיק לעיר, עם הרבה שחזורים שילדים אוהבים.",
+        "en": "An archaeological park in Songjiang, on the edge of Shanghai: museum buildings with sloping roofs that sink into a lake, and the exhibition itself under the water. Shanghai's story from ancient village to city, with plenty of reconstructions children enjoy."
+      },
+      "time": { "he": "חצי יום", "en": "Half a day" },
+      "tips": {
+        "he": "הפארק פתוח כל השנה. המוזיאון מתחת למים (广富林文化展示馆): 9:00–16:30, ¥30 למבוגר ו־¥15 לילד (Ctrip ו־Qunar, 12.2026). 松江区广富林路3260弄. מטרו קו 9 עד 松江大学城, ומשם אוטובוס 松江15 או 24, שש תחנות עד 华东政法大学. נסיעה ארוכה מהמרכז, אז כדאי להקדיש לו חצי יום.",
+        "en": "The park is open all year. The underwater museum (广富林文化展示馆): 9:00–16:30, ¥30 adults and ¥15 children (Ctrip and Qunar, 12.2026). 松江区广富林路3260弄. Metro Line 9 to 松江大学城, then bus 松江15 or 24, six stops to 华东政法大学. It is a long ride from the centre, so give it half a day."
+      },
+      "img": "sh_guangfulin",
+      "mapQuery": "Guangfulin Cultural Relics Park, Songjiang, Shanghai"
+    }
+  ]
+}

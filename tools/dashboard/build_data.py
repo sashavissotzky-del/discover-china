@@ -5,7 +5,7 @@ still waiting for an English translation. Names that are already English/Chinese
 
 Run:  python3 tools/dashboard/build_data.py <dashboard-raw.json> <out_dir>
 """
-import json, re, sys, os
+import json, os, re, sys
 
 HEB = re.compile(r'[֐-׿]')
 
@@ -84,6 +84,13 @@ def build(raw):
             "tips": tr(p[5]), "img": p[6] or PLACE_IMG.get(cid, {}).get(p[0], ""), **({"mapQuery": p[7]} if len(p) > 7 else {}),
             **({"area": d["DSTP"][cid][p[0]].split(",")} if p[0] in d.get("DSTP", {}).get(cid, {}) else {}),
         } for p in d["P"][cid]]
+    # Places added on the site only (places-extra.json): appended, so a new dashboard export keeps them
+    extra = json.load(open(os.path.join(os.path.dirname(__file__), "places-extra.json"), encoding="utf-8"))
+    for cid, lst in extra.items():
+        if cid.startswith("_"):
+            continue
+        have = {p["name"] for p in places.get(cid, [])}
+        places.setdefault(cid, []).extend(p for p in lst if p["name"] not in have)
     out["places"] = places
 
     # --- Practical info (hours, tickets) — only verified sources -------------
