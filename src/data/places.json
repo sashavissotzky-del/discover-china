@@ -963,7 +963,7 @@
     "en": null
    },
    "tips": {
-    "he": "מסלול הליכה: מתחילים ב־APOLI ITABAKERY, עוברים ליד Wukang Mansion והולכים צפונה לאורך הרחוב, בין וילות ובתי דירות בסגנון אירופי מימי הזיכיון הצרפתי (בעיקר שנות ה־20 וה־30) וחנויות וינטג׳. בדרך: גלידה ב־FLUFFY ICE CREAM וחנות הבשמים 观夏. בקצה הרחוב פונים ל־Anfu Road: צהריים ב־RAC, חנות הדגל של adidas Originals ו־HARMAY. רחוב שקט מתחת לעצים, הכי נעים ברגל.",
+    "he": "מסלול הליכה: מתחילים ב־APOLI ITABAKERY, עוברים ליד Wukang Mansion והולכים צפונה לאורך הרחוב, בין וילות ובתי דירות בסגנון אירופי מימי הזיכיון הצרפתי (בעיקר שנות ה־20 וה־30) וחנויות וינטג׳. בדרך: גלידה ב־FLUFFY ICE CREAM, מאצ׳ה ב־THE MATCHA TOKYO וחנות הבשמים 观夏. בקצה הרחוב פונים ל־Anfu Road: צהריים ב־RAC, חנות הדגל של adidas Originals ו־HARMAY. רחוב שקט מתחת לעצים, הכי נעים ברגל.",
     "en": null
    },
    "img": "sh_wukang",
@@ -3030,6 +3030,28 @@
    },
    "img": "",
    "mapQuery": "观夏闲庭 湖南路111号 上海",
+   "area": [
+    "xh"
+   ]
+  },
+  {
+   "name": "THE MATCHA TOKYO",
+   "zh": "THE MATCHA TOKYO (武康路店)",
+   "cat": "cafe",
+   "desc": {
+    "he": "רשת מאצ׳ה יפנית על Wukang Road: לאטה מאצ׳ה וגלידת ג׳לטו מאצ׳ה, עם מאצ׳ה אורגנית. מקום פופולרי, ובשעות העומס יש תור.",
+    "en": "A Japanese matcha chain on Wukang Road: matcha lattes and matcha gelato, made with organic matcha. Popular, with a queue at peak times."
+   },
+   "time": {
+    "he": "משקה · כ־¥36 לאדם",
+    "en": "A drink · about ¥36 per person"
+   },
+   "tips": {
+    "he": "09:30–21:30. 徐汇区武康路115号, כ־390 מ׳ מיציאה 3 של מטרו Shanghai Library, כמה צעדים מ־FLUFFY ICE CREAM. ב־Amap יש עסקאות לזוג (שני משקאות או ג׳לטו) בכ־¥64. דירוג 4.6 (23 ביקורות, Amap 12.2026).",
+    "en": "09:30–21:30. 徐汇区武康路115号, about 390 m from exit 3 of Shanghai Library metro, a few steps from FLUFFY ICE CREAM. Amap has deals for two (two drinks or gelato) at about ¥64. Rated 4.6 (23 reviews, Amap 12.2026)."
+   },
+   "img": "",
+   "mapQuery": "THE MATCHA TOKYO 武康路115号 上海",
    "area": [
     "xh"
    ]
