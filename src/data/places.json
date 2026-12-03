@@ -1666,7 +1666,7 @@
     "he": "סניפים בכל העיר. כפתור Amap מחפש \"喜茶\" ומראה את הסניף הקרוב. לדוגמה: 淮海中路渔阳里店 (4.4), 港汇恒隆店 (4.3). דירוגים 4.1–4.4 (Amap 11.2026).",
     "en": null
    },
-   "img": "",
+   "img": "sh_heytea",
    "mapQuery": "",
    "area": [
     "*"
@@ -1776,7 +1776,7 @@
     "he": "8:00–23:00. 静安区南京西路789号, בקניון HKRI Taikoo Hui (兴业太古汇), ליד West Nanjing Road. דירוג 4.7 (1,411 ביקורות, Amap 11.2026). יש שירות חריטת שם על מוצרים.",
     "en": null
    },
-   "img": "",
+   "img": "sh_sbux",
    "mapQuery": "",
    "area": [
     "ja"
@@ -2855,7 +2855,7 @@
     "he": "08:30–22:00. 黄浦区南京东路800号, בניין 第一百货 C, קומת קרקע, בצד של People's Square. בייגל שעועית אדומה ¥30, שוקולד מריר ¥20, ורדים וגבינה ¥19, לאטה ¥36. דירוג 4.5 (133 ביקורות, Amap 12.2026).",
     "en": "08:30–22:00. 黄浦区南京东路800号, 第一百货 building C, ground floor, at the People's Square end. Red bean bagel ¥30, dark chocolate ¥20, rose and cheese ¥19, latte ¥36. Rated 4.5 (133 reviews, Amap 12.2026)."
    },
-   "img": "",
+   "img": "sh_beigel",
    "mapQuery": "BEIGEL TREE 贝果树 南京东路800号 上海",
    "area": [
     "hp"
@@ -3050,10 +3050,54 @@
     "he": "09:30–21:30. 徐汇区武康路115号, כ־390 מ׳ מיציאה 3 של מטרו Shanghai Library, כמה צעדים מ־FLUFFY ICE CREAM. ב־Amap יש עסקאות לזוג (שני משקאות או ג׳לטו) בכ־¥64. דירוג 4.6 (23 ביקורות, Amap 12.2026).",
     "en": "09:30–21:30. 徐汇区武康路115号, about 390 m from exit 3 of Shanghai Library metro, a few steps from FLUFFY ICE CREAM. Amap has deals for two (two drinks or gelato) at about ¥64. Rated 4.6 (23 reviews, Amap 12.2026)."
    },
-   "img": "",
+   "img": "sh_matchatokyo",
    "mapQuery": "THE MATCHA TOKYO 武康路115号 上海",
    "area": [
     "xh"
+   ]
+  },
+  {
+   "name": "Din Tai Fung (iapm)",
+   "zh": "鼎泰丰 (上海环贸店)",
+   "cat": "eat",
+   "desc": {
+    "he": "רשת הכופתאות הטייוואנית המפורסמת, בקניון iapm על Huaihai Road. מטבח נקי ומדויק שמתאים גם לילדים: שיאולונגבאו, כיסוני שרימפס בשמן צ׳ילי ונודלס במרק צלול.",
+    "en": "The famous Taiwanese dumpling chain, in the iapm mall on Huaihai Road. Clean, precise cooking that works for kids too: xiaolongbao, shrimp wontons in chili oil and noodles in clear broth."
+   },
+   "time": {
+    "he": "ארוחה · כ־¥149 לאדם",
+    "en": "A meal · about ¥149 per person"
+   },
+   "tips": {
+    "he": "11:00–21:00. 徐汇区淮海中路999号 环贸iapm, קומה 3. יש כיסאות תינוק, ואפשר להזמין שולחן ב־Amap. 小笼包 ¥46, 蟹粉小笼包 ¥75, 红油虾肉抄手 ¥70, 油炸排骨面 ¥85. דירוג 4.5 (239 ביקורות, Amap 12.2026).",
+    "en": "11:00–21:00. 徐汇区淮海中路999号 iapm, 3rd floor. High chairs available, and you can book a table on Amap. 小笼包 ¥46, 蟹粉小笼包 ¥75, 红油虾肉抄手 ¥70, 油炸排骨面 ¥85. Rated 4.5 (239 reviews, Amap 12.2026)."
+   },
+   "img": "sh_dtf",
+   "mapQuery": "鼎泰丰 上海环贸店 淮海中路999号",
+   "area": [
+    "xh"
+   ]
+  },
+  {
+   "name": "BARBARIAN (Wuding Road)",
+   "zh": "BARBARIAN (武定路店)",
+   "cat": "eat",
+   "desc": {
+    "he": "גריל ובר בחצר מוארת בנרות ובבדים: שיפודי בשר ועוף, חציל צלוי עם גבינה ורטבים חריפים ירוקים ואדומים. האוכל טוב לא פחות מהקוקטיילים.",
+    "en": "A grill and bar in a courtyard lit with candles and draped fabric: meat and chicken skewers, baked aubergine with cheese, and green and red hot sauces. The food is as good as the cocktails."
+   },
+   "time": {
+    "he": "ארוחת ערב · כ־¥216 לאדם",
+    "en": "Dinner · about ¥216 per person"
+   },
+   "tips": {
+    "he": "16:00–01:00, ערב בלבד. 静安区武定路1019号. אפשר להזמין שולחן ב־Amap. 野蛮人烤茄子 (חציל) ¥48, 烤鸡肉 (עוף) ¥35, מגש שיפודים לזוג ¥228, קוקטייל פירות ¥60. דירוג 4.7 (109 ביקורות, Amap 12.2026).",
+    "en": "16:00–01:00, evenings only. 静安区武定路1019号. You can book a table on Amap. 野蛮人烤茄子 (aubergine) ¥48, 烤鸡肉 (chicken) ¥35, skewer platter for two ¥228, fruit cocktail ¥60. Rated 4.7 (109 reviews, Amap 12.2026)."
+   },
+   "img": "sh_barbarian",
+   "mapQuery": "BARBARIAN 武定路1019号 上海",
+   "area": [
+    "ja"
    ]
   }
  ]

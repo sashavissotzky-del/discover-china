@@ -117,5 +117,36 @@
   "sh_matchawang": {
     "file": "img/site/sh_matchawang.webp",
     "credit": "@|אלכס"
+  },
+  "sh_dtf": {
+    "file": "img/site/sh_dtf.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_heytea": {
+    "file": "img/site/sh_heytea.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_sbux": {
+    "file": "img/site/sh_sbux.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_barbarian": {
+    "file": "img/site/sh_barbarian.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_wxz": {
+    "file": "img/site/sh_wxz.webp",
+    "credit": "@|אלכס",
+    "more": [
+      "sh_wxz2"
+    ]
+  },
+  "sh_beigel": {
+    "file": "img/site/sh_beigel.webp",
+    "credit": "@|אלכס"
+  },
+  "sh_matchatokyo": {
+    "file": "img/site/sh_matchatokyo.webp",
+    "credit": "@|אלכס"
   }
 }

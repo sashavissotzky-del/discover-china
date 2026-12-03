@@ -33,7 +33,7 @@ const CODE: Record<Lang, [number, string][]> = {
 const codeTxt = (c: number, L: Lang) => (CODE[L].find(([k]) => c <= k) || CODE[L][CODE[L].length - 1])[1];
 
 // The visitor's days in this city: [from, to) in UTC ms, or the trip's start if the city is not on the route, or null
-export function cityDates(city: string): { from: number; to: number } | null {
+export function cityDates(city: string): { from: number; to: number; off?: boolean } | null {
   const tr = getTrip();
   if (!tr.start) return null;
   const start = parse(tr.start);
@@ -42,7 +42,7 @@ export function cityDates(city: string): { from: number; to: number } | null {
   let off = 0;
   for (const [c, n] of st) { if (c === city) return { from: start + off * DAY, to: start + (off + n) * DAY }; off += n; }
   const total = st.reduce((a, [, n]) => a + n, 0) || 14;
-  return { from: start, to: start + total * DAY };
+  return { from: start, to: start + total * DAY, off: true };
 }
 
 async function forecast(city: string) {
@@ -59,9 +59,12 @@ function monthly(city: string, t: number, L: Lang, form: string, label: string) 
   return form === 'short' ? `${deg(lo, hi)} ${label}` : `${label} · ${deg(lo, hi)} · ${words} <small class="wxsrc">(${T[L].avg})</small>`;
 }
 
+const rg = (r: { from: number; to: number; off?: boolean }) => r.off ? MON[L0][new Date(r.from).getUTCMonth()] : `· <bdi dir="ltr">${sd(r.from)}–${sd(r.to)}</bdi>`;
 const dl = (form: string, r: { from: number; to: number }, L: Lang) => (form === 'trip' ? T[L].wx : `${T[L].yourDates} · <bdi dir="ltr">${sd(r.from)}–${sd(r.to)}</bdi>`);
 
+let L0: Lang = 'he';
 export async function fillWeather(L: Lang) {
+  L0 = L;
   const els = [...document.querySelectorAll<HTMLElement>('[data-wx]')];
   for (const el of els) {
     const city = el.dataset.wx!, form = el.dataset.wxForm || 'long';
@@ -77,18 +80,18 @@ export async function fillWeather(L: Lang) {
         el.innerHTML = form === 'short' ? `<bdi dir="ltr">${now}°</bdi> ${T[L].now}` : `${T[L].today} · <bdi dir="ltr">${now}°</bdi> ${T[L].now} (${deg(lo, hi)}) · ${codeTxt(j.current.weather_code, L)}`;
       } else if (rng.from - today <= 14 * DAY && rng.to > today) {
         // Dates within the forecast window: the real forecast for those days
-        el.innerHTML = monthly(city, rng.from, L, form, form === 'short' ? MON[L][new Date(rng.from).getUTCMonth()] : dl(form, rng, L));
+        el.innerHTML = monthly(city, rng.from, L, form, form === 'short' ? rg(rng) : dl(form, rng, L));
         const j = await forecast(city);
         const ix = (j.daily.time as string[]).map((s, i) => [parse(s), i] as const).filter(([t]) => t >= rng.from && t < rng.to).map(([, i]) => i);
         if (!ix.length) continue;
         const lo = Math.round(Math.min(...ix.map((i) => j.daily.temperature_2m_min[i]))), hi = Math.round(Math.max(...ix.map((i) => j.daily.temperature_2m_max[i])));
         const wet = ix.filter((i) => (j.daily.precipitation_sum[i] || 0) >= 1).length;
         const rain = wet ? T[L].rainy.replace('{n}', String(wet)).replace('{m}', String(ix.length)) : T[L].norain;
-        el.innerHTML = form === 'short' ? `${deg(lo, hi)} ${T[L].yourDates}` : `${dl(form, rng, L)} · ${deg(lo, hi)} · ${rain} <small class="wxsrc">(${T[L].fc})</small>`;
+        el.innerHTML = form === 'short' ? `${deg(lo, hi)} ${rg(rng)}` : `${dl(form, rng, L)} · ${deg(lo, hi)} · ${rain} <small class="wxsrc">(${T[L].fc})</small>`;
       } else {
         // Further away: the average for the month of the stay (its middle day)
         const mid = rng.from + Math.floor((rng.to - rng.from) / DAY / 2) * DAY;
-        el.innerHTML = monthly(city, mid, L, form, form === 'short' ? MON[L][new Date(mid).getUTCMonth()] : dl(form, rng, L));
+        el.innerHTML = monthly(city, mid, L, form, form === 'short' ? rg(rng) : dl(form, rng, L));
       }
     } catch { /* keep the monthly average already shown */ }
   }
