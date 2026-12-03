@@ -17,6 +17,7 @@ import dayplans from '../../../../data/dayplans.json';
 import dayroutes from '../../../../data/day-routes.json';
 import stayAreas from '../../../../data/stay-areas.json';
 import { locationFacts, hotelLL, placeLL, type LL } from '../../../../lib/geo';
+import winterData from '../../../../data/place-winter.json';
 import hotels from '../../../../data/hotels.json';
 import practical from '../../../../data/practical.json';
 import daySummary from '../../../../data/day-summary.json';
@@ -42,6 +43,8 @@ const P = (places as Record<string, { name: string; img: string }[]>)[id];
 const stopImg: Record<string, string> = settings.stopImages;
 const imgFor = (s: Stop) => stopImg[s.n] || P.find((p) => p.name === s.n)?.img || '';
 type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | Text | null; closedMonday?: number };
+const WD = winterData as unknown as Record<string, { he: string; en: string }> & { _alias: Record<string, string> };
+const WIN = (n: string) => WD[WD._alias[n] || n] && !n.startsWith('_') ? WD[WD._alias[n] || n] : null;
 const PRm = practical as Record<string, PR>;
 // "More hotels in the area": Trip.com city id (from trip.com/hotels/<city>-hotels-list-<id>/) and a Booking.com search phrase
 const MORE: Record<string, { trip: number; area: string }> = {
@@ -222,6 +225,7 @@ import { routeName } from '../../../../lib/routes';
         {d.stops.map((s, k) => {
           const pic = imgFor(s);
           const pr = PRm[s.n];
+          const win = typeof s.n === 'string' && !s.hotel ? WIN(s.n) : null;
           return (
             <li class="stop" data-v={s.v} data-ll={!s.hotel && !/^Check (in|out)$/.test(s.n) ? placeLL(id, s.n)?.join(',') : undefined} hidden={!!d.variants && !!s.v && s.v !== d.variants[0][0]}>
               <details>
@@ -234,6 +238,7 @@ import { routeName } from '../../../../lib/routes';
                     <T v={s.slot} lang={lang} class="sslot small" strip />
                     <span class="fromh small" hidden></span>
                     {pr?.closedMonday && <span class="ctag">{t(lang, 'warn.tag')}</span>}
+                    {win && <span class="ctag" data-wint hidden>{t(lang, 'dest.winter')}</span>}
                     {!s.hotel && alertsFor(id, s.n).map((a) => <span class="ctag atag" {...attrs(a)}>{pick(a.short, lang)}</span>)}
                   </span>
                   <i class="chev" aria-hidden="true"></i>
@@ -254,6 +259,7 @@ import { routeName } from '../../../../lib/routes';
                     </div>
                   )}
                   {s.tip && <T v={s.tip} lang={lang} as="p" class="tip small" strip />}
+                  {win && <p class="tip small wint" data-wint hidden><b>{t(lang, 'dest.winter')}:</b> {win[lang]}</p>}
                   {pr && (
                     <div class="prac small">
                       {pr.hours && <p><b>{t(lang, 'dest.hours')}:</b> <T v={pr.hours} lang={lang} /></p>}
@@ -475,6 +481,9 @@ import { routeName } from '../../../../lib/routes';
       }
       // Closing-day warning: a place in this day is closed on Mondays (unless it is a holiday in China)
       const panel = panels.find((p) => p.dataset.day === b.dataset.day)!;
+      // Winter (November–March): show what changes at the day's places
+      const winterDay = [10, 11, 0, 1, 2].includes(new Date(dt).getUTCMonth());
+      panel.querySelectorAll<HTMLElement>('[data-wint]').forEach((e) => (e.hidden = !winterDay));
       const w = panel.querySelector<HTMLElement>('.dwarn')!;
       const closed: string[] = JSON.parse(w.dataset.closed || '[]');
       const isoDay = new Date(dt).toISOString().slice(0, 10);

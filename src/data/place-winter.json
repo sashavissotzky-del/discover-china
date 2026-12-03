@@ -3,56 +3,91 @@
   "Forbidden City": {
     "he": "1.11–31.3: פתוח 8:30–16:30, כניסה אחרונה 15:30. הכרטיס ¥40 במקום ¥60. סגור בימי שני.",
     "en": "1.11–31.3: open 8:30–16:30, last entry 15:30. The ticket is ¥40 instead of ¥60. Closed on Mondays.",
-    "src": ["https://english.beijing.gov.cn/latest/news/202511/t20251101_4249869.html", "https://chinasurvivalkit.com/blog/forbidden-city-tickets"]
+    "src": [
+      "https://english.beijing.gov.cn/latest/news/202511/t20251101_4249869.html",
+      "https://chinasurvivalkit.com/blog/forbidden-city-tickets"
+    ]
   },
   "Summer Palace": {
     "he": "1.11–31.3: פתוח 6:30–19:00, כניסה אחרונה 18:00. האגם קופא ואין שיט. בערך בינואר עד תחילת פברואר נפתח על האגם מגרש החלקה טבעי (ב־2026: 17.1–4.2).",
     "en": "1.11–31.3: open 6:30–19:00, last entry 18:00. The lake freezes and there are no boats. Around January to early February a natural ice rink opens on the lake (in 2026: 17.1–4.2).",
-    "src": ["https://english.beijing.gov.cn/latest/news/202511/t20251101_4249869.html", "https://english.beijing.gov.cn/latest/news/202601/t20260118_4442342.html"]
+    "src": [
+      "https://english.beijing.gov.cn/latest/news/202511/t20251101_4249869.html",
+      "https://english.beijing.gov.cn/latest/news/202601/t20260118_4442342.html"
+    ]
   },
   "Temple of Heaven": {
     "he": "1.11–31.3: הפארק פתוח 6:30–22:00, כניסה אחרונה 21:00.",
     "en": "1.11–31.3: the park is open 6:30–22:00, last entry 21:00.",
-    "src": ["https://english.beijing.gov.cn/latest/news/202511/t20251101_4249869.html"]
+    "src": [
+      "https://english.beijing.gov.cn/latest/news/202511/t20251101_4249869.html"
+    ]
   },
   "Great Wall · Mutianyu": {
     "he": "16.11–15.3: הרכבל, הכיסאות והמגלשה פועלים 8:30–16:30. המגלשה והכיסאות נסגרים בשלג, בגשם או ברוח חזקה. בקור חזק חלק מהשירותים על החומה עלולים להיסגר בגלל צנרת קפואה.",
     "en": "16.11–15.3: the cable car, chairlift and toboggan run 8:30–16:30. The toboggan and chairlift close in snow, rain or strong wind. In hard frost some toilets on the wall may close because of frozen pipes.",
-    "src": ["https://www.chinatravel.com/beijing/attraction/mutianyu-great-wall", "https://www.chinadiscovery.com/beijing-tours/beijing-transportation/mutianyu-great-wall-cable-car.html"]
+    "src": [
+      "https://www.chinatravel.com/beijing/attraction/mutianyu-great-wall",
+      "https://www.chinadiscovery.com/beijing-tours/beijing-transportation/mutianyu-great-wall-cable-car.html"
+    ]
   },
   "Universal Studios Beijing": {
     "he": "בשלג או בקור קיצוני חלק מהמתקנים בחוץ נסגרים, ומופעים עוברים פנימה. מסוף נובמבר עד תחילת ינואר יש אירוע Winter Holiday. את מצב המתקנים בודקים באפליקציה הרשמית ביום עצמו.",
     "en": "In snow or extreme cold some outdoor rides close and shows move indoors. From late November to early January there is a Winter Holiday event. Check ride status in the official app on the day.",
-    "src": ["https://universalbeijingresort.com/en/store/universal-studios-store", "https://govt.chinadaily.com.cn/s/202112/24/WS61c5235b498e6a12c121bb0c/theme-parks-boost-winter-attractions.html"]
+    "src": [
+      "https://universalbeijingresort.com/en/store/universal-studios-store",
+      "https://govt.chinadaily.com.cn/s/202112/24/WS61c5235b498e6a12c121bb0c/theme-parks-boost-winter-attractions.html"
+    ]
   },
   "Li River Cruise": {
     "he": "בעונת המים הנמוכים (בדרך כלל ינואר–מרץ) המסלול משתנה: יוצאים מ־Yangdi, ולפעמים הספינה מסתובבת ליד Mural Hill במקום להגיע ל־Xingping. הנוף פחות ירוק, אבל יש פחות אנשים.",
     "en": "In the low-water season (usually January–March) the route changes: boats leave from Yangdi, and sometimes turn back near Mural Hill instead of reaching Xingping. The scenery is less green, but there are fewer people.",
-    "src": ["https://chinadiscovery.com/guangxi/guilin/li-river.html", "https://www.travelchinaguide.com/attraction/guangxi/guilin/li_river/yangdi-village.htm"]
+    "src": [
+      "https://chinadiscovery.com/guangxi/guilin/li-river.html",
+      "https://www.travelchinaguide.com/attraction/guangxi/guilin/li_river/yangdi-village.htm"
+    ]
   },
   "Yulong River Rafting": {
     "he": "פתוח כל השנה, אבל מדצמבר עד פברואר קר ולח על המים (כ־7–16°), ויש מדריכים שממליצים לוותר. מי שהולך: יום שמש ומעיל.",
     "en": "Open all year, but from December to February it is cold and damp on the water (about 7–16°), and some guides suggest skipping it. If you go: pick a sunny day and bring a coat.",
-    "src": ["https://www.klook.com/activity/115638-yulong-river-scenic-area/", "https://www.chinahighlights.com/guilin/weather/december.htm"]
+    "src": [
+      "https://www.klook.com/activity/115638-yulong-river-scenic-area/",
+      "https://www.chinahighlights.com/guilin/weather/december.htm"
+    ]
   },
   "Tianmen Mountain": {
     "he": "כשיש שלג וקרח נסגרים בדרך כלל מערת Tianmen, הכביש עם 99 הסיבובים והמדרגות למערה, וגם שבילי הזכוכית. הרכבל לפסגה ממשיך לפעול. לבדוק בחשבון הרשמי ביום עצמו.",
     "en": "With snow and ice, Tianmen Cave, the 99-bend road and the stairs to the cave usually close, and so do the glass walkways. The cable car to the summit keeps running. Check the official account on the day.",
-    "src": ["https://uk.trip.com/travel-guide/attraction/zhangjiajie/tianmen-mountain-national-forest-park-10558650", "https://www.cn-zhangjiajie.com/view-35-5702.html", "https://www.chinadaily.com.cn/a/202601/20/WS696f4843a310d6866eb34c55.html"]
+    "src": [
+      "https://uk.trip.com/travel-guide/attraction/zhangjiajie/tianmen-mountain-national-forest-park-10558650",
+      "https://www.cn-zhangjiajie.com/view-35-5702.html",
+      "https://www.chinadaily.com.cn/a/202601/20/WS696f4843a310d6866eb34c55.html"
+    ]
   },
   "Grand Canyon Glass Bridge": {
     "he": "נסגר כשהשבילים חלקים מקרח או משלג.",
     "en": "Closes when the paths are slippery with ice or snow.",
-    "src": ["https://www.cn-zhangjiajie.com/view-35-5702.html"]
+    "src": [
+      "https://www.cn-zhangjiajie.com/view-35-5702.html"
+    ]
   },
   "Zhangjiajie Forest Park": {
     "he": "בשלג הנוף מרהיב, אבל בפסגות יורד מתחת לאפס. בדצמבר–ינואר הרכבלים (Tianzi, Huangshizhai) נסגרים לפעמים לכמה ימים לבדיקות בטיחות.",
     "en": "Snow makes it spectacular, but the summits drop below zero. In December–January the cable cars (Tianzi, Huangshizhai) sometimes close for a few days for safety checks.",
-    "src": ["https://www.cn-zhangjiajie.com/view-35-5702.html", "https://www.enghunan.gov.cn/hneng/News/Localnews/202401/t20240102_32616343.html"]
+    "src": [
+      "https://www.cn-zhangjiajie.com/view-35-5702.html",
+      "https://www.enghunan.gov.cn/hneng/News/Localnews/202401/t20240102_32616343.html"
+    ]
   },
   "Tianzi Mountain": {
     "he": "בדצמבר–ינואר רכבל Tianzi נסגר לפעמים לכמה ימים לבדיקות בטיחות. בפסגה יורד מתחת לאפס.",
     "en": "In December–January the Tianzi cable car sometimes closes for a few days for safety checks. The summit drops below zero.",
-    "src": ["https://www.cn-zhangjiajie.com/view-35-5702.html"]
+    "src": [
+      "https://www.cn-zhangjiajie.com/view-35-5702.html"
+    ]
+  },
+  "_alias": {
+    "Li River cruise": "Li River Cruise",
+    "Xiatang Pier": "Yulong River Rafting"
   }
 }
