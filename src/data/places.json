@@ -2788,6 +2788,31 @@
    "area": [
     "xh"
    ]
+  },
+  {
+   "name": "O'MILLS",
+   "zh": "O'MILLS",
+   "cat": "cafe",
+   "desc": {
+    "he": "מאפיית מחמצת וביסטרו: לחם מקמח שטוחנים במקום, בראנץ׳ כל היום, פיצות על בצק מחמצת ועוגות. רשת עם כמה סניפים בעיר.",
+    "en": "A sourdough bakery and bistro: bread from flour milled in-house, all-day brunch, sourdough pizzas and cakes. A chain with several branches in the city."
+   },
+   "time": {
+    "he": "כמה סניפים · כ־¥133 לאדם",
+    "en": "Several branches · about ¥133 per person"
+   },
+   "tips": {
+    "he": "הסניף ב־Jing'an Kerry Centre: 08:30–22:00, 静安区南京西路1515号 静安嘉里中心南区 B1 (SB1-10), ליד Jing'an Temple. אפשר להזמין שולחן ב־Amap. הכי מבוקשים: פניני בקר (¥98), סלט סטייק (¥118), פיצה מרגריטה עם מוצרלה תאו (¥108). דירוג 4.6 (99 ביקורות, Amap 12.2026). סניפים נוספים, בין השאר ברחוב 永嘉路, ב־Xingfu Li וב־Qiantan Taikoo Li: לחפש ב־Amap את O'MILLS ולבחור את הקרוב.",
+    "en": "The Jing'an Kerry Centre branch: 08:30–22:00, 静安区南京西路1515号 静安嘉里中心南区 B1 (SB1-10), near Jing'an Temple. Tables can be booked on Amap. Most ordered: beef panini (¥98), steak salad (¥118), buffalo-mozzarella margherita (¥108). Rated 4.6 (99 reviews, Amap 12.2026). Other branches include 永嘉路, Xingfu Li and Qiantan Taikoo Li: search O'MILLS on Amap and pick the nearest."
+   },
+   "img": "sh_omills",
+   "mapQuery": "O'MILLS Jing'an Kerry Centre Shanghai",
+   "area": [
+    "ja",
+    "xh",
+    "cn",
+    "pd"
+   ]
   }
  ]
 }
