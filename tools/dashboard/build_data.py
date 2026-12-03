@@ -76,7 +76,7 @@ def build(raw):
 
     # --- Places (the cards in "יעדים") ---------------------------------------
     # Photos added on the site for places that have none in the dashboard (files in public/img/site/, see images-site.json)
-    PLACE_IMG = {"sh": {"7 RIVERLIGHT": "sh_7rl", "FATCOW Burger": "sh_fatcow", "Micang POP": "sh_micang"}}
+    PLACE_IMG = {"sh": {"7 RIVERLIGHT": "sh_7rl", "FATCOW Burger": "sh_fatcow", "Micang POP": "sh_micang", "APOLI ITABAKERY": "sh_apoli"}}
     # Alex's own photo instead of the dashboard one
     PLACE_IMG_OVERRIDE = {"sh": {"Shanghai Disneyland": "sh_disney"}}
     places = {}
