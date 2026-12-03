@@ -14,6 +14,7 @@ They need `playwright` installed and Chrome at `/usr/bin/google-chrome`.
 | `grid.cjs` | Place cards of equal height |
 | `intro.cjs` | Day openings, light and dark |
 | `card.cjs "<name>" <city>` | Screenshot of one place card (needs both arguments; without them it crashes — not a site error) |
+| `home.cjs [tag]` | Home page hero and experience cards, 390/1280, light/dark, he/en, overflow |
 | `rcards.cjs` | Route cards on /routes: screenshots at 390/1280, light/dark, he/en, and horizontal overflow |
 
 Any shared component change is checked in all 7 cities, at 390 and 1280 px, light and dark, Hebrew and English.

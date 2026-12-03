@@ -18,7 +18,7 @@ const C = cities as Record<string, { name: string; zh: string }>;
 const exp = [
   { c: 'bj', pic: 'bj_js', day: 'd1' },
   { c: 'ys', pic: 'ys_yulong', day: 'd2' },
-  { c: 'sh', pic: 'sh1', day: 'd1' },
+  { c: 'sh', pic: 'sh1', day: 'd1', walk: 'sh-bund' },
 ].map((e) => ({ ...e, cr: credit(e.pic, lang), k: (s: string) => t(lang, `home.${e.c}.${s}` as UIKey) }));
 const fwd = t(lang, 'arrow.fwd');
 ---
@@ -57,6 +57,7 @@ const fwd = t(lang, 'arrow.fwd');
             <h3><a class="eh" href={`/${lang}/trip/${e.c}/#${e.day}`}>{e.k('t')}</a></h3>
             <p class="muted">{e.k('d')}</p>
             <a class="ego" href={`/${lang}/trip/${e.c}/#${e.day}`}>{e.k('go')} {fwd}</a>
+            {(e as any).walk && <a class="ewalk" href={`/${lang}/walks/${(e as any).walk}/`}>{t(lang, 'walk.story')} {fwd}</a>}
             <a class="eall" href={`/${lang}/destinations/${e.c}/`}>{t(lang, 'home.allIn')}<bdi>{lang === 'he' ? HE_CITY[e.c] : C[e.c].name}</bdi></a>
             {e.cr && <a class="ecr" href={e.cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{e.cr.text}</bdi></a>}
           </div>
@@ -108,7 +109,7 @@ const fwd = t(lang, 'arrow.fwd');
     min-height: clamp(380px, 46vw, 470px); display: flex; flex-direction: column; justify-content: flex-end;
     padding: 24px clamp(18px, 4vw, 40px) 12px; }
   .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 14, 12, .72), rgba(10, 14, 12, .15) 60%, transparent); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 14, 12, .86), rgba(10, 14, 12, .55) 35%, rgba(10, 14, 12, .12) 70%, transparent); pointer-events: none; }
   .ht { position: relative; z-index: 1; color: #fff; max-width: 620px; }
   .ht h1 { color: #fff; margin: 0 0 8px; font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; }
   .ht p { margin: 0 0 18px; font-size: clamp(16px, 2vw, 19px); line-height: 1.5; text-shadow: 0 1px 8px rgba(0, 0, 0, .4); }
@@ -117,7 +118,7 @@ const fwd = t(lang, 'arrow.fwd');
   .b1 { background: var(--forest); color: var(--on-forest); }
   .hero .b1 { background: #fff; color: #34483E; }
   .b2 { border: 1.5px solid rgba(255, 255, 255, .85); color: #fff; }
-  .cap { position: relative; z-index: 1; margin: 22px calc(-1 * clamp(18px, 4vw, 40px) + 12px) 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: rgba(255, 255, 255, .85); }
+  .cap { position: relative; z-index: 1; margin: 22px calc(-1 * clamp(18px, 4vw, 40px) + 12px) 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
   .cap a { color: inherit; }
   @media (max-width: 699px) {
     .hero { min-height: 520px; }
@@ -137,6 +138,8 @@ const fwd = t(lang, 'arrow.fwd');
   .ego:hover { text-decoration: underline; }
   .eh { color: inherit; text-decoration: none; }
   .eh:hover { text-decoration: underline; }
+  .ewalk { color: var(--forest); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .ewalk:hover { text-decoration: underline; }
   .eall { font-size: 13px; color: var(--muted); }
   .ecr { font-size: 11px; color: var(--muted); }
 
