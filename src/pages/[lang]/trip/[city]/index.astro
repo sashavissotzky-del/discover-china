@@ -149,9 +149,19 @@ import { routeName } from '../../../../lib/routes';
         <T v={d.tab} lang={lang} strip /><span class="ddate"></span>
       </button>
     ))}
+    <button type="button" role="tab" class="dtab dfree" data-day="free" data-free="1" hidden aria-selected="false"><span class="ftl"></span><span class="ddate"></span></button>
     <button type="button" class="dmore" hidden></button>
   </div>
 
+  <section class="dpanel card" data-day="free" hidden>
+    <p class="notin small" hidden></p>
+    <p class="dwhen small" hidden></p>
+    <div class="dwarn" hidden data-closed="[]"><b></b></div>
+    <h3 class="dtitle">{t(lang, 'tc.freeT')}</h3>
+    <p class="dintro">{t(lang, 'tc.freeD')}</p>
+    <p class="fxlist small" hidden><b>{t(lang, 'tc.freeX')}</b> <span></span></p>
+    <a class="btn" href={`/${lang}/destinations/${id}/`}>{t(lang, 'tc.freeLink').replace('{c}', lang === 'he' ? HE_CITY[id] : C[id].name)} {t(lang, 'arrow.fwd')}</a>
+  </section>
   {days.map((d, i) => (
     <section class="dpanel card" data-day={d.id} hidden={i !== 0}>
       <p class="notin small" hidden>{t(lang, 'tc.notInRoute')}</p>
@@ -354,7 +364,7 @@ import { routeName } from '../../../../lib/routes';
   <AskAlex lang={lang} city={id} />
 
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
-    txt: { cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), more1: t(lang, 'tc.more1'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
+    txt: { freeTab1: t(lang, 'tc.freeTab1'), xFree: t(lang, 'tc.xFree'), freeTabN: t(lang, 'tc.freeTabN'), cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), more1: t(lang, 'tc.more1'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
       closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
     hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
@@ -422,11 +432,28 @@ import { routeName } from '../../../../lib/routes';
   const r = D.routes.find((x: any) => x.id === trip.route);
   const stops: [string, number][] = r ? (getLen() === '12' ? r.s12 : r.s14) : [];
   const idx = stops.findIndex(([c]) => c === D.id);
-  const regular = tabs.filter((b) => !b.dataset.x);
+  const regular = tabs.filter((b) => !b.dataset.x && !b.dataset.free);
   let inRoute = regular;
   if (idx >= 0) {
     const nights = stops[idx][1];
     inRoute = regular.slice(0, nights);
+    // More nights than planned days: the rest are free days, shown as their own tab (not hidden in the calendar)
+    const nFree = nights - inRoute.length;
+    if (nFree > 0) {
+      const ft = tabs.find((b) => b.dataset.free)!;
+      const first = inRoute.length + 1;
+      ft.querySelector('.ftl')!.textContent = (nFree === 1 ? D.txt.freeTab1 : D.txt.freeTabN).replace('{n}', String(first)).replace('{m}', String(nights));
+      ft.hidden = false;
+      inRoute[inRoute.length - 1]?.after(ft);
+      inRoute = [...inRoute, ft];
+      const xs = tabs.filter((b) => b.dataset.x);
+      if (xs.length) {
+        const fl = panels.find((p) => p.dataset.day === 'free')!.querySelector<HTMLElement>('.fxlist')!;
+        fl.querySelector('span')!.innerHTML = xs.map((b) => `<a href="#${b.dataset.day}" data-go="${b.dataset.day}">${esc(b.textContent!.trim())}</a>`).join(' · ');
+        fl.hidden = false;
+        xs.forEach((b) => { const nt = panels.find((q) => q.dataset.day === b.dataset.day)?.querySelector<HTMLElement>('.notin'); if (nt) { nt.textContent = D.txt.xFree; nt.dataset.keep = '1'; } });
+      }
+    }
     $('#cityOf').textContent = '· ' + D.txt.cityOf.replace('{n}', idx + 1).replace('{m}', stops.length);
     const num = $('#cnum'); num.textContent = String(idx + 1); num.hidden = false;
     let off = 0; for (let k = 0; k < idx; k++) off += stops[k][1];
@@ -502,6 +529,15 @@ import { routeName } from '../../../../lib/routes';
     more.hidden = false; more.textContent = (extra.length === 1 ? D.txt.more1 : D.txt.more.replace('{n}', extra.length)) + ' ▾';
     more.addEventListener('click', () => { extra.forEach((b) => (b.hidden = false)); more.hidden = true; });
   }
+  // From the free day: open one of the extra days
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-go]');
+    if (!a) return;
+    e.preventDefault();
+    extra.forEach((b) => (b.hidden = false)); more.hidden = true;
+    showDay(a.dataset.go!);
+    tabs.find((b) => b.dataset.day === a.dataset.go)?.scrollIntoView({ block: 'start' });
+  });
   // A link to a specific day (#d1, e.g. from a home-page card) opens that day and scrolls to it
   const want = tabs.find((b) => '#' + b.dataset.day === location.hash);
   if (want) {
