@@ -7,6 +7,7 @@ import { gm, am } from '../lib/maps';
 import { t, type Lang, type UIKey } from '../i18n/ui';
 import practical from '../data/practical.json';
 import lookups from '../data/hotel-lookups.json';
+import winter from '../data/place-winter.json';
 import { alertsFor, attrs, pick } from '../lib/alerts';
 
 interface Place { name: string; zh: string; cat: string; desc: Text; time: Text; tips: Text; img: string; mapQuery?: string }
@@ -17,12 +18,14 @@ const alerts = city ? alertsFor(city, p.name) : [];
 type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | Text | null };
 const pr = (practical as Record<string, PR>)[p.name];
 const loc = (lookups.locationNote as Record<string, string[]>)[p.name];
+const win = (winter as Record<string, { he: string; en: string }>)[p.name];
 const hasTips = typeof p.tips === 'string' ? p.tips.trim() !== '' : !!p.tips;
 const parts = [
   loc && t(lang, 'dest.location'),
   pr?.hours && t(lang, 'dest.hours'),
   pr?.booking && t(lang, 'dest.tickets'),
   (hasTips || pr?.advice) && t(lang, 'dest.tips'),
+  win && t(lang, 'dest.winter'),
 ].filter(Boolean);
 const cr = credit(p.img, lang);
 const pics = p.img ? gallery(p.img) : [];
@@ -67,6 +70,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
           {pr?.booking && <div class="row"><b>{t(lang, 'dest.tickets')}</b> <T v={pr.booking} lang={lang} /></div>}
           {pr?.advice && <div class="row"><b>{t(lang, 'dest.tips')}</b> <T v={pr.advice} lang={lang} /></div>}
           {hasTips && <T v={p.tips} lang={lang} as="div" class="row tips" />}
+          {win && <div class="row"><b>{t(lang, 'dest.winter')}</b> {win[lang]}</div>}
           {pr?.source && (
             <div class="src">{t(lang, 'dest.source')}: <a href={pr.source} target="_blank" rel="noopener">{new URL(pr.source).hostname.replace(/^www\./, '')}</a>{pr.checked && <> · {typeof pr.checked === 'string' ? `${t(lang, 'dest.checked')} ${pr.checked}` : tx(pr.checked, lang)}</>}</div>
           )}
