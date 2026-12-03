@@ -1,9 +1,24 @@
 {
-  "_about": "Where to book an item in a day's 'Book ahead' line. Keyed by the item's Hebrew text (dayplans.json 'book'); the value is the booking page itself, official where there is one. Checked 3.12.2026.",
+  "_about": "Where to book an item in a day's 'Book ahead' line. Keyed by the item's Hebrew text (dayplans.json 'book'). Official booking page where there is one in English; otherwise the attraction's Trip.com page (shown with a small 'Trip.com' note). Checked 3.12.2026.",
   "כרטיס Mutianyu אונליין (QR)": "https://en.mutianyugreatwall.com/reservation-center/tickets",
   "Summer Palace (1–7 ימים מראש, באתר הרשמי או ב־WeChat)": "https://www.bjgyol.com.cn",
   "Temple of Heaven (1–7 ימים מראש, באתר הרשמי או ב־WeChat)": "https://www.bjgyol.com.cn",
   "העיר האסורה (נפתח 7 ימים מראש ב־20:00 שעון בייג׳ינג)": "https://intl.dpm.org.cn/index.html?l=en",
   "כרטיס מתוארך + Universal Express (רשות)": "https://www.universalbeijingresort.com/en/tickets-offers",
-  "כרטיס מתוארך (המחיר לפי היום)": "https://www.shanghaidisneyresort.com/en/"
+  "כרטיס מתוארך (המחיר לפי היום)": "https://www.shanghaidisneyresort.com/en/",
+  "Yu Garden (אונליין)": "https://www.trip.com/travel-guide/attraction/shanghai/yu-garden-75615",
+  "Shanghai Tower (יום־יומיים לפני, לפי מזג האוויר)": "https://www.trip.com/travel-guide/attraction/shanghai/shanghai-tower-24591219",
+  "Tianmen (¥288, כרטיס שמי ומתוזמן, שבוע ומעלה מראש)": "https://www.trip.com/travel-guide/attraction/zhangjiajie/tianmen-mountain-national-forest-park-10558650",
+  "כרטיס פארק עם שעת כניסה": "https://www.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-national-forest-park-10559092",
+  "כרטיס לפארק (לבדוק כחודש לפני)": "https://www.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-national-forest-park-10559092",
+  "Glass Bridge (נפתח 30 יום מראש)": "https://www.trip.com/travel-guide/attraction/cili/zhangjiajie-grand-canyon-22544507",
+  "שייט Li River": "https://www.trip.com/travel-guide/attraction/yangshuo/guilin-li-river-scenic-area-75898",
+  "רפסודה Yulong": "https://www.trip.com/travel-guide/attraction/yangshuo/yulong-river-bamboo-rafting-10758988",
+  "רפסודה חשמלית ב־Xingping (אפשר במקום)": "https://www.trip.com/travel-guide/attraction/yangshuo/bamboo-rafting-on-the-li-river-in-xingping-18134134",
+  "שיט Pearl River (ב־WeChat או בקופה)": "https://www.trip.com/travel-guide/attraction/guangzhou/pearl-river-night-cruise-tianzi-pier-10758762",
+  "Canton Tower (אם עולים. בסוף שבוע מראש)": "https://www.trip.com/travel-guide/attraction/guangzhou/canton-tower-90706",
+  "שיט Two Rivers & Four Lakes (מומלץ אונליין, יציאה בסביבות 20:30)": "https://www.trip.com/travel-guide/attraction/guilin/two-rivers-and-four-lakes-scenic-area-76822",
+  "רכבל Yangtze (ב־WeChat מ־7:45, עד יומיים מראש)": "https://www.trip.com/travel-guide/attraction/chongqing/yangtze-river-cableway-91483",
+  "שיט לילה (1–3 ימים מראש)": "https://www.trip.com/travel-guide/attraction/chongqing/chaotianmen-two-rivers-night-cruise-69571118",
+  "כרטיס Wulong (לפחות שעתיים מראש)": "https://www.trip.com/travel-guide/attraction/chongqing/three-natural-bridges-82315"
 }
