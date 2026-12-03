@@ -67,5 +67,16 @@
  "sh_guangfulin": {
   "file": "img/site/sh_guangfulin.webp",
   "credit": "@|אלכס"
+ },
+ "sh_disney": {
+  "file": "img/site/sh_disney.webp",
+  "credit": "@|אלכס",
+  "more": [
+   "sh_disney_2"
+  ]
+ },
+ "sh_disney_2": {
+  "file": "img/site/sh_disney_2.webp",
+  "credit": "@|אלכס"
  }
 }

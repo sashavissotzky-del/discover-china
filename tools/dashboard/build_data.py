@@ -77,11 +77,13 @@ def build(raw):
     # --- Places (the cards in "יעדים") ---------------------------------------
     # Photos added on the site for places that have none in the dashboard (files in public/img/site/, see images-site.json)
     PLACE_IMG = {"sh": {"7 RIVERLIGHT": "sh_7rl", "FATCOW Burger": "sh_fatcow", "Micang POP": "sh_micang"}}
+    # Alex's own photo instead of the dashboard one
+    PLACE_IMG_OVERRIDE = {"sh": {"Shanghai Disneyland": "sh_disney"}}
     places = {}
     for cid in d["DO"]:
         places[cid] = [{
             "name": p[0], "zh": p[1], "cat": p[2], "desc": tr(p[3]), "time": tr(p[4]),
-            "tips": tr(p[5]), "img": p[6] or PLACE_IMG.get(cid, {}).get(p[0], ""), **({"mapQuery": p[7]} if len(p) > 7 else {}),
+            "tips": tr(p[5]), "img": PLACE_IMG_OVERRIDE.get(cid, {}).get(p[0]) or p[6] or PLACE_IMG.get(cid, {}).get(p[0], ""), **({"mapQuery": p[7]} if len(p) > 7 else {}),
             **({"area": d["DSTP"][cid][p[0]].split(",")} if p[0] in d.get("DSTP", {}).get(cid, {}) else {}),
         } for p in d["P"][cid]]
     # Places added on the site only (places-extra.json): appended, so a new dashboard export keeps them
