@@ -19,6 +19,28 @@
       },
       "img": "sh_guangfulin",
       "mapQuery": "Guangfulin Cultural Relics Park, Songjiang, Shanghai"
+    },
+    {
+      "name": "DaDong (iapm)",
+      "zh": "大董(环贸iapm商场店)",
+      "cat": "eat",
+      "desc": {
+        "he": "ברווז פקיני בסגנון בייג׳ינג ברשת המפורסמת DaDong: עור פריך ולא שמנוני, והטבח פורס את הברווז ליד השולחן. ארוחה חגיגית.",
+        "en": "Beijing-style Peking duck at the well-known DaDong chain: crisp skin that isn't greasy, carved by the chef at your table. A special-occasion meal."
+      },
+      "time": {
+        "he": "ארוחה · כ־¥500 לאדם",
+        "en": "A meal · about ¥500 per person"
+      },
+      "tips": {
+        "he": "11:00–14:00 ו־17:00–21:30. 徐汇区淮海中路999号, קניון 环贸iapm, קומה 6 (L6-602). אפשר להזמין שולחן ב־Amap. דירוג 4.6 (79 ביקורות, Amap 12.2026), מקום 2 במסעדות בסגנון בייג׳ינג ב־Xuhui.",
+        "en": "11:00–14:00 and 17:00–21:30. 徐汇区淮海中路999号, 环贸iapm mall, 6th floor (L6-602). Tables can be booked on Amap. Rated 4.6 (79 reviews, Amap 12.2026), no. 2 for Beijing cuisine in Xuhui."
+      },
+      "img": "sh_dadong",
+      "mapQuery": "DaDong iapm Shanghai 淮海中路999号",
+      "area": [
+        "xh"
+      ]
     }
   ]
 }
