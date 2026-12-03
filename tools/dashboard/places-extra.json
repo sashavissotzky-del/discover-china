@@ -66,6 +66,28 @@
         "cn",
         "pd"
       ]
+    },
+    {
+      "name": "Podian Xiaojiuguan",
+      "zh": "破店小酒馆",
+      "cat": "eat",
+      "desc": {
+        "he": "מסעדה סצ׳ואנית לחובבי חריף. המנה שחייבים: עוף פריך בתוך ערימה של צ׳ילי יבש ופלפל סצ׳ואן, עם בוטנים ופיתולי בצק פריכים. פתוח עד מאוחר בלילה.",
+        "en": "A Sichuan restaurant for spice lovers. The dish to order: crispy chicken buried in dried chillies and Sichuan pepper, with peanuts and crunchy dough twists. Open late into the night."
+      },
+      "time": {
+        "he": "ארוחה · כ־¥86 לאדם",
+        "en": "A meal · about ¥86 per person"
+      },
+      "tips": {
+        "he": "11:00–02:00. 黄浦区淮海中路939号, קניון 巴黎春天, קומה 4, ליד יציאת מטרו 陕西南路. אפשר להזמין שולחן ב־Amap. גם הטופו מאפו שלהם ברשימת הטובים ב־Huangpu. דירוג 4.5 (77 ביקורות, Amap 12.2026).",
+        "en": "11:00–02:00. 黄浦区淮海中路939号, 巴黎春天 mall, 4th floor, by the 陕西南路 metro exit. Tables can be booked on Amap. Their mapo tofu is on Huangpu's best list too. Rated 4.5 (77 reviews, Amap 12.2026)."
+      },
+      "img": "sh_podian",
+      "mapQuery": "破店小酒馆 淮海中路939号 上海",
+      "area": [
+        "hp"
+      ]
     }
   ]
 }
