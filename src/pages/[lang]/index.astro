@@ -87,11 +87,12 @@ const fwd = t(lang, 'arrow.fwd');
 <script>
   // Returning visitor with a chosen route: offer to continue planning
   import { getTrip } from '../../scripts/trip-store';
+  import { routeName } from '../../lib/routes';
   const r = getTrip().route;
   const box = document.getElementById('cont')!;
   if (r) {
     const txt = document.getElementById('contTxt')!;
-    txt.textContent = box.dataset.t!.replace('{r}', r);
+    txt.textContent = box.dataset.t!.replace('{r}', routeName(r, document.documentElement.lang === 'he' ? 'he' : 'en'));
     box.hidden = false;
   }
 </script>
