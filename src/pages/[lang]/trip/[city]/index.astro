@@ -91,7 +91,7 @@ function hotelCard(h: any) {
     loc: s0 && !states ? (s0.walk ? t(lang, 'hs.locWalk').replace('{w}', String(s0.walk)) : t(lang, 'hs.locTaxi').replace('{m}', String(s0.taxi))).replace('{p}', `\u2068${s0.name}\u2069`) : '',
     sample: low?.d ? t(lang, 'hs.sample').replace('{d}', low.d) : '',
     from: low ? t(lang, 'hs.from').replace('{p}', yen) : '',
-    per: t(lang, 'hs.night') + (checked ? ` · ${t(lang, 'hs.checked')} ${checked}` : ''), full: price,
+    per: t(lang, 'hs.night'), chk: checked ? `${t(lang, 'hs.checked')} ${checked}` : '', full: price,
     statedSight: states ? s0!.name : '',
   };
 }
@@ -331,7 +331,7 @@ import { routeName } from '../../../../lib/routes';
             <h3><bdi lang="en">{h.name}</bdi></h3>
             {c2.meta.length > 0 && <p class="small muted">{c2.meta.map((m: string, i: number) => <>{i > 0 && ' · '}<bdi>{m}</bdi></>)}</p>}
             {c2.loc && <p class="hloc small"><Icon name="nav" size={14} /> {c2.loc}</p>}
-            <p class="hprice" title={c2.full}>{c2.from ? <>{c2.sample && <span class="small muted">{c2.sample} </span>}<b>{c2.from}</b> <span class="small muted">{c2.per}</span></> : <span class="small muted">{c2.full}</span>}</p>
+            <p class="hprice" title={c2.full}>{c2.from ? <>{c2.sample && <span class="small muted">{c2.sample} </span>}<b>{c2.from}</b> <span class="small muted">{c2.per}</span>{c2.chk && <span class="hchk small muted">{c2.chk}</span>}</> : <span class="small muted">{c2.full}</span>}</p>
             <details class="hmore">
               <summary class="small">{t(lang, 'hs.more')}</summary>
               <ul class="small">
@@ -762,12 +762,15 @@ import { routeName } from '../../../../lib/routes';
   .seg button { border: 0; background: none; min-height: 36px; padding: 0 16px; border-radius: 999px; font: 700 14px var(--f-body); color: var(--muted); cursor: pointer; }
   .seg button.on { background: var(--forest); color: var(--on-forest); }
   .hlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 10px; }
-  .hotel { background: var(--bg); border-radius: 14px; padding: 12px; display: grid; gap: 4px; align-content: start; }
+  .hotel { background: var(--bg); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
   .hotel h3 { font-size: 17px; }
   .hotel p { margin: 0; }
   .hlabel { color: var(--terra-ink); font-weight: 700; }
   .hprice { font-weight: 600; font-size: 15px; }
-  .hotel .acts { margin-top: 6px; }
+  /* Same card in every city: the buttons sit on one line at the bottom of each card, whatever the text above */
+  .hotel .hmore { margin-top: auto; padding-top: 4px; }
+  .hchk { display: block; }
+  .hotel .acts { padding-top: 8px; flex-wrap: nowrap; }
   .aline { display: grid; gap: 6px; margin-bottom: 14px; }
   .aline p { margin: 0; }
   .amore summary { cursor: pointer; color: var(--forest); font-weight: 600; width: fit-content; }
