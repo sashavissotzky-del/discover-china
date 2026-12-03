@@ -3099,6 +3099,28 @@
    "area": [
     "ja"
    ]
+  },
+  {
+   "name": "TRES PERROS",
+   "zh": "TRES PERROS",
+   "cat": "eat",
+   "desc": {
+    "he": "בר טאפאס ספרדי קטן ברחוב Fumin: נקניקים איבריים, סלמוחו קר, ולפי המבקרים גם פאייה ועוגת גבינה באסקית מצוינות.",
+    "en": "A small Spanish tapas bar on Fumin Road: Iberian cured sausage, cold salmorejo, and, say visitors, excellent paella and Basque cheesecake."
+   },
+   "time": {
+    "he": "ארוחה · כ־¥179 לאדם",
+    "en": "A meal · about ¥179 per person"
+   },
+   "tips": {
+    "he": "שני–חמישי 12:00–24:00, שבת 11:00–01:00 (שישי וראשון כדאי לבדוק ב־Amap). 静安区富民路148号1甲. סנגריה ¥50, 伊比利亚腊肠 (נקניק איברי) ¥78, 科尔多瓦冷汤 (סלמוחו) ¥48, 阿斯图里亚炸牛排 (שניצל בקר) ¥148. דירוג 4.7 (31 ביקורות, Amap 12.2026).",
+    "en": "Mon–Thu 12:00–24:00, Sat 11:00–01:00 (check Fri and Sun on Amap). 静安区富民路148号1甲. Sangria ¥50, 伊比利亚腊肠 (Iberian sausage) ¥78, 科尔多瓦冷汤 (salmorejo) ¥48, 阿斯图里亚炸牛排 (breaded beef) ¥148. Rated 4.7 (31 reviews, Amap 12.2026)."
+   },
+   "img": "sh_tresperros",
+   "mapQuery": "TRES PERROS 富民路148号 上海",
+   "area": [
+    "ja"
+   ]
   }
  ]
 }

@@ -156,5 +156,9 @@
   "sh_xibo": {
     "file": "img/site/sh_xibo.webp",
     "credit": "@|אלכס"
+  },
+  "sh_tresperros": {
+    "file": "img/site/sh_tresperros.webp",
+    "credit": "@|אלכס"
   }
 }
