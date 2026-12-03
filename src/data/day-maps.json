@@ -1,5 +1,5 @@
 {
-  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026. 'v' = shown only in that variant of the day (with / without the show). 'via' = the line passes here but no marker (e.g. the shuttle back to the start). Points taken from Amap are converted from GCJ-02 to WGS-84 first. 'title' (optional, per variant) names a map that covers only part of the day, so the count on the button matches what the map shows.",
+  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026 (bj d2: 3.12.2026). 'v' = shown only in that variant of the day (with / without the show). 'via' = the line passes here but no marker (e.g. the shuttle back to the start). Points taken from Amap are converted from GCJ-02 to WGS-84 first. 'title' (optional, per variant) names a map that covers only part of the day, so the count on the button matches what the map shows.",
   "bj": {
     "d1": {
       "points": [
@@ -45,6 +45,49 @@
             "he": "Jingshan Park · עולים לביתן בפסגה 万春亭",
             "en": "Jingshan Park · climb to the hilltop pavilion 万春亭"
           }
+        }
+      ]
+    },
+    "d2": {
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            40.416366,
+            116.538144
+          ],
+          "label": {
+            "he": "מרכז המבקרים 慕田峪长城游客中心 · משם שאטל אל הרכבלים",
+            "en": "Visitor centre 慕田峪长城游客中心 · shuttle from here to the cable cars"
+          }
+        },
+        {
+          "ll": [
+            40.424709,
+            116.552585
+          ],
+          "label": {
+            "he": "רכבל הכיסאות והמגלשה 施必得滑道 · עולים מכאן וחוזרים לכאן במגלשה",
+            "en": "Chairlift and toboggan 施必得滑道 · go up from here and slide back down here"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            40.431571,
+            116.56452
+          ],
+          "label": {
+            "he": "מגדל 6 על החומה · מכאן הולכים לאורך החומה",
+            "en": "Tower 6 on the wall · walk along the wall from here"
+          }
+        },
+        {
+          "via": true,
+          "ll": [
+            40.424709,
+            116.552585
+          ]
         }
       ]
     }
