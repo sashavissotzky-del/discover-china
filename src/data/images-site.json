@@ -85,6 +85,13 @@
  },
  "sh_dadong": {
   "file": "img/site/sh_dadong.webp",
-  "credit": "@|אלכס"
+  "credit": "@|אלכס",
+  "more": [
+   "sh_dadong_2"
+  ]
+ },
+ "sh_dadong_2": {
+  "file": "img/site/sh_dadong_2.webp",
+  "credit": "@|אלכס, 11.2024"
  }
 }
