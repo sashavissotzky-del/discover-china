@@ -274,69 +274,69 @@
         "en": null
       },
       "t": {
-        "he": "שנת הלימודים בישראל מתחילה ב־1 בספטמבר. מי שנוסע עם ילדים בסוף הקיץ צריך לבדוק אם הטיול חופף.",
-        "en": null
+        "he": "מי שנוסע עם ילדים בזמן הלימודים: לבדוק מול בית הספר. החגים בישראל מסומנים בלוח התאריכים בטיול שלי.",
+        "en": "Travelling with children during the school year: check with the school. Israeli holidays are marked in the date calendar in My trip."
       }
     }
   ],
   "season": {
     "title": {
-      "he": "תאריכים, חגים ועונה · קיץ 2027",
-      "en": null
+      "he": "מתי לנסוע · עונות וחגים",
+      "en": "When to go · seasons and holidays"
     },
     "sub": {
-      "he": "חגים בסין ובישראל · חופש הקיץ · מחירי טיסות · המלצה לתאריכים",
-      "en": null
+      "he": "עונות · חגים בסין · חופשות בתי הספר · טיסות",
+      "en": "Seasons · holidays in China · school breaks · flights"
     },
     "items": [
       {
         "k": {
-          "he": "חגים בסין",
-          "en": null
+          "he": "עונות",
+          "en": "Seasons"
         },
         "t": {
-          "he": "אין חגים בסוף אוגוסט ובתחילת ספטמבר 2027. הקרוב: Mid-Autumn 中秋节 ב־15.9 (יום אחד). Golden Week 国庆节 ב־1–7.10.",
-          "en": null
+          "he": "אביב (אפריל–מאי) וסתיו (ספטמבר–אוקטובר) הכי נעימים. בקיץ (יוני–אוגוסט) חם ולח עם הרבה גשם. בחורף קר בצפון: בבייג׳ינג הלילות מתחת לאפס, ובגואנגג׳ואו עדיין מתון. מזג האוויר הצפוי לכל עיר מופיע בדפי היעדים ובטיול שלי, לפי התאריכים שלכם.",
+          "en": "Spring (April–May) and autumn (September–October) are the most pleasant. Summer (June–August) is hot and humid with a lot of rain. Winter is cold in the north: Beijing nights drop below zero, while Guangzhou stays mild. The expected weather for each city is on the destination pages and in My trip, for your dates."
         }
       },
       {
         "k": {
-          "he": "חגים בישראל",
-          "en": null
+          "he": "חגים בסין 2027",
+          "en": "Holidays in China 2027"
         },
         "t": {
-          "he": "ראש השנה מתחיל בערב 1.10.2027.",
-          "en": null
+          "he": "השנה הסינית 5–13 בפברואר · צ׳ינגמינג 3–5 באפריל · חג העבודה 1–5 במאי · סירות הדרקון 9 ביוני · אמצע הסתיו 15 בספטמבר · חג הלאום 1–7 באוקטובר. בשנה הסינית, בחג העבודה ובחג הלאום האתרים, הרכבות והמלונות עמוסים ויקרים במיוחד. כל החגים מסומנים בלוח התאריכים בטיול שלי.",
+          "en": "Chinese New Year 5–13 February · Qingming 3–5 April · Labour Day 1–5 May · Dragon Boat 9 June · Mid-Autumn 15 September · Golden Week 1–7 October. Over Chinese New Year, Labour Day and Golden Week, sights, trains and hotels are especially crowded and expensive. All holidays are marked in the date calendar in My trip."
         }
       },
       {
         "k": {
-          "he": "חופש הקיץ בסין",
-          "en": null
+          "he": "חופשות בתי הספר בסין",
+          "en": "School breaks in China"
         },
         "t": {
-          "he": "נגמר ב־31.8. עד אז Zhangjiajie, Guilin ו־Yangshuo עמוסים מאוד, וטיסות הפנים והמלונות יקרים יותר. מ־1.9 בדרך כלל העומס והמחירים יורדים.",
-          "en": null
+          "he": "חופש הקיץ ביולי ובאוגוסט, וחופשת החורף סביב השנה הסינית. בתקופות האלה Zhangjiajie, Guilin ו־Yangshuo עמוסים מאוד, וטיסות הפנים והמלונות יקרים יותר.",
+          "en": "Summer break is July and August, and winter break falls around Chinese New Year. At these times Zhangjiajie, Guilin and Yangshuo are very crowded, and domestic flights and hotels cost more."
         }
       },
       {
         "k": {
           "he": "טיסות מישראל",
-          "en": null
+          "en": "Flights from Israel"
         },
         "t": {
-          "he": "לפי Google Flights (16.11.2026), המחירים של Etihad כמעט זהים בכל התאריכים מאמצע אוגוסט עד אמצע ספטמבר. התאריך לא משנה הרבה את מחיר הטיסה הבינלאומית.",
-          "en": null
+          "he": "המחיר משתנה לפי העונה ולפי החגים בישראל. כדאי לבדוק ב־Google Flights כמה תאריכים סביב התאריך שבחרתם.",
+          "en": "The fare changes with the season and with Israeli holidays. Check a few dates around yours on Google Flights."
         }
       },
       {
         "k": {
           "he": "המלצה",
-          "en": null
+          "en": "Suggestion"
         },
         "t": {
-          "he": "נחיתה בסביבות 26–29.8 וחזרה בסביבות 9–12.9, כך שרוב הטיול אחרי 1.9.",
-          "en": null
+          "he": "התקופות הנוחות ביותר: אמצע אפריל עד סוף מאי (בלי 1–5 במאי), ואמצע ספטמבר עד סוף אוקטובר (בלי 1–7 באוקטובר). מי שנוסע בקיץ: מספטמבר העומס יורד.",
+          "en": "The easiest times: mid-April to late May (avoiding 1–5 May), and mid-September to late October (avoiding Golden Week, 1–7 October). Travelling in summer: crowds drop from September."
         }
       }
     ]
