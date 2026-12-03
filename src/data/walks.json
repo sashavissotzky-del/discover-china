@@ -26,8 +26,8 @@
         "en": "About 2 km"
       },
       "time": {
-        "he": "3–4 שעות, אחר הצהריים וערב",
-        "en": "3–4 hours, afternoon and evening"
+        "he": "מהצהריים עד הערב. בפעם הראשונה זה יכול להיות יום שלם",
+        "en": "From midday into the evening. On a first visit it can fill a whole day"
       }
     },
     "stops": [
@@ -39,8 +39,8 @@
           121.469729
         ],
         "text": {
-          "he": "אני אוהבת להתחיל כאן, ביציאה מהמטרו, בקצה המערבי של הטיילת. מכאן פשוט הולכים ישר מזרחה, בלי למהר, עד הנהר.",
-          "en": "I like to start here, out of the metro, at the western end of the promenade. From here you just walk straight east, no rush, all the way to the river."
+          "he": "אני אוהבת להתחיל כאן, מהצהריים, עם טיול בפארק People's Park 人民公园 שליד היציאה מהמטרו. משם עוברים לקצה המערבי של הטיילת, והולכים ישר מזרחה, בלי למהר, עד הנהר.",
+          "en": "I like to start here around midday, with a stroll in People's Park 人民公园 by the metro exit. From there, cross to the western end of the promenade and walk straight east, no rush, all the way to the river."
         },
         "food": [
           {
