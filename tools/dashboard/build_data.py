@@ -76,7 +76,7 @@ def build(raw):
 
     # --- Places (the cards in "יעדים") ---------------------------------------
     # Photos added on the site for places that have none in the dashboard (files in public/img/site/, see images-site.json)
-    PLACE_IMG = {"sh": {"7 RIVERLIGHT": "sh_7rl", "FATCOW Burger": "sh_fatcow", "Micang POP": "sh_micang", "APOLI ITABAKERY": "sh_apoli", "Shanghai Wild Animal Park": "sh_wildpark", "Matcha Wang": "sh_matchawang", "HEYTEA (Hi Tea)": "sh_heytea", "Starbucks Reserve Roastery": "sh_sbux", "BOTTEGA": "sh_bottega"}}
+    PLACE_IMG = {"sh": {"7 RIVERLIGHT": "sh_7rl", "FATCOW Burger": "sh_fatcow", "Micang POP": "sh_micang", "APOLI ITABAKERY": "sh_apoli", "Shanghai Wild Animal Park": "sh_wildpark", "Matcha Wang": "sh_matchawang", "HEYTEA (Hi Tea)": "sh_heytea", "Starbucks Reserve Roastery": "sh_sbux", "BOTTEGA": "sh_bottega", "Xibo · Xinjiang": "sh_xibo"}}
     # Alex's own photo instead of the dashboard one
     PLACE_IMG_OVERRIDE = {"sh": {"Shanghai Disneyland": "sh_disney"}}
     # Alex's own tip instead of the dashboard one, for one place only (text-fixes.json would change every place with the same text)

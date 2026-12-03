@@ -152,5 +152,9 @@
   "sh_bottega": {
     "file": "img/site/sh_bottega.webp",
     "credit": "@|אלכס"
+  },
+  "sh_xibo": {
+    "file": "img/site/sh_xibo.webp",
+    "credit": "@|אלכס"
   }
 }
