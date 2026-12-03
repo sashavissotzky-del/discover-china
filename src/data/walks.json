@@ -49,13 +49,6 @@
               "he": "עצירה קטנה ראשונה: בייגל שעועית אדומה עם חמאה, או בצל ירוק וגבינה",
               "en": "A first little stop: red bean and butter, or spring onion and cheese"
             }
-          },
-          {
-            "place": "Qiba Lengmian · Korean",
-            "what": {
-              "he": "ואם כבר רעבים: אטריות קרות קוריאניות שנלחצות במקום",
-              "en": "And if you're hungry already: Korean cold noodles pressed to order"
-            }
           }
         ]
       },
@@ -65,7 +58,16 @@
         "text": {
           "he": "הטיילת הכי חיה בשנגחאי: חנויות, שלטים מוארים והמון אנשים. אני נותנת לה לקחת אותי, ועוצרת איפה שבא לי.",
           "en": "Shanghai's liveliest promenade: shops, lit signs and crowds. I let it carry me along, and stop wherever I feel like it."
-        }
+        },
+        "food": [
+          {
+            "place": "Qiba Lengmian · Korean",
+            "what": {
+              "he": "בסוף הטיילת, אם הגעתם רעבים ורוצים לנסות משהו חדש: אטריות קרות קוריאניות שנלחצות במקום",
+              "en": "At the end of the promenade, if you've arrived hungry and want to try something new: Korean cold noodles pressed to order"
+            }
+          }
+        ]
       },
       {
         "n": "The Bund",
