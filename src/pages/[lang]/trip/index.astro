@@ -487,11 +487,21 @@ import { routeName } from '../../../lib/routes';
     } else if (bkOrder === 'type') {
       groups = CAT.map((c) => [catName(c), shown.filter((x) => x.cat === c)] as [string, Item[]]);
     } else {
-      groups = [[B.gLate, shown.filter((x) => daysTo(x.due) < 0 && S(x) !== 2)],
-        [B.gSoon, shown.filter((x) => daysTo(x.due) >= 0 && daysTo(x.due) <= 60 || (daysTo(x.due) < 0 && S(x) === 2))],
-        [B.gLater, shown.filter((x) => daysTo(x.due) > 60)]];
+      // What to act on first: in progress, late, the next 60 days; the rest by month (folded); booked last
+      const todo = shown.filter((x) => S(x) === 0);
+      const later = todo.filter((x) => daysTo(x.due) > 60);
+      const mName = (d: Date) => new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { month: 'long', year: 'numeric' }).format(d);
+      const ym = (x: Item) => { const d = new Date(x.due); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+      const months = [...new Set(later.map(ym))].sort();
+      groups = [[B.gProg, shown.filter((x) => S(x) === 1)],
+        [B.gLate, todo.filter((x) => daysTo(x.due) < 0)],
+        [B.gSoon, todo.filter((x) => daysTo(x.due) >= 0 && daysTo(x.due) <= 60)],
+        ...months.map((m) => [B.gMonth.replace('{m}', mName(new Date(+m.slice(0, 4), +m.slice(5) - 1, 1))), later.filter((x) => ym(x) === m)] as [string, Item[]]),
+        [B.gDone, shown.filter((x) => S(x) === 2)]];
     }
     groups = groups.filter(([, l]) => l.length);
+    // In the deadline view, only the first groups are open; later months start folded
+    const openG = (i: number) => bkOrder !== 'due' || i < 2 || groups[i][0] === B.gProg || groups[i][0] === B.gLate || groups[i][0] === B.gSoon;
     const done = items.length - open.length;
     const inProg = open.filter((x) => S(x) === 1).length;
     const marked = Object.values(st).filter((v) => v.s).length;
@@ -510,7 +520,7 @@ import { routeName } from '../../../lib/routes';
           : confirmReset ? `<span class="rst on"><span class="small">${B.resetQ.replace('{n}', String(marked))}</span> <button type="button" class="dang" data-rst="yes">${B.resetYes}</button> <button type="button" data-rst="no">${B.cancel}</button></span>`
           : marked ? `<button type="button" class="rstb" data-rst="ask">${B.reset}</button>` : ''}
       </div>
-      ${groups.length ? groups.map(([g, l]) => `<details class="bgrp" open><summary>${esc(g)} <span class="muted">(${l.length})</span></summary>${l.map(row).join('')}</details>`).join('') : `<p class="muted">${B.empty}</p>`}`;
+      ${groups.length ? groups.map(([g, l], i) => `<details class="bgrp"${openG(i) ? ' open' : ''}><summary>${esc(g)} <span class="muted">(${l.length})</span></summary>${l.map(row).join('')}</details>`).join('') : `<p class="muted">${B.empty}</p>`}`;
   }
 
   // One listener for all clicks and typing inside the bookings panel

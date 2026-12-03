@@ -82,7 +82,13 @@ const hardest = (r: R) => {
     <button type="button" role="tab" class="rt rcmpb" data-r="cmp" aria-selected="false">{t(lang, 'routes.compareAll').replace('{n}', String(R.length))}</button>
   </div>
 
-  <p class="cityf card" id="cityF" hidden data-tpl={t(lang, 'routes.withCity')} data-names={JSON.stringify(Object.fromEntries(Object.keys(C).map((k) => [k, nm(k)])))}>
+  <div class="must">
+    <p class="small must-q">{t(lang, 'routes.mustQ')}</p>
+    <div class="cchips" role="group" aria-label={t(lang, 'routes.mustQ')}>
+      {['bj', 'sh', 'ys', 'gl', 'zjj', 'ckg', 'gz'].map((c) => <button type="button" data-c={c} aria-pressed="false">{nm(c)}</button>)}
+    </div>
+  </div>
+  <p class="cityf card" id="cityF" hidden data-none={t(lang, 'routes.withNone')} data-and={lang === 'he' ? ' ו' : ' and '} data-tpl={t(lang, 'routes.withCity')} data-names={JSON.stringify(Object.fromEntries(Object.keys(C).map((k) => [k, nm(k)])))}>
     <span id="cityFt"></span>
     <button type="button" id="cityFx">{t(lang, 'routes.showAll')}</button>
   </p>
@@ -99,6 +105,7 @@ const hardest = (r: R) => {
       </button>
     ))}
   </div>
+  <p class="small muted hrsnote">{t(lang, 'routes.hrsNote')}</p>
 
   <div class="chooser card" data-choose={t(lang, 'mine.choose')}>
     <span class="mlbl">{t(lang, 'mine.label')}:</span>
@@ -262,7 +269,7 @@ const hardest = (r: R) => {
             return (
               <tr>
                 <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</a><T v={r.best} lang={lang} as="span" class="cbest" /></th>
-                <td>{r.s14.length}</td>
+                <td>{r.s14.length}<span class="cnames">{r.s14.map(([c]: any) => nm(c)).join(' · ')}</span></td>
                 <td><span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span></td>
                 <td>{dom.length}</td><td>{flights}</td>
                 <td>{t(lang, 'routes.about')}{hours} {t(lang, 'routes.hours')}</td>
@@ -311,22 +318,31 @@ const hardest = (r: R) => {
   };
   document.querySelectorAll<HTMLElement>('.rt').forEach((b) => b.addEventListener('click', () => show(b.dataset.r!)));
   document.querySelectorAll<HTMLElement>('.mcard, .cmpbtn').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); show(b.dataset.go!, true); }));
-  // Coming from a city's day plan (?city=ys): highlight the routes that pass through that city
-  const cityQ = new URLSearchParams(location.search).get('city');
+  // "Which places can't you skip?": city buttons; the routes that miss any chosen city are dimmed.
+  // Coming from a city's day plan (?city=ys) pre-selects that city.
   const fBox = document.getElementById('cityF')!;
   const names: Record<string, string> = JSON.parse(fBox.dataset.names!);
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.cchips button')];
+  const tabsR = [...document.querySelectorAll<HTMLElement>('.rt[data-cities]')];
   let firstWith: string | null = null;
-  if (cityQ && names[cityQ]) {
-    const tabsR = [...document.querySelectorAll<HTMLElement>('.rt[data-cities]')];
-    const withC = tabsR.filter((b) => b.dataset.cities!.split(',').includes(cityQ));
-    tabsR.forEach((b) => b.classList.toggle('off', !withC.includes(b)));
+  const applyCities = (scroll = false) => {
+    const want = chips.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.c!);
+    const withC = tabsR.filter((b) => want.every((c) => b.dataset.cities!.split(',').includes(c)));
+    tabsR.forEach((b) => b.classList.toggle('off', want.length > 0 && !withC.includes(b)));
+    fBox.hidden = !want.length;
+    if (!want.length) return;
+    const list = want.map((c) => names[c]);
+    const x = list.length > 1 ? list.slice(0, -1).join(', ') + fBox.dataset.and + list[list.length - 1] : list[0];
+    document.getElementById('cityFt')!.textContent = withC.length ? fBox.dataset.tpl!.replace('{n}', String(withC.length)).replace('{m}', String(tabsR.length)).replace('{x}', x) : fBox.dataset.none!.replace('{x}', x);
     firstWith = withC[0]?.dataset.r || null;
-    document.getElementById('cityFt')!.textContent = fBox.dataset.tpl!.replace('{n}', String(withC.length)).replace('{m}', String(tabsR.length)).replace('{x}', names[cityQ]);
-    fBox.hidden = false;
-    document.getElementById('cityFx')!.addEventListener('click', () => {
-      tabsR.forEach((b) => b.classList.remove('off')); fBox.hidden = true; history.replaceState(null, '', location.pathname + location.hash);
-    });
-  }
+    if (scroll && firstWith && !withC.some((b) => b.getAttribute('aria-selected') === 'true')) show(firstWith);
+  };
+  chips.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); applyCities(true); }));
+  document.getElementById('cityFx')!.addEventListener('click', () => {
+    chips.forEach((b) => b.setAttribute('aria-pressed', 'false')); applyCities(); history.replaceState(null, '', location.pathname + location.hash);
+  });
+  const cityQ = new URLSearchParams(location.search).get('city');
+  if (cityQ && names[cityQ]) { chips.find((b) => b.dataset.c === cityQ)?.setAttribute('aria-pressed', 'true'); applyCities(); }
   const h = location.hash.slice(1);
   // Open on the route in the address, else on the visitor's own route, so the tabs and "My route" agree
   const mineNow = getTrip().route;
@@ -373,6 +389,13 @@ const hardest = (r: R) => {
   .rtop .rl { flex: none; }
   .rbest { margin-top: auto; white-space: nowrap; font-size: 13px; }
   .rt.off { opacity: .4; }
+  .must { margin: 0 0 12px; }
+  .hrsnote { margin: 0 0 8px; }
+  .cnames { display: block; white-space: normal; font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.4; min-width: 140px; max-width: 220px; }
+  .must-q { margin: 0 0 8px; font-weight: 700; color: var(--ink); }
+  .cchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cchips button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--sage); background: var(--card); color: var(--ink); font: 600 14px var(--f-body); cursor: pointer; }
+  .cchips button[aria-pressed='true'] { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
   .cityf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 10px 14px; margin: 0 0 10px; font-weight: 600; }
   .cityf[hidden] { display: none; }
   .cityf button { border: 0; background: none; color: var(--forest); font: 700 14px var(--f-body); cursor: pointer; text-decoration: underline; }
@@ -405,7 +428,7 @@ const hardest = (r: R) => {
   .lg.tr { border-color: #34483E; } .lg.fl { border-color: #9E5238; border-top-style: dotted; } .lg.bo { border-color: #467495; border-top-style: dashed; }
   .infocol h2 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
   .rtag2 { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--terra-ink); }
-  .cmp :global(.cbest) { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--muted); max-width: 220px; }
+  .cmp :global(.cbest) { display: block; white-space: normal; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--muted); max-width: 220px; }
   .pitch { margin: 10px 0 0; font-size: 16px; line-height: 1.55; }
   .hard { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--sage-l); color: var(--ink); line-height: 1.5; }
   .hard b { color: var(--forest); }

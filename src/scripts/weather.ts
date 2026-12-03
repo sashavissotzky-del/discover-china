@@ -17,8 +17,8 @@ const MON: Record<Lang, string[]> = {
   en: ['in January', 'in February', 'in March', 'in April', 'in May', 'in June', 'in July', 'in August', 'in September', 'in October', 'in November', 'in December'],
 };
 const T = {
-  he: { wx: 'מזג האוויר', today: 'היום', now: 'עכשיו', avg: 'ממוצע לחודש', fc: 'תחזית', yourDates: 'בתאריכים שלכם', cold: 'קר', cool: 'קריר', mild: 'נעים', warm: 'חם', hot: 'חם מאוד', wet: 'עם הרבה ימי גשם', vwet: 'עם ממטרים ברוב הימים', dry: 'ויבש', norain: 'בלי גשם', rainy: 'גשם ב־{n} מתוך {m} ימים' },
-  en: { wx: 'Weather', today: 'today', now: 'now', avg: 'monthly average', fc: 'forecast', yourDates: 'on your dates', cold: 'cold', cool: 'cool', mild: 'pleasant', warm: 'warm', hot: 'hot', wet: 'with many rainy days', vwet: 'with showers most days', dry: 'and dry', norain: 'no rain', rainy: 'rain on {n} of {m} days' },
+  he: { wx: 'מזג האוויר', today: 'היום', now: 'עכשיו', avg: 'ממוצע חודשי {m}', fc: 'תחזית', yourDates: 'בתאריכים שלכם', cold: 'קר', cool: 'קריר', mild: 'נעים', warm: 'חם', hot: 'חם מאוד', wet: 'עם הרבה ימי גשם', vwet: 'עם ממטרים ברוב הימים', dry: 'ויבש', norain: 'בלי גשם', rainy: 'גשם ב־{n} מתוך {m} ימים' },
+  en: { wx: 'Weather', today: 'today', now: 'now', avg: 'monthly average {m}', fc: 'forecast', yourDates: 'on your dates', cold: 'cold', cool: 'cool', mild: 'pleasant', warm: 'warm', hot: 'hot', wet: 'with many rainy days', vwet: 'with showers most days', dry: 'and dry', norain: 'no rain', rainy: 'rain on {n} of {m} days' },
 };
 const feel = (hi: number, L: Lang) => { const t = T[L]; return hi <= 8 ? t.cold : hi <= 16 ? t.cool : hi <= 25 ? t.mild : hi <= 31 ? t.warm : t.hot; };
 const rainW = (wet: number, L: Lang) => { const t = T[L]; return wet >= 18 ? t.vwet : wet >= 12 ? t.wet : wet <= 4 ? t.dry : ''; };
@@ -56,11 +56,11 @@ async function forecast(city: string) {
 function monthly(city: string, t: number, L: Lang, form: string, label: string) {
   const [lo, hi, wet] = C[city][new Date(t).getUTCMonth()];
   const words = [feel(hi, L), rainW(wet, L)].filter(Boolean).join(' ');
-  return form === 'short' ? `${deg(lo, hi)} ${label}` : `${label} · ${deg(lo, hi)} · ${words} <small class="wxsrc">(${T[L].avg})</small>`;
+  return form === 'short' ? `${deg(lo, hi)} ${label}` : `${label} · ${deg(lo, hi)} · ${words} <small class="wxsrc">(${T[L].avg.replace('{m}', MON[L][new Date(t).getUTCMonth()])})</small>`;
 }
 
 const rg = (r: { from: number; to: number; off?: boolean }) => r.off ? MON[L0][new Date(r.from).getUTCMonth()] : `· <bdi dir="ltr">${sd(r.from)}–${sd(r.to)}</bdi>`;
-const dl = (form: string, r: { from: number; to: number }, L: Lang) => (form === 'trip' ? T[L].wx : `${T[L].yourDates} · <bdi dir="ltr">${sd(r.from)}–${sd(r.to)}</bdi>`);
+const dl = (form: string, r: { from: number; to: number; off?: boolean }, L: Lang) => (form === 'trip' ? T[L].wx : r.off ? MON[L][new Date(r.from).getUTCMonth()] : `${T[L].yourDates} · <bdi dir="ltr">${sd(r.from)}–${sd(r.to)}</bdi>`);
 
 let L0: Lang = 'he';
 export async function fillWeather(L: Lang) {

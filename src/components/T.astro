@@ -3,6 +3,7 @@
 // the Hebrew text is shown, marked lang="he" dir="rtl" so it still reads correctly.
 import { enOf, noEmoji, type Text } from '../lib/content';
 import type { Lang } from '../i18n/ui';
+import { heCities } from '../lib/cities';
 interface Props { v: Text; lang: Lang; as?: string; class?: string; strip?: boolean }
 const { v, lang, as: Tag = 'span', class: cls, strip } = Astro.props;
 let text = '';
@@ -13,6 +14,7 @@ if (v != null) {
   else text = (lang === 'en' ? enOf(v) : v.he) ?? v.he;
 }
 if (strip) text = noEmoji(text);
+if (lang === 'he' && !fallback) text = heCities(text);
 // In right-to-left text a range that starts a line (7:30–18:00) is shown reversed; isolate ranges as left-to-right
 const rtl = lang === 'he' || fallback;
 if (rtl) text = text.replace(/\d[\d:.,]*\s?[–-]\s?\d[\d:.,]*/g, (m) => `\u2066${m}\u2069`);

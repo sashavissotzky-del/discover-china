@@ -21,11 +21,12 @@
     "he": "יום 1",
     "en": null
    },
-   "summary": "Tiananmen Square {天安门广场} → Forbidden City {故宫} → Jingshan Park {景山公园} → back to hotel",
+   "summary": "Tiananmen Square {天安门广场} → Forbidden City, in at the Meridian Gate {午门}, out at the north gate {神武门} → Jingshan Park {景山公园} → taxi back to hotel",
    "stops": [
     "HOTEL",
     "Tiananmen Square, Beijing",
-    "The Palace Museum, Beijing",
+    "Meridian Gate, Forbidden City, Beijing",
+    "Gate of Divine Might, Beijing",
     "Jingshan Park, Beijing",
     "HOTEL"
    ],

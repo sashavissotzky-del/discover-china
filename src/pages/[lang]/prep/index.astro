@@ -21,6 +21,30 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
   <h1 class="pt">{t(lang, 'nav.prep')}</h1>
   <p class="muted intro">{t(lang, 'prep.intro')}</p>
 
+  <div class="two">
+      <section class="card blk a-chk">
+        <h2>{t(lang, 'prep.checks')}</h2>
+        <p class="small muted">{t(lang, 'prep.checksSub')}</p>
+        <ul class="chk">
+          {P.checks.map((c: any) => (
+            <li><label><input type="checkbox" data-k={`chk_${c.id}`} /><span><b><T v={c.k} lang={lang} />:</b> <T v={c.t} lang={lang} /></span></label></li>
+          ))}
+        </ul>
+      </section>
+
+    <details class="card blk season a-sea">
+      <summary><span><h2><T v={P.season.title} lang={lang} /></h2><T v={P.season.sub} lang={lang} as="span" class="small muted" /></span><i class="chev" aria-hidden="true"></i></summary>
+      <ul class="slist">
+        {P.season.items.map((s: any) => <li><b><T v={s.k} lang={lang} />:</b> <T v={s.t} lang={lang} /></li>)}
+      </ul>
+    </details>
+      <section class="card blk a-when">
+        <h2>{t(lang, 'prep.when')}</h2>
+        <p class="muted">{t(lang, 'prep.whenTxt')}</p>
+        <a class="btnp" href={`/${lang}/trip/#book`}>{t(lang, 'prep.toBook')} {fwd}</a>
+      </section>
+  </div>
+
   <section class="card blk">
     <h2>{t(lang, 'prep.forms')}</h2>
     <p class="small muted">{t(lang, 'prep.formsSub')}</p>
@@ -79,29 +103,6 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
     <p class="small muted srcs">{t(lang, 'prep.sources')}: {src(P.appSources).map((s, i) => <>{i > 0 && ' · '}<a href={s.u} target="_blank" rel="noopener">{s.t}</a></>)} · {checked(P.appsChecked)}</p>
   </section>
 
-  <div class="two">
-      <section class="card blk a-chk">
-        <h2>{t(lang, 'prep.checks')}</h2>
-        <p class="small muted">{t(lang, 'prep.checksSub')}</p>
-        <ul class="chk">
-          {P.checks.map((c: any) => (
-            <li><label><input type="checkbox" data-k={`chk_${c.id}`} /><span><b><T v={c.k} lang={lang} />:</b> <T v={c.t} lang={lang} /></span></label></li>
-          ))}
-        </ul>
-      </section>
-
-    <details class="card blk season a-sea">
-      <summary><span><h2><T v={P.season.title} lang={lang} /></h2><T v={P.season.sub} lang={lang} as="span" class="small muted" /></span><i class="chev" aria-hidden="true"></i></summary>
-      <ul class="slist">
-        {P.season.items.map((s: any) => <li><b><T v={s.k} lang={lang} />:</b> <T v={s.t} lang={lang} /></li>)}
-      </ul>
-    </details>
-      <section class="card blk a-when">
-        <h2>{t(lang, 'prep.when')}</h2>
-        <p class="muted">{t(lang, 'prep.whenTxt')}</p>
-        <a class="btnp" href={`/${lang}/trip/#book`}>{t(lang, 'prep.toBook')} {fwd}</a>
-      </section>
-  </div>
 
   <p class="small muted local" id="saveNote" data-user={t(lang, 'trip.saveUser')}>{t(lang, 'trip.saveGuest')}</p>
   <script>
