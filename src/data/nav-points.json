@@ -118,5 +118,37 @@
       "en": "Disney Resort metro station (Line 11), a few minutes' walk from the gate",
       "checked": "3.12.2026"
     }
+  },
+  "ckg": {
+    "Yangtze River Cableway": {
+      "z": "长江索道北站",
+      "he": "התחנה הצפונית, ברחוב 新华路 ב־Yuzhong. מטרו קו 1 או 6 עד 小什字, יציאה 5. בתחנה הדרומית (上新街) התור בדרך כלל קצר יותר",
+      "en": "The north station, on 新华路 in Yuzhong. Metro Line 1 or 6 to 小什字, exit 5. The queue at the south station (上新街) is usually shorter",
+      "src": "https://touch.travel.qunar.com/poi/5740902",
+      "checked": "3.12.2026"
+    },
+    "Wulong Karst": {
+      "z": "仙女山镇游客接待中心",
+      "he": "מרכז המבקרים בעיירה Xiannüshan: קונים כאן כרטיס, ומשם אוטובוס של האתר (חובה, רכב פרטי לא נכנס) עד הכניסה לגשרים",
+      "en": "The visitor centre in Xiannüshan town: buy tickets here, then take the site's own bus (required, private cars cannot go in) to the bridges' entrance",
+      "src": "https://travel.sina.cn/2026-06-24/detail-iniepkrs6152711.d.html?vt=4",
+      "checked": "3.12.2026"
+    }
+  },
+  "zjj": {
+    "Zhangjiajie Forest Park": {
+      "z": "武陵源标志门",
+      "he": "השער המזרחי של הפארק, ליד המלונות ב־Wulingyuan. בכניסה הולכים לקו B, שמוביל ל־Bailong Elevator. הכניסה בהזמנה מראש לפי שעה",
+      "en": "The park's east gate, near the Wulingyuan hotels. At the entrance take line B, towards the Bailong Elevator. Entry is booked ahead by time slot",
+      "src": "https://lxs.cncn.com/88717/n1351069",
+      "checked": "3.12.2026"
+    },
+    "Tianmen Mountain": {
+      "z": "天门山索道下站",
+      "he": "תחנת הרכבל בעיר. מכאן יוצא הרכבל של קו A, וכשהוא סגור או בקווים B ו־C, יוצא מכאן שאטל לשער ההר (山门)",
+      "en": "The cable car station in the city. Line A's cable car leaves from here; when it is closed, or on lines B and C, a shuttle runs from here to the mountain gate (山门)",
+      "src": "https://m.voc.com.cn/xhn/news/202603/31775285.html",
+      "checked": "3.12.2026"
+    }
   }
 }
