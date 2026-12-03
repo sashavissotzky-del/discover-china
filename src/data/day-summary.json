@@ -13,6 +13,10 @@
       "move": {
         "he": "כמעט הכול ברגל, מונית בחזרה למלון",
         "en": "Almost all on foot, a taxi back to the hotel"
+      },
+      "intro": {
+        "he": "את הבוקר מתחילים בכיכר הענקית, נכנסים בשער אל העיר האסורה ועוברים בין אולמות הקיסרים. בסוף עולים לגבעת Jingshan ורואים את כל הגגות הצהובים מלמעלה.",
+        "en": "Start the morning on the vast square, walk through the gate into the Forbidden City and on past the emperors' halls. Finish by climbing Jingshan hill to see all the yellow roofs from above."
       }
     },
     "a": {
@@ -103,6 +107,10 @@
       "move": {
         "he": "רפסודה, שאטל חזרה, אופניים או קטנוע, ומונית בערב",
         "en": "Raft, a shuttle back, bike or scooter, and a taxi in the evening"
+      },
+      "intro": {
+        "he": "את הבוקר מתחילים על רפסודת במבוק שקטה בין הרים ירוקים. אחר הצהריים רוכבים על אופניים בין שדות האורז והכפרים, ובערב בוחרים בין מופע על הנהר לבין שקיעה וארוחה בעיירה.",
+        "en": "Start the morning on a quiet bamboo raft between green peaks. In the afternoon cycle through rice fields and villages, and in the evening choose between a show on the river or sunset and dinner in town."
       }
     },
     "d1": {
@@ -161,6 +169,10 @@
       "move": {
         "he": "כולו ברגל",
         "en": "All on foot"
+      },
+      "intro": {
+        "he": "יורדים לאורך רחוב הקניות הסואן עד הנהר, ומחכים על הבונד לרגע שבו קו הרקיע של Pudong נדלק בבת אחת.",
+        "en": "Walk down the busy shopping street to the river, and wait on the Bund for the moment the Pudong skyline lights up all at once."
       }
     },
     "d2": {

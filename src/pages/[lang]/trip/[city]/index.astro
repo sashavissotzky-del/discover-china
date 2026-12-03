@@ -169,6 +169,7 @@ import { routeName } from '../../../../lib/routes';
         return sm ? (
           <div class="dsum">
             <T v={sm.line} lang={lang} as="h3" class="dtitle" />
+            {sm.intro && <T v={sm.intro} lang={lang} as="p" class="dintro" />}
             <T v={d.title} lang={lang} as="p" class="dorder small" strip />
             <p class="dmeta small">
               {sm.stops ? <span>{tx(sm.stops, lang)} · </span>
@@ -621,6 +622,7 @@ import { routeName } from '../../../../lib/routes';
   .notin { margin: 0 0 8px; background: var(--terra-l); color: var(--terra-ink); padding: 6px 10px; border-radius: 8px; font-weight: 700; }
   .dtitle { font-size: 20px; }
   .vf[hidden] { display: none; }
+  :global(.dintro) { margin: 4px 0 8px; font-size: 16.5px; line-height: 1.65; color: var(--ink); max-width: 62ch; }
   .dwhen { margin: 0 0 6px; font-weight: 700; color: var(--terra-ink); }
   .dwhen[hidden] { display: none; }
   .dsum { display: grid; gap: 2px; margin-bottom: 12px; }
