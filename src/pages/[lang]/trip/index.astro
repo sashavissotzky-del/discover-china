@@ -475,7 +475,7 @@ import { routeName } from '../../../lib/routes';
       return `<details class="br" data-id="${x.id}">
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
           <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi></span><i class="chev"></i></summary>
-        <div class="brx">${x.dn ? `<p>${esc(x.dn)}</p>` : ''}
+        <div class="brx">${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : B.goOff}</a>` : ''}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
     };
@@ -635,6 +635,7 @@ import { routeName } from '../../../lib/routes';
   #bkBody :global(.br[open] .chev) { transform: rotate(-135deg); margin-bottom: -2px; }
   #bkBody :global(.brx) { padding: 0 12px 12px; display: grid; gap: 8px; font-size: 14px; }
   #bkBody :global(.brx p) { margin: 0; }
+  #bkBody :global(.bgo) { align-self: flex-start; width: fit-content; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--terra-solid); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
   #bkBody :global(.sts) { display: flex; flex-wrap: wrap; gap: 6px; }
   #bkBody :global(.sts button) { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--sage-l); background: var(--bg); color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; }
   #bkBody :global(.sts button.on) { background: var(--forest); color: var(--on-forest); border-color: var(--forest); }

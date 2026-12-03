@@ -5,7 +5,7 @@
 export type Cat = 'fl' | 'ht' | 'tr' | 'mv' | 'tk' | 'pr';
 // k = what the date means: rec = recommended to book by · open = sales open on · chk = check on · by = sort out by
 export type Kind = 'rec' | 'open' | 'chk' | 'by';
-export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number; k?: Kind };
+export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number; k?: Kind; u?: string };
 const kindOf = (x: Item): Kind => {
   if (x.id === 'tk_zfp' || x.id === 'tk_gdp') return 'chk';
   if (['tk_gw', 'tk_tm'].includes(x.id) || x.cat === 'fl' || x.cat === 'ht') return 'rec';
@@ -34,6 +34,21 @@ const add = (t: number, n: number) => t + n * DAY;
 const fd = (t: number) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`; };
 // date range kept left-to-right inside Hebrew text (Unicode isolate), so 10.1–13.1 is not shown reversed
 const rng = (a: number, b: number) => `\u2066(${fd(a)}\u2060–\u2060${fd(b)})\u2069`;
+
+// Where to book each ticket: the official site when there is one in English, otherwise the attraction's Trip.com page (checked 3.12.2026)
+const LINKS: Record<string, string> = {
+  "tk_fc": "https://intl.dpm.org.cn/index.html?l=en",
+  "tk_sp": "https://www.bjgyol.com.cn",
+  "tk_toh": "https://www.bjgyol.com.cn",
+  "tk_gw": "https://en.mutianyugreatwall.com/reservation-center/tickets",
+  "tk_sht": "https://www.trip.com/travel-guide/attraction/shanghai/shanghai-tower-24591219",
+  "tk_cw": "https://www.trip.com/travel-guide/attraction/chongqing/yangtze-river-cableway-91483",
+  "tk_zfp": "https://www.trip.com/travel-guide/attraction/zhangjiajie/zhangjiajie-national-forest-park-10559092",
+  "tk_gb": "https://www.trip.com/travel-guide/attraction/cili/zhangjiajie-grand-canyon-22544507",
+  "tk_tm": "https://www.trip.com/travel-guide/attraction/zhangjiajie/tianmen-mountain-national-forest-park-10558650",
+  "tk_ylr": "https://www.trip.com/travel-guide/attraction/yangshuo/yulong-river-bamboo-rafting-10758988",
+  "tk_prc": "https://www.trip.com/travel-guide/attraction/guangzhou/pearl-river-night-cruise-tianzi-pier-10758762"
+};
 
 export function bookItems(I: BookInput): Item[] {
   const he = I.lang === 'he';
@@ -95,8 +110,8 @@ export function bookItems(I: BookInput): Item[] {
   };
   tk('tk_fc', 'bj', /Forbidden/, 'העיר האסורה', 'Forbidden City', 7, 'נפתח ב־{open} ב־20:00 שעון בייג׳ינג. נגמר מהר', 'Opens {open} at 20:00 Beijing time. Sells out fast');
   tk('tk_tam', 'bj', /Tiananmen/, 'כיכר Tiananmen (חינם)', 'Tiananmen Square (free)', 7, 'חובה מראש: 1–7 ימים לפני, ב־WeChat 「天安门广场预约参观」, נפתח כל יום ב־12:00', 'Required: 1–7 days ahead in WeChat 「天安门广场预约参观」, opens daily at 12:00');
-  tk('tk_sp', 'bj', /Summer Palace/, 'Summer Palace', 'Summer Palace', 7, '1–7 ימים לפני, ב־WeChat של הפארק', '1–7 days ahead, in the park’s WeChat');
-  tk('tk_toh', 'bj', /Temple of Heaven/, 'מקדש השמיים', 'Temple of Heaven', 7, 'אפשר 1–7 ימים לפני, ב־WeChat', 'Possible 1–7 days ahead, in WeChat');
+  tk('tk_sp', 'bj', /Summer Palace/, 'Summer Palace', 'Summer Palace', 7, '1–7 ימים לפני, באתר הרשמי (אפשר באנגלית) או ב־WeChat', '1–7 days ahead, on the official site (in English too) or in WeChat');
+  tk('tk_toh', 'bj', /Temple of Heaven/, 'מקדש השמיים', 'Temple of Heaven', 7, '1–7 ימים לפני, באתר הרשמי (אפשר באנגלית) או ב־WeChat', '1–7 days ahead, on the official site (in English too) or in WeChat');
   tk('tk_gw', 'bj', /Great Wall|Mutianyu/, 'החומה · Mutianyu', 'Great Wall · Mutianyu', 5, 'אונליין מראש, כולל רכבל ומגלשה', 'Online in advance, incl. chairlift and toboggan');
   tk('tk_sht', 'sh', /Shanghai Tower|Lujiazui/, 'Shanghai Tower', 'Shanghai Tower', 2, 'רק יום־יומיים לפני, לפי מזג האוויר (אין החזר)', 'Only 1–2 days ahead, depending on the weather (no refunds)');
   tk('tk_cw', 'ckg', /Cableway|Yangtze/, 'Yangtze River Cableway', 'Yangtze River Cableway', 2, 'עד יומיים מראש, מ־7:45 ב־WeChat או Trip.com', 'Up to 2 days ahead, from 7:45, in WeChat or Trip.com');
@@ -116,7 +131,7 @@ export function bookItems(I: BookInput): Item[] {
   push({ id: 'ins', cat: 'pr', t: L('ביטוח נסיעות לכל הנוסעים', 'Travel insurance for every traveller'), due: add(I.start, -30), dn: '' });
   push({ id: 'esim', cat: 'pr', t: L('eSIM לסין (עם גישה ל־Google ו־WhatsApp)', 'eSIM for China (with access to Google and WhatsApp)'), due: add(I.start, -14), dn: '' });
   push({ id: 'apps', cat: 'pr', t: L('אפליקציות: Amap 高德, Trip.com, 12306, WeChat, Alipay', 'Apps: Amap 高德, Trip.com, 12306, WeChat, Alipay'), due: add(I.start, -14), dn: L('להתקין ולהירשם מראש', 'Install and register in advance') });
-  return it.map((x) => ({ ...x, k: kindOf(x) })).sort((a, b) => a.due - b.due);
+  return it.map((x) => ({ ...x, k: kindOf(x), u: x.u || LINKS[x.id] || (x.cat === 'tr' ? 'https://www.trip.com/trains/china/' : x.cat === 'fl' && x.id.startsWith('lg_') ? 'https://www.trip.com/flights/' : x.id.startsWith('lg_') && x.cat === 'mv' && /Li River/.test(x.t) ? 'https://www.trip.com/travel-guide/attraction/yangshuo/guilin-li-river-scenic-area-75898' : undefined) })).sort((a, b) => a.due - b.due);
 }
 
 const KEY = 'dc-book';
