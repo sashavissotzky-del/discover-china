@@ -1,7 +1,7 @@
 // Street map of one day (src/data/day-maps.json), loaded only when the visitor opens it:
 // MapLibre with OpenFreeMap tiles (free, no key), labels in English where OpenStreetMap has them.
 // Numbered pins match the stop numbers in the list; a click on a pin opens that stop.
-type Pt = { stop?: number; ll: [number, number]; label: string };
+type Pt = { stop?: number; ll: [number, number]; label: string; via?: boolean };
 
 export async function openDayMap(box: HTMLElement, pts: Pt[], onPin: (n: number) => void) {
   if (box.dataset.ready) return;
@@ -24,6 +24,7 @@ export async function openDayMap(box: HTMLElement, pts: Pt[], onPin: (n: number)
     map.addLayer({ id: 'day-line', type: 'line', source: 'day', paint: { 'line-color': '#34483E', 'line-width': 3, 'line-dasharray': [1.5, 1.5] } });
   });
   for (const p of pts) {
+    if (p.via) continue; // the line passes here, no marker
     const el = document.createElement('button');
     el.type = 'button';
     el.className = p.stop ? 'dm-pin' : 'dm-dot';

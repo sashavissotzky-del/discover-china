@@ -1,5 +1,5 @@
 {
-  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026.",
+  "_about": "Street map for a day in the day-by-day plan (My trip → city). Only days listed here get a map, and only with points checked by hand (OpenStreetMap, WGS-84), so a pin is never in the wrong place. 'stop' = number of the stop in the day (the pin shows it); points without 'stop' are small markers (an entrance or exit). The dashed line follows the points in order. Checked 2.12.2026. 'v' = shown only in that variant of the day (with / without the show). 'via' = the line passes here but no marker (e.g. the shuttle back to the start). Points taken from Amap are converted from GCJ-02 to WGS-84 first.",
   "bj": {
     "d1": {
       "points": [
@@ -44,6 +44,63 @@
           "label": {
             "he": "Jingshan Park · עולים לביתן בפסגה 万春亭",
             "en": "Jingshan Park · climb to the hilltop pavilion 万春亭"
+          }
+        }
+      ]
+    }
+  },
+  "ys": {
+    "d2": {
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            24.775909,
+            110.431877
+          ],
+          "label": {
+            "he": "עולים לרפסודה: Xiatang Pier 夏棠码头",
+            "en": "Board the raft: Xiatang Pier 夏棠码头"
+          }
+        },
+        {
+          "ll": [
+            24.760238,
+            110.444645
+          ],
+          "label": {
+            "he": "יורדים מהרפסודה: Jima Pier 骥马码头 · שאטל חזרה למזח של ההתחלה",
+            "en": "Off the raft: Jima Pier 骥马码头 · shuttle back to the start pier"
+          }
+        },
+        {
+          "via": true,
+          "ll": [
+            24.775909,
+            110.431877
+          ]
+        },
+        {
+          "stop": 2,
+          "ll": [
+            24.736985,
+            110.486052
+          ],
+          "label": {
+            "he": "Ten-Mile Gallery 十里画廊 · אופניים לאורך הדרך (נקודה מייצגת)",
+            "en": "Ten-Mile Gallery 十里画廊 · cycling along the road (a representative point)"
+          }
+        },
+        {
+          "stop": 3,
+          "v": "show",
+          "ll": [
+            24.812098,
+            110.393942
+          ],
+          "label": {
+            "he": "Yulong Bridge 遇龙桥 · המופע בערב",
+            "en": "Yulong Bridge 遇龙桥 · the evening show"
           }
         }
       ]

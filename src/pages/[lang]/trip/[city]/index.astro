@@ -177,10 +177,13 @@ import { routeName } from '../../../../lib/routes';
             </p>
             <T v={sm.move} lang={lang} as="p" class="dmeta small" />
             {(dayMaps as any)[id]?.[d.id] && (() => {
-              const pts = (dayMaps as any)[id][d.id].points.map((p: any) => ({ stop: p.stop, ll: p.ll, label: tx(p.label, lang) }));
-              const n = pts.filter((p: any) => p.stop).length;
+              const pts = (dayMaps as any)[id][d.id].points.map((p: any) => ({ stop: p.stop, ll: p.ll, v: p.v, via: p.via, label: p.label ? tx(p.label, lang) : '' }));
+              const v0 = d.variants?.[0][0];
+              const cnt = (v?: string) => pts.filter((p: any) => p.stop && (!p.v || p.v === v)).length;
+              const lbl = (n: number) => `${t(lang, 'tc.dayMap')} · ${n === 1 ? t(lang, 'tc.stop1') : t(lang, 'tc.stops').replace('{n}', String(n))}`;
+              const byV = d.variants ? Object.fromEntries(d.variants.map(([v]) => [v, lbl(cnt(v))])) : undefined;
               return <>
-                <button type="button" class="dmbtn" data-pts={JSON.stringify(pts)} aria-expanded="false">{t(lang, 'tc.dayMap')} · {n === 1 ? t(lang, 'tc.stop1') : t(lang, 'tc.stops').replace('{n}', String(n))}<i class="chev" aria-hidden="true"></i></button>
+                <button type="button" class="dmbtn" data-pts={JSON.stringify(pts)} data-lbl={byV ? JSON.stringify(byV) : undefined} aria-expanded="false"><span class="dml">{lbl(cnt(v0))}</span><i class="chev" aria-hidden="true"></i></button>
                 <div class="dmap" hidden></div>
               </>;
             })()}
@@ -381,7 +384,10 @@ import { routeName } from '../../../../lib/routes';
     box.hidden = !open; b.setAttribute('aria-expanded', String(open));
     if (!open) return;
     const { openDayMap } = await import('../../../../scripts/day-map');
-    openDayMap(box, JSON.parse(b.dataset.pts!), (n) => {
+    // Only the points of the variant shown (with / without the evening show)
+    const v = b.closest('.dpanel')!.querySelector<HTMLElement>('.vars .vb.on')?.dataset.v;
+    const pts = (JSON.parse(b.dataset.pts!) as { v?: string }[]).filter((p) => !p.v || p.v === v);
+    openDayMap(box, pts as any, (n) => {
       const li = b.closest('.dpanel')!.querySelectorAll<HTMLElement>('.stop:not([hidden])')[n - 1];
       if (!li) return;
       li.querySelector('details')!.open = true;
@@ -393,6 +399,13 @@ import { routeName } from '../../../../lib/routes';
     const pn = g.closest('.dpanel')!;
     pn.querySelectorAll<HTMLElement>('.stop[data-v], .dcount[data-v], .vf[data-v]').forEach((s) => (s.hidden = s.dataset.v !== b.dataset.v));
     pn.querySelectorAll<HTMLElement>('.stop:not([hidden]) .sn').forEach((n, k) => (n.textContent = String(k + 1)));
+    // The day map follows the variant: new count on the button, and an open map is drawn again
+    const mb = pn.querySelector<HTMLButtonElement>('.dmbtn');
+    if (mb?.dataset.lbl) {
+      mb.querySelector('.dml')!.textContent = JSON.parse(mb.dataset.lbl)[b.dataset.v!] || '';
+      const box = mb.nextElementSibling as HTMLElement;
+      if (box.dataset.ready) { box.replaceChildren(); delete box.dataset.ready; if (!box.hidden) { box.hidden = true; mb.click(); } }
+    }
   })));
 
   // Hotel tiers
