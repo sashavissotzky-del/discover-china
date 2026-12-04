@@ -6,8 +6,9 @@ import { heJoin } from '../lib/cities';
 export type Cat = 'fl' | 'ht' | 'tr' | 'mv' | 'tk' | 'pr';
 // k = what the date means: rec = recommended to book by · open = sales open on · chk = check on · by = sort out by
 export type Kind = 'rec' | 'open' | 'chk' | 'by';
-export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number; k?: Kind; u?: string };
+export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number; k?: Kind; u?: string; opt?: boolean };
 const kindOf = (x: Item): Kind => {
+  if (x.opt) return 'rec';   // optional (e.g. the parade on a weekday): never 'late'
   if (x.id === 'tk_zfp' || x.id === 'tk_gdp') return 'chk';
   if (['tk_gw', 'tk_tm'].includes(x.id) || x.cat === 'fl' || x.cat === 'ht') return 'rec';
   if (['tk_ubj', 'tk_dis', 'tk_ylr'].includes(x.id)) return 'rec';
@@ -137,7 +138,18 @@ export function bookItems(I: BookInput): Item[] {
   }
   tk('tk_gb', 'zjj', /Glass Bridge|Grand Canyon/, 'גשר הזכוכית', 'Glass Bridge', 30, 'נפתח 30 יום מראש, חלון של שעתיים', 'Opens 30 days ahead, two-hour slots');
   tk('tk_tm', 'zjj', /Tianmen/, 'Tianmen Mountain', 'Tianmen Mountain', 10, 'שבוע ומעלה מראש בעונה', 'A week or more ahead in season');
-  tk('tk_gdp', 'ys', /Golden Dragon/, '金龙巡游 Golden Dragon Parade', '金龙巡游 Golden Dragon Parade', 30, 'בדרך כלל רק בשישי ושבת. לבדוק תאריכים חודש מראש ולהזמין ב־i游阳朔', 'Usually Fridays and Saturdays only. Check dates a month ahead and book in i游阳朔');
+  // The parade usually runs only on Fridays and Saturdays: on another weekday it is optional (check the show calendar), not a deadline
+  {
+    const d = dayOf('ys', /Golden Dragon/);
+    const wd = d === null ? -1 : new Date(d).getUTCDay();
+    if (d !== null && (wd === 5 || wd === 6)) tk('tk_gdp', 'ys', /Golden Dragon/, '金龙巡游 Golden Dragon Parade', '金龙巡游 Golden Dragon Parade', 30, 'בדרך כלל רק בשישי ושבת. לבדוק תאריכים חודש מראש ולהזמין ב־i游阳朔', 'Usually Fridays and Saturdays only. Check dates a month ahead and book in i游阳朔');
+    else if (d !== null) {
+      const dayHe = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][wd], dayEn = new Date(d).toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
+      push({ id: 'tk_gdp', cat: 'tk', city: 'ys', opt: true, on: d, due: add(d, -30),
+        t: L(`אופציונלי · \u2068金龙巡游 Golden Dragon Parade\u2069 · ${fd(d)}`, `Optional · 金龙巡游 Golden Dragon Parade · ${fd(d)}`),
+        dn: L(`היום הזה יוצא ביום ${dayHe}, והמופע בדרך כלל רק בשישי ובשבת. בדקו באפליקציה \u2066i游阳朔\u2069 אם יש מופע ביום ${dayHe}. אם אין, הערב בלי המופע`, `This day falls on a ${dayEn}, and the parade usually runs only on Fridays and Saturdays. Check i游阳朔 for a ${dayEn} show; if there is none, take the evening without it`) });
+    }
+  }
   tk('tk_ylr', 'ys', /Yulong|Xiatang/, 'רפסודה Yulong 夏棠码头 → 骥马码头', 'Yulong bamboo raft 夏棠码头 → 骥马码头', 3, 'להזמין ב־Trip.com כמה ימים לפני. באפליקציה הרשמית המכירה נפתחת ב־20:00 בערב שלפני, ורק עם תעודה סינית. נגמר מהר בעונה', 'Book on Trip.com a few days ahead. In the official app, sales open at 20:00 the evening before and need a Chinese ID. Sells out fast in season');
   // Every "book ahead" item in the day plans has a booking here (tools/qa/bookcheck.mjs checks that each rule finds its day)
   tk('tk_ct', 'gz', /Canton Tower/, 'Canton Tower', 'Canton Tower', 2, 'אם עולים: בסוף שבוע כדאי להזמין מראש', 'If you go up: book ahead at weekends');

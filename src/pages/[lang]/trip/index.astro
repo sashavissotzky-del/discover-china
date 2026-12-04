@@ -491,7 +491,7 @@ import { routeName } from '../../../lib/routes';
     const ids = new Set(items.map((x) => x.id));
     const prev = Object.entries(st).filter(([id, e]) => e.s && !ids.has(id) && e.t);
     const open = items.filter((x) => S(x) !== 2);
-    const urgent = open.filter((x) => daysTo(x.due) <= 30);
+    const urgent = open.filter((x) => daysTo(x.due) <= 30 && !x.opt);
     paintNext([...open].sort((a, b) => a.due - b.due)[0] || undefined);
     if (chg.length || prev.length) {
       $('nextBox').hidden = false; nextAct = 'book'; $('nextGo').textContent = B.nextAll;

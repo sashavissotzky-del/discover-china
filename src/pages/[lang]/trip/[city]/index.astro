@@ -547,7 +547,9 @@ import { routeName } from '../../../../lib/routes';
       const vg = panels.find((p) => p.dataset.day === b.dataset.day)?.querySelector<HTMLElement>('.vars[data-dow]');
       if (vg && vg.dataset.dow) {
         const fits = vg.dataset.dow.split(',').map(Number).includes(new Date(dt).getUTCDay());
-        vg.querySelectorAll<HTMLButtonElement>('.vb')[fits ? 0 : 1]?.click();
+        const vbs = vg.querySelectorAll<HTMLButtonElement>('.vb');
+        vbs[fits ? 0 : 1]?.click();
+        if (!fits && vbs[1]) vbs[0].before(vbs[1]);   // the version that fits the date comes first
       }
       // Closing-day warning: a place in this day is closed on Mondays (unless it is a holiday in China)
       const panel = panels.find((p) => p.dataset.day === b.dataset.day)!;
