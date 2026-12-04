@@ -218,5 +218,130 @@
         ]
       }
     ]
+  },
+  "sh-huaihai": {
+    "city": "sh",
+    "day": "d3",
+    "img": "sh_huaihai",
+    "title": {
+      "he": "קניות לאורך ⁨Huaihai Road⁩",
+      "en": "Shopping along Huaihai Road"
+    },
+    "hook": {
+      "he": "מחפשים קניות? זה רחוב שאני מאוד אוהבת, והוא מפתיע אותי בכל פעם מחדש. מתחילים בצד המזרחי והולכים מערבה עד iAPM: סניפי דגל גדולים, חנויות מעצבים ואוכל טוב לאורך כל הדרך.",
+      "en": "Looking for shopping? This is a street I really love, and it surprises me every time. Start at the eastern end and walk west to iAPM: big flagship stores, designer shops and good food all the way."
+    },
+    "facts": {
+      "start": {
+        "he": "⁨Huaihai Middle Road⁩ פינת ⁨雁荡路⁩ · מטרו ⁨一大会址·黄陂南路⁩ (קו 1)",
+        "en": "Huaihai Middle Road at 雁荡路 · metro 一大会址·黄陂南路 (Line 1)"
+      },
+      "end": {
+        "he": "⁨iAPM 环贸iapm⁩ · מטרו South Shaanxi Rd",
+        "en": "iAPM 环贸iapm · metro South Shaanxi Rd"
+      },
+      "dist": {
+        "he": "כ־2 ק״מ (אומדן)",
+        "en": "About 2 km (estimate)"
+      },
+      "time": {
+        "he": "מהצהריים עד הערב",
+        "en": "From midday into the evening"
+      }
+    },
+    "stops": [
+      {
+        "n": "HAI550",
+        "z": "",
+        "ll": [
+          31.222744,
+          121.463858
+        ],
+        "text": {
+          "he": "מתחילים בצד המזרחי. HAI550 הוא בניין קטן בן שבע קומות, מלא חנויות של מעצבים סינים, מסגנון סיני מודרני ועד אופנת רחוב.",
+          "en": "Start at the eastern end. HAI550 is a small seven-storey building full of Chinese designer shops, from modern Chinese style to street fashion."
+        },
+        "food": [
+          {
+            "place": "Weixiangzhai Noodles",
+            "what": {
+              "he": "ממש מעבר לפינה, ב־雁荡路: אטריות ברוטב שומשום או אטריות עם בשר חריף, זול וטעים",
+              "en": "Just around the corner on 雁荡路: sesame noodles or spicy pork noodles, cheap and tasty"
+            }
+          },
+          {
+            "place": "Matcha Wang",
+            "what": {
+              "he": "בקומת הכניסה של HAI550: משקה מאצ'ה לדרך",
+              "en": "On the ground floor of HAI550: a matcha to go"
+            }
+          }
+        ]
+      },
+      {
+        "n": "H&M · Huaihai Middle Road",
+        "z": "淮海中路",
+        "ll": [
+          31.2209,
+          121.4605
+        ],
+        "text": {
+          "he": "מכאן מתחילים סניפי הדגל הגדולים: H&M, ולצידם מותגי ספורט מוכרים כמו Nike, adidas ו־Puma. בפינת 瑞金一路 נמצאת גם חנות הדגל של Victoria's Secret.",
+          "en": "This is where the big flagships begin: H&M, with well-known sports brands like Nike, adidas and Puma around it. At the corner of 瑞金一路 there's also the Victoria's Secret flagship."
+        },
+        "food": [
+          {
+            "place": "POP PINK",
+            "what": {
+              "he": "רגע מתוק, כמה צעדים מהרחוב: פנקייק סופלה חם עם סירופ מייפל",
+              "en": "A sweet break a few steps off the street: a warm soufflé pancake with maple syrup"
+            }
+          }
+        ]
+      },
+      {
+        "n": "UNIQLO · HAUS NOWHERE · Songmont",
+        "z": "优衣库 · HAUS NOWHERE · 山下有松",
+        "text": {
+          "he": "בקטע הזה החנויות צמודות: סניף הדגל העולמי של Uniqlo, שנפתח מחדש בסוף אוקטובר 2026, ממול HAUS NOWHERE של Gentle Monster, שמרגישה כמו גלריה, ו־Songmont עם התיקים מעור. ליד 茂名南路 שווה להרים את הראש אל קולנוע Cathay 国泰电影院, בניין ותיק ויפה מהתקופה הצרפתית.",
+          "en": "Here the shops stand side by side: the Uniqlo global flagship, reopened at the end of October 2026, HAUS NOWHERE by Gentle Monster across the street, which feels like a gallery, and Songmont with its leather bags. By 茂名南路, look up at the Cathay Cinema 国泰电影院, a lovely old building from the French Concession days."
+        }
+      },
+      {
+        "n": "iAPM",
+        "z": "环贸iapm",
+        "ll": [
+          31.217565,
+          121.453389
+        ],
+        "text": {
+          "he": "מסיימים ב־iAPM. ממול ZARA בחמש קומות. טיפ שלי: בכל קניון, בקומות B1 ו־B2, יש מסעדות ודוכני אוכל שלא תרצו לפספס.",
+          "en": "Finish at iAPM, with a five-storey ZARA across the road. My tip: in every mall, the B1 and B2 floors have restaurants and food stalls you won't want to miss."
+        },
+        "food": [
+          {
+            "place": "DaDong (iapm)",
+            "what": {
+              "he": "הברווז הפקיני המפורסם, בקומה 6",
+              "en": "The famous Peking duck, on the 6th floor"
+            }
+          },
+          {
+            "place": "Din Tai Fung (iapm)",
+            "what": {
+              "he": "או כיסונים, בקומה 3",
+              "en": "Or dumplings, on the 3rd floor"
+            }
+          },
+          {
+            "place": "Root Down",
+            "what": {
+              "he": "ולמי שנשאר לערב: בר קוקטיילים ב־南昌路, כ־5 דק׳ הליכה",
+              "en": "And if you're staying into the evening: a cocktail bar on 南昌路, about 5 min on foot"
+            }
+          }
+        ]
+      }
+    ]
   }
 }
