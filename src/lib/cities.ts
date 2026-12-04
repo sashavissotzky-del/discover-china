@@ -11,8 +11,11 @@ export const cityName = (id: string, en: string, lang: string) => (lang === 'he'
  *  Names that are part of a longer English name stay as they are: Beijing Road, Guilin West, Shanghai Tower,
  *  Universal Studios Beijing, Visiting Beijing Parks. */
 const EN_HE: Record<string, string> = { Beijing: HE_CITY.bj, Shanghai: HE_CITY.sh, Guangzhou: HE_CITY.gz, Guilin: HE_CITY.gl, Yangshuo: HE_CITY.ys, Chongqing: HE_CITY.ckg, Zhangjiajie: HE_CITY.zjj };
+/** A Hebrew prefix letter joins a Hebrew city name without the hyphen: ב־שנגחאי → בשנגחאי */
+const HE_PREFIX = /(^|[\s(״"])([ובלמהכש]{1,3})־(?=[\u2066-\u2068]?(בייג׳ינג|שנגחאי|גואנגג׳ואו|גווילין|יאנגשואו|צ׳ונגצ׳ינג|ג׳אנגג׳יאג׳יה))/g;
+export const heJoin = (s: string) => s.replace(HE_PREFIX, '$1$2');
 export const heCities = (s: string) =>
   s.replace(/(?<![A-Za-z][’'.]?\s)(?<![A-Za-z])(?:(?<=(?:^|[\s(״"])([ובלמהכש]{1,3})־))?\b(Beijing|Shanghai|Guangzhou|Guilin|Yangshuo|Chongqing|Zhangjiajie)\b(?![’']?s?\s?[A-Z0-9])(?!\w)/g, (_m, _p, c: string) => EN_HE[c])
     // a Hebrew prefix joins the Hebrew name without the hyphen: ב־Chongqing → בצ׳ונגצ׳ינג
     .replace(/\bTel Aviv\b/g, 'תל אביב')
-    .replace(/(^|[\s(״"])([ובלמהכש]{1,3})־(?=(בייג׳ינג|שנגחאי|גואנגג׳ואו|גווילין|יאנגשואו|צ׳ונגצ׳ינג|ג׳אנגג׳יאג׳יה))/g, '$1$2');
+    .replace(HE_PREFIX, '$1$2');

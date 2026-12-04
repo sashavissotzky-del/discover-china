@@ -118,12 +118,17 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
   const KEY = 'dc-prep';
   let st: Record<string, boolean> = {};
   try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  // The visa check here and the visa item in My trip → Bookings are the same task: ticking one ticks the other
+  const LINK: Record<string, string> = { chk_visa: 'visa' };
+  const book = (): Record<string, { s?: number }> => { try { return JSON.parse(localStorage.getItem('dc-book') || '{}'); } catch { return {}; } };
   document.querySelectorAll<HTMLInputElement>('input[data-k]').forEach((cb) => {
-    cb.checked = !!st[cb.dataset.k!];
+    const bid = LINK[cb.dataset.k!];
+    cb.checked = !!st[cb.dataset.k!] || (!!bid && book()[bid]?.s === 2);
     cb.closest('.item, li')?.classList.toggle('done', cb.checked);
     cb.addEventListener('change', () => {
       st[cb.dataset.k!] = cb.checked;
       try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {}
+      if (bid) { const bk = book(); bk[bid] = { ...bk[bid], s: cb.checked ? 2 : 0 }; try { localStorage.setItem('dc-book', JSON.stringify(bk)); } catch {} }
       cb.closest('.item, li')?.classList.toggle('done', cb.checked);
     });
   });

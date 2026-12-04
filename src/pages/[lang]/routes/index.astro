@@ -329,6 +329,9 @@ const hardest = (r: R) => {
     const want = chips.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.c!);
     const withC = tabsR.filter((b) => want.every((c) => b.dataset.cities!.split(',').includes(c)));
     tabsR.forEach((b) => b.classList.toggle('off', want.length > 0 && !withC.includes(b)));
+    // Matching routes come first, so on a phone they are on screen without sliding sideways
+    const row = tabsR[0]?.parentElement;
+    if (row) { [...row.children].forEach((el) => ((el as HTMLElement).style.order = want.length && !withC.includes(el as HTMLElement) ? '1' : '')); row.scrollTo({ left: 0, behavior: 'smooth' }); }
     fBox.hidden = !want.length;
     if (!want.length) return;
     const list = want.map((c) => names[c]);

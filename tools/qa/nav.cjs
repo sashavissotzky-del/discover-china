@@ -32,6 +32,16 @@ const CITIES = ['bj', 'gz', 'gl', 'ys', 'ckg', 'zjj', 'sh'];
     console.log('hash after click', p.url().split('#')[1], '| open after reload', sel); if (sel !== 'd1') bad++;
     await p.close();
   }
+  // 2b) switching language keeps the open day
+  {
+    const p = await b.newPage({ viewport: { width: 390, height: 900 } });
+    await p.goto('http://localhost:4321/he/trip/ys/', { waitUntil: 'networkidle' });
+    await p.click('[role=tab][data-day="d2"]');
+    await p.click('.lang-switch a[data-lang="en"]'); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
+    const sel = await p.$eval('[role=tab][aria-selected=true]', (e) => e.dataset.day);
+    console.log('after switching to English:', p.url().replace('http://localhost:4321', ''), '| open', sel); if (sel !== 'd2') bad++;
+    await p.close();
+  }
   // 3) map fallback with the tiles blocked, phone
   {
     const ctx = await b.newContext({ viewport: { width: 390, height: 900 }, isMobile: true, deviceScaleFactor: 2 });

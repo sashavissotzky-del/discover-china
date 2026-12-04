@@ -12,6 +12,15 @@ const { chromium } = require('playwright');
     await p.click('.cchips button[data-c="gz"]'); await p.waitForTimeout(200);
     const none = await p.$eval('#cityFt', (e) => e.textContent);
     await p.click('#cityFx');
+    // Beijing + Yangshuo + Chongqing: the matching routes must be the first two cards, on screen
+    for (const c of ['bj', 'ys', 'ckg']) await p.click(`.cchips button[data-c="${c}"]`);
+    await p.waitForTimeout(600);
+    const firstTwo = await p.$$eval('.rtabs .rt[data-r]', (a) => a.map((x) => ({ r: x.dataset.r, off: x.classList.contains('off'), x: x.getBoundingClientRect() }))
+      .sort((m, n) => document.dir === 'rtl' ? n.x.right - m.x.right : m.x.left - n.x.left).slice(0, 2).map((m) => m.r + (m.off ? '(off)' : '') + (m.x.left >= -1 && m.x.right <= innerWidth + 1 ? '' : '(off-screen)')));
+    console.log('   first two cards with bj+ys+ckg:', firstTwo.join(' '));
+    if (firstTwo.some((t) => /off/.test(t)) && w > 380) bad++;
+    if (firstTwo[0].includes('off')) bad++;
+    await p.click('#cityFx');
     const ov = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     if (off !== 'A' || ov) bad++;
     await p.click('.cchips button[data-c="bj"]');

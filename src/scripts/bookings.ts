@@ -1,3 +1,4 @@
+import { heJoin } from '../lib/cities';
 // What to book and by when, worked out from the chosen route, trip length and landing date.
 // Rules taken from the dashboard's booking list (Nov 2026), made neutral for any visitor.
 // Status and notes are kept in this browser (localStorage "dc-book").
@@ -15,7 +16,12 @@ const kindOf = (x: Item): Kind => {
   if (x.cat === 'mv') return /Li River|שיט/.test(x.t) ? 'rec' : 'by';
   return 'by';
 };
-export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string }>;
+// s: 0 not started, 1 in progress, 2 booked · note · h: booked hotel name
+// When an item is marked (s 1 or 2) we keep what it was marked for: w = its dates then, r = the route, t = its title.
+// If the plan later moves those dates or drops the item, the bookings list asks to check it instead of carrying the ✓ over.
+export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string; w?: string; r?: string; t?: string }>;
+/** The dates an item stands for (empty for items with no date, e.g. the visa) */
+export const itemWhen = (x: Item) => (x.on == null ? '' : `${x.on}-${x.end ?? ''}`);
 
 // Which booking item a hotel card belongs to. In Zhangjiajie the town hotel near Tianmen is a separate booking.
 export const hotelBookId = (city: string, name: string) => (city === 'zjj' && /^JI Hotel Tianmen/.test(name) ? 'ht_zjjc' : 'ht_' + city);
@@ -60,7 +66,7 @@ const LINKS: Record<string, string> = {
 
 export function bookItems(I: BookInput): Item[] {
   const he = I.lang === 'he';
-  const L = (h: string, e: string) => (he ? h : e);
+  const L = (h: string, e: string) => (he ? heJoin(h) : e);
   const night = (n: number) => (n === 1 ? L('לילה', 'night') : L('לילות', 'nights'));
   const it: Item[] = [];
   const push = (x: Item) => it.push(x);

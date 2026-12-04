@@ -15,9 +15,12 @@ They need `playwright` installed and Chrome at `/usr/bin/google-chrome`.
 | `intro.cjs` | Day openings, light and dark |
 | `card.cjs "<name>" <city>` | Screenshot of one place card (needs both arguments; without them it crashes — not a site error) |
 | `all.sh` | **Run this.** Builds, starts the local server if it stopped, runs every check below; prints ALL PASSED or which failed |
-| `nav.cjs` | Day navigation, all 7 cities: Google Maps day links (no repeats, no origin = destination), day kept in the address, stop list when the map can't load, booked hotel as start |
+| `nav.cjs` | Day navigation, all 7 cities (and switching language keeps the open day): Google Maps day links (no repeats, no origin = destination), day kept in the address, stop list when the map can't load, booked hotel as start |
 | `bkgroups.cjs` | Bookings tab by deadline: in progress first, late / next 60 days open, later months folded, booked last |
 | `prep.cjs` | Preparations page order (checks, forms, apps), 390/1280, he/en, overflow |
+| `bkprotect.cjs` | Marked bookings when the plan changes: moved dates → "Needs checking" with old and new dates, calendar asks to download again, "I updated" clears it; a new route lists marks from the previous route |
+| `bktap.cjs` | Bookings status button is 44×44 on a phone, and "Undo" restores the previous status |
+| `w360.cjs` | Every page at 360 px, he/en, with and without a saved trip: no horizontal overflow, header fits |
 | `raft.cjs` | Yangshuo raft: the day line links to Trip.com, and the Bookings row says "best booked by" 3 days before |
 | `home.cjs [tag]` | Home page hero and experience cards, 390/1280, light/dark, he/en, overflow |
 | `rcards.cjs` | Routes page: cards, the "can't skip" city buttons (Beijing dims route A), compare table; 390/1280, light/dark, he/en, overflow |
