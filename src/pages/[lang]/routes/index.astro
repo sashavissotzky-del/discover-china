@@ -193,7 +193,7 @@ const hardest = (r: R) => {
                               );
                             })}
                           </ol>
-                          <a class="tgo small dfull" href={`/${lang}/trip/${c}/`}>{t(lang, 'routes.fullPlan')}<bdi>{nm(c)}</bdi> {t(lang, 'arrow.fwd')}</a>
+                          <a class="tgo small dfull" data-via={r.id} href={`/${lang}/trip/${c}/?via=${r.id}`}>{t(lang, 'routes.fullPlan')}<bdi>{nm(c)}</bdi> {t(lang, 'arrow.fwd')}</a>
                         </details>
                         <a class="tgo small" href={`/${lang}/destinations/${c}/`}>{t(lang, 'routes.open')}<bdi>{nm(c)}</bdi> {t(lang, 'arrow.fwd')}</a>
                       </div>
@@ -406,6 +406,8 @@ const hardest = (r: R) => {
     if (len === getLen()) q.delete('len'); else q.set('len', len);
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     document.querySelectorAll<HTMLElement>('.bylen').forEach((e) => (e.hidden = e.dataset.len !== len));
+    // "Full plan in <city>": open the city as part of the route and length on screen
+    document.querySelectorAll<HTMLAnchorElement>('a.dfull').forEach((x) => { const u = new URL(x.href); u.searchParams.set('len', len); x.href = u.pathname + u.search; });
     document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => {
       const on = b.dataset.len === len; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
     });

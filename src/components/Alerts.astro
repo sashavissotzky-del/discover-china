@@ -10,7 +10,7 @@ const list = alertsFor(city);
 {list.length > 0 && (
   <section class="alerts" aria-label={t(lang, 'alert.title')}>
     {list.map((a) => (
-      <div class="alert" {...attrs(a)}>
+      <div class="alert" id={`alert-${a.id}`} {...attrs(a)}>
         <b class="at">{t(lang, 'alert.title')} · {a.places.map((p) => <bdi lang="en">{p}</bdi>)}</b>
         <span class="atx">{pick(a.text, lang)}</span>
         <span class="asrc small">{t(lang, 'dest.source')}: <a href={a.source} target="_blank" rel="noopener"><bdi dir="ltr">{host(a.source)}</bdi></a> · {t(lang, 'alert.checked')} {dmy(a.checked)}</span>
@@ -27,7 +27,7 @@ const list = alertsFor(city);
 <style>
   .alerts { display: grid; gap: 8px; margin: 14px 0; }
   .alerts[hidden], .alert[hidden] { display: none; }
-  .alert { display: grid; gap: 3px; padding: 12px 14px; border-radius: 14px; background: var(--terra-l); border-inline-start: 4px solid var(--terra); }
+  .alert { scroll-margin-top: 90px; display: grid; gap: 3px; padding: 12px 14px; border-radius: 14px; background: var(--terra-l); border-inline-start: 4px solid var(--terra); }
   .alert .at { color: var(--terra-ink); font-size: 14px; }
   .alert .at bdi + bdi::before { content: ', '; }
   .alert .atx { font-size: 14.5px; line-height: 1.5; }

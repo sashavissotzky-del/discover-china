@@ -177,7 +177,7 @@ import { routeName } from '../../../../lib/routes';
 ---
 <Base lang={lang} title={`${lang === 'he' ? HE_CITY[id] : c.name} · ${t(lang, 'trip.title')}`} path={`trip/${id}/`} section="trip" image={SHARE_IMG[id] || banner} description={(hooks as any)[id]?.[lang]}>
   <nav class="crumbs small">
-    <a href={`/${lang}/trip/`}>{t(lang, 'arrow.back')} {t(lang, 'tc.back')}</a>
+    <a id="crumbBack" href={`/${lang}/trip/`}>{t(lang, 'arrow.back')} <span>{t(lang, 'tc.back')}</span></a>
     <span class="muted" id="cityOf"></span>
   </nav>
 
@@ -195,6 +195,7 @@ import { routeName } from '../../../../lib/routes';
   <p class="notmine card" id="notMine" hidden>
     {t(lang, 'tc.notMine').replace('{x}', lang === 'he' ? HE_CITY[id] : c.name)} <a href={`/${lang}/routes/?city=${id}`}>{t(lang, 'tc.routesWith')}<bdi>{lang === 'he' ? HE_CITY[id] : c.name}</bdi> {t(lang, 'arrow.fwd')}</a>
   </p>
+  <p class="notmine card" id="viaNote" hidden><span></span> <a></a></p>
   {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
   <Alerts lang={lang} city={id} />
@@ -440,7 +441,7 @@ import { routeName } from '../../../../lib/routes';
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { freeTab1: t(lang, 'tc.freeTab1'), xFree: t(lang, 'tc.xFree'), freeTabN: t(lang, 'tc.freeTabN'), cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), more1: t(lang, 'tc.more1'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), bkFor: t(lang, 'hs.bkFor'), winterTag: t(lang, 'dest.winter'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday' }, cnHol: cnHolidayDates(),
+      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), bkFor: t(lang, 'hs.bkFor'), winterTag: t(lang, 'dest.winter'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday', via: t(lang, 'tc.via'), viaBack: t(lang, 'tc.viaBack') }, cnHol: cnHolidayDates(),
     hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
 </Base>
 
@@ -507,9 +508,18 @@ import { routeName } from '../../../../lib/routes';
   }));
 
   // Route-aware parts: which days belong to the chosen route, dates, city number, previous / next city
-  const trip = getTrip();
+  // Opened from another route on the routes page (?via=B&len=12): show the city as part of that route,
+  // without dates, and lead back to it. The saved trip is not touched.
+  const q = new URLSearchParams(location.search);
+  const qv = q.get('via'), ql = q.get('len');
+  const viaLen: '12' | '14' | null = ql === '12' || ql === '14' ? ql : null;
+  const saved = getTrip();
+  const viewing = !!qv && D.routes.some((x: any) => x.id === qv) && (qv !== saved.route || (!!viaLen && viaLen !== getLen()));
+  const trip = viewing ? { route: qv, start: null } : saved;
+  const len = viewing ? viaLen || getLen() : getLen();
   const r = D.routes.find((x: any) => x.id === trip.route);
-  const stops: [string, number][] = r ? (getLen() === '12' ? r.s12 : r.s14) : [];
+  const stops: [string, number][] = r ? (len === '12' ? r.s12 : r.s14) : [];
+  const viaQ = viewing ? `?via=${qv}&len=${len}` : '';
   const idx = stops.findIndex(([c]) => c === D.id);
   const regular = tabs.filter((b) => !b.dataset.x && !b.dataset.free);
   let inRoute = regular;
@@ -572,10 +582,19 @@ import { routeName } from '../../../../lib/routes';
     // previous / next
     const card = (k: number, label: string) => {
       const [c, n] = stops[k]; const ci = D.cities[c];
-      return `<a class="pnc" href="/${D.lang}/trip/${c}/" style="--cc:${ci.color}"><span class="small">${label}</span><b><bdi>${esc(ci.name)}</bdi></b><span class="small">${n} ${n === 1 ? D.txt.night : D.txt.nights}</span></a>`;
+      return `<a class="pnc" href="/${D.lang}/trip/${c}/${viaQ}" style="--cc:${ci.color}"><span class="small">${label}</span><b><bdi>${esc(ci.name)}</bdi></b><span class="small">${n} ${n === 1 ? D.txt.night : D.txt.nights}</span></a>`;
     };
     $('#pn').innerHTML = (idx > 0 ? card(idx - 1, `${D.txt.back} ${D.txt.prev}`) : '') + (idx < stops.length - 1 ? card(idx + 1, `${D.txt.next} ${D.txt.fwd}`) : '');
     $('#cont').hidden = false;
+    if (viewing) {
+      const tot = stops.reduce((t, [, n]) => t + n, 0);
+      const back = `/${D.lang}/routes/?len=${len}#${qv}`;
+      const vn = $('#viaNote');
+      vn.querySelector('span')!.textContent = D.txt.via.replace('{x}', D.cities[D.id].name).replace('{r}', qv).replace('{n}', String(tot));
+      const va = vn.querySelector('a')!; va.href = back; va.textContent = (D.lang === 'he' ? '→' : '←') + ' ' + D.txt.viaBack.replace('{r}', qv);
+      vn.hidden = false;
+      const cb = $('#crumbBack') as HTMLAnchorElement; cb.href = back; cb.querySelector('span')!.textContent = D.txt.viaBack.replace('{r}', qv);
+    }
     // "More hotels" search: dates of this city in the route, travellers from the cost estimate
     const hs = document.querySelector<HTMLFormElement>('.hsearch');
     if (hs && start != null) {
