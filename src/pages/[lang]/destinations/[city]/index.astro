@@ -71,6 +71,7 @@ const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
   )}
 
   <h2 class="see">{lang === 'he' ? `מה רואים ב${HE_CITY[id]}` : <>{t(lang, 'dest.see')}<bdi lang="en">{c.name}</bdi></>}</h2>
+  <p class="seeh muted">{t(lang, 'dest.allHere')}{lang === 'en' ? ' ' : ''}<a href={`/${lang}/trip/${id}/`}>{t(lang, 'dest.planLink')}</a>{lang === 'en' ? '.' : '.'}</p>
   <div class="filters" role="group">
     <div class="dd">
       <button type="button" class="f ddb" id="typeBtn" aria-haspopup="true" aria-expanded="false" data-label={t(lang, 'dest.type')}>
@@ -186,7 +187,9 @@ const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
   .cbcr { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 1; font-size: 12px; color: #fff; text-decoration: none;
     background: rgba(20,20,20,.45); padding: 3px 10px; border-radius: 999px; }
   .tr-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
-  .see { margin: 28px 0 12px; font-size: 24px; }
+  .see { margin: 28px 0 4px; font-size: 24px; }
+  .seeh { margin: 0 0 12px; font-size: 14px; }
+  .seeh a { color: var(--forest); font-weight: 700; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .f { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--card); box-shadow: var(--shadow);
     color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }

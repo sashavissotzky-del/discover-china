@@ -106,7 +106,8 @@ const hardest = (r: R) => {
         <span class="rtag">{(pitch as any)[r.id].short[lang]}</span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
         <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span><span class="small rmeta"><Fragment set:html={t(lang, 'routes.nHotels').replace('{n}', byLen(hotelChanges(r.s12), hotelChanges(r.s14)))} /></span>
-        <span class="small rmeta">{t(lang, 'routes.about')}{Math.round(info(r).dom.reduce((a, l) => a + legH(l), 0))} {t(lang, 'routes.hours')} {t(lang, 'routes.onMove')}</span>
+        {r.s14.some(([c, n]: any) => c === 'zjj' && zjjSplit(n)) && <span class="small muted rzjj">{t(lang, 'routes.zjjWhy')}</span>}
+        <span class="small rmeta">{t(lang, 'routes.about')}{Math.round(info(r).dom.reduce((a, l) => a + legH(l), 0))} {t(lang, 'routes.hours')} {t(lang, 'routes.onMove')}</span><span class="small muted rnw">{t(lang, 'routes.noWait')}</span>
         <span class="rgg"><span class="rg"><b aria-hidden="true">+</b>{(pitch as any)[r.id].gain[lang]}</span><span class="rv"><b aria-hidden="true">−</b>{(pitch as any)[r.id].give[lang]}</span></span>
         <span class="small muted rbest">{t(lang, 'routes.ideal')}{lang === 'en' ? ' ' : ''}{r.ideal} {t(lang, 'routes.nights')}</span>
       </button>

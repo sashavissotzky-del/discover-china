@@ -8,7 +8,7 @@ export async function openDayMap(box: HTMLElement, pts: Pt[], onPin: (n: number)
   box.dataset.ready = '1';
   // If the street map can't load (blocked tiles, slow network in China), show the stops as a list with map links instead of an empty box
   let loaded = false;
-  const fail = () => { if (!loaded && !box.dataset.fallback) fallback(box, pts); };
+  const fail = () => { if (!loaded && !box.dataset.fallback) fallback(box, pts, () => { delete box.dataset.ready; delete box.dataset.fallback; box.innerHTML = ''; openDayMap(box, pts, onPin); }); };
   const timer = setTimeout(fail, 9000);
   let maplibregl: any;
   try {
@@ -51,15 +51,27 @@ const bounds = (pts: Pt[]): [[number, number], [number, number]] => {
 };
 
 // Fallback: numbered stops, each with Amap and Google Maps (coordinates are WGS-84)
-function fallback(box: HTMLElement, pts: Pt[]) {
+// Rough distance and time to the next stop (straight line x1.25), the same estimate as the plan's move lines
+const legTxt = (a: Pt, b: Pt, he: boolean) => {
+  const R = 6371, r = Math.PI / 180, [la1, lo1] = a.ll, [la2, lo2] = b.ll;
+  const h = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2;
+  const km = 2 * R * Math.asin(Math.sqrt(h)) * 1.25;
+  const walk = km <= 1.5, min = Math.max(1, Math.round(walk ? km / 4.5 * 60 : km / 20 * 60 + 5));
+  const d = km < 1 ? (he ? `${Math.round(km * 10) * 100} מ׳` : `${Math.round(km * 10) * 100} m`) : (he ? `${km.toFixed(1)} ק״מ` : `${km.toFixed(1)} km`);
+  return he ? `${walk ? 'ברגל' : 'במונית'} · כ־${d} · כ־${min} דק׳ (אומדן)` : `${walk ? 'Walk' : 'Taxi'} · about ${d} · about ${min} min (estimate)`;
+};
+function fallback(box: HTMLElement, pts: Pt[], retry: () => void) {
   box.dataset.fallback = '1';
   const he = document.documentElement.lang === 'he';
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
-  const rows = pts.filter((p) => !p.via).map((p) => {
+  const stops = pts.filter((p) => !p.via);
+  const rows = stops.map((p, i) => {
     const [la, lo] = p.ll;
     const amap = `https://uri.amap.com/marker?position=${lo},${la}&name=${encodeURIComponent(p.label)}&coordinate=wgs84&callnative=1`;
     const gm = `https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
-    return `<li><span class="dmf-n${p.stop ? '' : ' dot'}">${p.stop ?? ''}</span><span class="dmf-b"><bdi class="dmf-l">${esc(p.label)}</bdi><span class="dmf-a"><a href="${amap}" target="_blank" rel="noopener">Amap</a> · <a href="${gm}" target="_blank" rel="noopener">Google Maps</a></span></span></li>`;
+    return `<li><span class="dmf-n${p.stop ? '' : ' dot'}">${p.stop ?? ''}</span><span class="dmf-b"><bdi class="dmf-l">${esc(p.label)}</bdi><span class="dmf-a"><a href="${amap}" target="_blank" rel="noopener">Amap</a> · <a href="${gm}" target="_blank" rel="noopener">Google Maps</a></span></span></li>`
+      + (i < stops.length - 1 ? `<li class="dmf-leg">${legTxt(p, stops[i + 1], he)}</li>` : '');
   }).join('');
-  box.innerHTML = `<div class="dmf"><p>${he ? 'המפה לא נטענה כאן. אלה התחנות של היום, כל אחת עם קישור למפה:' : "The map didn't load here. These are the day's stops, each with a map link:"}</p><ol>${rows}</ol></div>`;
+  box.innerHTML = `<div class="dmf"><p>${he ? 'המפה לא נטענה כאן. אלה התחנות של היום, כל אחת עם קישור למפה:' : "The map didn't load here. These are the day's stops, each with a map link:"}</p><ol>${rows}</ol><button type="button" class="dmf-re">${he ? 'נסו לטעון שוב את המפה' : 'Try loading the map again'}</button></div>`;
+  box.querySelector('.dmf-re')!.addEventListener('click', retry);
 }

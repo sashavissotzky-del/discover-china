@@ -555,7 +555,7 @@ import { routeName } from '../../../lib/routes';
           : marked ? `<button type="button" class="rstb" data-rst="ask">${B.reset}</button>` : ''}
       </div>
       ${prev.length ? `<details class="bgrp" open><summary>${esc(B.gPrev)} <span class="muted">(${prev.length})</span></summary>${prev.map(prow).join('')}</details>` : ''}
-      ${groups.length ? groups.map(([g, l], i) => `<details class="bgrp"${openG(i) ? ' open' : ''}><summary>${esc(g)} <span class="muted">(${l.length})</span></summary>${l.map(row).join('')}</details>`).join('') : `<p class="muted">${B.empty}</p>`}`;
+      ${groups.length ? groups.map(([g, l], i) => `<details class="bgrp"${openG(i) ? ' open' : ''}><summary>${esc(g)} <span class="muted">(${l.length})</span></summary>${l.map(row).join('')}</details>`).join('') : (bkFilter === 'done' ? `<p class="muted">${B.emptyDone} <button type="button" class="lnk" data-f="todo">${B.toOpen}</button></p>` : `<p class="muted">${B.empty}</p>`)}`;
   }
 
   // One listener for all clicks and typing inside the bookings panel
@@ -625,6 +625,7 @@ import { routeName } from '../../../lib/routes';
 <style>
   .pt { color: var(--forest); }
   .intro { margin: 8px 0 20px; }
+  #bkBody :global(.lnk) { border: 0; background: none; padding: 6px 2px; color: var(--forest); font: 700 14px var(--f-body); text-decoration: underline; cursor: pointer; }
   .empty { padding: 32px 24px; text-align: center; }
   .empty h2 { font-size: 24px; color: var(--forest); }
   .empty p { margin: 8px 0 16px; }
