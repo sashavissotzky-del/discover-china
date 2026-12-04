@@ -88,6 +88,11 @@ const hardest = (r: R) => {
     </div>
     <button type="button" role="tab" class="rt rcmpb" data-r="cmp" aria-selected="false">{t(lang, 'routes.compareAll').replace('{n}', String(R.length))}</button>
   </div>
+  <!-- Comparing lengths here never changes the saved trip; this asks first, with the return dates -->
+  <div class="lenask" hidden data-nights={JSON.stringify(Object.fromEntries(R.map((r) => [r.id, { '12': r.s12.reduce((a, [, n]) => a + n, 0), '14': r.s14.reduce((a, [, n]) => a + n, 0) }])))}>
+    <p class="small"></p>
+    <button type="button" class="lenok">{t(lang, 'routes.lenUpd')}</button>
+  </div>
 
   <div class="must">
     <p class="small must-q">{t(lang, 'routes.mustQ')}</p>
@@ -361,15 +366,35 @@ const hardest = (r: R) => {
   else if (firstWith && !(mineNow && document.querySelector(`.rt[data-r="${mineNow}"]:not(.off)`))) show(firstWith);
   else if (mineNow && document.querySelector(`.rpanel[data-r="${mineNow}"]`)) show(mineNow);
 
-  const setLen = (len: string, save = true) => {
+  // The 12 / 14 buttons only change what is shown. The saved trip changes only on "Update my trip" or when choosing a route.
+  let viewLen: '12' | '14' = getLen();
+  const ask = document.querySelector<HTMLElement>('.lenask')!;
+  const NIGHTS = JSON.parse(ask.dataset.nights!);
+  const he = document.documentElement.lang === 'he';
+  const fmt = (start: string, n: number) => { const d = new Date(start + 'T12:00:00'); d.setDate(d.getDate() + n); return `${d.getDate()}.${d.getMonth() + 1}`; };
+  const refreshAsk = () => {
+    const tr = getTrip(), saved = getLen();
+    ask.hidden = !tr.route || viewLen === saved;
+    if (ask.hidden) return;
+    const n = NIGHTS[tr.route!], back = (l: '12' | '14') => (tr.start ? (he ? `, חזרה ב־${fmt(tr.start, n[l])}` : `, back on ${fmt(tr.start, n[l])}`) : '');
+    ask.querySelector('p')!.textContent = he
+      ? `הטיול שלכם (מסלול ${tr.route}): ${n[saved]} לילות${back(saved)}. לעדכן ל־${n[viewLen]} לילות${back(viewLen)}?`
+      : `Your trip (route ${tr.route}): ${n[saved]} nights${back(saved)}. Change to ${n[viewLen]} nights${back(viewLen)}?`;
+  };
+  const setLen = (len: string) => {
+    viewLen = len as '12' | '14';
     document.querySelectorAll<HTMLElement>('.bylen').forEach((e) => (e.hidden = e.dataset.len !== len));
     document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => {
       const on = b.dataset.len === len; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
     });
-    if (save) storeLen(len as '12' | '14'); // loading the page only shows; saving happens on a click
+    refreshAsk();
   };
   document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => setLen(b.dataset.len!)));
-  setLen(getLen(), false);
+  ask.querySelector('.lenok')!.addEventListener('click', () => { storeLen(viewLen); refreshAsk(); });
+  // choosing a route takes the length on screen with it
+  pick.addEventListener('click', () => { storeLen(viewLen); refreshAsk(); });
+  chooser.querySelector('.unpick')!.addEventListener('click', refreshAsk);
+  setLen(getLen());
   if (!h && !firstWith) { const m = getTrip().route; if (m) show(m); }
   refreshMine();
 </script>
@@ -383,6 +408,10 @@ const hardest = (r: R) => {
     background: var(--card); color: var(--forest); font: 700 15px var(--f-body); cursor: pointer; }
   .rt.rcmpb[aria-selected='true'] { background: var(--forest); color: var(--on-forest); }
   @media (max-width: 599px) { .rt.rcmpb { margin-inline-start: 0; width: 100%; } }
+  .lenask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -4px 0 14px; padding: 10px 14px; border-radius: 14px; background: var(--sage-l); }
+  .lenask[hidden] { display: none; }
+  .lenask p { margin: 0; flex: 1 1 240px; font-weight: 600; color: var(--forest); }
+  .lenok { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--forest); color: var(--on-forest); font: 700 14px var(--f-body); cursor: pointer; }
   .seg { display: inline-flex; background: var(--card); box-shadow: var(--shadow); border-radius: 999px; padding: 4px; }
   .seg button { border: 0; background: none; min-height: 36px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; }
   .seg button.on { background: var(--forest); color: var(--on-forest); }
