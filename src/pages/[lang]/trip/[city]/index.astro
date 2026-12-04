@@ -68,7 +68,9 @@ function moveLine(st: Stop[], k: number) {
   const ok = d != null && d >= 0.15 && d < 60 && !near && fits;
   const time = ok && (!s.tr || !hasTime(he)) && /^(🚶|🚕|🚗)$/u.test(emo) ? `${lang === 'he' ? 'כ־' : 'about '}${walking ? walkMin(d!) : taxiMin(d!)} ${lang === 'he' ? 'דק׳' : 'min'}` : '';
   const dist = ok && /🚶|🚕|🚗|🚲|🛵|🚇/u.test(emo) ? `${lang === 'he' ? 'כ־' : 'about '}${distTxt(d!)}` : '';
-  return { emo, extra: [dist, time].filter(Boolean).join(' · '), auto: !s.tr, walking };
+  // why numbers were left out or need a look (kept on the line as data-why, for review)
+  const why = d == null ? 'nocoords' : near ? 'near' : !fits ? 'mismatch' : d >= 60 ? 'far' : !s.tr ? 'auto' : /\s/.test(emo) && !time ? 'combo' : (!walking && d < 1) || (walking && d > 2) ? 'odd' : '';
+  return { emo, extra: [dist, time].filter(Boolean).join(' · '), auto: !s.tr, walking, why, km: d == null ? '' : d.toFixed(2), next: nx?.n || '' };
 }
 const imgFor = (s: Stop) => stopImg[s.n] || P.find((p) => p.name === s.n)?.img || '';
 // A stop with no photo gets a line icon instead of an empty box: the place's category, or a guess from the stop's type
@@ -330,7 +332,7 @@ import { routeName } from '../../../../lib/routes';
                 </div>
               </details>
               {(() => { const m = moveLine(d.stops, k); if (!m) return null;
-                return <p class="tr small"><span class="tre" aria-hidden="true">{m.emo}</span><span>{s.tr ? <T v={s.tr} lang={lang} strip /> : t(lang, m.walking ? 'tc.autoWalk' : 'tc.autoTaxi')}{m.extra && <span class="trm">{s.tr ? ' · ' : ' '}{m.extra}{m.auto ? ` ${t(lang, 'tc.est')}` : ''}</span>}</span></p>; })()}
+                return <p class="tr small" data-why={m.why || undefined} data-km={m.km || undefined} data-from={typeof s.n === 'string' ? s.n : ''} data-to={typeof m.next === 'string' ? m.next : ''}><span class="tre" aria-hidden="true">{m.emo}</span><span>{s.tr ? <T v={s.tr} lang={lang} strip /> : t(lang, m.walking ? 'tc.autoWalk' : 'tc.autoTaxi')}{m.extra && <span class="trm">{s.tr ? ' · ' : ' '}{m.extra}{m.auto ? ` ${t(lang, 'tc.est')}` : ''}</span>}</span></p>; })()}
             </li>
           );
         })}
