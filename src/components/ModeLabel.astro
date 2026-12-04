@@ -1,0 +1,13 @@
+---
+// A way of travelling: its one-colour line icon + its name ("train", "flight"…)
+import Icon from './Icon.astro';
+import { t, type Lang, type UIKey } from '../i18n/ui';
+interface Props { m: string; lang: Lang; size?: number }
+const { m, lang, size = 16 } = Astro.props;
+const IC: Record<string, string> = { flight: 't_plane', train: 't_train', boat: 's_boat', car: 't_car' };
+---
+<span class="mlab">{IC[m] && <Icon name={IC[m] as any} size={size} />}{t(lang, `mode.${m}` as UIKey)}</span>
+<style>
+  .mlab { display: inline-flex; align-items: center; gap: 4px; }
+  .mlab :global(.ico) { flex: none; }
+</style>

@@ -24,8 +24,8 @@ const cases = [
     const errs = []; p.on('pageerror', (e) => errs.push(e.message));
     console.log(lang, name.padEnd(7), r);
     if ((name === 'none') !== (r === null)) bad++;
-    if (name === 'soon' && (!/⚠/.test(r || '') || !/📢/.test(r || ''))) bad++;
-    if (name === 'during' && !/📍/.test(r || '')) bad++;
+    if (name === 'soon' && !/בדיקה|checking/.test(r || '')) bad++;
+    if (name === 'during' && !/היום:|Today/.test(r || '')) bad++;
     if (lang === 'he' && name !== 'none') await (await p.$('#myTrip')).screenshot({ path: `/tmp/shots/hometrip_${name}.png` });
     await p.close();
   }

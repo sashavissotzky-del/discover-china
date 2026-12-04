@@ -25,6 +25,7 @@ They need `playwright` installed and Chrome at `/usr/bin/google-chrome`.
 | `journey-new.cjs` / `journey-back.cjs` | Audit: first-time phone visitor and returning desktop visitor, screenshot at every step into /tmp/audit |
 | `expert.cjs` | Audit: per page text size, contrast, tap targets, unnamed links, alt, headings, page weight |
 | `hometrip.cjs` | Home "your trip" card: none / route without date / upcoming (countdown, next, changed booking, official update) / during (today's plan) / after; he/en |
+| `bkdetails.cjs` | Booking details: confirmation number and free-cancellation date on a booked item, shown on the row, in the calendar file, and (within 3 weeks) on the home card |
 | `raft.cjs` | Yangshuo raft: the day line links to Trip.com, and the Bookings row says "best booked by" 3 days before |
 | `home.cjs [tag]` | Home page hero and experience cards, 390/1280, light/dark, he/en, overflow |
 | `rcards.cjs` | Routes page: cards, the "can't skip" city buttons (Beijing dims route A), compare table; 390/1280, light/dark, he/en, overflow |

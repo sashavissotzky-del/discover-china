@@ -13,7 +13,19 @@ const C = cities as Record<string, City>;
 type Mode = { m: string; t?: Text; rec?: number; flag?: Text };
 const L = transport.legs as Record<string, { from: string; to: string; intl?: number; modes: Mode[] }>;
 const color: Record<string, string> = { flight: '#9E5238', train: '#34483E', boat: '#467495', car: '#467495' };
-const IC: Record<string, string> = { flight: '✈️', train: '🚄', boat: '⛴️', car: '🚐' };
+import { ICONS } from '../lib/icons';
+// Each transfer's vehicle, a one-colour line icon that travels along its line in the guided mode
+const IC: Record<string, string> = { flight: 't_plane', train: 't_train', boat: 's_boat', car: 't_car' };
+// On the map itself: exactly what the original dashboard had (Alex's choice, 4.12). While a transfer's line is drawn its emoji
+// rides at the tip (the plane flies, the train runs, the boat sails); once drawn, a pill in the mode's colour shows emoji + time.
+const EMO: Record<string, string> = { flight: '✈', train: '🚄', car: '🚐', boat: '⛴' };
+// Short times for the map pills, as in the original dashboard (shortT); other legs use their usual time
+const SHORT: Record<string, Text> = {
+  gl_ys: { he: 'שיט 4 שעות', en: '4-hour cruise' },
+  ys_ckg: { he: 'שעה רכב + 4 ש׳ רכבת', en: '1 h car + 4 h train' },
+  ys_sh: { he: 'שעה רכב + שעתיים טיסה', en: '1 h car + 2 h flight' },
+  zjj_gl: { he: '7 שעות · פעם ביום', en: '7 h · once a day' },
+};
 const dash: Record<string, string | undefined> = { flight: '2 9', train: undefined, boat: '10 6', car: '10 6' };
 
 const box = (pts: { x: number; y: number }[], pad: number, min: number) => {
@@ -26,8 +38,8 @@ const box = (pts: { x: number; y: number }[], pad: number, min: number) => {
 };
 
 const lines = legs
-  .map((k) => L[k])
-  .filter((l) => l && !l.intl && C[l.from] && C[l.to])
+  .map((k) => ({ ...L[k], key: k }))
+  .filter((l) => l.modes && !l.intl && C[l.from] && C[l.to])
   .map((l, i) => {
     const m = l.modes.find((x) => x.rec) || l.modes[0];
     const a = C[l.from].map, b = C[l.to].map;
@@ -38,7 +50,7 @@ const lines = legs
       // the middle of the curve, where the transfer's emoji sits
       cx: Math.round((a.x + 2 * mx + b.x) / 4), cy: Math.round((a.y + 2 * my + b.y) / 4),
       from: C[l.from].name, to: C[l.to].name, time: tx(m.t, lang), flag: tx(m.flag, lang),
-      mode: `${IC[m.m] || ''} ${t(lang, `mode.${m.m}` as UIKey)}`.trim(),
+      mode: t(lang, `mode.${m.m}` as UIKey), ic: IC[m.m], short: tx(SHORT[l.key], lang) || tx(m.t, lang),
     };
   });
 const all = box(stops.map((s) => C[s].map), 90, 260);
@@ -61,9 +73,14 @@ const uid = `rm${id}`;
           stroke-dasharray={dash[l.m]} mask={`url(#${uid}m${l.i})`} />
       ))}
       {lines.map((l) => (
-        <g class="mk-g legic" data-leg={l.i} data-x={l.cx} data-y={l.cy} transform={`translate(${l.cx} ${l.cy})`} aria-hidden="true">
-          <circle r="13" fill="#fff" stroke={color[l.m]} stroke-width="2" />
-          <text y="5" text-anchor="middle" class="ic">{IC[l.m]}</text>
+        <g class="mk-g pill" data-leg={l.i} data-x={l.cx} data-y={l.cy} transform={`translate(${l.cx} ${l.cy})`} aria-hidden="true">
+          <rect x="-40" y="-11" width="80" height="22" rx="11" fill={color[l.m]} />
+          <text y="4.5" text-anchor="middle" direction={lang === 'he' ? 'rtl' : 'ltr'}>{EMO[l.m]} {l.short}</text>
+        </g>
+      ))}
+      {lines.map((l) => (
+        <g class="mk-g veh" data-leg={l.i} data-x={l.cx} data-y={l.cy} transform={`translate(${l.cx} ${l.cy})`} aria-hidden="true">
+          <text y="7" text-anchor="middle">{EMO[l.m]}</text>
         </g>
       ))}
       {Object.entries(C).filter(([cid]) => !stops.includes(cid)).map(([, c]) => <g class="mk-g" data-x={c.map.x} data-y={c.map.y} transform={`translate(${c.map.x} ${c.map.y})`}><circle r="4" fill="#B9B3A4" /></g>)}
@@ -85,7 +102,7 @@ const uid = `rm${id}`;
       {lines.map((l) => (
         <p class="cap" data-step={l.i}>
           <span class="sn">{l.i + 1}/{lines.length}</span>
-          <span class={`mode ${l.m}`}>{l.mode}</span>
+          <span class={`mode ${l.m}`}>{l.ic && <svg class="mic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={(ICONS as any)[l.ic]} /></svg>}{l.mode}</span>
           <b><bdi lang="en">{l.from}</bdi> {t(lang, 'arrow.fwd')} <bdi lang="en">{l.to}</bdi></b>
           {l.time && <span class="tm">{l.time}</span>}
           {l.flag && <span class="flag">{l.flag}</span>}
@@ -115,9 +132,11 @@ const uid = `rm${id}`;
     // Keep dots, numbers and names the same size on screen when the map zooms in.
     const marks = [...root.querySelectorAll<SVGGElement>('.mk-g')];
     const baseW = Number(root.dataset.all!.split(' ')[2]);
+    let k = 1;
+    const place = (g: SVGGElement) => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(3)})`);
     const setVB = (vb: number[]) => {
       svg.setAttribute('viewBox', vb.map((v) => v.toFixed(1)).join(' '));
-      const k = vb[2] / baseW;
+      k = vb[2] / baseW;
       marks.forEach((g) => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${k.toFixed(3)})`));
     };
     const flyTo = (target: string, ms = 800) => {
@@ -130,7 +149,15 @@ const uid = `rm${id}`;
       };
       vbAnim = requestAnimationFrame(run);
     };
-    const icons = [...root.querySelectorAll<SVGGElement>('.legic')];
+    // Pills (emoji + time) fit their text
+    const pills = [...root.querySelectorAll<SVGGElement>('.pill')];
+    pills.forEach((g) => { const t = g.querySelector('text')!, r = g.querySelector('rect')!; const w = t.getBBox().width + 16; if (w > 16) { r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (-w / 2).toFixed(1)); } });
+    // The vehicle rides at the tip of the line while it is drawn, as in the original dashboard
+    const vehs = [...root.querySelectorAll<SVGGElement>('.veh')];
+    const ride = (g: SVGGElement, q: number) => {
+      const path = legs[Number(g.dataset.leg)], a = path.getPointAtLength(path.getTotalLength() * q);
+      g.dataset.x = a.x.toFixed(1); g.dataset.y = a.y.toFixed(1); place(g);
+    };
     const prevB = root.querySelector<HTMLButtonElement>('.prev')!, nextB = root.querySelector<HTMLButtonElement>('.next')!;
     const show = (i: number) => {
       step = i;
@@ -141,15 +168,22 @@ const uid = `rm${id}`;
       // whole route: all lines; a step: earlier lines faded, current line drawn, later lines hidden
       masks.forEach((m, k) => m.setAttribute('stroke-dashoffset', i < 0 || k < i ? '0' : '1'));
       legs.forEach((l, k) => l.classList.toggle('dim', i >= 0 && k < i));
-      // a transfer's emoji shows once its line is drawn
-      icons.forEach((g) => { const k = Number(g.dataset.leg); g.classList.toggle('later', i >= 0 && k > i); });
+      // pills for lines already drawn; the vehicle only on the line being drawn
+      // as in the dashboard: a pill only on lines long enough on screen for it (the current line always has one)
+      const scale = (svg.getBoundingClientRect().width || 360) / Number((i < 0 ? root.dataset.all! : boxes[i]).split(' ')[2]);
+      pills.forEach((g) => { const n = Number(g.dataset.leg), a = legs[n].getPointAtLength(0), z = legs[n].getPointAtLength(legs[n].getTotalLength());
+        g.classList.toggle('later', (i >= 0 && n > i) || (n !== i && Math.hypot(a.x - z.x, a.y - z.y) * scale < 75)); });
+      vehs.forEach((g) => g.classList.toggle('on', Number(g.dataset.leg) === i));
       if (i < 0) { flyTo(root.dataset.all!); return; }
       flyTo(boxes[i]);
-      const t0 = performance.now() + 450;
+      const t0 = performance.now() + 500, veh = vehs.find((x) => Number(x.dataset.leg) === i);
       const run = (now: number) => {
-        const p = Math.max(0, Math.min(1, (now - t0) / 1600));
-        masks[i].setAttribute('stroke-dashoffset', String(1 - ease(p)));
+        const p = Math.max(0, Math.min(1, (now - t0) / 1800));
+        masks[i].setAttribute('stroke-dashoffset', String(1 - p));
+        // the plane flies, the train runs, the boat sails along the line as it is drawn
+        if (veh) ride(veh, p);
         if (p < 1) drawAnim = requestAnimationFrame(run);
+        else veh?.classList.remove('on');
       };
       drawAnim = requestAnimationFrame(run);
     };
@@ -173,6 +207,7 @@ const uid = `rm${id}`;
     root.querySelector('.prev')!.addEventListener('click', () => { stop(); show(Math.max(-1, step - 1)); });
     root.addEventListener('rmap:reset', () => { stop(); show(-1); });
     prevB.disabled = true;
+    show(-1);
   }
   document.querySelectorAll<HTMLElement>('[data-rmap]').forEach(setup);
 </script>
@@ -189,9 +224,13 @@ const uid = `rm${id}`;
   .mode.train { background: #34483E; } .mode.flight { background: #9E5238; } .mode.boat, .mode.car { background: #467495; }
   .flag { font-size: 12px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 1px 8px; border-radius: 999px; }
   .gbtns { display: flex; gap: 6px; flex: none; }
-  .legic .ic { font-size: 14px; }
-  .legic { transition: opacity .3s; }
-  .legic.later { opacity: 0; }
+  .mic { vertical-align: -2px; margin-inline-end: 3px; }
+  .pill text { fill: #fff; font: 700 12.5px var(--f-body); }
+  .pill rect { filter: drop-shadow(0 2px 3px rgba(0,0,0,.2)); }
+  .pill { transition: opacity .3s; }
+  .pill.later { opacity: 0; }
+  .veh { display: none; } .veh.on { display: inline; }
+  .veh text { font-size: 22px; }
   .gb:disabled { opacity: .35; cursor: default; }
   .gb { min-width: 40px; min-height: 40px; border: 0; border-radius: 999px; background: var(--sage-l); color: var(--forest); font: 700 16px var(--f-body); cursor: pointer; }
   .gb.play { padding: 0 16px; background: var(--forest); color: var(--on-forest); font-size: 14px; }

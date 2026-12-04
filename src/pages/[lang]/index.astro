@@ -42,7 +42,7 @@ const HD = {
   days: Object.fromEntries(Object.entries(dayplans as Record<string, DP>).map(([c, v]) =>
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [d.id, tx(d.title, lang)])])),
   alerts: (alertsData as any).alerts.map((a: any) => ({ c: a.city, from: a.from, to: a.to, t: a.short[lang] || a.short.he, p: a.places[0] })),
-  t: Object.fromEntries(['mt.k', 'mt.until', 'mt.today1', 'mt.todayN', 'mt.after', 'mt.noDate', 'mt.next', 'mt.now', 'mt.chk', 'mt.chk1', 'mt.prev', 'mt.prev1', 'mt.todayGo', 'mt.alert', 'mt.go', 'mt.pick'].map((k) => [k, t(lang, k as UIKey)])),
+  t: Object.fromEntries(['mt.k', 'mt.until', 'mt.today1', 'mt.todayN', 'mt.after', 'mt.noDate', 'mt.next', 'mt.now', 'mt.chk', 'mt.chk1', 'mt.prev', 'mt.prev1', 'mt.todayGo', 'mt.alert', 'mt.go', 'mt.pick', 'mt.fc'].map((k) => [k, t(lang, k as UIKey)])),
 };
 ---
 <Base lang={lang} section="home">
@@ -116,6 +116,7 @@ const HD = {
   // Returning visitor: the trip card. Everything is worked out here, from what this browser keeps (no account needed).
   import { getTrip, getLen } from '../../scripts/trip-store';
   import { bookItems, getBook, itemWhen } from '../../scripts/bookings';
+  import { iconSvg } from '../../lib/icons';
   const H = JSON.parse(document.getElementById('hd')!.textContent!);
   const T: Record<string, string> = H.t;
   const trip = getTrip();
@@ -145,7 +146,7 @@ const HD = {
         for (const [c, n] of stops) { if (k < off + n) { city = c; idx = k - off; break; } off += n; }
         head.textContent = (k === 0 ? T['mt.today1'] : T['mt.todayN'].replace('{n}', String(k + 1))).replace('{c}', H.cities[city]);
         const d = (H.days[city] || [])[idx];
-        if (d) li.push(`<li><span class="mi" aria-hidden="true">📍</span><a href="/${lang}/trip/${city}/#${d[0]}">${esc(T['mt.todayGo'].replace('{t}', d[1]))}</a></li>`);
+        if (d) li.push(`<li><span class="mi" aria-hidden="true">${iconSvg('pin', 18)}</span><a href="/${lang}/trip/${city}/#${d[0]}">${esc(T['mt.todayGo'].replace('{t}', d[1]))}</a></li>`);
       } else head.textContent = T['mt.after'];
       // bookings: what changed, what's next
       if (k <= nights) {
@@ -153,19 +154,22 @@ const HD = {
         const st = getBook(), ids = new Set(items.map((x) => x.id));
         const chg = items.filter((x) => st[x.id]?.s && st[x.id].w !== undefined && st[x.id].w !== itemWhen(x)).length;
         const prev = Object.entries(st).filter(([id, e]) => e.s && !ids.has(id) && e.t).length;
-        if (chg) li.push(`<li class="warn"><span class="mi" aria-hidden="true">⚠️</span><a href="/${lang}/trip/#book">${esc((chg === 1 ? T['mt.chk1'] : T['mt.chk']).replace('{n}', String(chg)))}</a></li>`);
-        if (prev) li.push(`<li class="warn"><span class="mi" aria-hidden="true">↩️</span><a href="/${lang}/trip/#book">${esc((prev === 1 ? T['mt.prev1'] : T['mt.prev']).replace('{n}', String(prev)))}</a></li>`);
+        if (chg) li.push(`<li class="warn"><span class="mi" aria-hidden="true">${iconSvg('i_warn', 18)}</span><a href="/${lang}/trip/#book">${esc((chg === 1 ? T['mt.chk1'] : T['mt.chk']).replace('{n}', String(chg)))}</a></li>`);
+        if (prev) li.push(`<li class="warn"><span class="mi" aria-hidden="true">${iconSvg('i_back', 18)}</span><a href="/${lang}/trip/#book">${esc((prev === 1 ? T['mt.prev1'] : T['mt.prev']).replace('{n}', String(prev)))}</a></li>`);
         // during the trip, only what is still ahead (a flight you already took is not "next")
         const next = items.filter((x) => (st[x.id]?.s || 0) !== 2 && (k < 0 || (x.on ?? x.due) >= today)).sort((a, b) => a.due - b.due)[0];
         if (next) {
           const late = next.due < today;
-          li.push(`<li><span class="mi" aria-hidden="true">🗓️</span><a href="/${lang}/trip/#book">${esc(T['mt.next'])} ${esc(next.t)} <span class="muted">· ${late ? (next.k === 'rec' ? T['mt.now'] : esc(dm(next.due))) : esc(dm(next.due))}</span></a></li>`);
+          li.push(`<li><span class="mi" aria-hidden="true">${iconSvg('i_cal', 18)}</span><a href="/${lang}/trip/#book">${esc(T['mt.next'])} ${esc(next.t)} <span class="muted">· ${late ? (next.k === 'rec' ? T['mt.now'] : esc(dm(next.due))) : esc(dm(next.due))}</span></a></li>`);
         }
+        // free cancellation ending in the next 21 days (the date the visitor typed for a booking)
+        const fc = items.map((x) => ({ x, d: st[x.id]?.s === 2 && st[x.id]?.fc ? utc(st[x.id].fc!) : NaN })).filter((o) => o.d >= today && o.d <= today + 21 * DAY).sort((a, b) => a.d - b.d)[0];
+        if (fc) li.push(`<li class="warn"><span class="mi" aria-hidden="true">${iconSvg('i_unlock', 18)}</span><a href="/${lang}/trip/#book">${esc(T['mt.fc'].replace('{d}', dm(fc.d)))} ${esc(fc.x.t)}</a></li>`);
         // official updates that touch the route's cities during the trip
         const cs = new Set(stops.map(([c]) => c));
         const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
         H.alerts.filter((a: any) => cs.has(a.c) && (!a.to || a.to >= iso(Math.max(today, start))) && a.from <= iso(end)).forEach((a: any) =>
-          li.push(`<li><span class="mi" aria-hidden="true">📢</span><a href="/${lang}/destinations/${a.c}/">${esc(T['mt.alert'].replace('{c}', H.cities[a.c]))} <bdi lang="en">${esc(a.p)}</bdi>: ${esc(a.t).replace(/\d[\d.–-]*\d/g, (m) => `<bdi dir="ltr">${m}</bdi>`)}</a></li>`));
+          li.push(`<li><span class="mi" aria-hidden="true">${iconSvg('i_news', 18)}</span><a href="/${lang}/destinations/${a.c}/">${esc(T['mt.alert'].replace('{c}', H.cities[a.c]))} <bdi lang="en">${esc(a.p)}</bdi>: ${esc(a.t).replace(/\d[\d.–-]*\d/g, (m) => `<bdi dir="ltr">${m}</bdi>`)}</a></li>`));
       }
     }
     document.getElementById('mtList')!.innerHTML = li.join('');
@@ -180,7 +184,8 @@ const HD = {
   .mytrip h2 { margin: 2px 0 8px; font-size: clamp(20px, 3vw, 26px); color: var(--forest); }
   .mt-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
   .mt-list :global(li) { display: flex; gap: 8px; align-items: baseline; font-size: 15px; }
-  .mt-list :global(.mi) { flex: none; width: 22px; text-align: center; }
+  .mt-list :global(.mi) { flex: none; width: 22px; display: inline-flex; justify-content: center; color: var(--forest); align-self: center; }
+  .mt-list :global(li.warn .mi) { color: var(--terra-ink); }
   .mt-list :global(a) { color: var(--ink); text-decoration: none; }
   .mt-list :global(a:hover) { text-decoration: underline; }
   .mt-list :global(li.warn a) { color: var(--terra-ink); font-weight: 700; }

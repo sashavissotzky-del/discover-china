@@ -53,6 +53,9 @@ const distTxt = (d: number) => { const r = d * 1.25; return r < 0.975 ? `${Math.
 const stopLL = (s: Stop) => (!s.hotel && !/^Check (in|out)$/.test(s.n) ? placeLL(id, s.n) : null);
 /** The next stop in the same version of the day (stops can belong to one variant) */
 const nextStop = (st: Stop[], k: number) => st.slice(k + 1).find((x) => !st[k].v || !x.v || x.v === st[k].v);
+// Emoji in the data → the site's one-colour line icons (Alex: one colour, so the page looks serious)
+const EMO_ICON: [RegExp, string][] = [[/🚶/u, 't_walk'], [/🚕/u, 't_taxi'], [/🚗|🚐/u, 't_car'], [/🚄|🚝|🚅/u, 't_train'], [/🚇/u, 't_metro'], [/🚌/u, 't_bus'], [/⛴|🛶|🚤/u, 's_boat'], [/🚲/u, 't_bike'], [/🛵/u, 't_scooter'], [/✈/u, 't_plane'], [/🏨/u, 's_bed'], [/🚡/u, 't_train']];
+const emoIcons = (emo: string) => [...emo.matchAll(/\p{Extended_Pictographic}/gu)].map((m) => EMO_ICON.find(([re]) => re.test(m[0]))?.[1] || 'route');
 function moveLine(st: Stop[], k: number) {
   const s = st[k], nx = nextStop(st, k);
   const a = stopLL(s), b = nx ? stopLL(nx) : null;
@@ -332,7 +335,7 @@ import { routeName } from '../../../../lib/routes';
                 </div>
               </details>
               {(() => { const m = moveLine(d.stops, k); if (!m) return null;
-                return <p class="tr small" data-why={m.why || undefined} data-km={m.km || undefined} data-from={typeof s.n === 'string' ? s.n : ''} data-to={typeof m.next === 'string' ? m.next : ''}><span class="tre" aria-hidden="true">{m.emo}</span><span>{s.tr ? <T v={s.tr} lang={lang} strip /> : t(lang, m.walking ? 'tc.autoWalk' : 'tc.autoTaxi')}{m.extra && <span class="trm">{s.tr ? ' · ' : ' '}{m.extra}{m.auto ? ` ${t(lang, 'tc.est')}` : ''}</span>}</span></p>; })()}
+                return <p class="tr small" data-why={m.why || undefined} data-km={m.km || undefined} data-from={typeof s.n === 'string' ? s.n : ''} data-to={typeof m.next === 'string' ? m.next : ''}><span class="tre" aria-hidden="true">{emoIcons(m.emo).map((n, j) => <>{j > 0 && <i class="tsep">/</i>}<Icon name={n as any} size={18} /></>)}</span><span>{s.tr ? <T v={s.tr} lang={lang} strip /> : t(lang, m.walking ? 'tc.autoWalk' : 'tc.autoTaxi')}{m.extra && <span class="trm">{s.tr ? ' · ' : ' '}{m.extra}{m.auto ? ` ${t(lang, 'tc.est')}` : ''}</span>}</span></p>; })()}
             </li>
           );
         })}
@@ -447,6 +450,7 @@ import { routeName } from '../../../../lib/routes';
   fillWeather(document.documentElement.lang === 'he' ? 'he' : 'en');
   import { getBook, setBook, hotelBookId } from '../../../../scripts/bookings';
   import { km, walkMin, taxiMin, type LL } from '../../../../lib/distance';
+  import { iconSvg } from '../../../../lib/icons';
   const D = JSON.parse(document.getElementById('tcData')!.textContent!);
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -666,7 +670,7 @@ import { routeName } from '../../../../lib/routes';
       el.hidden = taxi > 90;
       // Short walk: walking only. Up to 35 min (as on the hotel cards): walking or taxi. Further: taxi.
       const w = d != null ? walkMin(d) : 999;
-      if (!el.hidden) el.textContent = w <= 15 ? D.txt.fromWalk.replace('{m}', w) : w <= 35 ? D.txt.fromBoth.replace('{w}', w).replace('{m}', taxi) : D.txt.fromTaxi.replace('{m}', taxi);
+      if (!el.hidden) el.innerHTML = (w <= 15 ? D.txt.fromWalk.replace('{m}', w) : w <= 35 ? D.txt.fromBoth.replace('{w}', w).replace('{m}', taxi) : D.txt.fromTaxi.replace('{m}', taxi)).replace('🚶', iconSvg('t_walk', 16)).replace('🚕', iconSvg('t_taxi', 16));
     });
     document.querySelectorAll<HTMLElement>('.hname').forEach((e) => {
       e.dataset.def ??= e.textContent!;
@@ -753,6 +757,7 @@ import { routeName } from '../../../../lib/routes';
   .fromnote { margin: -4px 0 10px; color: var(--muted); }
   .fromnote bdi { color: var(--ink); font-weight: 700; }
   .fromh { display: block; color: var(--forest); font-weight: 600; }
+  .fromh :global(.ico) { vertical-align: -3px; margin-inline: 1px; }
   .dtab.warn { box-shadow: inset 0 0 0 2px var(--terra-solid); }
   .dtab.warn::after { content: ' ⚠'; color: var(--terra-ink); }
   .dtab.warn[aria-selected='true']::after { color: inherit; }
@@ -833,7 +838,8 @@ import { routeName } from '../../../../lib/routes';
   .btn { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--sage-l); color: var(--forest); text-decoration: none; font-weight: 700; font-size: 14px; }
   .btn.pri { background: var(--forest); color: var(--on-forest); }
   .tr { margin: 0; padding: 6px 0 6px 0; padding-inline-start: 14px; color: var(--muted); border-inline-start: 3px dashed var(--sage); margin-inline-start: 20px; display: flex; gap: 8px; align-items: baseline; }
-  .tre { flex: none; font-size: 17px; line-height: 1; }
+  .tre { flex: none; display: inline-flex; align-items: center; gap: 2px; color: var(--forest); align-self: center; }
+  .tsep { font-style: normal; color: var(--muted); font-size: 12px; }
   .trm { color: var(--forest); font-weight: 600; white-space: nowrap; }
   .stop:not(:last-child):not(:has(.tr)) { margin-bottom: 8px; }
   .dayroute { display: inline-block; margin-top: 12px; color: var(--forest); font-weight: 700; text-decoration: none; }

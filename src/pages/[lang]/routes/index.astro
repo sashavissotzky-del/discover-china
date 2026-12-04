@@ -50,10 +50,15 @@ const fillPitch = (r: { s12: [string, number][]; s14: [string, number][] }, txt:
   return txt.replace(/\{hc\}/g, byLen(hotelChanges(r.s12), hotelChanges(r.s14))).replace(/\{(\w+)\}/g, (_, c) => (c in n14 ? byLen(nightsTxt(n12[c] ?? 0), nightsTxt(n14[c])) : _));
 };
 // Each way of travelling has its emoji, as in the dashboard (Alex: they make the page)
-const MODE_IC: Record<string, string> = { flight: '✈️', train: '🚄', boat: '⛴️', car: '🚐' };
-const modeLabel = (m: string) => `${MODE_IC[m] ? MODE_IC[m] + ' ' : ''}${t(lang, `mode.${m}` as UIKey)}`;
+const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
+// "Yangshuo → 🚐 → Guilin West → 🚄 → …": the vehicles as one-colour line icons
+const ST_IC: Record<string, string> = { '🚐': 't_car', '🚗': 't_car', '🚄': 't_train', '✈': 't_plane', '⛴': 's_boat', '🚕': 't_taxi', '🚌': 't_bus' };
+const escH = (x: string) => x.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+const stHtml = (st: string) => escH(st).replace(/(\p{Extended_Pictographic})\uFE0F?/gu, (e) => ST_IC[e] ? iconSvg(ST_IC[e], 15) : e);
 import { routeName, transfers } from '../../../lib/routes';
 import AskAlex from '../../../components/AskAlex.astro';
+import ModeLabel from '../../../components/ModeLabel.astro';
+import { iconSvg } from '../../../lib/icons';
 import pitch from '../../../data/route-pitch.json';
 import legHours from '../../../data/leg-hours.json';
 import { HE_CITY } from '../../../lib/cities';
@@ -132,7 +137,7 @@ const hardest = (r: R) => {
           <div class="mapcol">
             <RouteMap id={r.id} stops={order} legs={r.legs} lang={lang} label={`${t(lang, 'routes.map')} ${r.id}`} />
             <ul class="legend small muted">
-              <li><i class="lg tr"></i>{modeLabel('train')}</li><li><i class="lg fl"></i>{modeLabel('flight')}</li><li><i class="lg bo"></i>{modeLabel('boat')} / {modeLabel('car')}</li>
+              <li><i class="lg tr"></i><ModeLabel m={'train'} lang={lang} /></li><li><i class="lg fl"></i><ModeLabel m={'flight'} lang={lang} /></li><li><i class="lg bo"></i><ModeLabel m={'boat'} lang={lang} /> / <ModeLabel m={'car'} lang={lang} /></li>
             </ul>
           </div>
 
@@ -191,15 +196,15 @@ const hardest = (r: R) => {
                       <li class="tleg">
                         <details>
                           <summary>
-                            <span class={`mode ${m.m}`}>{modeLabel(m.m)}</span>
+                            <span class={`mode ${m.m}`}><ModeLabel m={m.m} lang={lang} /></span>
                             <T v={m.t} lang={lang} class="ltime small" />
                             {m.flag && <T v={m.flag} lang={lang} class="flag" />}
                             <span class="more small muted">{t(lang, 'routes.details')}</span><i class="chev" aria-hidden="true"></i>
                           </summary>
                           <div class="lb">
-                            {m.st && <p class="st small" dir="ltr">{m.st}</p>}
+                            {m.st && <p class="st small" dir="ltr" set:html={stHtml(m.st)} />}
                             {m.steps && <ol class="steps">{m.steps.map((x) => <T v={x} lang={lang} as="li" />)}</ol>}
-                            {alts.map((a) => <p class="small"><b>{t(lang, 'routes.alt')}:</b> {modeLabel(a.m)} · <T v={a.t} lang={lang} /></p>)}
+                            {alts.map((a) => <p class="small"><b>{t(lang, 'routes.alt')}:</b> <ModeLabel m={a.m} lang={lang} /> · <T v={a.t} lang={lang} /></p>)}
                           </div>
                         </details>
                       </li>
@@ -429,6 +434,8 @@ const hardest = (r: R) => {
   .mapcol { position: sticky; top: 16px; }
   .legend { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 14px; }
   .legend li { display: flex; align-items: center; gap: 6px; }
+  .mlab { display: inline-flex; align-items: center; gap: 4px; }
+  .mlab :global(.ico) { flex: none; }
   .lg { width: 26px; height: 0; border-top: 4px solid; display: inline-block; }
   .lg.tr { border-color: #34483E; } .lg.fl { border-color: #9E5238; border-top-style: dotted; } .lg.bo { border-color: #467495; border-top-style: dashed; }
   .infocol h2 { font-size: 24px; display: flex; align-items: center; gap: 10px; }
@@ -481,6 +488,7 @@ const hardest = (r: R) => {
   details[open] .chev { transform: rotate(-135deg); margin-bottom: -2px; }
   .lb { padding: 4px 0 8px; }
   .st { margin: 0 0 8px; color: var(--muted); text-align: start; }
+  .st :global(.ico) { vertical-align: -3px; color: var(--forest); }
   :global([dir='rtl']) .st { text-align: right; }
   .steps { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; font-size: 14px; }
   .pc { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }

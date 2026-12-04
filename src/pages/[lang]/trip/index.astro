@@ -356,6 +356,7 @@ import { routeName } from '../../../lib/routes';
   const whenTxt = (w: string) => { const [a, b] = w.split('-').map((v) => (v ? Number(v) : NaN)); return isNaN(a) ? '—' : dueTxt(a) + (isNaN(b) || b - a <= 86400000 ? '' : '–' + dueTxt(b)); };
   let curItems: Record<string, Item> = {};
   const stamp = (id: string, e: BookState[string]) => { const x = curItems[id]; return e.s && x ? { ...e, w: itemWhen(x), r: getTrip().route!, t: x.t } : e.s ? e : { ...e, w: undefined, r: undefined }; };
+  const utcOf = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
   const dueTxt = (t: number) => short(t) + (new Date(t).getUTCFullYear() !== new Date(today).getUTCFullYear() ? '.' + new Date(t).getUTCFullYear() : '');
 
   // Cost estimate (same method as the dashboard). Settings are kept in this browser (dc-cost).
@@ -421,13 +422,16 @@ import { routeName } from '../../../lib/routes';
     const tripEv: CalEvent = { uid: `trip-${r.id}-${trip.start}`, start, end: addDays(start, off), loc: 'China',
       title: C.tripT.replace('{r}', r.id), desc: stops.map(([c, n]) => `${D.cities[c].local} ${n}`).join(' → ') };
     const B = D.bk, status = (x: Item) => [B.s0, B.s1, B.s2][st[x.id]?.s || 0];
-    const info = (x: Item) => [x.dn, C.status.replace('{s}', status(x)), st[x.id]?.note ? C.noteL.replace('{n}', st[x.id].note!) : ''].filter(Boolean).join('\n');
+    const info = (x: Item) => [x.dn, C.status.replace('{s}', status(x)), st[x.id]?.conf ? `${B.conf}: ${st[x.id].conf}` : '', st[x.id]?.note ? C.noteL.replace('{n}', st[x.id].note!) : ''].filter(Boolean).join('\n');
     const dated = items.filter((x) => x.on != null && x.cat !== 'ht').map((x) => ({ uid: `bk-${x.id}`, start: x.on!, end: x.end ?? addDays(x.on!, 1),
       title: (st[x.id]?.s === 2 && !moved(st, x) ? '✓ ' : '') + strip(x.t), desc: info(x) }));
     const today = Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+    // last day of free cancellation, for bookings that have one
+    const fcEv = items.filter((x) => st[x.id]?.s === 2 && st[x.id]?.fc && utcOf(st[x.id].fc!) >= today).map((x) => ({ uid: `fc-${x.id}`, start: utcOf(st[x.id].fc!), end: addDays(utcOf(st[x.id].fc!), 1),
+      title: C.fcT.replace('{t}', strip(x.t)), desc: info(x) }));
     const due = withDue ? items.filter((x) => (st[x.id]?.s || 0) !== 2 && x.due >= today).map((x) => ({ uid: `due-${x.id}`, start: x.due, end: addDays(x.due, 1),
       title: C.dueT.replace('{t}', strip(x.t)), desc: info(x) })) : [];
-    return { trip: tripEv, cities, all: [...cities, ...dated, ...due] };
+    return { trip: tripEv, cities, all: [...cities, ...dated, ...fcEv, ...due] };
   }
   // What the last calendar file was made for; if the trip changed since, ask to download it again
   const icsSig = () => { const tr = getTrip(); return `${tr.route}|${tr.start}|${getLen()}`; };
@@ -501,9 +505,10 @@ import { routeName } from '../../../lib/routes';
       const c = chg.includes(x);
       return `<details class="br${c ? ' bchg' : ''}" data-id="${x.id}"${c ? ' open' : ''}>
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
-          <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi></span><i class="chev"></i></summary>
+          <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}${s === 2 && st[x.id]?.conf ? `<small class="bhn">${B.confS} <bdi dir="ltr">${esc(st[x.id].conf!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${s === 2 ? (st[x.id]?.fc ? `${B.fcS} <bdi dir="ltr">${dueTxt(utcOf(st[x.id].fc!))}</bdi>` : B.s2) : `${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi>`}</span><i class="chev"></i></summary>
         <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : B.goOff}</a>` : ''}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
+          ${s ? `<div class="bdet"><label class="small">${B.conf}<input type="text" data-conf="${x.id}" value="${esc(st[x.id]?.conf || '')}" autocomplete="off" dir="ltr" /></label><label class="small">${B.fc}<input type="date" data-fc="${x.id}" value="${esc(st[x.id]?.fc || '')}" /></label></div>` : ''}
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
     };
     const shown = items.filter((x) => !chg.includes(x) && (bkFilter === 'all' || (bkFilter === 'done' ? S(x) === 2 : S(x) !== 2)));
@@ -564,6 +569,8 @@ import { routeName } from '../../../lib/routes';
       const id = (el.dataset.cyc || el.dataset.set)!, was = st[id] ? { ...st[id] } : undefined;
       const s = (el.dataset.cyc ? (((st[id]?.s || 0) + 1) % 3) : Number(el.dataset.s)) as 0 | 1 | 2;
       st[id] = stamp(id, { ...st[id], s }); setBook(st); undo = null; renderBook();
+      // keep the row in view and open, so the confirmation number and cancellation date can be typed right away
+      if (s === 2 && el.dataset.set) { const d = document.querySelector<HTMLDetailsElement>(`#bkBody details.br[data-id="${id}"]`); if (d) { const g = d.closest<HTMLDetailsElement>('details.bgrp'); if (g) g.open = true; d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector<HTMLInputElement>('input[data-conf]')?.focus({ preventScroll: true }); } }
       if (id === 'visa') prepVisa(s === 2);
       toast(B.toastS.replace('{s}', [B.s0, B.s1, B.s2][s]), () => { const b2 = getBook(); if (was) b2[id] = was; else delete b2[id]; setBook(b2); renderBook(); if (id === 'visa') prepVisa(was?.s === 2); });
     }
@@ -585,9 +592,20 @@ import { routeName } from '../../../lib/routes';
   }
   $('bkToastU').addEventListener('click', () => { toastUndo?.(); toastUndo = null; $('bkToast').hidden = true; clearTimeout(toastT); });
   $('bkBody').addEventListener('input', (e) => {
-    const ta = e.target as HTMLTextAreaElement;
-    if (!ta.dataset.note) return;
-    const st = getBook(); st[ta.dataset.note] = { ...st[ta.dataset.note], note: ta.value }; setBook(st);
+    const ta = e.target as HTMLInputElement;
+    const st = getBook();
+    if (ta.dataset.note) st[ta.dataset.note] = { ...st[ta.dataset.note], note: ta.value };
+    else if (ta.dataset.conf) st[ta.dataset.conf] = { ...st[ta.dataset.conf], conf: ta.value.trim() };
+    else if (ta.dataset.fc) st[ta.dataset.fc] = { ...st[ta.dataset.fc], fc: ta.value };
+    else return;
+    setBook(st);
+  });
+  // the date field fires "change" (not "input") in some browsers; redraw so the row shows the new date
+  $('bkBody').addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement; if (!el.dataset.fc) return;
+    const st = getBook(); st[el.dataset.fc] = { ...st[el.dataset.fc], fc: el.value }; setBook(st);
+    const open = el.closest('details')?.dataset.id; renderBook();
+    if (open) { const d = document.querySelector<HTMLDetailsElement>(`#bkBody details[data-id="${open}"]`); if (d) d.open = true; }
   });
 
   // Tabs: The route / Bookings
@@ -707,6 +725,9 @@ import { routeName } from '../../../lib/routes';
   #bkBody :global(.chev) { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 4px 4px; }
   #bkBody :global(.br[open] .chev) { transform: rotate(-135deg); margin-bottom: -2px; }
   #bkBody :global(.brx) { padding: 0 12px 12px; display: grid; gap: 8px; font-size: 14px; }
+  #bkBody :global(.bdet) { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  #bkBody :global(.bdet label) { display: grid; gap: 4px; min-width: 0; }
+  #bkBody :global(.bdet input) { width: 100%; min-width: 0; box-sizing: border-box; min-height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--sage); background: var(--card); color: var(--ink); font: 15px var(--f-body); }
   #bkBody :global(.brx p) { margin: 0; }
   #bkBody :global(.bgo) { align-self: flex-start; width: fit-content; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: var(--terra-solid); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
   #bkBody :global(.sts) { display: flex; flex-wrap: wrap; gap: 6px; }

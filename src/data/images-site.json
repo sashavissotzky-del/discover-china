@@ -87,7 +87,8 @@
     "file": "img/site/sh_dadong.webp",
     "credit": "@|אלכס",
     "more": [
-      "sh_dadong_2"
+      "sh_dadong_2",
+      "sh_dadong_3"
     ]
   },
   "sh_dadong_2": {
@@ -164,5 +165,25 @@
   "sh_peoplespark": {
     "file": "img/site/sh_peoplespark.webp",
     "credit": "Shanghai - People's Park - 0008.jpg|Stefan Fussan, CC BY-SA 3.0"
+  },
+  "sh_dadong_3": {
+    "file": "img/site/sh_dadong_3.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_puyu": {
+    "file": "img/site/sh_puyu.webp",
+    "credit": "@|אלכס, 12.2026",
+    "more": [
+      "sh_puyu_2",
+      "sh_puyu_3"
+    ]
+  },
+  "sh_puyu_2": {
+    "file": "img/site/sh_puyu_2.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_puyu_3": {
+    "file": "img/site/sh_puyu_3.webp",
+    "credit": "@|אלכס, 12.2026"
   }
 }

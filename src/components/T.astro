@@ -15,6 +15,8 @@ if (v != null) {
 }
 if (strip) text = noEmoji(text);
 if (lang === 'he' && !fallback) text = heCities(text);
+// warning sign in plain text, one colour (not the colour emoji)
+text = text.replace(/⚠\uFE0F?/g, '⚠\uFE0E');
 // In right-to-left text a range that starts a line (7:30–18:00) is shown reversed; isolate ranges as left-to-right
 const rtl = lang === 'he' || fallback;
 if (rtl) text = text.replace(/\d[\d:.,]*\s?[–-]\s?\d[\d:.,]*/g, (m) => `\u2066${m}\u2069`);
