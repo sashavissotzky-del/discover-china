@@ -89,7 +89,7 @@ const hardest = (r: R) => {
     <button type="button" role="tab" class="rt rcmpb" data-r="cmp" aria-selected="false">{t(lang, 'routes.compareAll').replace('{n}', String(R.length))}</button>
   </div>
   <!-- Comparing lengths here never changes the saved trip; this asks first, with the return dates -->
-  <div class="lenask" hidden data-nights={JSON.stringify(Object.fromEntries(R.map((r) => [r.id, { '12': r.s12.reduce((a, [, n]) => a + n, 0), '14': r.s14.reduce((a, [, n]) => a + n, 0) }])))}>
+  <div class="lenask" hidden data-btn={t(lang, 'routes.lenUpd')} data-nights={JSON.stringify(Object.fromEntries(R.map((r) => [r.id, { '12': r.s12.reduce((a, [, n]) => a + n, 0), '14': r.s14.reduce((a, [, n]) => a + n, 0) }])))}>
     <p class="small"></p>
     <button type="button" class="lenok">{t(lang, 'routes.lenUpd')}</button>
   </div>
@@ -353,9 +353,18 @@ const hardest = (r: R) => {
     firstWith = withC[0]?.dataset.r || null;
     if (scroll && firstWith && !withC.some((b) => b.getAttribute('aria-selected') === 'true')) show(firstWith);
   };
-  chips.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); applyCities(true); }));
+  // The route that was open before filtering comes back when the filter is cleared
+  let beforeFilter: string | null = null;
+  chips.forEach((b) => b.addEventListener('click', () => {
+    if (!chips.some((x) => x.getAttribute('aria-pressed') === 'true')) beforeFilter = shown;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); applyCities(true);
+  }));
   document.getElementById('cityFx')!.addEventListener('click', () => {
-    chips.forEach((b) => b.setAttribute('aria-pressed', 'false')); applyCities(); history.replaceState(null, '', location.pathname + location.hash);
+    chips.forEach((b) => b.setAttribute('aria-pressed', 'false')); applyCities();
+    const q = new URLSearchParams(location.search); q.delete('city');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    const back = beforeFilter || getTrip().route; if (back && back !== shown) show(back);
+    beforeFilter = null;
   });
   const cityQ = new URLSearchParams(location.search).get('city');
   if (cityQ && names[cityQ]) { chips.find((b) => b.dataset.c === cityQ)?.setAttribute('aria-pressed', 'true'); applyCities(); }
@@ -367,7 +376,9 @@ const hardest = (r: R) => {
   else if (mineNow && document.querySelector(`.rpanel[data-r="${mineNow}"]`)) show(mineNow);
 
   // The 12 / 14 buttons only change what is shown. The saved trip changes only on "Update my trip" or when choosing a route.
-  let viewLen: '12' | '14' = getLen();
+  // The length on screen is also kept in the address (?len=12), so switching language or sharing the link keeps it
+  const qLen = new URLSearchParams(location.search).get('len');
+  let viewLen: '12' | '14' = qLen === '12' || qLen === '14' ? qLen : getLen();
   const ask = document.querySelector<HTMLElement>('.lenask')!;
   const NIGHTS = JSON.parse(ask.dataset.nights!);
   const he = document.documentElement.lang === 'he';
@@ -377,12 +388,16 @@ const hardest = (r: R) => {
     ask.hidden = !tr.route || viewLen === saved;
     if (ask.hidden) return;
     const n = NIGHTS[tr.route!], back = (l: '12' | '14') => (tr.start ? (he ? `, חזרה ב־${fmt(tr.start, n[l])}` : `, back on ${fmt(tr.start, n[l])}`) : '');
+    ask.querySelector('.lenok')!.textContent = ask.dataset.btn!.replace('{r}', tr.route!).replace('{n}', String(n[viewLen]));
     ask.querySelector('p')!.textContent = he
       ? `הטיול שלכם (מסלול ${tr.route}): ${n[saved]} לילות${back(saved)}. לעדכן ל־${n[viewLen]} לילות${back(viewLen)}?`
       : `Your trip (route ${tr.route}): ${n[saved]} nights${back(saved)}. Change to ${n[viewLen]} nights${back(viewLen)}?`;
   };
   const setLen = (len: string) => {
     viewLen = len as '12' | '14';
+    const q = new URLSearchParams(location.search);
+    if (len === getLen()) q.delete('len'); else q.set('len', len);
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     document.querySelectorAll<HTMLElement>('.bylen').forEach((e) => (e.hidden = e.dataset.len !== len));
     document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => {
       const on = b.dataset.len === len; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
@@ -390,11 +405,11 @@ const hardest = (r: R) => {
     refreshAsk();
   };
   document.querySelectorAll<HTMLButtonElement>('.seg button').forEach((b) => b.addEventListener('click', () => setLen(b.dataset.len!)));
-  ask.querySelector('.lenok')!.addEventListener('click', () => { storeLen(viewLen); refreshAsk(); });
+  ask.querySelector('.lenok')!.addEventListener('click', () => { storeLen(viewLen); setLen(viewLen); });
   // choosing a route takes the length on screen with it
-  pick.addEventListener('click', () => { storeLen(viewLen); refreshAsk(); });
+  pick.addEventListener('click', () => { storeLen(viewLen); setLen(viewLen); });
   chooser.querySelector('.unpick')!.addEventListener('click', refreshAsk);
-  setLen(getLen());
+  setLen(viewLen);
   if (!h && !firstWith) { const m = getTrip().route; if (m) show(m); }
   refreshMine();
 </script>

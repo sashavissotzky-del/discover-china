@@ -124,6 +124,11 @@ const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
       c.hidden = !ok; if (ok) shown++;
     });
     if (empty) empty.hidden = shown > 0;
+    // Keep the filters in the address, so switching language or sharing the link keeps them
+    const q = new URLSearchParams(location.search);
+    (['cat', 'area'] as const).forEach((k) => (st[k] === 'all' ? q.delete(k) : q.set(k, st[k])));
+    if (st.must) q.set('must', '1'); else q.delete('must');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
     // The numbers in each menu count what a click would show, given the other choices
     const count = (cat: string, area: string) => [...cards].filter((c) => (cat === 'all' || c.dataset.cat === cat)
       && (area === 'all' || (c.dataset.area || '').split(' ').some((a) => a === area || a === '*')) && (!st.must || c.dataset.must === '1')).length;
@@ -161,6 +166,17 @@ const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
   mustBtn.addEventListener('click', () => {
     st.must = !st.must; mustBtn.classList.toggle('on', st.must); mustBtn.setAttribute('aria-pressed', String(st.must)); apply();
   });
+  // Filters from the address (e.g. after switching language)
+  {
+    const q = new URLSearchParams(location.search);
+    const pickIn = (menuId: string, attr: string, val: string | null) => {
+      const it = val && document.querySelector<HTMLButtonElement>(`#${menuId} [data-${attr}="${CSS.escape(val)}"]`);
+      if (it) { it.closest('.dd')!.querySelector<HTMLButtonElement>('.ddb')!.click(); it.click(); }
+    };
+    pickIn('typeMenu', 'cat', q.get('cat')); pickIn('areaMenu', 'area', q.get('area'));
+    if (q.get('must') === '1') mustBtn.click();
+    closeAll();
+  }
   // Copy Chinese names
   document.addEventListener('click', async (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.cp');
