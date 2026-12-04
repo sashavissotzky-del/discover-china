@@ -9,7 +9,8 @@ import Base from '../../../../layouts/Base.astro';
 import T from '../../../../components/T.astro';
 import Icon from '../../../../components/Icon.astro';
 import { languages, t, type Lang } from '../../../../i18n/ui';
-import { img, imgSet, credit, tx, noEmoji, type Text, translationPending } from '../../../../lib/content';
+import { img, imgSet, credit, tx, noEmoji, leadEmoji, type Text, translationPending } from '../../../../lib/content';
+import { km, walkMin, taxiMin } from '../../../../lib/distance';
 import { gm, am } from '../../../../lib/maps';
 import cities from '../../../../data/cities.json';
 import places from '../../../../data/places.json';
@@ -43,7 +44,36 @@ const days = (dayplans as Record<string, { days: Day[] }>)[id].days;
 const droutes = (dayroutes as Record<string, { label: Text; stops: string[]; mode: string }[]>)[id] || [];
 const P = (places as Record<string, { name: string; img: string }[]>)[id];
 const stopImg: Record<string, string> = settings.stopImages;
+// Moves between stops: an emoji for how you get there (Alex: friendlier than text), plus distance and time when we can work them out
+const MOVE_EMO: [RegExp, string][] = [[/טיסה|מטוס|flight|plane/i, '✈️'], [/רכבת|train/i, '🚄'], [/מטרו|metro|subway/i, '🚇'], [/שאטל|אוטובוס|bus|shuttle/i, '🚌'],
+  [/רפסודה|שיט|מעבורת|ferry|cruise|boat|raft/i, '⛴️'], [/אופניים|bike|bicycle/i, '🚲'], [/קטנוע|scooter/i, '🛵'], [/מונית|נהג|taxi|driver/i, '🚕'], [/ברכב|car|drive/i, '🚗'], [/ברגל|הליכה|הולכים|walk|foot/i, '🚶']];
+const moveEmo = (he: string) => leadEmoji(he) || MOVE_EMO.find(([re]) => re.test(he))?.[1] || '';
+const hasTime = (s: string) => /\d+\s*(?:דק|שע|min|h\b|hour)|שעה|חצי שעה|hour/i.test(s);
+const distTxt = (d: number) => { const r = d * 1.25; return r < 0.975 ? `${Math.max(100, Math.round(r * 1000 / 50) * 50)} ${lang === 'he' ? 'מ׳' : 'm'}` : `${r.toFixed(1).replace(/\.0$/, '')} ${lang === 'he' ? 'ק״מ' : 'km'}`; };
+const stopLL = (s: Stop) => (!s.hotel && !/^Check (in|out)$/.test(s.n) ? placeLL(id, s.n) : null);
+/** The next stop in the same version of the day (stops can belong to one variant) */
+const nextStop = (st: Stop[], k: number) => st.slice(k + 1).find((x) => !st[k].v || !x.v || x.v === st[k].v);
+function moveLine(st: Stop[], k: number) {
+  const s = st[k], nx = nextStop(st, k);
+  const a = stopLL(s), b = nx ? stopLL(nx) : null;
+  const d = a && b ? km(a, b) : null;
+  const he = s.tr ? (typeof s.tr === 'string' ? s.tr : s.tr.he || '') : '';
+  if (!s.tr && (d == null || d < 0.15)) return null;
+  const emo = s.tr ? moveEmo(he) : d! < 1.5 ? '🚶' : '🚕';
+  const walking = emo === '🚶' || (!s.tr && d! < 1.5);
+  // The coordinates are of places, not of entrances: only add numbers when they agree with what the text already says
+  const near = /צמוד|קרוב|קצרה|כמה דקות|בסוף|בקצה|ממשיכים|חוצים|next to|close|short/i.test(he);
+  const mins = Number((he.match(/(\d+)\s*(?:דק|min)/) || [])[1] || 0);
+  const fits = d != null && (!mins || (walking ? d * 1.25 / 4.5 * 60 : 5 + d * 1.3 / 25 * 60) <= mins * 2 && (walking ? d * 1.25 / 4.5 * 60 : 5 + d * 1.3 / 25 * 60) >= mins / 2);
+  const ok = d != null && d >= 0.15 && d < 60 && !near && fits;
+  const time = ok && (!s.tr || !hasTime(he)) && /^(🚶|🚕|🚗)$/u.test(emo) ? `${lang === 'he' ? 'כ־' : 'about '}${walking ? walkMin(d!) : taxiMin(d!)} ${lang === 'he' ? 'דק׳' : 'min'}` : '';
+  const dist = ok && /🚶|🚕|🚗|🚲|🛵|🚇/u.test(emo) ? `${lang === 'he' ? 'כ־' : 'about '}${distTxt(d!)}` : '';
+  return { emo, extra: [dist, time].filter(Boolean).join(' · '), auto: !s.tr, walking };
+}
 const imgFor = (s: Stop) => stopImg[s.n] || P.find((p) => p.name === s.n)?.img || '';
+// A stop with no photo gets a line icon instead of an empty box: the place's category, or a guess from the stop's type
+const ICON_BY: [RegExp, string][] = [[/🏨/, 's_bed'], [/⛴|🛶/, 's_boat'], [/🚗|🚡|🛺|🚝|🛗|🚕|🚲|🚪/, 'route'], [/🍜/, 'c_eat'], [/🛍|💴/, 'c_mall'], [/🎢|✨|🐉|🏟/, 'c_fun'], [/🌳|🏞|⛰|🌾|🏔|🥾|🌅|🐘|🪜/, 'c_nature']];
+const iconFor = (s: Stop): string => s.hotel ? 's_bed' : (P.find((p) => p.name === s.n)?.cat ? `c_${P.find((p) => p.name === s.n)!.cat}` : (ICON_BY.find(([re]) => re.test((s as any).ic || ''))?.[1] || 'c_sight'));
 type PR = { hours: Text; booking: Text; advice: Text; source: string | null; checked: string | Text | null; closedMonday?: number };
 const WD = winterData as unknown as Record<string, { he: string; en: string }> & { _alias: Record<string, string> };
 const WIN = (n: string) => WD[WD._alias[n] || n] && !n.startsWith('_') ? WD[WD._alias[n] || n] : null;
@@ -255,7 +285,7 @@ import { routeName } from '../../../../lib/routes';
               <details>
                 <summary>
                   <span class="sn">{k + 1}</span>
-                  <span class="sp">{pic ? <img src={img(pic, true)} alt="" loading="lazy" width="320" height="213" /> : <i class="noimg" aria-hidden="true"></i>}</span>
+                  <span class="sp">{pic ? <img src={img(pic, true)} alt="" loading="lazy" width="320" height="213" /> : <i class="noimg" aria-hidden="true"><Icon name={iconFor(s) as any} size={26} /></i>}</span>
                   <span class="st">
                     <b>{s.hotel ? <span class="hname">{t(lang, 'tc.hotel')}</span> : typeof s.n === 'string' ? <bdi lang="en">{s.n}</bdi> : <T v={s.n} lang={lang} strip />}</b>{s.z && <span class="zh" lang="zh"> {s.z}</span>}
                     <span class="sm small muted"><T v={s.cat} lang={lang} strip />{s.dur && <> · <T v={s.dur} lang={lang} strip /></>}</span>
@@ -299,7 +329,8 @@ import { routeName } from '../../../../lib/routes';
                   )}
                 </div>
               </details>
-              {s.tr && <T v={s.tr} lang={lang} as="p" class="tr small" strip />}
+              {(() => { const m = moveLine(d.stops, k); if (!m) return null;
+                return <p class="tr small"><span class="tre" aria-hidden="true">{m.emo}</span><span>{s.tr ? <T v={s.tr} lang={lang} strip /> : t(lang, m.walking ? 'tc.autoWalk' : 'tc.autoTaxi')}{m.extra && <span class="trm">{s.tr ? ' · ' : ' '}{m.extra}{m.auto ? ` ${t(lang, 'tc.est')}` : ''}</span>}</span></p>; })()}
             </li>
           );
         })}
@@ -334,7 +365,7 @@ import { routeName } from '../../../../lib/routes';
     <div class="htop">
       <h3 class="hh">{t(lang, 'stay.ours')}</h3>
       <div class="seg" role="group" aria-label={t(lang, 'tc.sleep')}>
-        {tiers.map((k) => <button type="button" data-tier={k} class={k === 'recommended' ? 'on' : ''}>{t(lang, `tc.${k}` as any)}</button>)}
+        {tiers.map((k) => <button type="button" data-tier={k} class={k === 'recommended' ? 'on' : ''} aria-pressed={k === 'recommended' ? 'true' : 'false'}>{t(lang, `tc.${k}` as any)}</button>)}
       </div>
     </div>
     {tiers.map((k) => (
@@ -465,7 +496,7 @@ import { routeName } from '../../../../lib/routes';
 
   // Hotel tiers
   document.querySelectorAll<HTMLButtonElement>('.sleep .seg button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.sleep .seg button').forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.sleep .seg button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     document.querySelectorAll<HTMLElement>('.hlist').forEach((l) => (l.hidden = l.dataset.tier !== b.dataset.tier));
   }));
 
@@ -594,6 +625,13 @@ import { routeName } from '../../../../lib/routes';
     showDay(want.dataset.day!);
     requestAnimationFrame(() => want.scrollIntoView({ block: 'start' }));
   } else showDay((inRoute[0] || tabs[0]).dataset.day!);
+  // The address changed without a reload (back button, a link to #d2 on this page): open that day
+  window.addEventListener('hashchange', () => {
+    const t = tabs.find((b) => '#' + b.dataset.day === location.hash);
+    if (!t) return;
+    if (t.hidden) { extra.forEach((b) => (b.hidden = false)); more.hidden = true; }
+    showDay(t.dataset.day!); t.scrollIntoView({ block: 'start' });
+  });
 
   // "More hotels" search bar: opens Trip.com (main) or Booking.com for the whole city, with dates and guests
   document.querySelector<HTMLFormElement>('.hsearch')?.addEventListener('submit', (e) => {
@@ -611,7 +649,7 @@ import { routeName } from '../../../../lib/routes';
   // "Booked here" on hotel cards: on every card in every city (same card everywhere), linked to the Bookings tab.
   const hbBtns = [...document.querySelectorAll<HTMLButtonElement>('.hbk')];
   const showTier = (tier: string) => {
-    document.querySelectorAll('.sleep .seg button').forEach((x) => x.classList.toggle('on', (x as HTMLElement).dataset.tier === tier));
+    document.querySelectorAll('.sleep .seg button').forEach((x) => { const on = (x as HTMLElement).dataset.tier === tier; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
     document.querySelectorAll<HTMLElement>('.hlist').forEach((l) => (l.hidden = l.dataset.tier !== tier));
   };
   // Day plan from the booked hotel: "10 min walk from the hotel" on each stop, and the hotel's name in check-in stops
@@ -707,8 +745,8 @@ import { routeName } from '../../../../lib/routes';
   .dtab.xt { border: 2px dashed var(--sage); }
   .dmore { color: var(--forest); background: var(--sage-l); box-shadow: none; }
   .ddate { opacity: .75; font-weight: 600; }
-  .dwin { margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--terra-l); color: var(--terra-ink); }
-  .dtab[aria-selected='true'] .dwin { background: rgba(255,255,255,.2); color: inherit; }
+  .dtab :global(.dwin) { margin-inline-start: 6px; padding: 1px 7px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--terra-l); color: var(--terra-ink); }
+  .dtab[aria-selected='true'] :global(.dwin) { background: rgba(255,255,255,.2); color: inherit; }
   .dpanel { padding: 16px; }
   .fromnote { margin: -4px 0 10px; color: var(--muted); }
   .fromnote bdi { color: var(--ink); font-weight: 700; }
@@ -777,7 +815,7 @@ import { routeName } from '../../../../lib/routes';
   .sn { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--on-forest); font: 700 13px var(--f-head); }
   .sp { flex: none; width: 72px; height: 56px; border-radius: 10px; overflow: hidden; background: var(--sage-l); }
   .sp img { width: 100%; height: 100%; object-fit: cover; }
-  .noimg { display: block; width: 100%; height: 100%; background: var(--sage-l); }
+  .noimg { display: grid; place-items: center; width: 100%; height: 100%; background: var(--sage-l); color: var(--sage-d); }
   .st { flex: 1; min-width: 0; display: grid; gap: 1px; }
   .st .zh { color: var(--muted); font-size: 14px; }
   .sslot { color: var(--forest); font-weight: 700; }
@@ -792,7 +830,9 @@ import { routeName } from '../../../../lib/routes';
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--sage-l); color: var(--forest); text-decoration: none; font-weight: 700; font-size: 14px; }
   .btn.pri { background: var(--forest); color: var(--on-forest); }
-  .tr { margin: 0; padding: 6px 0 6px 0; padding-inline-start: 20px; color: var(--muted); border-inline-start: 3px dashed var(--sage); margin-inline-start: 20px; }
+  .tr { margin: 0; padding: 6px 0 6px 0; padding-inline-start: 14px; color: var(--muted); border-inline-start: 3px dashed var(--sage); margin-inline-start: 20px; display: flex; gap: 8px; align-items: baseline; }
+  .tre { flex: none; font-size: 17px; line-height: 1; }
+  .trm { color: var(--forest); font-weight: 600; white-space: nowrap; }
   .stop:not(:last-child):not(:has(.tr)) { margin-bottom: 8px; }
   .dayroute { display: inline-block; margin-top: 12px; color: var(--forest); font-weight: 700; text-decoration: none; }
 

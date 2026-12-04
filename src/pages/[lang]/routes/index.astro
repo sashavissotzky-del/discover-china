@@ -49,7 +49,9 @@ const fillPitch = (r: { s12: [string, number][]; s14: [string, number][] }, txt:
   const n12 = Object.fromEntries(r.s12), n14 = Object.fromEntries(r.s14);
   return txt.replace(/\{hc\}/g, byLen(hotelChanges(r.s12), hotelChanges(r.s14))).replace(/\{(\w+)\}/g, (_, c) => (c in n14 ? byLen(nightsTxt(n12[c] ?? 0), nightsTxt(n14[c])) : _));
 };
-const modeLabel = (m: string) => t(lang, `mode.${m}` as UIKey);
+// Each way of travelling has its emoji, as in the dashboard (Alex: they make the page)
+const MODE_IC: Record<string, string> = { flight: '✈️', train: '🚄', boat: '⛴️', car: '🚐' };
+const modeLabel = (m: string) => `${MODE_IC[m] ? MODE_IC[m] + ' ' : ''}${t(lang, `mode.${m}` as UIKey)}`;
 import { routeName, transfers } from '../../../lib/routes';
 import AskAlex from '../../../components/AskAlex.astro';
 import pitch from '../../../data/route-pitch.json';

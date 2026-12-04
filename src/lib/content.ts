@@ -100,5 +100,10 @@ export function credit(id: string, lang: Lang = 'he'): { text: string; href?: st
 
 /** Remove a leading emoji (the dashboard data starts some texts with one; the site uses line icons). */
 export function noEmoji(s: string): string {
-  return s.replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D|\s)+/u, '');
+  return s.replace(LEAD_EMO, '');
+}
+/** Leading emoji, including pairs like "🚶 / 🚕" or "🛵 או 🚕" */
+const LEAD_EMO = /^(?:(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+\s*(?:(?:\/|או|or)\s*)?)+/u;
+export function leadEmoji(s: string): string {
+  const m = s.match(LEAD_EMO); return m ? m[0].replace(/\s+/g, ' ').trim() : '';
 }

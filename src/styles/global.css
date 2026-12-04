@@ -62,3 +62,10 @@ img { max-width: 100%; display: block; }
 .zh { font-family: var(--f-zh); font-weight: 500; }
 .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
 :focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; border-radius: 6px; }
+
+/* Phones: small links and toggles get a 44px-tall tap area without changing how they look */
+@media (pointer: coarse) {
+  .tap44, .crumbs a, .amore > summary, .hmore > summary, .chooser .unpick, .openmine, .tgo, #cont a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+}

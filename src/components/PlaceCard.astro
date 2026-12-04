@@ -108,6 +108,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   .zhl { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); }
   .zhi { display: inline-flex; align-items: center; gap: 2px; }
   .cp { border: 0; background: none; color: var(--muted); cursor: pointer; min-width: 28px; min-height: 28px; border-radius: 8px; font-size: 14px; }
+  @media (pointer: coarse) { .cp { min-width: 44px; min-height: 44px; margin-block: -8px; } }
   .cp:hover { background: var(--sage-l); color: var(--ink); }
   .cp.ok { color: var(--forest); }
   .meta { margin: 0; font-size: 14px; color: var(--muted); }

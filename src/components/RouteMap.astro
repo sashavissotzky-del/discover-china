@@ -13,6 +13,7 @@ const C = cities as Record<string, City>;
 type Mode = { m: string; t?: Text; rec?: number; flag?: Text };
 const L = transport.legs as Record<string, { from: string; to: string; intl?: number; modes: Mode[] }>;
 const color: Record<string, string> = { flight: '#9E5238', train: '#34483E', boat: '#467495', car: '#467495' };
+const IC: Record<string, string> = { flight: '✈️', train: '🚄', boat: '⛴️', car: '🚐' };
 const dash: Record<string, string | undefined> = { flight: '2 9', train: undefined, boat: '10 6', car: '10 6' };
 
 const box = (pts: { x: number; y: number }[], pad: number, min: number) => {
@@ -34,8 +35,10 @@ const lines = legs
     const mx = (a.x + b.x) / 2 - (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 + (b.x - a.x) * 0.12;
     return {
       i, m: m.m, d: `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`, box: box([a, b], 70, 170),
+      // the middle of the curve, where the transfer's emoji sits
+      cx: Math.round((a.x + 2 * mx + b.x) / 4), cy: Math.round((a.y + 2 * my + b.y) / 4),
       from: C[l.from].name, to: C[l.to].name, time: tx(m.t, lang), flag: tx(m.flag, lang),
-      mode: t(lang, `mode.${m.m}` as UIKey),
+      mode: `${IC[m.m] || ''} ${t(lang, `mode.${m.m}` as UIKey)}`.trim(),
     };
   });
 const all = box(stops.map((s) => C[s].map), 90, 260);
@@ -56,6 +59,12 @@ const uid = `rm${id}`;
       {lines.map((l) => (
         <path class="leg" d={l.d} fill="none" stroke={color[l.m]} stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"
           stroke-dasharray={dash[l.m]} mask={`url(#${uid}m${l.i})`} />
+      ))}
+      {lines.map((l) => (
+        <g class="mk-g legic" data-leg={l.i} data-x={l.cx} data-y={l.cy} transform={`translate(${l.cx} ${l.cy})`} aria-hidden="true">
+          <circle r="13" fill="#fff" stroke={color[l.m]} stroke-width="2" />
+          <text y="5" text-anchor="middle" class="ic">{IC[l.m]}</text>
+        </g>
       ))}
       {Object.entries(C).filter(([cid]) => !stops.includes(cid)).map(([, c]) => <g class="mk-g" data-x={c.map.x} data-y={c.map.y} transform={`translate(${c.map.x} ${c.map.y})`}><circle r="4" fill="#B9B3A4" /></g>)}
       {stops.map((cid, i) => {
@@ -121,13 +130,19 @@ const uid = `rm${id}`;
       };
       vbAnim = requestAnimationFrame(run);
     };
+    const icons = [...root.querySelectorAll<SVGGElement>('.legic')];
+    const prevB = root.querySelector<HTMLButtonElement>('.prev')!, nextB = root.querySelector<HTMLButtonElement>('.next')!;
     const show = (i: number) => {
       step = i;
+      // no "back" before the first step, no "next" after the last
+      prevB.disabled = i < 0; nextB.disabled = i >= legs.length - 1;
       caps.forEach((c) => c.classList.toggle('on', Number(c.dataset.step) === i));
       cancelAnimationFrame(drawAnim);
       // whole route: all lines; a step: earlier lines faded, current line drawn, later lines hidden
       masks.forEach((m, k) => m.setAttribute('stroke-dashoffset', i < 0 || k < i ? '0' : '1'));
       legs.forEach((l, k) => l.classList.toggle('dim', i >= 0 && k < i));
+      // a transfer's emoji shows once its line is drawn
+      icons.forEach((g) => { const k = Number(g.dataset.leg); g.classList.toggle('later', i >= 0 && k > i); });
       if (i < 0) { flyTo(root.dataset.all!); return; }
       flyTo(boxes[i]);
       const t0 = performance.now() + 450;
@@ -157,6 +172,7 @@ const uid = `rm${id}`;
     root.querySelector('.next')!.addEventListener('click', () => { stop(); show(Math.min(legs.length - 1, step + 1)); });
     root.querySelector('.prev')!.addEventListener('click', () => { stop(); show(Math.max(-1, step - 1)); });
     root.addEventListener('rmap:reset', () => { stop(); show(-1); });
+    prevB.disabled = true;
   }
   document.querySelectorAll<HTMLElement>('[data-rmap]').forEach(setup);
 </script>
@@ -173,6 +189,10 @@ const uid = `rm${id}`;
   .mode.train { background: #34483E; } .mode.flight { background: #9E5238; } .mode.boat, .mode.car { background: #467495; }
   .flag { font-size: 12px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 1px 8px; border-radius: 999px; }
   .gbtns { display: flex; gap: 6px; flex: none; }
+  .legic .ic { font-size: 14px; }
+  .legic { transition: opacity .3s; }
+  .legic.later { opacity: 0; }
+  .gb:disabled { opacity: .35; cursor: default; }
   .gb { min-width: 40px; min-height: 40px; border: 0; border-radius: 999px; background: var(--sage-l); color: var(--forest); font: 700 16px var(--f-body); cursor: pointer; }
   .gb.play { padding: 0 16px; background: var(--forest); color: var(--on-forest); font-size: 14px; }
   .rmap { position: relative; aspect-ratio: 1; background: #F3F0E8; border-radius: var(--radius); overflow: hidden; }
