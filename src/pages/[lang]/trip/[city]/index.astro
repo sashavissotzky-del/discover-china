@@ -607,7 +607,8 @@ import { routeName } from '../../../../lib/routes';
     nm.hidden = false;
   }
   // Days outside the route are folded behind "N more days"
-  const extra = tabs.filter((b) => !inRoute.includes(b));
+  // (the free-day tab only exists when the route has a free day; otherwise it would show up empty)
+  const extra = tabs.filter((b) => !inRoute.includes(b) && !b.dataset.free);
   const more = $('.dmore') as HTMLButtonElement;
   if (idx >= 0 && extra.length) {
     extra.forEach((b) => { b.hidden = true; b.classList.add('xt'); });

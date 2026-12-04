@@ -124,6 +124,11 @@ const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
       c.hidden = !ok; if (ok) shown++;
     });
     if (empty) empty.hidden = shown > 0;
+    // The numbers in each menu count what a click would show, given the other choices
+    const count = (cat: string, area: string) => [...cards].filter((c) => (cat === 'all' || c.dataset.cat === cat)
+      && (area === 'all' || (c.dataset.area || '').split(' ').some((a) => a === area || a === '*')) && (!st.must || c.dataset.must === '1')).length;
+    document.querySelectorAll<HTMLElement>('#areaMenu [data-area]').forEach((b) => { b.querySelector(':scope > span')!.textContent = String(count(st.cat, b.dataset.area!)); });
+    document.querySelectorAll<HTMLElement>('#typeMenu [data-cat]').forEach((b) => { b.querySelector(':scope > span')!.textContent = String(count(b.dataset.cat!, st.area)); });
   };
   const menus = [...document.querySelectorAll<HTMLElement>('.dd')];
   const closeAll = (except?: HTMLElement) => menus.forEach((d) => {
