@@ -7,6 +7,12 @@ import Base from '../../layouts/Base.astro';
 import { languages, t, type Lang, type UIKey } from '../../i18n/ui';
 import { img, imgSet, credit } from '../../lib/content';
 import cities from '../../data/cities.json';
+import routes from '../../data/routes.json';
+import transport from '../../data/transport.json';
+import dayplans from '../../data/dayplans.json';
+import alertsData from '../../data/alerts.json';
+import { tx, type Text } from '../../lib/content';
+import { routeName } from '../../lib/routes';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -21,12 +27,33 @@ const exp = [
   { c: 'sh', pic: 'sh1', day: 'd1', walk: 'sh-bund' },
 ].map((e) => ({ ...e, cr: credit(e.pic, lang), k: (s: string) => t(lang, `home.${e.c}.${s}` as UIKey) }));
 const fwd = t(lang, 'arrow.fwd');
+// What the "your trip" card needs in the browser: route stops and legs (for the booking list), day plans (for "today"),
+// and official updates for the route's cities
+type DP = { days: { id: string; tab: Text; title: Text; stops: { n: string }[] }[] };
+const HD = {
+  lang,
+  routes: Object.fromEntries((routes as any[]).map((r) => [r.id, { name: routeName(r.id, lang), s12: r.s12, s14: r.s14,
+    legs: r.legs.map((k: string) => (transport.legs as any)[k]).filter((l: any) => l && !l.intl)
+      .map((l: any) => { const md = l.modes.find((x: any) => x.rec) || l.modes[0]; return { from: l.from, to: l.to, m: md.m, pp: md.pp || 0, car: md.car || 0 }; }) }])),
+  cities: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, lang === 'he' ? HE_CITY[id] || (c as any).name : (c as any).name])),
+  cityName: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, lang === 'he' ? `${HE_CITY[id]} (${(c as any).name})` : (c as any).name])),
+  dayStops: Object.fromEntries(Object.entries(dayplans as Record<string, DP>).map(([c, v]) =>
+    [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [...d.stops.map((x) => x.n), tx(d.title, 'he')])])),
+  days: Object.fromEntries(Object.entries(dayplans as Record<string, DP>).map(([c, v]) =>
+    [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [d.id, tx(d.title, lang)])])),
+  alerts: (alertsData as any).alerts.map((a: any) => ({ c: a.city, from: a.from, to: a.to, t: a.short[lang] || a.short.he, p: a.places[0] })),
+  t: Object.fromEntries(['mt.k', 'mt.until', 'mt.today1', 'mt.todayN', 'mt.after', 'mt.noDate', 'mt.next', 'mt.now', 'mt.chk', 'mt.chk1', 'mt.prev', 'mt.prev1', 'mt.todayGo', 'mt.alert', 'mt.go', 'mt.pick'].map((k) => [k, t(lang, k as UIKey)])),
+};
 ---
 <Base lang={lang} section="home">
-  <p class="cont card" id="cont" data-t={t(lang, 'home.cont')} hidden>
-    <span id="contTxt"></span>
-    <a href={`/${lang}/trip/`}>{t(lang, 'home.contGo')} {fwd}</a>
-  </p>
+  <!-- Returning visitor: their trip at a glance (countdown or "today", next booking, what needs checking, official updates) -->
+  <section class="mytrip card" id="myTrip" hidden>
+    <p class="mt-k small" id="mtK"></p>
+    <h2 id="mtHead"></h2>
+    <ul class="mt-list" id="mtList"></ul>
+    <a class="mt-go" id="mtGo" href={`/${lang}/trip/`}>{t(lang, 'mt.go')} {fwd}</a>
+  </section>
+  <script type="application/json" id="hd" set:html={JSON.stringify(HD)} />
 
   <section class="hero">
     <img src={img('hero_ct')} srcset={imgSet('hero_ct')} sizes="(max-width: 899px) 100vw, 1020px" alt={t(lang, 'home.photo')} width="1600" height="900" fetchpriority="high" />
@@ -86,19 +113,78 @@ const fwd = t(lang, 'arrow.fwd');
 </Base>
 
 <script>
-  // Returning visitor with a chosen route: offer to continue planning
-  import { getTrip } from '../../scripts/trip-store';
-  import { routeName } from '../../lib/routes';
-  const r = getTrip().route;
-  const box = document.getElementById('cont')!;
-  if (r) {
-    const txt = document.getElementById('contTxt')!;
-    txt.textContent = box.dataset.t!.replace('{r}', routeName(r, document.documentElement.lang === 'he' ? 'he' : 'en'));
+  // Returning visitor: the trip card. Everything is worked out here, from what this browser keeps (no account needed).
+  import { getTrip, getLen } from '../../scripts/trip-store';
+  import { bookItems, getBook, itemWhen } from '../../scripts/bookings';
+  const H = JSON.parse(document.getElementById('hd')!.textContent!);
+  const T: Record<string, string> = H.t;
+  const trip = getTrip();
+  const R = trip.route ? H.routes[trip.route] : null;
+  const box = document.getElementById('myTrip')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[c]);
+  const DAY = 86400000;
+  const utc = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const dm = (t: number) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`; };
+  if (R) {
+    const lang = H.lang;
+    const stops: [string, number][] = getLen() === '12' ? R.s12 : R.s14;
+    const li: string[] = [];
+    document.getElementById('mtK')!.textContent = T['mt.k'].replace('{r}', R.name);
+    const head = document.getElementById('mtHead')!;
+    if (!trip.start) {
+      head.textContent = T['mt.noDate'];
+      document.getElementById('mtGo')!.textContent = T['mt.pick'];
+    } else {
+      const start = utc(trip.start), nights = stops.reduce((a, [, n]) => a + n, 0), end = start + nights * DAY;
+      const k = Math.round((today - start) / DAY);
+      if (k < 0) head.textContent = T['mt.until'].replace('{n}', String(-k)).replace('{c}', H.cities[stops[0][0]]);
+      else if (k <= nights) {
+        // during the trip: which city today, and that day's plan
+        let off = 0, city = stops[stops.length - 1][0], idx = 0;
+        for (const [c, n] of stops) { if (k < off + n) { city = c; idx = k - off; break; } off += n; }
+        head.textContent = (k === 0 ? T['mt.today1'] : T['mt.todayN'].replace('{n}', String(k + 1))).replace('{c}', H.cities[city]);
+        const d = (H.days[city] || [])[idx];
+        if (d) li.push(`<li><span class="mi" aria-hidden="true">📍</span><a href="/${lang}/trip/${city}/#${d[0]}">${esc(T['mt.todayGo'].replace('{t}', d[1]))}</a></li>`);
+      } else head.textContent = T['mt.after'];
+      // bookings: what changed, what's next
+      if (k <= nights) {
+        const items = bookItems({ lang, start, stops, legs: R.legs, cityName: H.cityName, dayStops: H.dayStops });
+        const st = getBook(), ids = new Set(items.map((x) => x.id));
+        const chg = items.filter((x) => st[x.id]?.s && st[x.id].w !== undefined && st[x.id].w !== itemWhen(x)).length;
+        const prev = Object.entries(st).filter(([id, e]) => e.s && !ids.has(id) && e.t).length;
+        if (chg) li.push(`<li class="warn"><span class="mi" aria-hidden="true">⚠️</span><a href="/${lang}/trip/#book">${esc((chg === 1 ? T['mt.chk1'] : T['mt.chk']).replace('{n}', String(chg)))}</a></li>`);
+        if (prev) li.push(`<li class="warn"><span class="mi" aria-hidden="true">↩️</span><a href="/${lang}/trip/#book">${esc((prev === 1 ? T['mt.prev1'] : T['mt.prev']).replace('{n}', String(prev)))}</a></li>`);
+        // during the trip, only what is still ahead (a flight you already took is not "next")
+        const next = items.filter((x) => (st[x.id]?.s || 0) !== 2 && (k < 0 || (x.on ?? x.due) >= today)).sort((a, b) => a.due - b.due)[0];
+        if (next) {
+          const late = next.due < today;
+          li.push(`<li><span class="mi" aria-hidden="true">🗓️</span><a href="/${lang}/trip/#book">${esc(T['mt.next'])} ${esc(next.t)} <span class="muted">· ${late ? (next.k === 'rec' ? T['mt.now'] : esc(dm(next.due))) : esc(dm(next.due))}</span></a></li>`);
+        }
+        // official updates that touch the route's cities during the trip
+        const cs = new Set(stops.map(([c]) => c));
+        const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+        H.alerts.filter((a: any) => cs.has(a.c) && (!a.to || a.to >= iso(Math.max(today, start))) && a.from <= iso(end)).forEach((a: any) =>
+          li.push(`<li><span class="mi" aria-hidden="true">📢</span><a href="/${lang}/destinations/${a.c}/">${esc(T['mt.alert'].replace('{c}', H.cities[a.c]))} <bdi lang="en">${esc(a.p)}</bdi>: ${esc(a.t).replace(/\d[\d.–-]*\d/g, (m) => `<bdi dir="ltr">${m}</bdi>`)}</a></li>`));
+      }
+    }
+    document.getElementById('mtList')!.innerHTML = li.join('');
     box.hidden = false;
   }
 </script>
 
 <style>
+  .mytrip { padding: 16px 18px; margin: 0 0 16px; border-inline-start: 4px solid var(--terra); }
+  .mytrip[hidden] { display: none; }
+  .mt-k { margin: 0; color: var(--muted); font-weight: 600; }
+  .mytrip h2 { margin: 2px 0 8px; font-size: clamp(20px, 3vw, 26px); color: var(--forest); }
+  .mt-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+  .mt-list :global(li) { display: flex; gap: 8px; align-items: baseline; font-size: 15px; }
+  .mt-list :global(.mi) { flex: none; width: 22px; text-align: center; }
+  .mt-list :global(a) { color: var(--ink); text-decoration: none; }
+  .mt-list :global(a:hover) { text-decoration: underline; }
+  .mt-list :global(li.warn a) { color: var(--terra-ink); font-weight: 700; }
+  .mt-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--forest); color: var(--on-forest); font-weight: 700; text-decoration: none; }
   .cont { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 12px 16px; margin: 0 0 14px; }
   .cont[hidden] { display: none; }
   .wask { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; color: var(--forest); font-weight: 700; text-decoration: none; }
