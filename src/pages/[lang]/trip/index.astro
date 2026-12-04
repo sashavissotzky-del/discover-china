@@ -15,6 +15,7 @@ import { cityDays, cnHolidayDates } from '../../../lib/closures';
 import transport from '../../../data/transport.json';
 import settings from '../../../data/settings.json';
 import fxLive from '../../../data/fx-live.json';
+import alertsData from '../../../data/alerts.json';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -26,6 +27,8 @@ const data = {
   routes: (routes as unknown as (R & { legs: string[]; intl: number })[]).map((r) => ({ id: r.id, name: routeName(r.id, lang), tag: tx(r.tag, lang), col: r.col, s12: r.s12, s14: r.s14, intl: r.intl,
     legs: r.legs.map((k) => (transport.legs as any)[k]).filter((l: any) => l && !l.intl)
       .map((l: any) => { const md = l.modes.find((x: any) => x.rec) || l.modes[0]; return { from: l.from, to: l.to, m: md.m, pp: md.pp || 0, car: md.car || 0 }; }) })),
+  // Official updates (src/data/alerts.json), shown next to the booking of the place they affect
+  alerts: ((alertsData as any).alerts || []).map((a: any) => ({ places: a.places, from: a.from, to: a.to, text: tx(a.text, lang), source: a.source, checked: a.checked })),
   hotelBase: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, (c as any).hotelBaseCNY as number])),
   // Weekly-updated rates (tools/fx) win over the dashboard's rates when present
   fx: (fxLive as any).usd
@@ -344,7 +347,9 @@ import { routeName } from '../../../lib/routes';
 
   // ---------------- Bookings ----------------
   const B = D.bk;
-  let bkFilter: 'todo' | 'done' | 'all' = 'todo';
+  // The bookings filter is kept in the address (?bk=done), so switching language shows the same list
+  const bkQ = new URLSearchParams(location.search).get('bk');
+  let bkFilter: 'todo' | 'done' | 'all' = bkQ === 'done' || bkQ === 'all' ? bkQ : 'todo';
   let bkOrder = (() => { try { return localStorage.getItem('dc-bk-order') || 'due'; } catch { return 'due'; } })();
   let undo: BookState | null = null, confirmReset = false;
   const CAT = ['fl', 'ht', 'tr', 'mv', 'tk', 'pr'] as const;
@@ -452,7 +457,7 @@ import { routeName } from '../../../lib/routes';
   });
 
   // What a booking date means (recommended / sales open / check / sort out by)
-  const kl = (x: Item) => { const l = { rec: B.kRec, open: B.kOpen, chk: B.kChk, by: B.kBy }[x.k || 'by']; return l.endsWith('־') ? l : l + ' '; };
+  const kl = (x: Item) => { if (x.opt) return B.kOpt + ' '; const l = { rec: B.kRec, open: B.kOpen, chk: B.kChk, by: B.kBy }[x.k || 'by']; return l.endsWith('־') ? l : l + ' '; };
   // "Next up" at the top of My trip: the one thing to do now (pick a date, or the nearest open booking)
   let nextAct: 'date' | 'book' = 'book';
   function paintNext(x: Item | null | undefined) {
@@ -500,13 +505,16 @@ import { routeName } from '../../../lib/routes';
     $('bkBadge').hidden = !urgent.length; $('bkBadge').textContent = String(urgent.length);
 
     const flag = (x: Item) => chg.includes(x) ? `<span class="flag chg">${B.chgT}</span>` : S(x) === 2 ? '' : daysTo(x.due) < 0 ? `<span class="flag">${x.k === 'rec' ? B.nowRec : B.late}</span>` : daysTo(x.due) <= 30 ? `<span class="flag">${B.daysLeft.replace('{n}', String(daysTo(x.due)))}</span>` : '';
+    // An official update about this place that is in force on the day of the visit (or has no end date)
+    const alertFor = (x: Item) => (D.alerts as any[]).filter((a) => a.places.some((pl: string) => x.t.includes(pl))
+      && (!x.on || ((!a.from || x.on >= Date.parse(a.from)) && (!a.to || x.on <= Date.parse(a.to) + 86400000))));
     const row = (x: Item) => {
       const s = S(x);
       const c = chg.includes(x);
       return `<details class="br${c ? ' bchg' : ''}" data-id="${x.id}"${c ? ' open' : ''}>
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
           <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}${s === 2 && st[x.id]?.conf ? `<small class="bhn">${B.confS} <bdi dir="ltr">${esc(st[x.id].conf!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${s === 2 ? (st[x.id]?.fc ? `${B.fcS} <bdi dir="ltr">${dueTxt(utcOf(st[x.id].fc!))}</bdi>` : B.s2) : `${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi>`}</span><i class="chev"></i></summary>
-        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : B.goOff}</a>` : ''}
+        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : B.goOff}</a>` : ''}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           ${s ? `<div class="bdet"><label class="small">${B.conf}<input type="text" data-conf="${x.id}" value="${esc(st[x.id]?.conf || '')}" autocomplete="off" dir="ltr" /></label><label class="small">${B.fc}<input type="date" data-fc="${x.id}" value="${esc(st[x.id]?.fc || '')}" /></label></div>` : ''}
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
@@ -576,7 +584,12 @@ import { routeName } from '../../../lib/routes';
     }
     else if (el.dataset.ok) { const id = el.dataset.ok; st[id] = stamp(id, { ...st[id] }); setBook(st); renderBook(); render(); }
     else if (el.dataset.prev) { delete st[el.dataset.prev]; setBook(st); renderBook(); }
-    else if (el.dataset.f) { bkFilter = el.dataset.f as typeof bkFilter; renderBook(); }
+    else if (el.dataset.f) {
+      bkFilter = el.dataset.f as typeof bkFilter;
+      const q = new URLSearchParams(location.search); if (bkFilter === 'todo') q.delete('bk'); else q.set('bk', bkFilter);
+      history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+      renderBook();
+    }
     else if (el.dataset.o) { bkOrder = el.dataset.o; try { localStorage.setItem('dc-bk-order', bkOrder); } catch {} renderBook(); }
     else if (el.dataset.rst === 'ask') { confirmReset = true; renderBook(); }
     else if (el.dataset.rst === 'no') { confirmReset = false; renderBook(); }
@@ -626,6 +639,8 @@ import { routeName } from '../../../lib/routes';
   .pt { color: var(--forest); }
   .intro { margin: 8px 0 20px; }
   #bkBody :global(.lnk) { border: 0; background: none; padding: 6px 2px; color: var(--forest); font: 700 14px var(--f-body); text-decoration: underline; cursor: pointer; }
+  #bkBody :global(.balert) { margin: 6px 0 10px; padding: 8px 12px; border-radius: 10px; background: var(--terra-l); color: var(--terra-ink); font-size: 14px; }
+  #bkBody :global(.balert a) { color: inherit; font-weight: 700; }
   .empty { padding: 32px 24px; text-align: center; }
   .empty h2 { font-size: 24px; color: var(--forest); }
   .empty p { margin: 8px 0 16px; }

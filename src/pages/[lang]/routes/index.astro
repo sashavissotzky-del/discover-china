@@ -111,8 +111,8 @@ const hardest = (r: R) => {
         <span class="rtag">{(pitch as any)[r.id].short[lang]}</span>
         <span class="minebadge" hidden>{t(lang, 'mine.badge')}</span>
         <span class="small rmeta">{t(lang, 'routes.nCities').replace('{n}', String(r.s14.length))} · {t(lang, 'routes.nMoves').replace('{n}', String(transfers(r.legs)))}</span><span class="small rmeta"><Fragment set:html={t(lang, 'routes.nHotels').replace('{n}', byLen(hotelChanges(r.s12), hotelChanges(r.s14)))} /></span>
-        {r.s14.some(([c, n]: any) => c === 'zjj' && zjjSplit(n)) && <span class="small muted rzjj">{t(lang, 'routes.zjjWhy')}</span>}
         <span class="small rmeta">{t(lang, 'routes.about')}{Math.round(info(r).dom.reduce((a, l) => a + legH(l), 0))} {t(lang, 'routes.hours')} {t(lang, 'routes.onMove')}</span><span class="small muted rnw">{t(lang, 'routes.noWait')}</span>
+        {r.s14.some(([c, n]: any) => c === 'zjj' && zjjSplit(n)) && <span class="small muted rzjj">{t(lang, 'routes.zjjWhy')}</span>}
         <span class="rgg"><span class="rg"><b aria-hidden="true">+</b>{(pitch as any)[r.id].gain[lang]}</span><span class="rv"><b aria-hidden="true">−</b>{(pitch as any)[r.id].give[lang]}</span></span>
         <span class="small muted rbest">{t(lang, 'routes.ideal')}{lang === 'en' ? ' ' : ''}{r.ideal} {t(lang, 'routes.nights')}</span>
       </button>
@@ -353,11 +353,17 @@ const hardest = (r: R) => {
     firstWith = withC[0]?.dataset.r || null;
     if (scroll && firstWith && !withC.some((b) => b.getAttribute('aria-selected') === 'true')) show(firstWith);
   };
+  // The chosen cities are kept in the address (?city=bj,sh), so switching language keeps them
+  const cityToUrl = () => {
+    const q = new URLSearchParams(location.search), want = chips.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.c!);
+    if (want.length) q.set('city', want.join(',')); else q.delete('city');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  };
   // The route that was open before filtering comes back when the filter is cleared
   let beforeFilter: string | null = null;
   chips.forEach((b) => b.addEventListener('click', () => {
     if (!chips.some((x) => x.getAttribute('aria-pressed') === 'true')) beforeFilter = shown;
-    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); applyCities(true);
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); applyCities(true); cityToUrl();
   }));
   document.getElementById('cityFx')!.addEventListener('click', () => {
     chips.forEach((b) => b.setAttribute('aria-pressed', 'false')); applyCities();
@@ -367,7 +373,8 @@ const hardest = (r: R) => {
     beforeFilter = null;
   });
   const cityQ = new URLSearchParams(location.search).get('city');
-  if (cityQ && names[cityQ]) { chips.find((b) => b.dataset.c === cityQ)?.setAttribute('aria-pressed', 'true'); applyCities(); }
+  const cityList = (cityQ || '').split(',').filter((c) => names[c]);
+  if (cityList.length) { cityList.forEach((c) => chips.find((b) => b.dataset.c === c)?.setAttribute('aria-pressed', 'true')); applyCities(); }
   const h = location.hash.slice(1);
   // Open on the route in the address, else on the visitor's own route, so the tabs and "My route" agree
   const mineNow = getTrip().route;
