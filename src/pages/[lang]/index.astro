@@ -42,12 +42,14 @@ const HD = {
   days: Object.fromEntries(Object.entries(dayplans as Record<string, DP>).map(([c, v]) =>
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [d.id, tx(d.title, lang)])])),
   alerts: (alertsData as any).alerts.map((a: any) => ({ id: a.id, c: a.city, from: a.from, to: a.to, t: a.short[lang] || a.short.he, p: a.places[0] })),
-  t: Object.fromEntries(['mt.k', 'mt.until', 'mt.today1', 'mt.todayN', 'mt.after', 'mt.noDate', 'mt.next', 'mt.now', 'mt.chk', 'mt.chk1', 'mt.prev', 'mt.prev1', 'mt.todayGo', 'mt.alert', 'mt.go', 'mt.pick', 'mt.fc'].map((k) => [k, t(lang, k as UIKey)])),
+  t: Object.fromEntries(['mt.k', 'mt.until', 'mt.today1', 'mt.todayN', 'mt.after', 'mt.noDate', 'mt.next', 'mt.now', 'mt.chk', 'mt.chk1', 'mt.prev', 'mt.prev1', 'mt.todayGo', 'mt.alert', 'mt.go', 'mt.pick', 'mt.fc', 'mt.ringN', 'mt.ring1', 'mt.ringOf', 'mt.ringA'].map((k) => [k, t(lang, k as UIKey)])),
 };
 ---
 <Base lang={lang} section="home">
   <!-- Returning visitor: their trip at a glance (countdown or "today", next booking, what needs checking, official updates) -->
   <section class="mytrip card" id="myTrip" hidden>
+    <!-- Countdown ring, as in the dashboard: days to landing (fills over the last year), or "day N of M" during the trip -->
+    <a class="ring" id="hxRing" href={`/${lang}/trip/`} hidden></a>
     <p class="mt-k small" id="mtK"></p>
     <h2 id="mtHead"></h2>
     <ul class="mt-list" id="mtList"></ul>
@@ -139,6 +141,16 @@ const HD = {
     } else {
       const start = utc(trip.start), nights = stops.reduce((a, [, n]) => a + n, 0), end = start + nights * DAY;
       const k = Math.round((today - start) / DAY);
+      {
+        const ring = document.getElementById('hxRing')!, C = 2 * Math.PI * 42;
+        let n = '', l = '', pct = 0;
+        if (k < 0) { n = String(-k); l = -k === 1 ? T['mt.ring1'] : T['mt.ringN']; pct = Math.max(0.04, Math.min(1, 1 + k / 365)); }
+        else if (k <= nights) { n = String(k + 1); l = T['mt.ringOf'].replace('{n}', String(nights + 1)); pct = (k + 1) / (nights + 1); }
+        if (n) {
+          ring.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="bg"/><circle cx="50" cy="50" r="42" class="fg" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct)}"/></svg><span class="rn"><b>${n}</b><small>${esc(l)}</small></span>`;
+          ring.setAttribute('aria-label', `${n} ${l}`); ring.hidden = false;
+        }
+      }
       if (k < 0) head.textContent = T['mt.until'].replace('{n}', String(-k)).replace('{c}', H.cities[stops[0][0]]);
       else if (k <= nights) {
         // during the trip: which city today, and that day's plan
@@ -211,6 +223,16 @@ const HD = {
   .b2 { border: 1.5px solid rgba(255, 255, 255, .85); color: #fff; }
   .cap { position: relative; z-index: 1; margin: 22px calc(-1 * clamp(18px, 4vw, 40px) + 12px) 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
   .cap a { color: inherit; }
+  .mytrip { position: relative; }
+  .mytrip:has(.ring:not([hidden])) .mt-k, .mytrip:has(.ring:not([hidden])) h2 { margin-inline-end: 92px; }
+  .ring { position: absolute; top: 14px; inset-inline-end: 14px; width: 82px; height: 82px; text-decoration: none; color: var(--ink); }
+  .ring[hidden] { display: none; }
+  .ring :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring :global(circle) { fill: none; stroke-width: 7; }
+  .ring :global(.bg) { stroke: var(--sage-l); } .ring :global(.fg) { stroke: var(--forest); stroke-linecap: round; }
+  .ring :global(.rn) { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ring :global(b) { font: 700 24px/1 var(--f-head, Rubik), sans-serif; }
+  .ring :global(small) { font: 600 10px/1.1 var(--f-body); color: var(--muted); margin-top: 2px; max-width: 58px; }
   @media (max-width: 699px) {
     .hero { min-height: 520px; }
   }
