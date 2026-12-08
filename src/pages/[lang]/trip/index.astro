@@ -154,7 +154,7 @@ import { routeName } from '../../../lib/routes';
       </ul>
       <p class="small cnmiss" id="cnMissing" hidden></p>
       <details class="hols" id="holBox">
-        <summary>{t(lang, 'trip.holList')} (<span id="holCount">0</span>)<i class="chev" aria-hidden="true"></i></summary>
+        <summary><span>{t(lang, 'trip.holList')} (<span id="holCount">0</span>)</span><i class="chev" aria-hidden="true"></i></summary>
         <ul id="holList" class="small"></ul>
         <p class="small muted">{t(lang, 'trip.holNote')}</p>
       </details>
@@ -944,7 +944,6 @@ import { routeName } from '../../../lib/routes';
   .warnbox :global(a span) { color: var(--terra-ink); font-size: 14px; font-weight: 700; }
   .warnbox :global(p) { margin: 0; color: var(--ink); }
   .twocol { display: grid; gap: 16px; margin-top: 16px; }
-  .calcard { max-width: 640px; }
   
   .calcard { padding: 16px; }
   .calcard h2 { font-size: 20px; margin-bottom: 10px; }
@@ -955,6 +954,8 @@ import { routeName } from '../../../lib/routes';
   .cals :global(.wd b) { font-size: 12px; color: var(--muted); text-align: center; font-weight: 600; }
   .cals :global(.days i) { font-style: normal; aspect-ratio: 1; display: grid; place-items: center; align-content: center; border-radius: 8px; font-size: 14px; color: var(--muted); line-height: 1.1; }
   .cals :global(.days i small) { display: block; font-size: 10px; font-weight: 700; color: var(--forest); }
+  /* wide screens: full width, low cells (not big squares) */
+  @media (min-width: 700px) { .cals :global(.days i) { aspect-ratio: auto; height: 52px; } }
   .cals :global(.days i.in) { background: color-mix(in srgb, var(--cc) 22%, transparent); color: var(--ink); font-weight: 700; }
   .cals :global(.days i.land) { background: var(--cc); color: #fff; }
   .cals :global(.days i.fly) { outline: 2px dashed var(--muted); outline-offset: -2px; }
