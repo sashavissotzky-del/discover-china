@@ -207,6 +207,14 @@ import { routeName } from '../../../lib/routes';
   import { bookItems, getBook, setBook, itemWhen, type Item, type BookState } from '../../../scripts/bookings';
   import { onSync } from '../../../scripts/sync';
   import { iconSvg } from '../../../lib/icons';
+  import { hotelSearch, travellers } from '../../../lib/hotel-search';
+  // Trip.com and Booking.com search for a hotel booking item: its city, its nights, your travellers
+  const hotelLinks = (x: Item, cls: string) => {
+    if (x.cat !== 'ht' || !x.city || x.on == null || x.end == null) return '';
+    const iso = (t: number) => new Date(t).toISOString().slice(0, 10), { ad, rm } = travellers();
+    const u = hotelSearch(x.city, D.cities[x.city].name, iso(x.on), iso(x.end), ad, rm, x.id === 'ht_zjjc' ? 'Zhangjiajie West Railway Station, Zhangjiajie' : undefined);
+    return `<span class="${cls}"><a href="${u.trip}" target="_blank" rel="noopener">${D.bk.bookTrip}</a><a href="${u.booking}" target="_blank" rel="noopener">Booking.com</a></span>`;
+  };
   // One honest line about where the trip is saved: this browser (guest) or the account (signed in)
   { const n = document.getElementById('saveNote')!, guest = n.textContent;
     onSync((_, u) => { n.textContent = u ? n.dataset.user! : guest; }); }
@@ -540,7 +548,7 @@ import { routeName } from '../../../lib/routes';
       return `<details class="br${c ? ' bchg' : ''}" data-id="${x.id}"${c ? ' open' : ''}>
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
           <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}${s === 2 && st[x.id]?.conf ? `<small class="bhn">${B.confS} <bdi dir="ltr">${esc(st[x.id].conf!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${s === 2 ? (st[x.id]?.fc ? `${B.fcS} <bdi dir="ltr">${dueTxt(utcOf(st[x.id].fc!))}</bdi>` : B.s2) : `${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi>`}</span><i class="chev"></i></summary>
-        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : B.goOff}</a>` : ''}
+        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : B.goOff}</a>` : ''}${hotelLinks(x, 'hlinks')}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           ${s ? `<div class="bdet"><label class="small">${B.conf}<input type="text" data-conf="${x.id}" value="${esc(st[x.id]?.conf || '')}" autocomplete="off" dir="ltr" /></label><label class="small">${B.fc}<input type="date" data-fc="${x.id}" value="${esc(st[x.id]?.fc || '')}" /></label></div>` : ''}
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
@@ -726,7 +734,7 @@ import { routeName } from '../../../lib/routes';
     if (!d.home) {
       const hi = items.find((x) => x.cat === 'ht' && t != null && x.on! <= t && t < (x.end ?? 0));
       const e = hi ? st[hi.id] || {} : {};
-      stay = `<div class="stay">${iconSvg('s_bed', 20)}<div><b>${esc(e.h || T.hotelIn.replace('{c}', cityN(c)))}</b><div class="small muted">${T.tonight}</div>${hi ? bx(hi, true) : ''}</div><a class="ib" href="/${D.lang}/trip/${c}/#sleep">${T.hotels}</a></div>`;
+      stay = `<div class="stay">${iconSvg('s_bed', 20)}<div><b>${esc(e.h || T.hotelIn.replace('{c}', cityN(c)))}</b><div class="small muted">${T.tonight}</div>${hi ? bx(hi, true) : ''}${hi && (st[hi.id]?.s || 0) !== 2 ? hotelLinks(hi, 'hlinks') : ''}</div><a class="ib" href="/${D.lang}/trip/${c}/#sleep">${T.hotels}</a></div>`;
     }
     const title = d.home ? T.homeT : d.first && d.j > 0 ? `${cityN(stops[d.j - 1][0])} ${he ? '←' : '→'} ${cityN(c)}` : plan?.title || T.freeT;
     $('dbdBody').innerHTML = `<div class="dh"><span class="dn" style="background:${ci.color}">${i + 1}</span><div><h3>${esc(title)}</h3><div class="small muted">${t != null ? `${wd(t)} <bdi dir="ltr">${short(t)}</bdi> · ` : ''}<bdi>${esc(ci.name)}</bdi> <span class="zh">${esc(ci.zh)}</span>${plan && !d.home ? ` · <a class="nw" href="/${D.lang}/trip/${c}/#${plan.id}">${T.full}</a>` : ''}</div></div></div>
@@ -770,6 +778,10 @@ import { routeName } from '../../../lib/routes';
 
 
   /* Day by day */
+  #bkBody :global(.hlinks), .dday :global(.hlinks) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  #bkBody :global(.hlinks a), .dday :global(.hlinks a) { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; font: 700 13.5px var(--f-body); text-decoration: none; background: var(--sage-l); color: var(--forest); }
+  #bkBody :global(.hlinks a:first-child), .dday :global(.hlinks a:first-child) { background: var(--terra-solid); color: #fff; }
+
   .setline { margin-top: 12px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; }
   .setline[hidden], .settings[hidden] { display: none; }
   .setch { margin-inline-start: auto; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--sage-l); color: var(--forest); font: 700 13px var(--f-body); cursor: pointer; }

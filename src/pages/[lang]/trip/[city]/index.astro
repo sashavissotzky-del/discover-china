@@ -3,6 +3,7 @@
 // Built for every city; the browser marks which days belong to the visitor's route and fills in dates.
 import navPoints from '../../../../data/nav-points.json';
 import hooks from '../../../../data/city-hooks.json';
+import { HOTEL_AREA } from '../../../../lib/hotel-search';
 import { HE_CITY } from '../../../../lib/cities';
 import AskAlex from '../../../../components/AskAlex.astro';
 import Base from '../../../../layouts/Base.astro';
@@ -90,12 +91,7 @@ const hotelTrip = (h: { name: string }) => HL[h.name]?.trip ? `https://www.trip.
 const hotelBk = (h: { name: string }) => HL[h.name]?.bk ? `https://www.booking.com${HL[h.name].bk}` : `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(h.name.replace(/\s*\(.*?\)/g, '') + ', ' + c.name)}`;
 
 // "More hotels in the area": Trip.com city id (from trip.com/hotels/<city>-hotels-list-<id>/) and a Booking.com search phrase
-const MORE: Record<string, { trip: number; area: string }> = {
-  bj: { trip: 1, area: 'Wangfujing, Beijing' }, sh: { trip: 2, area: 'Nanjing Road East, Shanghai' },
-  ckg: { trip: 4, area: 'Jiefangbei, Chongqing' }, zjj: { trip: 27, area: 'Wulingyuan, Zhangjiajie' },
-  gz: { trip: 32, area: 'Beijing Road, Guangzhou' }, gl: { trip: 33, area: 'Zhengyang Pedestrian Street, Guilin' },
-  ys: { trip: 871, area: 'West Street, Yangshuo' },
-};
+const MORE = HOTEL_AREA;
 const more = MORE[id];
 // Where to stay, by neighbourhood (stay-areas.json), with distances worked out from coordinates
 const mustList: string[] = (C[id] as any).mustSee || [];
