@@ -1,9 +1,13 @@
-# Daily live-updates robot: looks for new closure / hours notices on official pages and lists them in one issue.
+# Daily live-updates robot: looks for new closure / hours notices on official pages, typhoon and storm news,
+# extreme weather in the 7-day forecast, and next year's official China holiday schedule; lists them in one issue.
 # It publishes nothing by itself. State is kept on the "bot-live" branch, so main is not touched.
 name: Live updates watch
 on:
   schedule:
     - cron: '41 23 * * *'   # every day, 07:41 in Shanghai
+  push:                     # also runs when the robot itself or its sources change, to check them right away
+    branches: [main]
+    paths: ['tools/live/**', '.github/workflows/live-watch.yml']
   workflow_dispatch:
     inputs:
       probe: { description: 'Log every source (testing)', type: boolean, default: false }

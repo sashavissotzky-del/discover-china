@@ -1,4 +1,4 @@
-// Weekly exchange-rate update for the cost estimate (run by .github/workflows/fx.yml).
+// Daily exchange-rate update for the cost estimate (run by .github/workflows/fx.yml).
 // Fetches ₪ per $1 and ₪ per ¥1 from Frankfurter (free, no key: blended central-bank reference rates),
 // checks they are sane, and writes src/data/fx-live.json, which overrides the dashboard's rates.
 // Writes only when a rate moved by at least MIN_CHANGE, so small daily noise does not create updates.
@@ -37,4 +37,6 @@ const summary = `${line('usd', '$')}, ${line('cny', '¥')}, rates of ${+d}.${+m}
 console.log(changed ? `CHANGED: ${summary}` : `no significant change: ${summary}`);
 
 if (changed) writeFileSync(FILE, JSON.stringify({ ...next, date: `${+d}.${+m}.${y}`, source: 'frankfurter' }, null, 1) + '\n');
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\nsummary=${summary}\n`);
+// Small moves publish on their own (daily); a jump of 3% or more waits for Alex (pull request)
+const big = Math.max(moved('usd'), moved('cny')) >= 0.03;
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\nbig=${big}\nsummary=${summary}\n`);

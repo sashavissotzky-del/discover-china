@@ -1,12 +1,11 @@
-# Weekly exchange-rate check for the cost estimate in "My trip".
-# When a rate moved by 0.5% or more, it opens a pull request with the new rates; merging it publishes them.
-# (First month: every update is approved by hand. Later this can merge on its own.)
+# Daily exchange-rate check for the cost estimate in "My trip" (Alex, 8.12: "as up to date as possible").
+# A rate that moved 0.5%–3% is published on its own (commit to main). A jump of 3% or more opens a pull request for Alex.
 # Needs, once: GitHub → Settings → Actions → General → Workflow permissions →
 #   "Read and write permissions" + "Allow GitHub Actions to create and approve pull requests".
 name: Exchange rates
 on:
   schedule:
-    - cron: '17 1 * * 1'   # Mondays 01:17 UTC = 09:17 in Shanghai
+    - cron: '17 1 * * *'   # every day, 01:17 UTC = 09:17 in Shanghai
   workflow_dispatch: {}     # "Run workflow" button for a manual check
 permissions:
   contents: write
@@ -20,7 +19,15 @@ jobs:
         with: { node-version: 22 }
       - id: fx
         run: node tools/fx/update.mjs
-      - if: steps.fx.outputs.changed == 'true'
+      - name: Publish a small move
+        if: steps.fx.outputs.changed == 'true' && steps.fx.outputs.big != 'true'
+        env: { SUMMARY: '${{ steps.fx.outputs.summary }}' }
+        run: |
+          git config user.name "exchange-rate bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Exchange rates: $SUMMARY" && git push origin HEAD:main
+      - name: Ask Alex about a big jump
+        if: steps.fx.outputs.changed == 'true' && steps.fx.outputs.big == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SUMMARY: ${{ steps.fx.outputs.summary }}
@@ -32,6 +39,6 @@ jobs:
           git commit -am "Exchange rates: $SUMMARY"
           git push -f origin "$branch"
           gh pr create --base main --head "$branch" \
-            --title "שערי מטבע: עדכון שבועי" \
+            --title "שערי מטבע: קפיצה של 3% ומעלה, לבדוק" \
             --body "$(printf 'השערים באומדן העלות השתנו:\n\n%s\n\nמקור: Frankfurter (שערי ייחוס של בנקים מרכזיים).\nאם זה נראה סביר: **Merge pull request**. האתר יתעדכן תוך כמה דקות.' "$SUMMARY")" \
             2>err.txt || { cat err.txt; grep -q "already exists" err.txt || exit 1; }

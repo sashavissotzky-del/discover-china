@@ -1,5 +1,5 @@
 {
- "_about": "Pages the live-updates robot reads every day. 'url': an official page (links whose text looks like a notice are kept). 'news': a Bing News search (Chinese) for recent notices that sites post on WeChat and the press republishes. Official sites in China that do not open from GitHub's servers (US) are covered by the news search instead. News queries must be short and plain (no OR): Bing's RSS returns nothing for longer ones; the robot filters the headlines itself.",
+ "_about": "Pages the live-updates robot reads every day. 'url': an official page (links whose text looks like a notice are kept). 'news': a Bing News search (Chinese) for recent notices that sites post on WeChat and the press republishes. Official sites in China that do not open from GitHub's servers (US) are covered by the news search instead. News queries must be short and plain (no OR): Bing's RSS returns nothing for longer ones; the robot filters the headlines itself. 'must': a regex the headline must match (instead of containing the query). 'holidays': true makes the query the next year's State Council holiday notice (year after the last one in src/data/calendar-holidays.json).",
  "sources": [
   {
    "id": "dpm",
@@ -168,6 +168,59 @@
     "Canton Tower"
    ],
    "news": "广州塔"
+  },
+  {
+   "id": "n-typhoon-sh",
+   "city": "sh",
+   "places": [
+    "Shanghai · typhoon / storm"
+   ],
+   "news": "上海 台风",
+   "must": "(上海).*(台风|暴雨|预警|停运|停航|关闭)|(台风|暴雨|预警).*(上海)"
+  },
+  {
+   "id": "n-typhoon-gz",
+   "city": "gz",
+   "places": [
+    "Guangzhou · typhoon / storm"
+   ],
+   "news": "广州 台风",
+   "must": "(广州).*(台风|暴雨|预警|停运|停航|停课)|(台风|暴雨|预警).*(广州)"
+  },
+  {
+   "id": "n-typhoon-gx",
+   "city": "gl",
+   "places": [
+    "Guilin · Yangshuo · typhoon / storm"
+   ],
+   "news": "桂林 暴雨",
+   "must": "(桂林|阳朔|漓江).*(台风|暴雨|洪水|预警|停航|封闭)|(台风|暴雨|洪水|预警).*(桂林|阳朔|漓江)"
+  },
+  {
+   "id": "n-rain-ckg",
+   "city": "ckg",
+   "places": [
+    "Chongqing · storm / heat"
+   ],
+   "news": "重庆 暴雨",
+   "must": "(重庆).*(暴雨|高温|洪水|预警|停运)|(暴雨|高温|洪水|预警).*(重庆)"
+  },
+  {
+   "id": "n-rain-zjj",
+   "city": "zjj",
+   "places": [
+    "Zhangjiajie · storm"
+   ],
+   "news": "张家界 暴雨",
+   "must": "(张家界|武陵源|天门山).*(暴雨|洪水|预警|关闭|停运)|(暴雨|洪水|预警).*(张家界|武陵源|天门山)"
+  },
+  {
+   "id": "n-holidays",
+   "city": "cn",
+   "places": [
+    "China public holidays (next year's official schedule)"
+   ],
+   "holidays": true
   }
  ]
 }

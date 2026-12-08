@@ -12,6 +12,10 @@ const PROBE = !!process.env.PROBE;
 const { sources } = JSON.parse(readFileSync(new URL('./sources.json', import.meta.url), 'utf8'));
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
 const today = new Date().toISOString().slice(0, 10);
+// Holidays: the next year whose official schedule we don't have yet (the State Council publishes it each Nov/Dec)
+const CAL = JSON.parse(readFileSync(new URL('../../src/data/calendar-holidays.json', import.meta.url), 'utf8'));
+const NEXT_YEAR = Math.max(...CAL._about.cnYears) + 1;
+for (const s of sources) if (s.holidays) { s.news = `${NEXT_YEAR}年部分节假日安排`; s.must = `${NEXT_YEAR}年.*节假日`; }
 
 // Notice words: closing, pausing, maintenance, changed hours / routes, weather alerts, reopening
 const NOTICE = /(闭馆|闭园|关闭|暂停|停运|停业|停开|检修|维护|调整|临时|恢复|通告|公告|提示|预警|限流|closure|closed|close|suspend|maintenance|reopen|notice|announcement|adjust|change)/i;
@@ -66,7 +70,9 @@ for (const s of sources) {
   // News items are keyed by title (the same story has several links); page links by link + text
   const all = s.news ? newsItems(r.html) : links(r.html, r.final || s.url).map((l) => ({ ...l, key: l.href + '|' + l.t }));
   // News: the headline must name the site (the search alone is too loose) and not be stock-market news
-  const relevant = (l) => NOTICE.test(l.t) && (!s.news || (l.t.includes(s.news) && !FINANCE.test(l.t)));
+  // 'must' (weather, holidays): the headline must match it instead
+  const relevant = (l) => s.must ? new RegExp(s.must).test(l.t) && !FINANCE.test(l.t)
+    : NOTICE.test(l.t) && (!s.news || (l.t.includes(s.news) && !FINANCE.test(l.t)));
   const hits = [...new Map(all.filter(relevant).map((l) => [l.key, l])).values()];
   probe.push(`${s.id}: OK ${r.html.length}b, ${all.length} links, ${hits.length} notice-like` + (s.news && PROBE ? `\n    [head] ${r.html.slice(0, 220).replace(/\s+/g, ' ')}\n    [items] ${(r.html.match(/<item>/g) || []).length}` : '') + hits.slice(0, 12).map((h) => `\n    - ${h.t} → ${h.href}`).join(''));
   const prev = state[s.id];
@@ -78,12 +84,36 @@ for (const s of sources) {
   state[s.id] = { seen: [...new Set([...hits.map((h) => h.key), ...seen])].slice(0, 400), ok: today };
 }
 
+// ---- Weather: the 7-day forecast for each city (Open-Meteo, free) ----
+// Flags days that change plans: heavy rain, strong wind (typhoon), extreme heat or cold. Each city+day+kind is reported once.
+const CITIES = JSON.parse(readFileSync(new URL('../../src/data/cities.json', import.meta.url), 'utf8'));
+const wx = [];
+const wxSeen = new Set(state._wx?.seen || []);
+for (const [id, c] of Object.entries(CITIES)) {
+  if (!c.ll) continue;
+  try {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${c.ll[0]}&longitude=${c.ll[1]}&daily=precipitation_sum,wind_gusts_10m_max,temperature_2m_max,temperature_2m_min,snowfall_sum&timezone=Asia%2FShanghai&forecast_days=7`;
+    const d = (await (await fetch(u, { signal: AbortSignal.timeout(20000) })).json()).daily;
+    d.time.forEach((day, i) => {
+      const k = [];
+      if (d.precipitation_sum[i] >= 50) k.push(['rain', `גשם כבד: כ־${Math.round(d.precipitation_sum[i])} מ״מ`]);
+      if (d.wind_gusts_10m_max[i] >= 75) k.push(['wind', `משבי רוח עד ${Math.round(d.wind_gusts_10m_max[i])} קמ״ש (אולי טייפון)`]);
+      if (d.temperature_2m_max[i] >= 38) k.push(['heat', `חום קיצוני: ${Math.round(d.temperature_2m_max[i])}°`]);
+      if (d.temperature_2m_min[i] <= -12) k.push(['cold', `קור קיצוני: ${Math.round(d.temperature_2m_min[i])}°`]);
+      if (d.snowfall_sum[i] >= 5) k.push(['snow', `שלג: כ־${Math.round(d.snowfall_sum[i])} ס״מ`]);
+      for (const [kind, txt] of k) { const key = `${id}|${day}|${kind}`; if (!wxSeen.has(key)) { wx.push(`**${c.name}** · ${day.split('-').reverse().slice(0, 2).map(Number).join('.')} · ${txt}`); wxSeen.add(key); } }
+    });
+  } catch (e) { rows.broken.push(`**weather ${id}**: ${String(e.message).slice(0, 60)}`); }
+}
+state._wx = { seen: [...wxSeen].slice(-500), ok: today };
+
 writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
 const sec = (title, list) => (list.length ? `### ${title} (${list.length})\n${list.map((l) => `- ${l}`).join('\n')}\n\n` : '');
 const report = `## עדכונים חיים · ${today}\n\n` +
   sec('הודעות חדשות באתרים הרשמיים: Claude יבדוק ויציע מה לפרסם', rows.fresh) +
+  sec('תחזית חריגה ב־7 הימים הקרובים (Open-Meteo)', wx) +
   sec('עמוד לא נפתח היום', rows.broken) + `בלי הודעות חדשות: ${rows.quiet.length} מקורות.\n`;
 writeFileSync(REPORT, report);
 console.log(report);
 if (PROBE) console.log('\n--- PROBE ---\n' + probe.join('\n'));
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `fresh=${rows.fresh.length}\n`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `fresh=${rows.fresh.length + wx.length}\n`);
