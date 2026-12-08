@@ -40,6 +40,10 @@ const dm = (t) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCM
       });
     };
     await check('2027-08-20', '12', `${lang}/${w} start`);
+    // with a date set the settings are one line: check it, then open them
+    const line = await p.$eval('#setLine', (e) => (e.hidden ? '' : e.innerText));
+    if (!line.includes('20.8') || !line.includes('1.9') || !line.includes('12')) fail(`${lang}/${w}: settings line "${line}"`);
+    await p.click('#setCh'); await p.waitForTimeout(100);
     await p.click('.wk[data-wk="7"]'); await p.waitForTimeout(150);
     await check('2027-08-27', '12', `${lang}/${w} +week`);
     await p.click('.settings .seg button[data-len="14"]'); await p.waitForTimeout(150);

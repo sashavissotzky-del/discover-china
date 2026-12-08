@@ -65,6 +65,7 @@ const data = {
   txt: {
     nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'), cities: t(lang, 'routes.cities'),
     landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), cnMissing: t(lang, 'trip.cnMissing'),
+    landShort: t(lang, 'trip.landShort'), backShort: t(lang, 'trip.backShort'),
     wTitle: t(lang, 'warn.title'), wClosed: t(lang, 'warn.closed'), wDay: t(lang, 'warn.day'), wHint: t(lang, 'warn.hint'),
   },
 };
@@ -109,7 +110,9 @@ import { routeName } from '../../../lib/routes';
       <ol class="crow" id="cityRow"></ol>
     </div>
 
-    <div class="card settings">
+    <!-- Once the date is set, the settings fold into one line; "Change" opens them -->
+    <p class="card setline" id="setLine" hidden><span id="setTxt"></span> <button type="button" class="setch" id="setCh">{t(lang, 'trip.setChange')}</button></p>
+    <div class="card settings" id="setBox">
       <div class="set">
         <span class="lbl">{t(lang, 'routes.len')}</span>
         <div class="seg" role="group" aria-label={t(lang, 'routes.len')}>
@@ -229,6 +232,7 @@ import { routeName } from '../../../lib/routes';
   const monthName = (y: number, m: number) => new Date(Date.UTC(y, m, 1)).toLocaleDateString(D.lang === 'he' ? 'he-IL' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const nightsWord = (n: number) => (n === 1 ? D.txt.night : D.txt.nights);
 
+  let setOpen = false;
   function render() {
     const trip = getTrip();
     const r = D.routes.find((x) => x.id === trip.route);
@@ -253,6 +257,10 @@ import { routeName } from '../../../lib/routes';
     const input = $('startIn') as HTMLInputElement;
     input.value = trip.start || '';
     $('noDate').hidden = !!trip.start;
+    // compact line when the date is set (unless the visitor opened the settings)
+    const compact = !!trip.start && !setOpen;
+    $('setLine').hidden = !compact; $('setBox').hidden = compact;
+    if (trip.start) { const st0 = parse(trip.start); $('setTxt').innerHTML = `<b>${total} ${D.txt.nights}</b> · ${D.txt.landShort} ${WD[new Date(st0).getUTCDay()]} <bdi dir="ltr">${short(st0)}</bdi> · ${D.txt.backShort} <bdi dir="ltr">${short(addDays(st0, total))}</bdi>`; }
 
     // Timeline with dates
     const start = trip.start ? parse(trip.start) : null;
@@ -491,7 +499,7 @@ import { routeName } from '../../../lib/routes';
   }
   $('nextGo').addEventListener('click', () => {
     if (nextAct === 'book') { showTab('book'); return; }
-    showTab('route'); const i = $('startIn') as HTMLInputElement; i.scrollIntoView({ block: 'center' }); i.focus();
+    showTab('route'); setOpen = true; render(); const i = $('startIn') as HTMLInputElement; i.scrollIntoView({ block: 'center' }); i.focus();
   });
 
   function renderBook() {
@@ -640,6 +648,8 @@ import { routeName } from '../../../lib/routes';
   });
 
 
+  $('setCh').addEventListener('click', () => { setOpen = true; render(); ($('startIn') as HTMLInputElement).focus(); });
+
   // ---------- Day by day ----------
   let dbdCur = -1;
   function renderDbd() {
@@ -671,8 +681,10 @@ import { routeName } from '../../../lib/routes';
       if (!x) return '';
       const e = st[x.id] || {}, s = e.s || 0;
       if (s === 2) return `<div class="bx ok"><b>${T.booked}</b>${e.conf ? ` · ${T.conf} <b><bdi dir="ltr">${esc(e.conf)}</bdi></b>` : ''}${e.h && !noH ? ` · <bdi>${esc(e.h)}</bdi>` : ''}${e.fc ? ` · ${T.fc} <bdi dir="ltr">${e.fc.split('-').reverse().map(Number).slice(0, 2).join('.')}</bdi>` : ''}</div>`;
+      // not booked yet: a small quiet tag that leads to Bookings (accented only when it's due within two weeks)
       const when = daysTo(x.due) < 0 && !x.opt ? T.now : `${esc(kl(x))}${dueTxt(x.due)}`;
-      return `<div class="bx ${s === 1 ? 'mid' : 'todo'}"><b>${s === 1 ? T.inProg : T.notYet}</b> · ${when} <a href="#book" class="bxa">${T.toBook}</a></div>`;
+      const soon = !x.opt && daysTo(x.due) <= 14;
+      return `<a href="#book" class="bchip bxa${soon ? ' soon' : ''}${s === 1 ? ' mid' : ''}">${s === 1 ? `${T.inProg} · ` : ''}${when}</a>`;
     };
     // pills
     $('dbdPills').innerHTML = days.map((d, i) => {
@@ -684,8 +696,8 @@ import { routeName } from '../../../lib/routes';
     const i = dbdCur, d = days[i], t = dateOf(i), c = d.c, ci = D.cities[c];
     const plan = d.home ? null : (P[c] || [])[d.k];
     const rows: string[] = [];
-    const row = (slot: string, ic: string, name: string, note: string, extra = '', cls = '') =>
-      rows.push(`<li class="st ${cls}"><span class="tm">${esc(slot)}</span><span class="ic">${iconSvg(ic as any, 18)}</span><div><div class="nm"><bdi>${esc(name)}</bdi></div>${note ? `<div class="nt">${esc(note)}</div>` : ''}${extra}</div></li>`);
+    const row = (slot: string, ic: string, name: string, note: string, extra = '', cls = '', g = '') =>
+      rows.push(`<li class="st ${cls}"><span class="tm">${esc(slot)}</span><span class="ic">${iconSvg(ic as any, 18)}</span><div><div class="nm"><bdi>${esc(name)}</bdi>${g ? `<a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g)}" target="_blank" rel="noopener" aria-label="Google Maps: ${esc(name)}" title="Google Maps">${iconSvg('pin', 16)}</a>` : ''}</div>${note ? `<div class="nt">${esc(note)}</div>` : ''}${extra}</div></li>`);
     const flight = items.find((x) => x.id === 'fl_intl');
     if (i === 0) row(T.landSlot, 't_plane', T.landIn.replace('{c}', cityN(c)), '', bx(flight), 'tr');
     if (d.first && d.j > 0) {
@@ -703,8 +715,7 @@ import { routeName } from '../../../lib/routes';
         const ti = t == null ? -1 : enItems.findIndex((y) => y.cat === 'tk' && y.on === t && w.some((p: string) => y.t.includes(p)));
         const tk = ti >= 0 ? items.find((y) => y.id === enItems[ti].id) : undefined;
         const htl = x.hotel ? st['ht_' + c]?.h || T.hotelStop : '';
-        row(x.slot, x.ic, htl || x.n, x.hotel ? '' : x.d, (x.z ? `<span class="zh">${esc(x.z)}</span>` : '') + bx(tk) +
-          (x.g && !x.hotel ? `<div class="acts"><a class="ib" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.g)}" target="_blank" rel="noopener">${iconSvg('pin', 15)}Google Maps</a></div>` : ''));
+        row(x.slot, x.ic, htl || x.n, x.hotel ? '' : x.d, (x.z ? `<span class="zh">${esc(x.z)}</span>` : '') + bx(tk), '', x.hotel ? '' : x.g);
       });
       tip = plan.tip;
       if (plan.vars) tip = (fits ? plan.vars[0][1] : plan.vars[1][1]) + (tip ? ' · ' + tip : '');
@@ -759,6 +770,15 @@ import { routeName } from '../../../lib/routes';
 
 
   /* Day by day */
+  .setline { margin-top: 12px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; }
+  .setline[hidden], .settings[hidden] { display: none; }
+  .setch { margin-inline-start: auto; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--sage-l); color: var(--forest); font: 700 13px var(--f-body); cursor: pointer; }
+  .dday :global(.nm) { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dday :global(.gm) { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--forest); background: var(--sage-l); flex: none; }
+  .dday :global(.bchip) { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; color: var(--muted); border: 1px solid var(--sage-l); text-decoration: none; }
+  .dday :global(.bchip.soon) { color: var(--terra-ink); border-color: color-mix(in srgb, var(--terra) 45%, transparent); }
+  .dday :global(.bchip.mid) { color: var(--ink); border-color: color-mix(in srgb, var(--gold, #B0874A) 55%, transparent); }
+
   .dbd { margin-top: 18px; }
   .dbdh h2 { font-size: 24px; color: var(--forest); }
   .dbdh p { margin: 2px 0 10px; }
