@@ -187,6 +187,7 @@ const HD = {
     document.getElementById('mtList')!.innerHTML = li.join('');
     box.hidden = false;
   }
+  window.addEventListener('storage', (e) => { if (e.key === 'dc-trip' || e.key === 'dc-len' || e.key === 'dc-book') location.reload(); });
 </script>
 
 <style>

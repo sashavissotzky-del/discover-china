@@ -137,5 +137,9 @@ const nav = [
         main { padding: 0 16px 24px; }
       }
     </style>
-  </body>
+    <script is:inline>
+    // Coming back with the browser's Back button can show a page from the cache with old dates or bookings: reload it, so every page shows the same trip
+    addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  </script>
+</body>
 </html>

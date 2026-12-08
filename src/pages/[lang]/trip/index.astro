@@ -21,12 +21,22 @@ export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
+// line icon for a day-plan stop, from its emoji
+const DBD_IC: [RegExp, string][] = [[/🏨/, 's_bed'], [/⛴|🛶/, 's_boat'], [/🚗|🚕/, 't_car'], [/🚲/, 't_bike'], [/🚡|🛺|🚝|🛗|🚪/, 'route'], [/🍜/, 'c_eat'], [/🛍|💴/, 'c_mall'], [/🎢|✨|🐉|🏟/, 'c_fun'], [/🌳|🏞|⛰|🌾|🏔|🥾|🌅|🐘|🪜/, 'c_nature']];
 type R = { id: string; name: Text; tag: Text; col: string; s12: [string, number][]; s14: [string, number][] };
 const data = {
   lang,
   routes: (routes as unknown as (R & { legs: string[]; intl: number })[]).map((r) => ({ id: r.id, name: routeName(r.id, lang), tag: tx(r.tag, lang), col: r.col, s12: r.s12, s14: r.s14, intl: r.intl,
     legs: r.legs.map((k) => (transport.legs as any)[k]).filter((l: any) => l && !l.intl)
-      .map((l: any) => { const md = l.modes.find((x: any) => x.rec) || l.modes[0]; return { from: l.from, to: l.to, m: md.m, pp: md.pp || 0, car: md.car || 0 }; }) })),
+      .map((l: any) => { const md = l.modes.find((x: any) => x.rec) || l.modes[0]; return { from: l.from, to: l.to, m: md.m, pp: md.pp || 0, car: md.car || 0, n: tx(md.n, lang), tt: tx(md.t, lang), st: md.st || '' }; }) })),
+  // Day by day (Japan-dashboard style): each city's planned days as short timeline rows
+  dbd: Object.fromEntries(Object.entries(dayplans as Record<string, { days: any[] }>).map(([c, v]) => [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => ({
+    id: d.id, title: tx(d.title, lang), tip: d.anchors?.[0] ? tx(d.anchors[0], lang) : '',
+    vars: d.variants ? d.variants.map(([k, x]: [string, Text]) => [k, tx(x, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')]) : null,
+    stops: d.stops.map((x: any) => ({ v: x.v || '', slot: tx(x.slot, lang), n: tx(x.n, lang), z: x.z || '', hotel: x.hotel ? 1 : 0, g: x.g || '',
+      d: (tx(x.d, lang) || '').split(/(?<=[.!?])\s/)[0], ic: x.hotel ? 's_bed' : (DBD_IC.find(([re]) => re.test(x.ic || ''))?.[1] || 'c_sight') })),
+  }))])),
+  dbdT: Object.fromEntries(Object.keys(ui[lang]).filter((k) => k.startsWith('dbd.')).map((k) => [k.slice(4), t(lang, k as any)])),
   // Official updates (src/data/alerts.json), shown next to the booking of the place they affect
   alerts: ((alertsData as any).alerts || []).map((a: any) => ({ places: a.places, from: a.from, to: a.to, text: tx(a.text, lang), source: a.source, checked: a.checked })),
   hotelBase: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, (c as any).hotelBaseCNY as number])),
@@ -120,6 +130,13 @@ import { routeName } from '../../../lib/routes';
 
     <section class="card warnbox" id="warnBox" hidden></section>
 
+    <!-- Day by day: the whole trip as one strip of days, each day a short timeline with your bookings in it -->
+    <section class="dbd" id="dbd" hidden>
+      <div class="dbdh"><h2>{t(lang, 'dbd.title')}</h2><p class="muted small">{t(lang, 'dbd.sub')}</p></div>
+      <div class="dpills" id="dbdPills" role="tablist"></div>
+      <div class="card dday" id="dbdBody"></div>
+    </section>
+
     <div class="twocol">
     <ol class="tl" id="timeline"></ol>
 
@@ -186,6 +203,7 @@ import { routeName } from '../../../lib/routes';
   import { getTrip, setTrip, getLen, setLen } from '../../../scripts/trip-store';
   import { bookItems, getBook, setBook, itemWhen, type Item, type BookState } from '../../../scripts/bookings';
   import { onSync } from '../../../scripts/sync';
+  import { iconSvg } from '../../../lib/icons';
   // One honest line about where the trip is saved: this browser (guest) or the account (signed in)
   { const n = document.getElementById('saveNote')!, guest = n.textContent;
     onSync((_, u) => { n.textContent = u ? n.dataset.user! : guest; }); }
@@ -219,7 +237,7 @@ import { routeName } from '../../../lib/routes';
     const len = getLen();
     const stops = len === '12' ? r.s12 : r.s14;
     const total = stops.reduce((a, [, n]) => a + n, 0);
-    renderCost(); renderCal();
+    renderCost(); renderCal(); renderDbd();
 
     // Route card
     const L = $('rLetter'); L.textContent = r.id; L.style.background = r.col;
@@ -342,7 +360,7 @@ import { routeName } from '../../../lib/routes';
   });
   document.querySelectorAll<HTMLButtonElement>('.wk').forEach((b) => b.addEventListener('click', () => {
     const s = getTrip().start; if (!s) return;
-    setTrip({ start: iso(addDays(parse(s), Number(b.dataset.wk))) }); render();
+    setTrip({ start: iso(addDays(parse(s), Number(b.dataset.wk))) }); render(); renderBook();
   }));
 
   // ---------------- Bookings ----------------
@@ -621,11 +639,101 @@ import { routeName } from '../../../lib/routes';
     if (open) { const d = document.querySelector<HTMLDetailsElement>(`#bkBody details[data-id="${open}"]`); if (d) d.open = true; }
   });
 
+
+  // ---------- Day by day ----------
+  let dbdCur = -1;
+  function renderDbd() {
+    const trip = getTrip();
+    const r = D.routes.find((x) => x.id === trip.route);
+    const box = $('dbd');
+    if (!r) { box.hidden = true; return; }
+    box.hidden = false;
+    const T = (D as any).dbdT as Record<string, string>, P = (D as any).dbd as Record<string, any[]>;
+    const he = D.lang === 'he';
+    const stops: [string, number][] = getLen() === '12' ? r.s12 : r.s14;
+    const start = trip.start ? parse(trip.start) : null;
+    // the trip's days: each night in a city is one day; the last day is the flight home
+    type DD = { c: string; k: number; first: boolean; j: number; home?: boolean };
+    const days: DD[] = [];
+    stops.forEach(([c, n], j) => { for (let k = 0; k < n; k++) days.push({ c, k, first: k === 0, j }); });
+    days.push({ c: stops[stops.length - 1][0], k: -1, first: false, j: stops.length - 1, home: true });
+    const todayIx = start != null ? Math.round((today - start) / 86400000) : -1;
+    if (dbdCur < 0 || dbdCur >= days.length) dbdCur = todayIx >= 0 && todayIx < days.length ? todayIx : 0;
+    const dateOf = (i: number) => (start == null ? null : addDays(start, i));
+    const wd = (t: number) => WD[new Date(t).getUTCDay()];
+    const cityN = (c: string) => D.cities[c].local;
+    // bookings for the day (when there is a landing date)
+    const items = start == null ? [] : bookItems({ lang: D.lang as 'he' | 'en', start, stops, legs: r.legs,
+      cityName: Object.fromEntries(Object.entries(D.cities).map(([k, c]) => [k, c.local !== c.name ? `${c.local} (${c.name})` : c.name])), dayStops: D.dayStops });
+    const enItems = start == null ? [] : bookItems({ lang: 'en', start, stops, legs: r.legs, cityName: Object.fromEntries(Object.entries(D.cities).map(([k, c]) => [k, c.name])), dayStops: D.dayStops });
+    const st = getBook();
+    const bx = (x: Item | undefined, noH = false) => {
+      if (!x) return '';
+      const e = st[x.id] || {}, s = e.s || 0;
+      if (s === 2) return `<div class="bx ok"><b>${T.booked}</b>${e.conf ? ` · ${T.conf} <b><bdi dir="ltr">${esc(e.conf)}</bdi></b>` : ''}${e.h && !noH ? ` · <bdi>${esc(e.h)}</bdi>` : ''}${e.fc ? ` · ${T.fc} <bdi dir="ltr">${e.fc.split('-').reverse().map(Number).slice(0, 2).join('.')}</bdi>` : ''}</div>`;
+      const when = daysTo(x.due) < 0 && !x.opt ? T.now : `${esc(kl(x))}${dueTxt(x.due)}`;
+      return `<div class="bx ${s === 1 ? 'mid' : 'todo'}"><b>${s === 1 ? T.inProg : T.notYet}</b> · ${when} <a href="#book" class="bxa">${T.toBook}</a></div>`;
+    };
+    // pills
+    $('dbdPills').innerHTML = days.map((d, i) => {
+      const t = dateOf(i);
+      return `<button type="button" role="tab" class="dp${i === dbdCur ? ' on' : ''}${i === todayIx ? ' today' : ''}" style="--cc:${D.cities[d.c].color}" data-dbd="${i}" aria-selected="${i === dbdCur}">
+        <b>${T.day} ${i + 1}${t != null ? ` · ${wd(t)} <bdi dir="ltr">${short(t)}</bdi>` : ''}</b><span>${esc(d.home ? T.home : cityN(d.c))}</span></button>`;
+    }).join('');
+    // the day
+    const i = dbdCur, d = days[i], t = dateOf(i), c = d.c, ci = D.cities[c];
+    const plan = d.home ? null : (P[c] || [])[d.k];
+    const rows: string[] = [];
+    const row = (slot: string, ic: string, name: string, note: string, extra = '', cls = '') =>
+      rows.push(`<li class="st ${cls}"><span class="tm">${esc(slot)}</span><span class="ic">${iconSvg(ic as any, 18)}</span><div><div class="nm"><bdi>${esc(name)}</bdi></div>${note ? `<div class="nt">${esc(note)}</div>` : ''}${extra}</div></li>`);
+    const flight = items.find((x) => x.id === 'fl_intl');
+    if (i === 0) row(T.landSlot, 't_plane', T.landIn.replace('{c}', cityN(c)), '', bx(flight), 'tr');
+    if (d.first && d.j > 0) {
+      const lg = r.legs[d.j - 1] as any, it = items.find((x) => x.id === `lg_${lg.from}_${lg.to}`);
+      const ic = { flight: 't_plane', train: 't_train', boat: 's_boat', car: 't_car' }[lg.m as string] || 'route';
+      row(T.moveSlot, ic, lg.n || `${cityN(lg.from)} ${he ? '←' : '→'} ${cityN(lg.to)}`, [lg.tt, lg.st].filter(Boolean).join(' · '), bx(it), 'tr');
+    }
+    let tip = '';
+    if (plan) {
+      const fits = t != null && [5, 6].includes(new Date(t).getUTCDay());
+      const v = plan.vars ? (fits ? 'show' : 'noshow') : '';
+      plan.stops.filter((x: any) => !x.v || x.v === v).forEach((x: any) => {
+        // a ticket booked for this stop shows in it
+        const w = x.n.split(/[\s·]+/).filter((p: string) => p.length > 4);
+        const ti = t == null ? -1 : enItems.findIndex((y) => y.cat === 'tk' && y.on === t && w.some((p: string) => y.t.includes(p)));
+        const tk = ti >= 0 ? items.find((y) => y.id === enItems[ti].id) : undefined;
+        const htl = x.hotel ? st['ht_' + c]?.h || T.hotelStop : '';
+        row(x.slot, x.ic, htl || x.n, x.hotel ? '' : x.d, (x.z ? `<span class="zh">${esc(x.z)}</span>` : '') + bx(tk) +
+          (x.g && !x.hotel ? `<div class="acts"><a class="ib" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.g)}" target="_blank" rel="noopener">${iconSvg('pin', 15)}Google Maps</a></div>` : ''));
+      });
+      tip = plan.tip;
+      if (plan.vars) tip = (fits ? plan.vars[0][1] : plan.vars[1][1]) + (tip ? ' · ' + tip : '');
+    } else if (!d.home) rows.push(`<li class="free">${esc(T.free)} <a href="/${D.lang}/destinations/${c}/">${esc(T.ideas.replace('{c}', cityN(c)))}</a></li>`);
+    if (d.home) row(T.homeSlot, 't_plane', T.homeFrom.replace('{c}', cityN(c)), '', bx(flight), 'tr');
+    // tonight's hotel
+    let stay = '';
+    if (!d.home) {
+      const hi = items.find((x) => x.cat === 'ht' && t != null && x.on! <= t && t < (x.end ?? 0));
+      const e = hi ? st[hi.id] || {} : {};
+      stay = `<div class="stay">${iconSvg('s_bed', 20)}<div><b>${esc(e.h || T.hotelIn.replace('{c}', cityN(c)))}</b><div class="small muted">${T.tonight}</div>${hi ? bx(hi, true) : ''}</div><a class="ib" href="/${D.lang}/trip/${c}/#sleep">${T.hotels}</a></div>`;
+    }
+    const title = d.home ? T.homeT : d.first && d.j > 0 ? `${cityN(stops[d.j - 1][0])} ${he ? '←' : '→'} ${cityN(c)}` : plan?.title || T.freeT;
+    $('dbdBody').innerHTML = `<div class="dh"><span class="dn" style="background:${ci.color}">${i + 1}</span><div><h3>${esc(title)}</h3><div class="small muted">${t != null ? `${wd(t)} <bdi dir="ltr">${short(t)}</bdi> · ` : ''}<bdi>${esc(ci.name)}</bdi> <span class="zh">${esc(ci.zh)}</span>${plan && !d.home ? ` · <a class="nw" href="/${D.lang}/trip/${c}/#${plan.id}">${T.full}</a>` : ''}</div></div></div>
+      <ol class="dtl">${rows.join('')}</ol>${tip ? `<div class="tipbox">${esc(tip)}</div>` : ''}${stay}
+      ${start == null ? `<p class="small muted">${T.noDate}</p>` : ''}
+      <div class="dnav">${i > 0 ? `<button type="button" class="ib" data-dbd="${i - 1}">${he ? '→' : '←'} ${T.day} ${i}</button>` : ''}${i < days.length - 1 ? `<button type="button" class="ib" data-dbd="${i + 1}">${T.day} ${i + 2} ${he ? '←' : '→'}</button>` : ''}</div>`;
+  }
+  $('dbd').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-dbd]');
+    if (b) { dbdCur = Number(b.dataset.dbd); renderDbd(); $('dbdPills').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' }); return; }
+    if ((e.target as HTMLElement).closest('.bxa')) { e.preventDefault(); showTab('book'); window.scrollTo(0, 0); }
+  });
+
   // Tabs: The route / Bookings
   const showTab = (tab: string) => {
     document.querySelectorAll<HTMLElement>('.mtabs [data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
     $('routePanel').hidden = tab !== 'route'; $('bookPanel').hidden = tab !== 'book';
-    if (tab === 'book') renderBook();
+    if (tab === 'book') renderBook(); else renderDbd();   // bookings marked there show in the days
     history.replaceState(null, '', tab === 'book' ? '#book' : location.pathname);
   };
   document.querySelectorAll<HTMLElement>('.mtabs [data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab!)));
@@ -633,6 +741,9 @@ import { routeName } from '../../../lib/routes';
   renderBook();
   if (location.hash === '#book') showTab('book');
   window.addEventListener('hashchange', () => showTab(location.hash === '#book' ? 'book' : 'route'));
+  // Same data everywhere: a change made in another tab (a city page, the home page), or coming back with the browser's Back button, redraws everything
+  window.addEventListener('storage', (e) => { if (!e.key || e.key.startsWith('dc-')) { render(); renderBook(); } });
+
 </script>
 
 <style>
@@ -645,6 +756,51 @@ import { routeName } from '../../../lib/routes';
   .empty h2 { font-size: 24px; color: var(--forest); }
   .empty p { margin: 8px 0 16px; }
   .btnp { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--forest); color: var(--on-forest); font-weight: 700; text-decoration: none; }
+
+
+  /* Day by day */
+  .dbd { margin-top: 18px; }
+  .dbdh h2 { font-size: 24px; color: var(--forest); }
+  .dbdh p { margin: 2px 0 10px; }
+  .dpills { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; }
+  .dpills :global(.dp) { flex: none; scroll-snap-align: start; border: 0; border-top: 4px solid var(--cc); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); padding: 8px 14px; min-height: 52px; text-align: start; cursor: pointer; color: var(--ink); font: inherit; }
+  .dpills :global(.dp b) { display: block; font-size: 14px; }
+  .dpills :global(.dp span) { font-size: 12px; color: var(--muted); }
+  .dpills :global(.dp.on) { background: var(--forest); color: var(--on-forest); }
+  .dpills :global(.dp.on span) { color: inherit; opacity: .85; }
+  .dpills :global(.dp.today) { outline: 2px solid var(--terra); }
+  .dday { padding: 18px; }
+  .dday :global(.dh) { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; }
+  .dday :global(.dn) { width: 46px; height: 46px; border-radius: 14px; display: grid; place-content: center; color: #fff; font: 700 20px var(--f-head); flex: none; }
+  .dday :global(.dh h3) { font-size: 20px; }
+  .dday :global(.dh a) { color: var(--forest); font-weight: 700; }
+  .dday :global(.nw) { white-space: nowrap; }
+  .dday :global(.zh) { color: var(--muted); font-size: 13px; }
+  .dday :global(.dtl) { list-style: none; margin: 0; padding: 0; position: relative; }
+  .dday :global(.dtl::before) { content: ''; position: absolute; top: 8px; bottom: 8px; inset-inline-start: 99px; width: 2px; background: var(--sage-l); }
+  .dday :global(.st) { display: grid; grid-template-columns: 88px 24px minmax(0, 1fr); gap: 0 10px; padding: 8px 0; align-items: start; }
+  .dday :global(.st .tm) { font-size: 13px; color: var(--muted); padding-top: 3px; }
+  .dday :global(.st .ic) { width: 24px; height: 24px; border-radius: 50%; display: grid; place-content: center; background: var(--card); color: var(--forest); position: relative; z-index: 1; box-shadow: 0 0 0 3px var(--card); }
+  .dday :global(.st.tr .ic) { color: var(--terra-ink); }
+  .dday :global(.st .nm) { font-weight: 700; }
+  .dday :global(.st .nt) { font-size: 14px; color: var(--muted); }
+  .dday :global(.bx) { margin-top: 6px; border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+  .dday :global(.bx.ok) { background: var(--sage-l); } .dday :global(.bx.ok b) { color: var(--forest); }
+  .dday :global(.bx.mid) { background: color-mix(in srgb, var(--gold, #B0874A) 18%, transparent); }
+  .dday :global(.bx.todo) { background: var(--terra-l); color: var(--terra-ink); }
+  .dday :global(.bx a) { color: inherit; font-weight: 700; }
+  .dday :global(.acts) { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .dday :global(.ib) { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--sage-l); color: var(--forest); border-radius: 999px; padding: 6px 12px; font: 700 13px var(--f-body); cursor: pointer; text-decoration: none; min-height: 34px; }
+  .dday :global(.free) { padding: 10px 0; color: var(--muted); }
+  .dday :global(.free a) { color: var(--forest); font-weight: 700; }
+  .dday :global(.tipbox) { margin-top: 12px; background: var(--terra-l); color: var(--terra-ink); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .dday :global(.stay) { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px dashed var(--sage); }
+  .dday :global(.stay > div) { flex: 1; }
+  .dday :global(.dnav) { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; }
+  @media (max-width: 520px) {
+    .dday :global(.st) { grid-template-columns: 64px 24px minmax(0, 1fr); }
+    .dday :global(.dtl::before) { inset-inline-start: 75px; }
+  }
 
   .rcard { padding: 16px; }
   .rhead { display: flex; align-items: center; gap: 12px; }
