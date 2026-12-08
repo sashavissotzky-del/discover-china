@@ -23,18 +23,14 @@ const dm = (t) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCM
       if (!pills[0].includes(dm(parse(start)))) fail(`${tag}: day 1 pill "${pills[0]}" ≠ ${dm(parse(start))}`);
       const last = dm(parse(start) + Number(len) * DAY);
       if (!pills[pills.length - 1].includes(last)) fail(`${tag}: last pill "${pills[pills.length - 1]}" ≠ ${last}`);
-      const tl = await p.$eval('#timeline', (e) => e.innerText);
-      if (!tl.includes(dm(parse(start)))) fail(`${tag}: city cards don't show ${dm(parse(start))}`);
       const cal = await p.$eval('#calRange', (e) => e.textContent);
       if (!cal) fail(`${tag}: calendar range empty`);
       // each city card's dates = the day pills of that city
-      const cards = await p.$$eval('#timeline li', (x) => x.map((e) => e.innerText.replace(/\s+/g, ' ')));
       const pillCity = await p.$$eval('#dbdPills .dp', (x) => x.map((e) => [e.querySelector('b').textContent, e.querySelector('span').textContent]));
       let off = 0;
       const stops = await p.evaluate(() => { const r = JSON.parse(document.getElementById('tripData').textContent).routes.find((x) => x.id === 'C'); return localStorage.getItem('dc-len') === '14' ? r.s14 : r.s12; });
       stops.forEach(([c, n], i) => {
         const a = dm(parse(start) + off * DAY), z = dm(parse(start) + (off + n) * DAY);
-        if (!cards[i] || !cards[i].includes(a) || !cards[i].includes(z)) fail(`${tag}: city card ${i + 1} "${(cards[i] || '').slice(0, 60)}" ≠ ${a}–${z}`);
         if (!pillCity[off][0].includes(a)) fail(`${tag}: pill ${off + 1} "${pillCity[off][0]}" should start city ${c} on ${a}`);
         off += n;
       });

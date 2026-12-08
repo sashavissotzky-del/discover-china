@@ -65,7 +65,7 @@ const data = {
   txt: {
     nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'), cities: t(lang, 'routes.cities'),
     landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), cnMissing: t(lang, 'trip.cnMissing'),
-    landShort: t(lang, 'trip.landShort'), backShort: t(lang, 'trip.backShort'),
+    citiesIn: t(lang, 'trip.citiesIn'), landShort: t(lang, 'trip.landShort'), backShort: t(lang, 'trip.backShort'),
     wTitle: t(lang, 'warn.title'), wClosed: t(lang, 'warn.closed'), wDay: t(lang, 'warn.day'), wHint: t(lang, 'warn.hint'),
   },
 };
@@ -107,7 +107,8 @@ import { routeName } from '../../../lib/routes';
         <div><h2 id="rName"></h2><p class="muted small" id="rSub"></p></div>
         <a class="other small" href={`/${lang}/routes/`}>{t(lang, 'trip.other')}</a>
       </div>
-      <ol class="crow" id="cityRow"></ol>
+      <!-- The route's cities, folded: the day strip below already shows them (Alex, 8.12) -->
+      <details class="cdet"><summary><span id="cdetT"></span><i class="chev" aria-hidden="true"></i></summary><ol class="crow" id="cityRow"></ol></details>
     </div>
 
     <!-- Once the date is set, the settings fold into one line; "Change" opens them -->
@@ -141,7 +142,6 @@ import { routeName } from '../../../lib/routes';
     </section>
 
     <div class="twocol">
-    <ol class="tl" id="timeline"></ol>
 
     <section class="card calcard" id="calCard" hidden>
       <h2>{t(lang, 'trip.cal')} <span class="calrange small muted" id="calRange"></span></h2>
@@ -255,6 +255,7 @@ import { routeName } from '../../../lib/routes';
     const L = $('rLetter'); L.textContent = r.id; L.style.background = r.col;
     $('rName').textContent = r.name;
     $('rSub').textContent = `${total} ${D.txt.nights} · ${stops.length} ${D.txt.cities}${r.tag ? ' · ' + r.tag : ''}`;
+    $('cdetT').textContent = D.txt.citiesIn.replace('{n}', String(stops.length));
     $('cityRow').innerHTML = stops.map(([c, n], i) =>
       `<li><a href="/${D.lang}/trip/${c}/"><span class="cn" style="--cc:${D.cities[c].color}">${i + 1}</span><bdi>${esc(D.cities[c].local)}</bdi><span class="nn">${n}</span></a>${i < stops.length - 1 ? `<span class="arr">${D.txt.fwd}</span>` : ''}</li>`).join('');
 
@@ -274,14 +275,7 @@ import { routeName } from '../../../lib/routes';
     const start = trip.start ? parse(trip.start) : null;
     let off = 0;
     const spans = stops.map(([c, n]) => { const a = start != null ? addDays(start, off) : null; off += n; return { c, n, a, b: a != null ? addDays(a, n) : null }; });
-    $('timeline').innerHTML = spans.map((s, i) => `
-      <li><a class="card tc" href="/${D.lang}/trip/${s.c}/">
-        <img src="${s.c && D.cities[s.c].img}" alt="" loading="lazy" width="320" height="213">
-        <div>
-          <h3><span class="cn" style="--cc:${D.cities[s.c].color}">${i + 1}</span> <bdi>${esc(D.cities[s.c].local)}</bdi> <span class="zh" lang="zh">${esc(D.cities[s.c].zh)}</span></h3>
-          <p class="small muted">${s.a != null ? `<bdi dir="ltr">${short(s.a)}–${short(s.b!)}</bdi> · ` : ''}${s.n} ${nightsWord(s.n)}${i === 0 ? ` · <b class="land">${D.txt.landDay}</b>` : ''}</p>
-        </div>
-      </a></li>`).join('');
+    // (the city cards list was removed 8.12: the day strip and the city row show the same, Alex)
 
     // Closing-day warnings for the whole trip
     const warns: string[] = [];
@@ -840,7 +834,12 @@ import { routeName } from '../../../lib/routes';
   .rhead p { margin: 2px 0 0; }
   .rl { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #fff; font: 700 22px var(--f-head); }
   .other { margin-inline-start: auto; color: var(--forest); font-weight: 700; text-decoration: none; white-space: nowrap; }
-  .crow { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .cdet { margin-top: 10px; }
+  .cdet summary { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; list-style: none; color: var(--forest); font-weight: 700; font-size: 14px; }
+  .cdet summary::-webkit-details-marker { display: none; }
+  .cdet .chev { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s; margin-inline: 4px; }
+  .cdet[open] .chev { transform: rotate(-135deg); }
+  .crow { list-style: none; padding: 0; margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .crow :global(li) { display: flex; align-items: center; gap: 6px; }
   .crow :global(a) { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 6px; border-radius: 999px; background: var(--bg); text-decoration: none; font-weight: 700; font-size: 14px; }
   .crow :global(.nn) { color: var(--muted); font-size: 12px; }
@@ -945,7 +944,8 @@ import { routeName } from '../../../lib/routes';
   .warnbox :global(a span) { color: var(--terra-ink); font-size: 14px; font-weight: 700; }
   .warnbox :global(p) { margin: 0; color: var(--ink); }
   .twocol { display: grid; gap: 16px; margin-top: 16px; }
-  @media (min-width: 900px) { .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .calcard { position: sticky; top: 16px; } }
+  .calcard { max-width: 640px; }
+  
   .calcard { padding: 16px; }
   .calcard h2 { font-size: 20px; margin-bottom: 10px; }
   .cals { display: grid; }
