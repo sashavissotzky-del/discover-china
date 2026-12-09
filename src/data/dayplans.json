@@ -2348,34 +2348,34 @@
     "id": "d1",
     "tab": {
      "he": "יום 1 · Avatar",
-     "en": null
+     "en": "Day 1 · Avatar"
     },
     "title": {
      "he": "מעלית Bailong, הרי ה״אווטאר״ ו־Tianzi",
-     "en": null
+     "en": "The Bailong Elevator, the \"Avatar\" mountains and Tianzi"
     },
     "anchors": [
      {
       "he": "בערפל או גשם: להחליף עם יום Tianmen אם אפשר",
-      "en": null
+      "en": "In fog or rain: swap with the Tianmen day if possible"
      },
      {
       "he": "להיות בשער המזרחי בסביבות 7:00, 20–30 דק׳ לפני השעה בכרטיס",
-      "en": null
+      "en": "Be at the east gate around 7:00, 20–30 min before the time on the ticket"
      },
      {
       "he": "הרכבל והמעלית נסגרים בסביבות 17:30, לרדת מהרמה עד אמצע אחר הצהריים",
-      "en": null
+      "en": "The cable car and elevator close around 17:30; come down from the plateau by mid-afternoon"
      }
     ],
     "book": [
      {
       "he": "כרטיס פארק עם שעת כניסה",
-      "en": null
+      "en": "Park ticket with an entry time"
      },
      {
       "he": "כרטיס משולב לרכבלים ולמעלית",
-      "en": null
+      "en": "Combined ticket for the cable cars and the elevator"
      }
     ],
     "stops": [
@@ -2383,7 +2383,7 @@
       "ic": "🚪",
       "cat": {
        "he": "כניסה",
-       "en": null
+       "en": "Entry"
       },
       "slot": "7:00",
       "n": "Zhangjiajie Forest Park",
@@ -2391,108 +2391,161 @@
       "g": "Zhangjiajie National Forest Park",
       "dur": {
        "he": "תור",
-       "en": null
+       "en": "Queue"
       },
       "d": {
        "he": "נכנסים מהשער המזרחי (מסלול B: עולים במעלית Bailong) ונוסעים בשאטל החינמי של הפארק.",
-       "en": null
+       "en": "Enter from the east gate (route B: up in the Bailong Elevator) and ride the park's free shuttle."
       },
       "tip": {
        "he": "השעות של 8:00–10:00 נגמרות ראשונות. ההזמנה ב־WeChat, בתוכנית 「张家界旅游小助手」. הכרטיס הבסיסי (כניסה + שאטל, כ־¥240) לא כולל את המעלית והרכבלים. מטיילת (9.2026) קנתה כרטיס ל־4 נסיעות ב־¥238.",
-       "en": null
+       "en": "The 8:00–10:00 slots sell out first. Book in WeChat, in the mini-program 「张家界旅游小助手」. The basic ticket (entry + shuttle, about ¥240) doesn't include the elevator and cable cars. One traveller (9.2026) bought a 4-ride ticket for ¥238."
       },
       "rn": 1,
       "tr": {
        "he": "🚌 שאטל הפארק",
-       "en": null
+       "en": "🚌 Park shuttle"
       }
      },
      {
       "ic": "🛗",
       "cat": {
        "he": "מעלית",
-       "en": null
+       "en": "Elevator"
       },
       "slot": {
        "he": "בוקר",
-       "en": null
+       "en": "Morning"
       },
       "n": "Yuanjiajie & Bailong Elevator",
       "z": "百龙天梯",
       "g": "Bailong Elevator, Zhangjiajie",
       "dur": {
        "he": "60–90 דק׳ עם התור",
-       "en": null
+       "en": "60–90 min with the queue"
       },
       "d": {
        "he": "מעלית זכוכית של 326 מ׳ לאורך צוק. במסלול B עולים בה מלמטה ורואים את ההרים ״צומחים״.",
-       "en": null
+       "en": "A 326 m glass elevator up a cliff face. On route B you ride it from the bottom and watch the mountains \"grow\"."
       },
       "rn": 1,
       "tip": {
        "he": "בבוקר של קיץ התור 60–90 דקות. בשער Zimugang (באמצע) התור קצר בהרבה, אבל מגיעים אליו רק במונית.",
-       "en": null
+       "en": "On a summer morning the queue is 60–90 minutes. At the Zimugang gate (in the middle) the queue is much shorter, but you can only get there by taxi."
       },
       "tr": {
        "he": "🚌 / 🚶 לתצפיות של Yuanjiajie",
-       "en": null
+       "en": "🚌 / 🚶 To the Yuanjiajie viewpoints"
       }
      },
      {
       "ic": "⛰",
       "cat": {
        "he": "תצפיות",
-       "en": null
+       "en": "Viewpoints"
       },
       "slot": {
        "he": "צהריים",
-       "en": null
+       "en": "Midday"
       },
       "n": "Yuanjiajie",
       "z": "袁家界",
       "g": "Yuanjiajie, Zhangjiajie",
       "dur": {
        "he": "2–3 שעות",
-       "en": null
+       "en": "2–3 hours"
       },
       "d": {
-       "he": "עמודי הסלע מהסרט: 迷魂台, 乾坤柱 (Hallelujah Mountain) ו־天下第一桥.",
-       "en": null
+       "he": "עמודי הסלע מהסרט: 迷魂台, 乾坤柱 (Hallelujah Mountain) ו־天下第一桥, גשר סלע טבעי בין שני צוקים (זה לא גשר הזכוכית). כ־2.5 ק״מ על שביל נוח, מהמעלית עד הגשר.",
+       "en": "The rock pillars from the film: 迷魂台, 乾坤柱 (Hallelujah Mountain) and 天下第一桥, a natural stone bridge between two cliffs (not the glass bridge). About 2.5 km on an easy path, from the elevator to the bridge."
       },
       "tip": {
        "he": "ב־Google המיקום של Yuanjiajie לא מדויק. לנווט ב־Amap.",
-       "en": null
+       "en": "Google puts Yuanjiajie in the wrong place. Navigate with Amap."
       },
       "tr": {
-       "he": "🚌 שאטל הפארק ל־Tianzi",
-       "en": null
+       "he": "🚌 שאטל של הפארק מ־天下第一桥 ל־Yangjiajie",
+       "en": "🚌 Park shuttle from 天下第一桥 to Yangjiajie"
+      }
+     },
+     {
+      "ic": "⛰",
+      "cat": {
+       "he": "תצפית",
+       "en": "Viewpoint"
+      },
+      "slot": {
+       "he": "צהריים",
+       "en": "Midday"
+      },
+      "n": "Yangjiajie",
+      "z": "杨家界",
+      "g": "Yangjiajie, Zhangjiajie",
+      "dur": {
+       "he": "1–2 שעות",
+       "en": "1–2 hours"
+      },
+      "d": {
+       "he": "קירות סלע ארוכים במקום עמודים בודדים. התחנה שמטיילים סינים מוסיפים בין Yuanjiajie ל־Tianzi.",
+       "en": "Long rock walls instead of single pillars. The stop Chinese travellers add between Yuanjiajie and Tianzi."
+      },
+      "hlT": {
+       "he": "לפי הכוח",
+       "en": "By your energy"
+      },
+      "hl": [
+       [
+        "Natural Great Wall",
+        "天然长城",
+        {
+         "he": "החומה הטבעית, בצד הצפוני. מספיק עם ילדים או כשאין הרבה כוח",
+         "en": "The natural wall, on the north side. Enough with children or if you're tired"
+        }
+       ],
+       [
+        "Wulong Village",
+        "乌龙寨",
+        {
+         "he": "כפר המבצר הישן ו־天⁠波⁠府 מעליו: מדרגות תלולות, למי שיש כוח",
+         "en": "The old fort village with 天⁠波⁠府 above it: steep steps, if you have the energy"
+        }
+       ]
+      ],
+      "tip": {
+       "he": "הצד הצפוני והדרומי לא באותו כיוון, וצריך לחזור על הדרך. מתחילים בצפוני ומחליטים לפי הכוח. (RedNote, 9.2026–11.2026, 4 פוסטים)",
+       "en": "The north and south sides are in different directions and you have to walk back. Start with the north and decide by your energy. (RedNote, Sep–Nov 2026, 4 posts)"
+      },
+      "rn": 1,
+      "tr": {
+       "he": "🚌 שאטל של הפארק ל־Tianzi",
+       "en": "🚌 Park shuttle to Tianzi"
       }
      },
      {
       "ic": "🚡",
       "cat": {
        "he": "רכבל",
-       "en": null
+       "en": "Cable car"
       },
       "slot": {
        "he": "אחר הצהריים",
-       "en": null
+       "en": "Afternoon"
       },
       "n": "Tianzi Mountain",
       "z": "天子山",
       "g": "Tianzi Mountain, Zhangjiajie",
       "dur": {
        "he": "1–2 שעות",
-       "en": null
+       "en": "1–2 hours"
       },
       "d": {
-       "he": "תצפית רחבה על הרמה, וירידה ברכבל Tianzi.",
-       "en": null
+       "he": "תצפית רחבה על הרמה: 御笔峰 ו־仙女散花. אם יש זמן, 点将台 ו־神堂湾 פחות עמוסות. בסוף יורדים ברכבל Tianzi.",
+       "en": "A wide view over the plateau: 御笔峰 and 仙女散花. If there's time, 点将台 and 神堂湾 are less crowded. Then down on the Tianzi cable car."
       },
       "rn": 1,
       "tip": {
        "he": "להתחיל לרדת עד אמצע אחר הצהריים, הרכבל נסגר מוקדם.",
-       "en": null
+       "en": "Start heading down by mid-afternoon; the cable car closes early."
       }
      }
     ]
@@ -2501,103 +2554,142 @@
     "id": "d2",
     "tab": {
      "he": "יום 2 · Tianmen",
-     "en": null
+     "en": "Day 2 · Tianmen"
     },
     "title": {
      "he": "Tianmen Mountain ומעבר לעיר Zhangjiajie",
-     "en": null
+     "en": "Tianmen Mountain and the move to Zhangjiajie city"
     },
     "anchors": [
      {
       "he": "לקחת את שעת הכניסה המוקדמת ביותר",
-      "en": null
+      "en": "Take the earliest entry time"
      }
     ],
     "book": [
      {
       "he": "Tianmen (¥288, כרטיס שמי ומתוזמן, שבוע ומעלה מראש)",
-      "en": null
+      "en": "Tianmen (¥288, named and timed ticket, a week or more ahead)"
      }
     ],
     "extra": {
      "he": "היום עוברים לישון בעיר Zhangjiajie, ליד תחנת Zhangjiajie West.",
-     "en": null
+     "en": "Today you move to Zhangjiajie city, near Zhangjiajie West station."
     },
     "stops": [
      {
       "ic": "🚕",
       "cat": {
        "he": "מעבר",
-       "en": null
+       "en": "Transfer"
       },
       "slot": {
        "he": "בוקר",
-       "en": null
+       "en": "Morning"
       },
       "n": "Check out",
       "z": "张家界市区",
       "dur": {
        "he": "כ־40 דק׳",
-       "en": null
+       "en": "About 40 min"
       },
       "d": {
        "he": "צ׳ק־אאוט ונסיעה במונית לעיר Zhangjiajie.",
-       "en": null
+       "en": "Check out and take a taxi to Zhangjiajie city."
       },
       "tr": {
        "he": "🚕 כ־40 דק׳ (אומדן)",
-       "en": null
+       "en": "🚕 About 40 min (estimate)"
       }
      },
      {
       "ic": "🏔",
       "cat": {
        "he": "הר",
-       "en": null
+       "en": "Mountain"
       },
       "slot": {
        "he": "יום",
-       "en": null
+       "en": "Day"
       },
       "n": "Tianmen Mountain",
       "z": "天门山",
       "g": "Tianmen Mountain Cableway, Zhangjiajie",
       "dur": {
-       "he": "4–6 שעות",
-       "en": null
+       "he": "5–6 שעות",
+       "en": "5–6 hours"
       },
       "d": {
-       "he": "Tianmen Cave, שבילי צוק ושביל זכוכית.",
-       "en": null
+       "he": "Tianmen Cave, שער השמיים, ולמעלה שבילים לאורך הצוקים, כולל שביל זכוכית צמוד לדופן (לא גשר הזכוכית של הקניון).",
+       "en": "Tianmen Cave, the Gate of Heaven, and up top paths along the cliffs, including a glass walkway on the cliff face (not the canyon's glass bridge)."
       },
       "tip": {
-       "he": "כרגע נמכר רק מסלול C. ¥288 כולל כניסה, רכבל Tianmen Cave ו־7 מדרגות נעות בתוך ההר. בתשלום נוסף: מדרגות נעות במקום 999 המדרגות (¥32), כיסויי נעליים לשביל הזכוכית (¥5 לשביל). מטיילים ממליצים על הקטע המערבי (西线). חצי לולאה כ־4 שעות. בפסגה קר ב־8–10° ויש רוח, לקחת מעיל. שאטל חינם מתחנת הרכבל בעיר לשער.",
-       "en": null
+       "he": "כרגע נמכר רק מסלול C (הרכבל הגדול בשיפוץ מ־13.10.2026). ¥288 כולל כניסה, רכבל ו־7 מדרגות נעות בתוך ההר. לשער השמיים: 999 מדרגות, חינם, 20–30 דק׳, או מדרגות נעות ב־¥32. כיסויי נעליים לשביל הזכוכית ¥5. בפסגה קר ב־5–10° מהעיר, לקחת מעיל, מים ונשנושים. שאטל חינם מתחנת הרכבל בעיר לשער. בסוף חוזרים לראש המדרגות הנעות ויורדים באותה דרך.",
+       "en": "Only route C is on sale now (the big cable car is under maintenance from 13.10.2026). ¥288 covers entry, the cable car and 7 escalators inside the mountain. To the Gate of Heaven: 999 steps, free, 20–30 min, or escalators for ¥32. Shoe covers for the glass walkway ¥5. The top is 5–10° colder than the city: bring a jacket, water and snacks. Free shuttle from the city cable car station to the gate. At the end, go back to the escalators and down the same way."
       },
-      "rn": 1
+      "rn": 1,
+      "hlT": {
+       "he": "בפסגה, לפי הכוח",
+       "en": "At the top, by your energy"
+      },
+      "hl": [
+       [
+        {
+         "he": "קל · כשעה",
+         "en": "Easy · about an hour"
+        },
+        "",
+        {
+         "he": "空⁠中⁠栈⁠道 ← 珙⁠桐⁠园 ← 玻⁠璃⁠栈⁠道 (שביל הזכוכית)",
+         "en": "空⁠中⁠栈⁠道 → 珙⁠桐⁠园 → 玻⁠璃⁠栈⁠道 (the glass walkway)"
+        }
+       ],
+       [
+        {
+         "he": "מערבי · כשעתיים",
+         "en": "West · about 2 hours"
+        },
+        "",
+        {
+         "he": "鬼⁠谷⁠栈⁠道 ← גשר התלייה 悬⁠索⁠桥 ← מקדש 天⁠门⁠山⁠寺. הכי מומלץ",
+         "en": "鬼⁠谷⁠栈⁠道 → the suspension bridge 悬⁠索⁠桥 → 天⁠门⁠山⁠寺 temple. The most recommended"
+        }
+       ],
+       [
+        {
+         "he": "לולאה מלאה · כ־3 שעות",
+         "en": "Full loop · about 3 hours"
+        },
+        "",
+        {
+         "he": "מזרח ומערב, למי שיש כוח",
+         "en": "East and west, if you have the energy"
+        }
+       ]
+      ]
      },
      {
       "ic": "🏨",
       "cat": {
        "he": "מלון",
-       "en": null
+       "en": "Hotel"
       },
       "slot": {
        "he": "ערב",
-       "en": null
+       "en": "Evening"
       },
       "n": {
        "he": "מלון ליד Zhangjiajie West",
-       "en": null
+       "en": "Hotel near Zhangjiajie West"
       },
       "z": "张家界西站",
       "dur": {
        "he": "לילה",
-       "en": null
+       "en": "Night"
       },
       "d": {
        "he": "המלון השני: לילה בעיר, קרוב לתחנה לקראת היציאה (למשל JI Hotel Tianmen).",
-       "en": null
+       "en": "The second hotel: a night in town, close to the station for the departure (for example JI Hotel Tianmen)."
       }
      }
     ]
@@ -2607,40 +2699,71 @@
     "tab": "🥾 Golden Whip",
     "title": {
      "he": "חצי יום: Golden Whip Stream",
-     "en": null
+     "en": "Half a day: Golden Whip Stream"
     },
     "extra": {
-     "he": "בתוך הפארק, אותו כרטיס · כחצי יום.",
-     "en": null
+     "he": "בתוך הפארק, אותו כרטיס · חצי יום, או יום עם Huangshizhai.",
+     "en": "Inside the park, same ticket · half a day, or a day with Huangshizhai."
     },
     "anchors": [],
     "book": [],
     "stops": [
      {
+      "ic": "🚡",
+      "cat": {
+       "he": "תצפית",
+       "en": "Viewpoint"
+      },
+      "slot": {
+       "he": "בוקר · לא חובה",
+       "en": "Morning · optional"
+      },
+      "n": "Huangshizhai",
+      "z": "黄石寨",
+      "g": "Huangshizhai, Zhangjiajie",
+      "dur": {
+       "he": "כשעתיים",
+       "en": "About 2 hours"
+      },
+      "d": {
+       "he": "מהשער הדרומי עולים ברכבל ל־Huangshizhai, ועושים לולאה קטנה בין התצפיות: 摘星台, 五指峰, 六奇阁. אחר כך יורדים ברכבל ומתחילים את הנחל.",
+       "en": "From the south gate, take the cable car up to Huangshizhai and walk a small loop between the viewpoints: 摘星台, 五指峰, 六奇阁. Then down by cable car and start the stream."
+      },
+      "tip": {
+       "he": "ככה בונים את היום שני פוסטים ב־RedNote (9.2026, 11.2026). הרכבל בתשלום נפרד.",
+       "en": "This is how two RedNote posts build the day (Sep and Nov 2026). The cable car is paid separately."
+      },
+      "rn": 1,
+      "tr": {
+       "he": "🚶 מתחנת הרכבל התחתונה לתחילת הנחל",
+       "en": "🚶 From the lower cable car station to the start of the stream"
+      }
+     },
+     {
       "ic": "🥾",
       "cat": {
        "he": "הליכה",
-       "en": null
+       "en": "Walk"
       },
       "slot": {
        "he": "חצי יום",
-       "en": null
+       "en": "Half a day"
       },
       "n": "Golden Whip Stream",
       "z": "金鞭溪",
       "g": "Golden Whip Stream, Zhangjiajie",
       "dur": {
        "he": "כ־3 שעות",
-       "en": null
+       "en": "About 3 hours"
       },
       "d": {
        "he": "שביל מישורי של 7.5 ק״מ לאורך נחל, בין עמודי הסלע. מתחילים בשער הדרומי והולכים עד 水绕四门, ומשם שאטל לשער המזרחי.",
-       "en": null
+       "en": "A flat 7.5 km trail along a stream, between the stone pillars. Start at the south gate and walk to 水绕四门, then take the shuttle to the east gate."
       },
       "rn": 1,
       "tip": {
        "he": "לגרסה קצרה: עד Purple Grass Pond וחזרה, כשעה וחצי. יש קופים: לא להוציא אוכל בגלוי.",
-       "en": null
+       "en": "Short version: to Purple Grass Pond and back, about 1.5 hours. There are monkeys: don't take food out in the open."
       }
      }
     ]
@@ -2650,22 +2773,26 @@
     "tab": "🌉 Glass Bridge",
     "title": {
      "he": "יום טיול: Grand Canyon & Glass Bridge",
-     "en": null
+     "en": "Day trip: Grand Canyon & Glass Bridge"
     },
     "extra": {
-     "he": "מחוץ לאזור · כשעה לכל כיוון מ־Wulingyuan (אומדן).",
-     "en": null
+     "he": "מחוץ לאזור · כשעה לכל כיוון מ־Wulingyuan (אומדן) · יום מלא.",
+     "en": "Outside the area · about an hour each way from Wulingyuan (estimate) · a full day."
     },
     "anchors": [
      {
+      "he": "הכניסה האחרונה ב־16:00, להגיע בבוקר",
+      "en": "Last entry 16:00: arrive in the morning"
+     },
+     {
       "he": "החלון של 8:00 הכי פנוי",
-      "en": null
+      "en": "The 8:00 window is the least busy"
      }
     ],
     "book": [
      {
       "he": "Glass Bridge (נפתח 30 יום מראש)",
-      "en": null
+      "en": "Glass Bridge (opens 30 days ahead)"
      }
     ],
     "stops": [
@@ -2673,24 +2800,77 @@
       "ic": "🌉",
       "cat": {
        "he": "גשר זכוכית",
-       "en": null
+       "en": "Glass bridge"
       },
-      "slot": "8:00",
+      "slot": {
+       "he": "יום שלם",
+       "en": "Full day"
+      },
       "n": "Grand Canyon Glass Bridge",
       "z": "张家界大峡谷玻璃桥",
       "g": "Zhangjiajie Grand Canyon Glass Bridge",
       "dur": {
-       "he": "חצי יום",
-       "en": null
+       "he": "7–8 שעות",
+       "en": "7–8 hours"
       },
       "d": {
-       "he": "גשר זכוכית מעל קניון, והליכה בתוך הקניון.",
-       "en": null
+       "he": "גשר הזכוכית המפורסם 云天渡 מעל הקניון, ואחריו הקניון עצמו. מסלול B הולך בכיוון אחד, בלי לחזור. זה לא גשר הסלע של יום Avatar ולא שביל הזכוכית של Tianmen.",
+       "en": "The famous 云天渡 glass bridge over the canyon, then the canyon itself. Route B goes one way, without walking back. Not the stone bridge on the Avatar day, and not Tianmen's glass walkway."
       },
       "tip": {
-       "he": "אין תיקים על הגשר (יש לוקרים). ברוח חזקה ובסופות הגשר נסגר.",
-       "en": null
-      }
+       "he": "אין תיקים על הגשר (יש לוקרים). ברוח חזקה ובסופות הגשר נסגר. בקניון קריר יותר, לקחת שכבה. מתחנת Zhangjiajie West יש אוטובוס ממרכז התיירות שליד התחנה. (RedNote, 5.2026 ו־9.2026)",
+       "en": "No bags on the bridge (there are lockers). It closes in strong wind and storms. The canyon is cooler, bring a layer. From Zhangjiajie West station, buses leave from the tourist centre next to the station. (RedNote, May and Sep 2026)"
+      },
+      "hlT": {
+       "he": "לפי הסדר במסלול B",
+       "en": "In order on route B"
+      },
+      "hl": [
+       [
+        {
+         "he": "גשר הזכוכית",
+         "en": "The glass bridge"
+        },
+        "玻璃桥",
+        {
+         "he": "מפחדי גובה הולכים בצדדים האטומים",
+         "en": "If you're afraid of heights, walk on the solid sides"
+        }
+       ],
+       [
+        {
+         "he": "אטרקציות בתשלום",
+         "en": "Paid extras"
+        },
+        "",
+        {
+         "he": "טיפוס על הצוק (飞⁠拉⁠达), אומגה ומגלשה למטה. יש מגבלות גובה ומשקל",
+         "en": "Via ferrata (飞⁠拉⁠达), zip line and a slide down. Height and weight limits apply"
+        }
+       ],
+       [
+        {
+         "he": "שיט באגם",
+         "en": "Lake boat"
+        },
+        "",
+        {
+         "he": "שיט קצר על אגם ירוק",
+         "en": "A short boat ride on a green lake"
+        }
+       ],
+       [
+        {
+         "he": "הליכה בקניון",
+         "en": "Canyon walk"
+        },
+        "",
+        {
+         "he": "כ־3 ק״מ מישוריים בצל, לאורך הנחל, עד היציאה",
+         "en": "About 3 flat km in the shade along the stream to the exit"
+        }
+       ]
+      ]
      }
     ]
    }

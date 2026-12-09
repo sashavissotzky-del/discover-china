@@ -375,8 +375,8 @@
         "en": "Tianmen Mountain, then moving into the city"
       },
       "hours": {
-        "he": "כ־4–6 שעות על ההר",
-        "en": "About 4–6 hours on the mountain"
+        "he": "כ־5–6 שעות על ההר",
+        "en": "About 5–6 hours on the mountain"
       },
       "move": {
         "he": "מונית, רכבל ומדרגות נעות",
@@ -389,12 +389,12 @@
         "en": "A walk along Golden Whip Stream"
       },
       "hours": {
-        "he": "כחצי יום, כ־3 שעות הליכה",
-        "en": "About half a day, about 3 hours' walk"
+        "he": "כחצי יום, כ־3 שעות הליכה. עם Huangshizhai, יום",
+        "en": "About half a day, about 3 hours on foot. With Huangshizhai, a day"
       },
       "move": {
-        "he": "ברגל, בשביל שטוח",
-        "en": "On foot, on a flat path"
+        "he": "ברגל בשביל שטוח, ורכבל ל־Huangshizhai",
+        "en": "On foot on a flat path, and a cable car to Huangshizhai"
       }
     },
     "x2": {
@@ -403,12 +403,12 @@
         "en": "A canyon with a glass bridge above it"
       },
       "hours": {
-        "he": "כחצי יום, ועוד כשעה נסיעה לכל כיוון",
-        "en": "About half a day, plus about an hour each way"
+        "he": "יום מלא, כ־7–8 שעות, ועוד כשעה נסיעה לכל כיוון",
+        "en": "A full day, about 7–8 hours, plus about an hour each way"
       },
       "move": {
-        "he": "רכב, והליכה בקניון",
-        "en": "A car, and walking in the canyon"
+        "he": "רכב, הליכה בקניון ושיט קצר",
+        "en": "Car, walking in the canyon and a short boat ride"
       }
     }
   }
