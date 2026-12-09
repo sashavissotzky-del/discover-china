@@ -67,7 +67,7 @@
        "en": null
       },
       "tip": {
-       "he": "אם יש כוח: שקיעה ב־Jingshan Park 景山公园 (כ־10 דק׳ במונית). פתוח 6:00–21:00, בלי הזמנה, קונים בקופה. ¥2, ובתקופת תערוכה בקיץ ¥10.",
+       "he": "בסוף היום, אפשר להוסיף שקיעה ב־Jingshan Park 景山公园 (כ־10 דק׳ במונית). פתוח 6:00–21:00, בלי הזמנה, קונים בקופה. ¥2, ובתקופת תערוכה בקיץ ¥10.",
        "en": null
       }
      }
@@ -865,8 +865,8 @@
         "20:00–21:30",
         "",
         {
-         "he": "ארוחה במרחק הליכה מהמלון. אם לכולם עוד יש כוח, רבע שעה לראות את הרחוב בערב",
-         "en": "Dinner within walking distance of the hotel. If everyone still has energy, a quarter of an hour to see the street at night"
+         "he": "ארוחה במרחק הליכה מהמלון, ואם מתאים, רבע שעה לראות את הרחוב בערב",
+         "en": "Dinner within walking distance of the hotel. and if it suits you, a quarter of an hour to see the street at night"
         }
        ],
        [
@@ -894,8 +894,8 @@
        "en": "70–90 min · optional"
       },
       "d": {
-       "he": "שיט ערב לאורך הנהר המואר, עם Canton Tower מהמים. אפשרות לערב הזה אם הגעתם מוקדם ויש כוח, ואם לא, אפשר בערב אחר.",
-       "en": "An evening cruise along the lit-up river, with Canton Tower from the water. An option for tonight if you arrived early and have the energy; otherwise another evening."
+       "he": "שיט ערב לאורך הנהר המואר, עם Canton Tower מהמים. מתאים לערב הזה אם הגעתם מוקדם, ואם לא, אפשר בערב אחר.",
+       "en": "An evening cruise along the lit-up river, with Canton Tower from the water. Suits tonight if you arrived early; otherwise another evening."
       },
       "rn": 1,
       "tip": {
@@ -1379,8 +1379,8 @@
         "Dazhai",
         "大寨",
         {
-         "he": "למשפחות שרוצות יום רגוע: עולים ברכבל לתצפית, ומוסיפים הליכה קצרה לפי הכוח של הילדים",
-         "en": "For families who want a calm day: the cable car up to the viewpoint, plus a short walk as far as the children want"
+         "he": "למשפחות שמעדיפות יום רגוע: עולים ברכבל לתצפית, ומוסיפים הליכה קצרה בקצב של הילדים",
+         "en": "For families who want a calm day: the cable car up to the viewpoint, plus a short walk at the children's pace"
         }
        ],
        [
@@ -1990,7 +1990,7 @@
      {
       "ic": "🪜",
       "cat": {
-       "he": "שכונה ישנה · אם יש כוח",
+       "he": "שכונה ישנה · לא חובה",
        "en": null
       },
       "slot": {
@@ -2005,7 +2005,7 @@
        "en": null
       },
       "d": {
-       "he": "מדרגות אבן עתיקות שיורדות בין בתים על כלונסאות. כניסה חופשית. אם יש כוח: הרבה מדרגות, ובקיץ חם ולח אחר הצהריים.",
+       "he": "מדרגות אבן עתיקות שיורדות בין בתים על כלונסאות. כניסה חופשית. הרבה מדרגות, ובקיץ חם ולח אחר הצהריים.",
        "en": null
       },
       "tip": {
@@ -2490,30 +2490,30 @@
        "en": "Long rock walls instead of single pillars. The stop Chinese travellers add between Yuanjiajie and Tianzi."
       },
       "hlT": {
-       "he": "לפי הכוח",
-       "en": "By your energy"
+       "he": "לפי דרגת קושי",
+       "en": "By difficulty"
       },
       "hl": [
        [
         "Natural Great Wall",
         "天然长城",
         {
-         "he": "החומה הטבעית, בצד הצפוני. מספיק עם ילדים או כשאין הרבה כוח",
-         "en": "The natural wall, on the north side. Enough with children or if you're tired"
+         "he": "החומה הטבעית, בצד הצפוני. קל, ומתאים גם לילדים",
+         "en": "The natural wall, on the north side. Easy, and fine for children"
         }
        ],
        [
         "Wulong Village",
         "乌龙寨",
         {
-         "he": "כפר המבצר הישן ו־天⁠波⁠府 מעליו: מדרגות תלולות, למי שיש כוח",
-         "en": "The old fort village with 天⁠波⁠府 above it: steep steps, if you have the energy"
+         "he": "כפר המבצר הישן ו־天⁠波⁠府 מעליו: מדרגות תלולות, מאתגר יותר",
+         "en": "The old fort village with 天⁠波⁠府 above it: steep steps, more demanding"
         }
        ]
       ],
       "tip": {
-       "he": "הצד הצפוני והדרומי לא באותו כיוון, וצריך לחזור על הדרך. מתחילים בצפוני ומחליטים לפי הכוח. (RedNote, 9.2026–11.2026, 4 פוסטים)",
-       "en": "The north and south sides are in different directions and you have to walk back. Start with the north and decide by your energy. (RedNote, Sep–Nov 2026, 4 posts)"
+       "he": "הצד הצפוני והדרומי לא באותו כיוון, וצריך לחזור על הדרך. מתחילים בצפוני, וממשיכים לדרומי לפי הזמן. (RedNote, 9.2026–11.2026, 4 פוסטים)",
+       "en": "The north and south sides are in different directions and you have to walk back. Start with the north, and go on to the south if there's time. (RedNote, Sep–Nov 2026, 4 posts)"
       },
       "rn": 1,
       "tr": {
@@ -2629,8 +2629,8 @@
       },
       "rn": 1,
       "hlT": {
-       "he": "בפסגה, לפי הכוח",
-       "en": "At the top, by your energy"
+       "he": "בפסגה, לפי דרגת קושי",
+       "en": "At the top, by difficulty"
       },
       "hl": [
        [
@@ -2646,8 +2646,8 @@
        ],
        [
         {
-         "he": "מערבי · כשעתיים",
-         "en": "West · about 2 hours"
+         "he": "בינוני · כשעתיים, המסלול המערבי",
+         "en": "Moderate · about 2 hours, the west route"
         },
         "",
         {
@@ -2657,13 +2657,13 @@
        ],
        [
         {
-         "he": "לולאה מלאה · כ־3 שעות",
-         "en": "Full loop · about 3 hours"
+         "he": "מאתגר · כ־3 שעות, לולאה מלאה",
+         "en": "Demanding · about 3 hours, full loop"
         },
         "",
         {
-         "he": "מזרח ומערב, למי שיש כוח",
-         "en": "East and west, if you have the energy"
+         "he": "מזרח ומערב, המאתגר ביותר",
+         "en": "East and west, the most demanding"
         }
        ]
       ]

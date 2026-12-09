@@ -159,7 +159,7 @@ export function bookItems(I: BookInput): Item[] {
   tk('tk_yug', 'sh', /Yu Garden/, 'Yu Garden', 'Yu Garden', 2, 'אונליין', 'Online');
   tk('tk_ubj', 'bj', /Universal/, 'Universal Studios Beijing', 'Universal Studios Beijing', 30, 'כרטיס מתוארך; Universal Express לפי הצורך', 'Dated ticket; Universal Express if you want it');
   tk('tk_dis', 'sh', /Disneyland/, 'Shanghai Disneyland', 'Shanghai Disneyland', 30, 'כרטיס מתוארך, המחיר לפי היום', 'Dated ticket, price depends on the day');
-  if ('gz' in arr) push({ id: 'tk_prc', cat: 'tk', city: 'gz', opt: true, t: L(`שיט ערב Pearl River · ${fd(arr.gz)}`, `Pearl River night cruise · ${fd(arr.gz)}`), due: add(arr.gz, -2), dn: L('מחליטים אחרי הנחיתה, לפי השעה והכוח. WeChat ״珠江夜游״ או בקופה, עם דרכון', 'Decide after landing, by the time and your energy. WeChat “珠江夜游” or at the ticket office, with a passport'), on: arr.gz });
+  if ('gz' in arr) push({ id: 'tk_prc', cat: 'tk', city: 'gz', opt: true, t: L(`שיט ערב Pearl River · ${fd(arr.gz)}`, `Pearl River night cruise · ${fd(arr.gz)}`), due: add(arr.gz, -2), dn: L('מחליטים אחרי הנחיתה, לפי שעת ההגעה. WeChat ״珠江夜游״ או בקופה, עם דרכון', 'Decide after landing, by your arrival time. WeChat “珠江夜游” or at the ticket office, with a passport'), on: arr.gz });
 
   push({ id: 'pay', cat: 'pr', t: L('Alipay ו־WeChat Pay עם כרטיס אשראי זר', 'Alipay and WeChat Pay with a foreign credit card'), due: add(I.start, -30), dn: L('להגדיר ולבדוק לפני הטיסה', 'Set up and test before you fly') });
   push({ id: 'ins', cat: 'pr', t: L('ביטוח נסיעות לכל הנוסעים', 'Travel insurance for every traveller'), due: add(I.start, -30), dn: '' });
