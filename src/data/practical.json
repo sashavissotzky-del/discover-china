@@ -262,21 +262,21 @@
  },
  "Reed Flute Cave": {
   "hours": {
-   "he": "7:30–18:00 (מאי–אוקטובר) · 8:30–17:00 (נובמבר–אפריל)",
+   "he": "7:30–18:00, כל יום",
    "en": null
   },
   "booking": {
-   "he": "¥90 בקופה, ¥82 אונליין (להזמין עד חצות יום לפני). מתחת ל־1.2 מ׳ או מתחת לגיל 6 חינם. כרטיס אונליין מופעל רק אחרי כשעה",
+   "he": "¥90 בקופה, כ־¥82 אונליין. ילדים עד גיל 6 או עד 1.2 מ׳ בחינם",
    "en": null
   },
   "advice": {
    "he": "הקבוצות מגיעות בין 10:00 ל־14:00. בקיץ לבוא לפני 10:00",
    "en": null
   },
-  "source": "https://travelchinawith.me/attractions/guangxi/guilin/reed-flute-cave/",
+  "source": "https://gs.ctrip.com/html5/you/sight/28/2880.html",
   "checked": {
-   "he": "נבדק 30.11.2026",
-   "en": null
+   "he": "Ctrip · נבדק 9.12.2026",
+   "en": "Ctrip · checked 9.12.2026"
   }
  },
  "Elephant Trunk Hill": {
@@ -297,21 +297,21 @@
  },
  "Li River Cruise": {
   "hours": {
-   "he": "יוצאים בסביבות 9:00–9:30, השיט 4–5 שעות. סירות 3 כוכבים מ־Mopanshan, 4 כוכבים מ־Zhujiang. לצאת מהמלון לפני 8:00, במונית",
+   "he": "סירות 3 כוכבים יוצאות מ־Mopanshan בין 9:00 ל־12:05. השיט 4–5 שעות. לצאת מהמלון לפני 8:00, במונית",
    "en": null
   },
   "booking": {
-   "he": "3 כוכבים מ־¥140, 4 כוכבים מ־¥180 לאדם. להזמין מראש בחשבון ה־WeChat הרשמי 漓江售票处 או ב־Trip.com. לבדוק תחזית 3 ימים לפני",
+   "he": "3 כוכבים ¥215, 4 כוכבים ¥360 לאדם (עם ארוחה). המחיר כולל את כרטיס הכניסה לאזור. מזמינים מראש בחשבון ה־WeChat הרשמי 「漓江售票处」 או ב־Trip.com. לבדוק תחזית 3 ימים לפני",
    "en": null
   },
   "advice": {
    "he": "מאי–ספטמבר זו עונת הגשמים, והשיט עלול להתבטל בהצפה",
    "en": null
   },
-  "source": "https://www.wanderinchina.com/destinations/guilin/li-river-cruise/",
+  "source": "https://gs.ctrip.com/html5/you/sight/Luoding1356/1478560.html",
   "checked": {
-   "he": "נבדק 30.11.2026",
-   "en": null
+   "he": "Ctrip · נבדק 9.12.2026",
+   "en": "Ctrip · checked 9.12.2026"
   }
  },
  "Pearl River Night Cruise": {
@@ -327,23 +327,26 @@
    "he": "הכי יפה ב־19:10 או 20:10. בקיץ סופות וטייפונים עלולים לבטל",
    "en": null
   },
-  "source": "https://www.chinatravel.com/guangzhou/attraction/pearl-river-night-cruise",
+  "source": "https://gs.ctrip.com/html5/you/sight/152/121689.html",
   "checked": {
-   "he": "נבדק 16.11.2026",
-   "en": null
+   "he": "Ctrip · נבדק 9.12.2026",
+   "en": "Ctrip · checked 9.12.2026"
   }
  },
  "Chen Clan Ancestral Hall": {
   "hours": {
-   "he": "9:00–17:30 כל יום, מכירה עד 17:00",
+   "he": "15.4–15.10: 9:00–18:00 · 16.10–14.4: 9:00–17:30 · מכירה עד חצי שעה לפני · סגור בימי שלישי, חוץ מחגים",
    "en": null
   },
-  "booking": "¥10",
-  "advice": null,
-  "source": "https://intotravelchina.com/en/articles/1776910297125519049.html",
-  "checked": {
-   "he": "נבדק 16.11.2026",
+  "booking": {
+   "he": "¥10. ב־1 לכל חודש הכניסה חינם, בהזמנה בחשבון ה־WeChat של המוזיאון",
    "en": null
+  },
+  "advice": null,
+  "source": "https://m.gmw.cn/2026-04/10/content_1304412216.htm",
+  "checked": {
+   "he": "הודעת המוזיאון (Guangming Daily, 4.2026) · נבדק 9.12.2026",
+   "en": "Museum notice (Guangming Daily, Apr 2026) · checked 9.12.2026"
   }
  },
  "Canton Tower": {
@@ -359,10 +362,10 @@
    "he": "הכי יפה 17:00–18:30. ביום מעונן הפסגה בעננים",
    "en": null
   },
-  "source": "https://www.chinatravel.com/guangzhou/attraction/canton-tower",
+  "source": "https://gs.ctrip.com/html5/you/sight/Luoding1356/107540.html",
   "checked": {
-   "he": "נבדק 30.11.2026 (אתרי מכירה)",
-   "en": null
+   "he": "Ctrip · נבדק 9.12.2026",
+   "en": "Ctrip · checked 9.12.2026"
   }
  },
  "Impression Liu Sanjie": {
@@ -423,10 +426,10 @@
    "he": "הקיץ הוא העונה העמוסה בשנה, עם תורים של שעתיים ויותר ברכיבות המרכזיות. Premier Access לרכיבה אחת כ־¥120–200 באפליקציה ביום עצמו",
    "en": null
   },
-  "source": "https://chinafortravelers.com/guides/shanghai-disneyland/",
+  "source": "https://english.shanghai.gov.cn/en-FamilyFun-travelinshanghai/20250826/d0c24d06ebf742aa911d73af734a658e.html",
   "checked": {
-   "he": "עודכן 2.9.2026",
-   "en": null
+   "he": "ממשלת שנגחאי (מבנה המחירים) · נבדק 9.12.2026",
+   "en": "Shanghai government (price structure) · checked 9.12.2026"
   }
  },
  "Universal Studios Beijing": {
