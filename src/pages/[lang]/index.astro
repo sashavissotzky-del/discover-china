@@ -86,7 +86,7 @@ const HD = {
             <h3><a class="eh" href={`/${lang}/trip/${e.c}/#${e.day}`}>{e.k('t')}</a></h3>
             <p class="muted">{e.k('d')}</p>
             <a class="ego" href={`/${lang}/trip/${e.c}/#${e.day}`}>{e.k('go')} {fwd}</a>
-            {(e as any).walk && <a class="ewalk" href={`/${lang}/walks/${(e as any).walk}/`}>{t(lang, 'walk.story')} {fwd}</a>}
+            {(e as any).walk && <a class="ewalk" href={`/${lang}/walks/${(e as any).walk}/`}>{t(lang, 'walk.fav')} {fwd}</a>}
             <a class="eall" href={`/${lang}/destinations/${e.c}/`}>{t(lang, 'home.allIn')}<bdi>{lang === 'he' ? HE_CITY[e.c] : C[e.c].name}</bdi></a>
             {e.cr && <a class="ecr" href={e.cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{e.cr.text}</bdi></a>}
           </div>
