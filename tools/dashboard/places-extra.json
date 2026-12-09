@@ -234,7 +234,7 @@
         "he": "08:00–22:30. 徐汇区安福路322号14幢, בפינת Wukang Road ו־Anfu Road. המנה המוכרת: גלט כוסמת עם פטריות, בייקון וביצה (蘑菇熏肉荞麦可丽饼). לא מקבלים הזמנות, ובסופי שבוע יש תור. דירוג 4.6 (151 ביקורות, Amap 12.2026).",
         "en": "08:00–22:30. 徐汇区安福路322号 building 14, on the corner of Wukang Road and Anfu Road. The signature: a buckwheat galette with mushrooms, bacon and egg (蘑菇熏肉荞麦可丽饼). No reservations, and there is a queue at weekends. Rated 4.6 (151 reviews, Amap 12.2026)."
       },
-      "img": "",
+      "img": "sh_rac",
       "mapQuery": "RAC 安福路322号 上海",
       "area": [
         "xh"
@@ -370,6 +370,50 @@
       "mapQuery": "TRES PERROS 富民路148号 上海",
       "area": [
         "ja"
+      ]
+    },
+    {
+      "name": "POP PINK",
+      "zh": "米仓POP PINK",
+      "cat": "cafe",
+      "desc": {
+        "he": "בית קפה ורוד וקטן ליד Huaihai Road. המפורסם: פנקייק סופלה טרי (舒芙蕾, ¥58) עם סירופ מייפל. מקום 3 בבתי הקפה של Huaihai Road.",
+        "en": "A small pink café off Huaihai Road. Famous for fresh soufflé pancakes (舒芙蕾, ¥58) with maple syrup. No. 3 among Huaihai Road cafés."
+      },
+      "time": {
+        "he": "קינוח · כ־¥64 לאדם",
+        "en": "Dessert · about ¥64 per person"
+      },
+      "tips": {
+        "he": "10:00–21:30. 黄浦区瑞金一路150号 קומה 1, ליד מטרו Huaihai Middle Rd יציאה 2. דירוג 4.7 (262 ביקורות, Amap 12.2026).",
+        "en": "10:00–21:30. 黄浦区瑞金一路150号, ground floor, by metro Huaihai Middle Rd exit 2. Rated 4.7 (262 reviews, Amap 12.2026)."
+      },
+      "img": "",
+      "mapQuery": "米仓POP PINK 瑞金一路150号",
+      "area": [
+        "hp"
+      ]
+    },
+    {
+      "name": "Root Down",
+      "zh": "Root Down",
+      "cat": "fun",
+      "desc": {
+        "he": "בר קוקטיילים ליד Huaihai Road, עם קוקטיילים בטעמים מיוחדים כמו אשכולית ומסאלה. נבחר לרשימת הברים של 2026 ב־Amap.",
+        "en": "A cocktail bar near Huaihai Road, with unusual flavours such as grapefruit and masala. On Amap's 2026 bar list."
+      },
+      "time": {
+        "he": "ערב · כ־¥175 לאדם",
+        "en": "Evening · about ¥175 per person"
+      },
+      "tips": {
+        "he": "19:00–02:00. 黄浦区南昌路145乙, 340 מ׳ ממטרו South Shaanxi Rd יציאה 4. דירוג 4.7 (Amap 12.2026).",
+        "en": "19:00–02:00. 黄浦区南昌路145乙, 340 m from metro South Shaanxi Rd exit 4. Rated 4.7 (Amap 12.2026)."
+      },
+      "img": "",
+      "mapQuery": "Root Down 南昌路145乙",
+      "area": [
+        "hp"
       ]
     }
   ]

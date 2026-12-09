@@ -1228,22 +1228,26 @@
     "tab": "🚌 Longji",
     "title": {
      "he": "יום טיול: Longji Rice Terraces",
-     "en": null
+     "en": "Day trip: Longji Rice Terraces"
     },
     "extra": {
-     "he": "יום טיול ארוך · כשעתיים עד שעתיים וחצי לכל כיוון ברכב. נכנס רק אם יש לילה נוסף.",
-     "en": null
+     "he": "יום טיול ארוך מ־Guilin · כשעה עד שעה וחצי ברכב עד שער האזור (Amap, 9.12.2026), ומשם עוד נסיעה פנימה לכפר. נכנס רק אם יש לילה נוסף.",
+     "en": "A long day trip from Guilin · about 1 to 1.5 hours by car to the area gate (Amap, 9.12.2026), then a further drive in to the village. Fits only with an extra night."
     },
     "anchors": [
      {
+      "he": "לבחור מראש כמה רוצים ללכת: תצפית אחת, או הליכה בין הכפרים",
+      "en": "Decide in advance how much you want to walk: one viewpoint, or a walk between the villages"
+     },
+     {
       "he": "לצאת מוקדם, לפני החום של הצהריים",
-      "en": null
+      "en": "Leave early, before the midday heat"
      }
     ],
     "book": [
      {
       "he": "רכב פרטי או סיור יומי",
-      "en": null
+      "en": "Private car or day tour"
      }
     ],
     "stops": [
@@ -1251,26 +1255,48 @@
       "ic": "🌾",
       "cat": {
        "he": "טבע",
-       "en": null
+       "en": "Nature"
       },
       "slot": {
        "he": "יום שלם",
-       "en": null
+       "en": "Full day"
       },
       "n": "Longji Rice Terraces",
-      "z": "龙脊梯田 平安寨",
+      "z": "龙脊梯田",
       "g": "Longji Rice Terraces",
       "dur": {
        "he": "יום שלם",
-       "en": null
+       "en": "Full day"
       },
       "d": {
-       "he": "טרסות אורז וכפרי Zhuang. ב־Ping'an שתי התצפיות המרכזיות: 七星伴月 ו־九龙五虎.",
-       "en": null
+       "he": "אוהבים נוף כפרי, תצפיות והליכות? בלונגג׳י אפשר לבחור את הקצב שלכם. עם ילדים הייתי בוחרת ברכבל לתצפית ב־Dazhai. אם אתם אוהבים לגלות מקומות ברגל, הייתי מתחילה בכפר Ping'an ועולה ממנו אל הטרסות.",
+       "en": "Love countryside views, viewpoints and walks? At Longji you choose your own pace. With children I'd take the cable car to the viewpoint at Dazhai. If you like exploring on foot, I'd start in Ping'an village and climb from there into the terraces."
       },
+      "hlT": {
+       "he": "שתי דרכים ליום",
+       "en": "Two ways to do the day"
+      },
+      "hl": [
+       [
+        "Dazhai",
+        "大寨",
+        {
+         "he": "למשפחות שרוצות יום רגוע: עולים ברכבל לתצפית, ומוסיפים הליכה קצרה לפי הכוח של הילדים",
+         "en": "For families who want a calm day: the cable car up to the viewpoint, plus a short walk as far as the children want"
+        }
+       ],
+       [
+        "Ping'an",
+        "平安寨",
+        {
+         "he": "כפר עם הליכה ותצפית: כ־20–30 דקות של מדרגות אבן עד התצפית הראשונה. לחובבי הליכות ארוכות יש שביל בין Ping'an ל־Dazhai, דרך שדות וכפרים",
+         "en": "Village, walk and viewpoint: about 20–30 minutes of stone steps to the first viewpoint. For keen walkers, a trail links Ping'an and Dazhai through fields and villages"
+        }
+       ]
+      ],
       "tip": {
-       "he": "הדרך הקלה: שאטל מהחניה עד 九龙五虎 (¥30 לכיוון, ¥50 הלוך־חזור), ומשם כחצי שעה הליכה ל־七星伴月. אבני השביל חלקות, נעליים טובות ומעיל דק. מחיר הכניסה: ¥100 (לפי אתר תיירות).",
-       "en": null
+       "he": "עם עגלה או קושי במדרגות: לבדוק מראש את הדרך מהחניה עד התצפית שבוחרים. הרכבל ב־Dazhai חוסך את רוב העלייה, אבל גם בתחנה העליונה נשארת הליכה. אבני השביל חלקות, נעליים טובות. כניסה: ¥80 למבוגר לפי Amap, נבדק ב־9.12.2026. במקור אחר נכתב ¥100, אז בודקים קרוב לנסיעה.",
+       "en": "With a buggy or if steps are hard: check the way from the car park to your chosen viewpoint in advance. The Dazhai cable car saves most of the climb, but there is still walking at the top station. The path stones are slippery, wear good shoes. Entry: ¥80 per adult on Amap (9.12.2026); another source says ¥100, so check close to the trip."
       },
       "rn": 1
      }
@@ -1775,7 +1801,7 @@
      "en": null
     },
     "extra": {
-     "he": "יום טיול ארוך · כ־3 שעות לכל כיוון ברכב (אומדן). קל יותר מ־Guilin. נכנס רק אם יש לילה נוסף.",
+     "he": "יום טיול ארוך · כ־3 שעות לכל כיוון ברכב (אומדן). נוח יותר לצאת מ־Guilin: אם Longji חשוב לכם, עדיף להוסיף לילה ב־Guilin.",
      "en": null
     },
     "anchors": [],
