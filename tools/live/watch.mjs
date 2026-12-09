@@ -88,6 +88,7 @@ for (const s of sources) {
 // Flags days that change plans: heavy rain, strong wind (typhoon), extreme heat or cold. Each city+day+kind is reported once.
 const CITIES = JSON.parse(readFileSync(new URL('../../src/data/cities.json', import.meta.url), 'utf8'));
 const wx = [];
+const wxAll = []; // every extreme day in the next 7 days, published on the site each morning (Alex, 9.12)
 const wxSeen = new Set(state._wx?.seen || []);
 for (const [id, c] of Object.entries(CITIES)) {
   if (!c.ll) continue;
@@ -101,11 +102,14 @@ for (const [id, c] of Object.entries(CITIES)) {
       if (d.temperature_2m_max[i] >= 38) k.push(['heat', `חום קיצוני: ${Math.round(d.temperature_2m_max[i])}°`]);
       if (d.temperature_2m_min[i] <= -12) k.push(['cold', `קור קיצוני: ${Math.round(d.temperature_2m_min[i])}°`]);
       if (d.snowfall_sum[i] >= 5) k.push(['snow', `שלג: כ־${Math.round(d.snowfall_sum[i])} ס״מ`]);
+      const val = { rain: d.precipitation_sum[i], wind: d.wind_gusts_10m_max[i], heat: d.temperature_2m_max[i], cold: d.temperature_2m_min[i], snow: d.snowfall_sum[i] };
+      for (const [kind] of k) wxAll.push({ city: id, date: day, kind, v: Math.round(val[kind]) });
       for (const [kind, txt] of k) { const key = `${id}|${day}|${kind}`; if (!wxSeen.has(key)) { wx.push(`**${c.name}** · ${day.split('-').reverse().slice(0, 2).map(Number).join('.')} · ${txt}`); wxSeen.add(key); } }
     });
   } catch (e) { rows.broken.push(`**weather ${id}**: ${String(e.message).slice(0, 60)}`); }
 }
 state._wx = { seen: [...wxSeen].slice(-500), ok: today };
+if (process.env.WX_OUT && !rows.broken.some((b) => b.startsWith('**weather'))) writeFileSync(process.env.WX_OUT, JSON.stringify({ _about: 'Unusual weather in the next 7 days (Open-Meteo), written every morning by tools/live/watch.mjs and published without approval. Shown on city pages, in My trip and on the home page.', updated: today, items: wxAll }, null, 1) + '\n');
 
 writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
 const sec = (title, list) => (list.length ? `### ${title} (${list.length})\n${list.map((l) => `- ${l}`).join('\n')}\n\n` : '');

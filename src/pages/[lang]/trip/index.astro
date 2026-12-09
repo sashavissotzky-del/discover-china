@@ -16,6 +16,7 @@ import transport from '../../../data/transport.json';
 import settings from '../../../data/settings.json';
 import fxLive from '../../../data/fx-live.json';
 import alertsData from '../../../data/alerts.json';
+import { WX, wxText } from '../../../lib/weather-alerts';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -38,6 +39,8 @@ const data = {
   }))])),
   dbdT: Object.fromEntries(Object.keys(ui[lang]).filter((k) => k.startsWith('dbd.')).map((k) => [k.slice(4), t(lang, k as any)])),
   // Official updates (src/data/alerts.json), shown next to the booking of the place they affect
+  wx: WX.map((w) => ({ c: w.city, d: w.date, t: wxText(w, lang) })),
+  wxTitle: t(lang, 'wx.title'),
   alerts: ((alertsData as any).alerts || []).map((a: any) => ({ places: a.places, from: a.from, to: a.to, text: tx(a.text, lang), source: a.source, checked: a.checked })),
   hotelBase: Object.fromEntries(Object.entries(cities).map(([id, c]) => [id, (c as any).hotelBaseCNY as number])),
   // Weekly-updated rates (tools/fx) win over the dashboard's rates when present
@@ -730,9 +733,13 @@ import { routeName } from '../../../lib/routes';
       const e = hi ? st[hi.id] || {} : {};
       stay = `<div class="stay">${iconSvg('s_bed', 20)}<div><b>${esc(e.h || T.hotelIn.replace('{c}', cityN(c)))}</b><div class="small muted">${T.tonight}</div>${hi ? bx(hi, true) : ''}${hi && (st[hi.id]?.s || 0) !== 2 ? hotelLinks(hi, 'hlinks') : ''}</div><a class="ib" href="/${D.lang}/trip/${c}/#sleep">${T.hotels}</a></div>`;
     }
+    // unusual weather that day in this city (robot, each morning; Alex 9.12)
+    const dayIso = t != null ? new Date(t).toISOString().slice(0, 10) : '';
+    const wxd = !d.home && dayIso ? ((D as any).wx as any[]).filter((w) => w.c === c && w.d === dayIso) : [];
+    const wxBox = wxd.length ? `<div class="wxbox">${iconSvg('i_warn', 18)}<div><b>${esc((D as any).wxTitle)}</b> · ${wxd.map((w) => esc(w.t).replace(/\d[\d.–-]*\d/g, (x) => `<bdi dir="ltr">${x}</bdi>`)).join(' · ')}</div></div>` : '';
     const title = d.home ? T.homeT : d.first && d.j > 0 ? `${cityN(stops[d.j - 1][0])} ${he ? '←' : '→'} ${cityN(c)}` : plan?.title || T.freeT;
     $('dbdBody').innerHTML = `<div class="dh"><span class="dn" style="background:${ci.color}">${i + 1}</span><div><h3>${esc(title)}</h3><div class="small muted">${t != null ? `${wd(t)} <bdi dir="ltr">${short(t)}</bdi> · ` : ''}<bdi>${esc(ci.name)}</bdi> <span class="zh">${esc(ci.zh)}</span>${plan && !d.home ? ` · <a class="nw" href="/${D.lang}/trip/${c}/#${plan.id}">${T.full}</a>` : ''}</div></div></div>
-      <ol class="dtl">${rows.join('')}</ol>${tip ? `<div class="tipbox">${esc(tip)}</div>` : ''}${stay}
+      ${wxBox}<ol class="dtl">${rows.join('')}</ol>${tip ? `<div class="tipbox">${esc(tip)}</div>` : ''}${stay}
       ${start == null ? `<p class="small muted">${T.noDate}</p>` : ''}
       <div class="dnav">${i > 0 ? `<button type="button" class="ib" data-dbd="${i - 1}">${he ? '→' : '←'} ${T.day} ${i}</button>` : ''}${i < days.length - 1 ? `<button type="button" class="ib" data-dbd="${i + 1}">${T.day} ${i + 2} ${he ? '←' : '→'}</button>` : ''}</div>`;
   }
@@ -819,6 +826,8 @@ import { routeName } from '../../../lib/routes';
   .dday :global(.ib) { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--sage-l); color: var(--forest); border-radius: 999px; padding: 6px 12px; font: 700 13px var(--f-body); cursor: pointer; text-decoration: none; min-height: 34px; }
   .dday :global(.free) { padding: 10px 0; color: var(--muted); }
   .dday :global(.free a) { color: var(--forest); font-weight: 700; }
+  .dday :global(.wxbox) { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--terra-l); color: var(--terra-ink); font-size: 14px; }
+  .dday :global(.wxbox svg) { flex: none; margin-top: 2px; }
   .dday :global(.tipbox) { margin-top: 12px; background: var(--terra-l); color: var(--terra-ink); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
   .dday :global(.stay) { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 12px; border-radius: 12px; border: 1px dashed var(--sage); }
   .dday :global(.stay > div) { flex: 1; }

@@ -3,12 +3,21 @@
 // Updates that have ended are hidden in the browser (script below), so a static page never shows a stale one.
 import { alertsFor, dmy, host, attrs, pick } from '../lib/alerts';
 import { t, type Lang } from '../i18n/ui';
+import { wxFor, wxText, dm, WX_UPDATED } from '../lib/weather-alerts';
 interface Props { lang: Lang; city: string }
 const { lang, city } = Astro.props;
 const list = alertsFor(city);
+const wx = wxFor(city);
 ---
-{list.length > 0 && (
+{(list.length > 0 || wx.length > 0) && (
   <section class="alerts" aria-label={t(lang, 'alert.title')}>
+    {wx.length > 0 && (
+      <div class="alert wx" data-alert-from={wx[0].date} data-alert-to={wx[wx.length - 1].date}>
+        <b class="at">{t(lang, 'wx.title')}</b>
+        <ul class="wxl">{wx.map((w) => <li data-alert-from={w.date} data-alert-to={w.date}><bdi dir="ltr">{dm(w.date)}</bdi>: {wxText(w, lang)}</li>)}</ul>
+        <span class="asrc small">{t(lang, 'wx.src').replace('{d}', WX_UPDATED ? dm(WX_UPDATED) : '')}</span>
+      </div>
+    )}
     {list.map((a) => (
       <div class="alert" id={`alert-${a.id}`} {...attrs(a)}>
         <b class="at">{t(lang, 'alert.title')} · {a.places.map((p) => <bdi lang="en">{p}</bdi>)}</b>
@@ -33,4 +42,8 @@ const list = alertsFor(city);
   .alert .atx { font-size: 14.5px; line-height: 1.5; }
   .alert .asrc { color: var(--muted); }
   .alert .asrc a { color: inherit; }
+  .alert.wx { background: var(--sage-l); border-inline-start-color: var(--forest); }
+  .alert.wx .at { color: var(--forest); }
+  .wxl { margin: 0; padding-inline-start: 18px; font-size: 14.5px; }
+  .wxl li[hidden] { display: none; }
 </style>

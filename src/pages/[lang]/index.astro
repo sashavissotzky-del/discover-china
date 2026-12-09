@@ -11,6 +11,7 @@ import routes from '../../data/routes.json';
 import transport from '../../data/transport.json';
 import dayplans from '../../data/dayplans.json';
 import alertsData from '../../data/alerts.json';
+import { WX, wxText } from '../../lib/weather-alerts';
 import { tx, type Text } from '../../lib/content';
 import { routeName } from '../../lib/routes';
 
@@ -41,6 +42,8 @@ const HD = {
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [...d.stops.map((x) => x.n), tx(d.title, 'he')])])),
   days: Object.fromEntries(Object.entries(dayplans as Record<string, DP>).map(([c, v]) =>
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [d.id, tx(d.title, lang)])])),
+  wx: WX.map((w) => ({ c: w.city, d: w.date, t: wxText(w, lang) })),
+  wxT: t(lang, 'wx.home'),
   alerts: (alertsData as any).alerts.map((a: any) => ({ id: a.id, c: a.city, from: a.from, to: a.to, t: a.short[lang] || a.short.he, p: a.places[0] })),
   t: Object.fromEntries(['mt.k', 'mt.until', 'mt.today1', 'mt.todayN', 'mt.after', 'mt.noDate', 'mt.next', 'mt.now', 'mt.chk', 'mt.chk1', 'mt.prev', 'mt.prev1', 'mt.todayGo', 'mt.alert', 'mt.go', 'mt.pick', 'mt.fc', 'mt.ringN', 'mt.ring1', 'mt.ringOf', 'mt.ringA'].map((k) => [k, t(lang, k as UIKey)])),
 };
@@ -182,6 +185,12 @@ const HD = {
         const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
         H.alerts.filter((a: any) => cs.has(a.c) && (!a.to || a.to >= iso(Math.max(today, start))) && a.from <= iso(end)).forEach((a: any) =>
           li.push(`<li><span class="mi" aria-hidden="true">${iconSvg('i_news', 18)}</span><a href="/${lang}/destinations/${a.c}/#alert-${a.id}">${esc(T['mt.alert'].replace('{c}', H.cities[a.c]))} <bdi lang="en">${esc(a.p)}</bdi>: ${esc(a.t).replace(/\d[\d.–-]*\d/g, (m) => `<bdi dir="ltr">${m}</bdi>`)}</a></li>`));
+        // unusual weather (published each morning by the robot) on a day the traveller is in that city
+        let off2 = 0; const inCity: Record<string, [string, string]> = {};
+        for (const [c, n] of stops) { inCity[c] = [iso(start + off2 * DAY), iso(start + (off2 + n) * DAY)]; off2 += n; }
+        (H.wx as any[]).filter((w) => inCity[w.c] && w.d >= inCity[w.c][0] && w.d < inCity[w.c][1] && w.d >= iso(today)).forEach((w) => {
+          const [, m, d] = w.d.split('-').map(Number);
+          li.push(`<li class="warn"><span class="mi" aria-hidden="true">${iconSvg('i_warn', 18)}</span><a href="/${lang}/destinations/${w.c}/">${esc(H.wxT.replace('{d}', `${d}.${m}`).replace('{c}', H.cities[w.c]).replace('{t}', w.t)).replace(/\d[\d.–-]*\d/g, (x) => `<bdi dir="ltr">${x}</bdi>`)}</a></li>`); });
       }
     }
     document.getElementById('mtList')!.innerHTML = li.join('');

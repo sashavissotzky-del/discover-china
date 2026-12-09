@@ -1,6 +1,6 @@
 # Daily live-updates robot: looks for new closure / hours notices on official pages, typhoon and storm news,
 # extreme weather in the 7-day forecast, and next year's official China holiday schedule; lists them in one issue.
-# It publishes nothing by itself. State is kept on the "bot-live" branch, so main is not touched.
+# It publishes only the weather alerts (src/data/weather-alerts.json) by itself; everything else waits for Alex. State is kept on the "bot-live" branch, so main is not touched.
 name: Live updates watch
 on:
   schedule:
@@ -25,7 +25,14 @@ jobs:
         run: git fetch origin bot-live && git show origin/bot-live:live-state.json > /tmp/live-state.json || echo '{}' > /tmp/live-state.json
       - id: watch
         env: { PROBE: "${{ inputs.probe && '1' || '' }}", NODE_OPTIONS: --dns-result-order=ipv4first }
-        run: node tools/live/watch.mjs /tmp/live-state.json /tmp/live-report.md
+        run: WX_OUT=src/data/weather-alerts.json node tools/live/watch.mjs /tmp/live-state.json /tmp/live-report.md
+      - name: Publish the weather alerts (no approval needed)
+        run: |
+          git config user.name "live-watch bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- src/data/weather-alerts.json; then
+            git add src/data/weather-alerts.json && git commit -qm "Weather alerts $(date -u +%F)" && git pull -q --rebase origin main && git push -q origin HEAD:main
+          fi
       - name: Save state to bot-live
         run: |
           git config user.name "live-watch bot"
