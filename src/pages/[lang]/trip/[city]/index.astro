@@ -835,15 +835,18 @@ import { routeName } from '../../../../lib/routes';
   .vb { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 0; background: var(--sage-l); color: var(--forest); font: 700 13px var(--f-body); cursor: pointer; }
   .vb.on { background: var(--forest); color: var(--on-forest); }
 
-  .stops { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 0; }
-  .stop details { background: var(--bg); border-radius: 14px; }
-  .stop summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 8px; }
+  /* Amap-style list (Alex, 9.12): white card per stop on a pale panel, number on the photo, a dotted line with the move between stops */
+  .stops { list-style: none; padding: 12px; margin: 14px 0 0; display: grid; gap: 0; background: var(--sage-l); border-radius: 16px; }
+  .stop details { background: var(--card); border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .stop summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 12px; padding: 12px; position: relative; }
+  .stop summary .chev { align-self: center; }
   .stop summary::-webkit-details-marker { display: none; }
-  .sn { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--on-forest); font: 700 13px var(--f-head); }
-  .sp { flex: none; width: 72px; height: 56px; border-radius: 10px; overflow: hidden; background: var(--sage-l); }
+  .sn { position: absolute; z-index: 1; top: 4px; inset-inline-start: 4px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--on-forest); font: 700 13px var(--f-head); border: 2px solid var(--card); }
+  .sp { flex: none; width: 72px; height: 72px; border-radius: 12px; overflow: hidden; background: var(--sage-l); }
   .sp img { width: 100%; height: 100%; object-fit: cover; }
   .noimg { display: grid; place-items: center; width: 100%; height: 100%; background: var(--sage-l); color: var(--sage-d); }
   .st { flex: 1; min-width: 0; display: grid; gap: 1px; }
+  .st > b { font-size: 17px; line-height: 1.3; }
   .st .zh { color: var(--muted); font-size: 14px; }
   .sslot { color: var(--forest); font-weight: 700; }
   .chev { width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 6px 4px; flex: none; }
@@ -852,16 +855,16 @@ import { routeName } from '../../../../lib/routes';
   .sb p { margin: 0; }
   .hl ul { margin: 4px 0 0; padding-inline-start: 18px; font-size: 14px; display: grid; gap: 4px; }
   .hl > b { color: var(--forest); font-size: 14px; }
-  .tip { background: var(--card); padding: 8px 10px; border-radius: 10px; }
+  .tip { background: var(--bg); padding: 8px 10px; border-radius: 10px; }
   .prac p { margin: 2px 0; } .prac b { color: var(--forest); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--sage-l); color: var(--forest); text-decoration: none; font-weight: 700; font-size: 14px; }
   .btn.pri { background: var(--forest); color: var(--on-forest); }
-  .tr { margin: 0; padding: 6px 0 6px 0; padding-inline-start: 14px; color: var(--muted); border-inline-start: 3px dashed var(--sage); margin-inline-start: 20px; display: flex; gap: 8px; align-items: baseline; }
+  .tr { margin: 0; padding: 10px 0; padding-inline-start: 12px; color: var(--muted); border-inline-start: 2px dotted #b9c6bd; margin-inline-start: 47px; display: flex; gap: 8px; align-items: baseline; }
   .tre { flex: none; display: inline-flex; align-items: center; gap: 2px; color: var(--forest); align-self: center; }
   .tsep { font-style: normal; color: var(--muted); font-size: 12px; }
   .trm { color: var(--forest); font-weight: 600; white-space: nowrap; }
-  .stop:not(:last-child):not(:has(.tr)) { margin-bottom: 8px; }
+  .stop:not(:last-child):not(:has(.tr)) { margin-bottom: 10px; }
   .dayroute { display: inline-block; margin-top: 12px; color: var(--forest); font-weight: 700; text-decoration: none; }
 
   .sleep { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
