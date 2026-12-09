@@ -145,8 +145,8 @@
     },
     "Tianmen Mountain": {
       "z": "天门山索道下站",
-      "he": "תחנת הרכבל בעיר. מכאן יוצא הרכבל של קו A, וכשהוא סגור או בקווים B ו־C, יוצא מכאן שאטל לשער ההר (山门)",
-      "en": "The cable car station in the city. Line A's cable car leaves from here; when it is closed, or on lines B and C, a shuttle runs from here to the mountain gate (山门)",
+      "he": "תחנת הרכבל בעיר. כשהרכבל הארוך סגור, כמו עכשיו, יוצא מכאן שאטל חינם לשער ההר (山门)",
+      "en": "The cable car station in the city. When the long cable car is closed, as it is now, a free shuttle runs from here to the mountain gate (山门)",
       "src": "https://m.voc.com.cn/xhn/news/202603/31775285.html",
       "checked": "3.12.2026"
     }

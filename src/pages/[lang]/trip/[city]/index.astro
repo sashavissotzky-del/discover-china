@@ -314,7 +314,9 @@ import { routeName } from '../../../../lib/routes';
                       <ul>{s.hl.map(([n, z, txt]) => <li><b>{typeof n === 'string' ? <bdi lang="en">{n}</bdi> : <T v={n} lang={lang} strip />}</b>{z && <span class="zh" lang="zh"> {z}</span>} · <T v={txt} lang={lang} strip /></li>)}</ul>
                     </div>
                   )}
-                  {s.tip && <T v={s.tip} lang={lang} as="p" class="tip small" strip />}
+                  {s.tip && (tx(s.tip, 'he').includes('\n') ? (
+                    <ul class="tip tipl small">{tx(s.tip, lang).split('\n').map((ln) => { const m = ln.match(/^([^:：]{2,24})[:：]\s*(.*)$/); return <li>{m ? <><b>{m[1]}:</b> {m[2]}</> : ln}</li>; })}</ul>
+                  ) : <T v={s.tip} lang={lang} as="p" class="tip small" strip />)}
                   {win && <p class="tip small wint" data-wint hidden><b>{t(lang, 'dest.winter')}:</b> {win[lang]}</p>}
                   {pr && (
                     <div class="prac small">
@@ -856,6 +858,8 @@ import { routeName } from '../../../../lib/routes';
   .hl ul { margin: 4px 0 0; padding-inline-start: 18px; font-size: 14px; display: grid; gap: 4px; }
   .hl > b { color: var(--forest); font-size: 14px; }
   .tip { background: var(--bg); padding: 8px 10px; border-radius: 10px; }
+  .tipl { margin: 0; padding-inline-start: 26px; display: grid; gap: 4px; }
+  .tipl b { color: var(--forest); }
   .prac p { margin: 2px 0; } .prac b { color: var(--forest); }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; }
   .btn { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--sage-l); color: var(--forest); text-decoration: none; font-weight: 700; font-size: 14px; }
