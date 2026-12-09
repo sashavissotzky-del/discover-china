@@ -12,6 +12,6 @@ if(shot){ // open day 3 (Summer Palace) and its stop
  await p.evaluate(()=>{const b=[...document.querySelectorAll('.dtab')].find(x=>x.dataset.day==='d3'); b&&b.click();});
  await p.waitForTimeout(300);
  const st=p.locator('.dpanel:not([hidden]) li.stop:not([hidden])').filter({has:p.locator('.ctag[data-wint]:not([hidden])')}).first();
- await st.locator('details').evaluate(e=>e.open=true); await st.scrollIntoViewIfNeeded(); await st.screenshot({path:`/tmp/wint_${w}.png`});}
+ await st.locator(':scope > details').evaluate(e=>e.open=true); await st.scrollIntoViewIfNeeded(); await st.screenshot({path:`/tmp/wint_${w}.png`});}
 await p.close();}
 await b.close();})();

@@ -1,0 +1,30 @@
+---
+// Source and date checked, hidden behind a small (i) that opens on tap (Alex, 9.12: sources are there for whoever looks, not shown on every card).
+// Official alerts keep their source in view (Alerts.astro).
+import T from './T.astro';
+import { t, type Lang } from '../i18n/ui';
+import type { Text } from '../lib/content';
+interface Props { lang: Lang; src?: string | null; checked?: string | Text | null }
+const { lang, src, checked } = Astro.props;
+const url = src && /^https?:/.test(src) ? src : null;
+const host = url ? new URL(url).hostname.replace(/^www\./, '') : null;
+---
+{(src || checked) && (
+  <details class="srci">
+    <summary aria-label={t(lang, 'dest.source')} title={t(lang, 'dest.source')}><span aria-hidden="true">i</span></summary>
+    <span class="srcb">
+      {src && <>{t(lang, 'dest.source')}: {url ? <a href={url} target="_blank" rel="noopener"><bdi dir="ltr">{host}</bdi></a> : <bdi>{src}</bdi>}</>}
+      {src && checked && ' · '}
+      {checked && (typeof checked === 'string' ? <>{t(lang, 'dest.checked')} <bdi dir="ltr">{checked}</bdi></> : <T v={checked} lang={lang} strip />)}
+    </span>
+  </details>
+)}
+<style>
+  .srci { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; font-size: 12px; color: var(--muted); }
+  .srci summary { list-style: none; cursor: pointer; display: grid; place-items: center; min-width: 28px; min-height: 28px; }
+  .srci summary::-webkit-details-marker { display: none; }
+  .srci summary span { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font: 700 10px/1 var(--f-body); font-style: italic; }
+  .srci[open] summary span { background: var(--muted); color: var(--card); border-color: var(--muted); }
+  @media (pointer: coarse) { .srci summary { min-width: 44px; min-height: 44px; margin-block: -10px; } }
+  .srcb a { color: var(--forest); }
+</style>

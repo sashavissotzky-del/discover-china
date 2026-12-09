@@ -100,7 +100,7 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
         </article>
       ))}
     </div>
-    <p class="small muted srcs">{t(lang, 'prep.sources')}: {src(P.appSources).map((s, i) => <>{i > 0 && ' · '}<a href={s.u} target="_blank" rel="noopener">{s.t}</a></>)} · {checked(P.appsChecked)}</p>
+    <details class="small muted srcs"><summary><span class="ii" aria-hidden="true">i</span>{t(lang, 'prep.sources')}</summary><p>{src(P.appSources).map((s, i) => <>{i > 0 && ' · '}<a href={s.u} target="_blank" rel="noopener">{s.t}</a></>)} · {checked(P.appsChecked)}</p></details>
   </section>
 
 
@@ -167,6 +167,10 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
   .tick { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; cursor: pointer; width: fit-content; }
   input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--forest); flex: none; margin: 0; }
   .srcs { margin: 14px 0 0; }
+  .srcs summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+  .srcs summary::-webkit-details-marker { display: none; }
+  .srcs .ii { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font: italic 700 10px/1 var(--f-body); }
+  .srcs p { margin: 4px 0 0; }
   .two { display: grid; grid-template-columns: 1fr; gap: 0 16px; align-items: start; }
   @media (min-width: 960px) {
     .two { grid-template-columns: 1fr 1fr; grid-template-areas: 'chk sea' 'when sea'; grid-template-rows: auto 1fr; }

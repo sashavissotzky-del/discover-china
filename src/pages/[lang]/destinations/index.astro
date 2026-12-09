@@ -13,12 +13,14 @@ export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
+// Shanghai first: Alex lives there and it has the most places (9.12); the rest keep their order
+const list = Object.entries(cities).sort(([a], [b]) => Number(b === 'sh') - Number(a === 'sh'));
 ---
 <Base lang={lang} title={t(lang, 'dest.title')} path="destinations/" section="destinations">
   <h1 class="pt">{t(lang, 'dest.title')}</h1>
   <p class="muted intro">{t(lang, 'dest.intro')}</p>
   <div class="grid">
-    {Object.entries(cities).map(([id, c]) => (
+    {list.map(([id, c]) => (
       <a class="city card" href={`/${lang}/destinations/${id}/`}>
         <div class="ci"><img src={img(c.images[0])} srcset={imgSet(c.images[0])} sizes="(max-width: 699px) 100vw, 340px" alt="" loading="lazy" width="800" height="500" /></div>
         <div class="cb">
