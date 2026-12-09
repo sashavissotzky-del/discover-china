@@ -151,8 +151,8 @@
         "en": "A full day, with about 3 hours' drive each way"
       },
       "move": {
-        "he": "רכב פרטי, והליכה בין הטרסות",
-        "en": "A private car, and walking among the terraces"
+        "he": "דידי או נהג דרך המלון, והליכה בין הטרסות",
+        "en": "DiDi or a driver arranged by the hotel, and walking among the terraces"
       }
     }
   },
@@ -235,16 +235,16 @@
   "gz": {
     "l": {
       "line": {
-        "he": "ערב ראשון: מדרחוב ושיט על נהר הפנינה",
-        "en": "A first evening: a pedestrian street and a cruise on the Pearl River"
+        "he": "ערב ראשון: ארוחה ליד המלון, ושיט אם יש כוח",
+        "en": "A first evening: dinner near the hotel, and a cruise if you have the energy"
       },
       "hours": {
-        "he": "כ־3 שעות בערב",
-        "en": "About 3 hours in the evening"
+        "he": "שעה עד שלוש, לפי שעת ההגעה",
+        "en": "One to three hours, depending on when you arrive"
       },
       "move": {
-        "he": "ברגל מהמלון ועד המזח",
-        "en": "On foot from the hotel to the pier"
+        "he": "ברגל מהמלון",
+        "en": "On foot from the hotel"
       }
     },
     "d2": {
@@ -287,8 +287,8 @@
         "en": "A full day, with about 1.5–2 hours' drive each way"
       },
       "move": {
-        "he": "רכב פרטי או סיור יומי, והליכה בין הטרסות",
-        "en": "A private car or day tour, and walking among the terraces"
+        "he": "דידי או נהג דרך המלון, או סיור יומי, והליכה בין הטרסות",
+        "en": "DiDi or a driver arranged by the hotel, or a day tour, and walking among the terraces"
       }
     }
   },

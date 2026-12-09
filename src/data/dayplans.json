@@ -774,100 +774,133 @@
     "id": "l",
     "tab": {
      "he": "ערב הנחיתה",
-     "en": null
+     "en": "Landing evening"
     },
     "title": {
-     "he": "ערב ראשון קליל: מדרחוב ושיט על נהר הפנינה",
-     "en": null
+     "he": "ערב ראשון קליל: ארוחה וסיבוב קצר ליד המלון",
+     "en": "An easy first evening: dinner and a short stroll near the hotel"
     },
     "anchors": [
      {
-      "he": "שיט: היציאות של 19:10 או 20:10 הכי יפות",
-      "en": null
-     }
-    ],
-    "book": [
+      "he": "כמה יוצאים תלוי בשעה שבה המזוודות כבר בחדר",
+      "en": "How much you go out depends on when the bags are in the room"
+     },
      {
-      "he": "שיט Pearl River (ב־WeChat או בקופה)",
-      "en": null
+      "he": "השיט: מחליטים אחרי ההגעה. היציאות של 19:10 או 20:10 הכי יפות",
+      "en": "The cruise: decide after you arrive. The 19:10 or 20:10 sailings are the prettiest"
      }
     ],
+    "book": [],
     "stops": [
      {
       "ic": "🏨",
       "cat": {
        "he": "מלון",
-       "en": null
+       "en": "Hotel"
       },
       "slot": {
-       "he": "אחר הצהריים",
-       "en": null
+       "he": "בהגעה",
+       "en": "On arrival"
       },
       "n": "Check in",
       "z": "",
       "hotel": 1,
       "dur": {
        "he": "מנוחה",
-       "en": null
+       "en": "Rest"
       },
       "d": {
        "he": "צ׳ק־אין ומנוחה אחרי הטיסה.",
-       "en": null
+       "en": "Check in and rest after the flight."
       },
       "tr": {
        "he": "🚶 המלונות המומלצים בהליכה מ־Beijing Road",
-       "en": null
+       "en": "🚶 The recommended hotels are walking distance from Beijing Road"
+      },
+      "tip": {
+       "he": "הנסיעה משדה התעופה לאזור המלון: כ־40 דק׳ במונית מטרמינל 1 או 2, או כשעה עד שעה ועשר במטרו (לפי Trip.com). לזה מוסיפים ביקורת דרכונים, מזוודות וצ׳ק־אין. נוחתים בשמונה בערב? מתכננים ארוחה ליד המלון.",
+       "en": "From the airport to the hotel area: about 40 min by taxi from Terminal 1 or 2, or about 1 hour to 1 hour 10 by metro (per Trip.com). Add passport control, bags and check-in. Landing at 8 pm? Plan dinner near the hotel."
       }
      },
      {
       "ic": "🏮",
       "cat": {
        "he": "מדרחוב",
-       "en": null
+       "en": "Pedestrian street"
       },
       "slot": {
        "he": "ערב",
-       "en": null
+       "en": "Evening"
       },
       "n": "Beijing Road",
       "z": "北京路步行街",
       "g": "Beijing Road Pedestrian Street, Guangzhou",
       "dur": {
-       "he": "כשעה",
-       "en": null
+       "he": "חצי שעה עד שעה",
+       "en": "Half an hour to an hour"
       },
       "d": {
-       "he": "המדרחוב המרכזי של העיר. הליכה קלה בערב הראשון.",
-       "en": null
+       "he": "המדרחוב נמשך כקילומטר, אז בוחרים קטע קצר וחוזרים כשמתעייפים.",
+       "en": "The pedestrian street runs for about a kilometre, so pick a short stretch and head back when you get tired."
       },
       "rn": 1,
       "tr": {
        "he": "🚶 ל־Tianzi Wharf בקצה הדרומי של הרחוב (אומדן: כ־10 דק׳)",
-       "en": null
-      }
+       "en": "🚶 To Tianzi Wharf at the south end of the street (estimate: about 10 min)"
+      },
+      "hlT": {
+       "he": "לפי השעה שבה הגעתם לחדר",
+       "en": "By the time you reach your room"
+      },
+      "hl": [
+       [
+        "עד 20:00",
+        "",
+        {
+         "he": "ארוחת ערב באזור Beijing Road, ואחריה חצי שעה של שיטוט במדרחוב",
+         "en": "Dinner around Beijing Road, then half an hour wandering the street"
+        }
+       ],
+       [
+        "20:00–21:30",
+        "",
+        {
+         "he": "ארוחה במרחק הליכה מהמלון. אם לכולם עוד יש כוח, רבע שעה לראות את הרחוב בערב",
+         "en": "Dinner within walking distance of the hotel. If everyone still has energy, a quarter of an hour to see the street at night"
+        }
+       ],
+       [
+        "אחרי 21:30",
+        "",
+        {
+         "he": "משהו קל ליד המלון או במשלוח, ולישון. במיוחד עם ילדים, או כשלמחרת ממשיכים ברכבת לגווילין",
+         "en": "Something light near the hotel or delivered, and bed. Especially with children, or when you take the train to Guilin the next day"
+        }
+       ]
+      ]
      },
      {
       "ic": "⛴",
       "cat": {
        "he": "שיט",
-       "en": null
+       "en": "Cruise"
       },
       "slot": "19:10 / 20:10",
       "n": "Pearl River Night Cruise",
       "z": "天字码头",
       "g": "Tianzi Wharf, Guangzhou",
       "dur": {
-       "he": "70–90 דק׳",
-       "en": null
+       "he": "70–90 דק׳ · אופציונלי",
+       "en": "70–90 min · optional"
       },
       "d": {
-       "he": "שיט ערב לאורך הנהר המואר, עם Canton Tower מהמים.",
-       "en": null
+       "he": "שיט ערב לאורך הנהר המואר, עם Canton Tower מהמים. אפשרות לערב הזה אם הגעתם מוקדם ויש כוח, ואם לא, אפשר בערב אחר.",
+       "en": "An evening cruise along the lit-up river, with Canton Tower from the water. An option for tonight if you arrived early and have the energy; otherwise another evening."
       },
       "rn": 1,
       "tip": {
        "he": "בקיץ סופות וטייפונים עלולים לבטל את השיט. לבדוק תחזית ביום עצמו.",
-       "en": null
+       "en": "In summer storms and typhoons can cancel the cruise. Check the forecast on the day."
       }
      }
     ]
@@ -1240,14 +1273,18 @@
       "en": "Decide in advance how much you want to walk: one viewpoint, or a walk between the villages"
      },
      {
+      "he": "לא חייבים לשכור רכב: מזמינים דידי (ב־Amap מ־¥77 לכיוון, 9.12.2026) או מבקשים מהמלון למצוא נהג ליום",
+      "en": "No need to rent a car: book a DiDi (from ¥77 each way on Amap, 9.12.2026) or ask the hotel to find a driver for the day"
+     },
+     {
       "he": "לצאת מוקדם, לפני החום של הצהריים",
       "en": "Leave early, before the midday heat"
      }
     ],
     "book": [
      {
-      "he": "רכב פרטי או סיור יומי",
-      "en": "Private car or day tour"
+      "he": "דידי, מונית או נהג דרך המלון, או סיור יומי",
+      "en": "DiDi, a taxi or a driver arranged by the hotel, or a day tour"
      }
     ],
     "stops": [
