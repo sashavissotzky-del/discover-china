@@ -569,6 +569,269 @@
           }
         }
       ]
+    },
+    "d2": {
+      "id": "d2",
+      "tab": {
+        "he": "יום 2 · העיר הישנה",
+        "en": "Day 2 · The old city"
+      },
+      "title": {
+        "he": "Chen Clan, Yongqingfang, Shamian ולאורך הנהר בבוקר, Canton Tower בשקיעה",
+        "en": "Chen Clan, Yongqingfang, Shamian and the riverfront in the morning, Canton Tower at sunset"
+      },
+      "anchors": [
+        {
+          "he": "לצאת מוקדם: בצהריים חם מאוד",
+          "en": "Leave early: midday is very hot"
+        },
+        {
+          "he": "Canton Tower: הכי יפה בין 17:00 ל־18:30",
+          "en": "Canton Tower: most beautiful between 17:00 and 18:30"
+        }
+      ],
+      "book": [
+        {
+          "he": "Canton Tower (אם עולים. בסוף שבוע מראש)",
+          "en": "Canton Tower (if going up. At weekends book ahead)"
+        }
+      ],
+      "stops": [
+        {
+          "ic": "🏯",
+          "cat": {
+            "he": "מורשת",
+            "en": "Heritage"
+          },
+          "slot": {
+            "he": "בוקר",
+            "en": "Morning"
+          },
+          "n": "Chen Clan Ancestral Hall",
+          "z": "陈家祠",
+          "g": "Chen Clan Ancestral Hall, Guangzhou",
+          "dur": {
+            "he": "כשעה",
+            "en": "About an hour"
+          },
+          "d": {
+            "he": "מתחם משפחתי מסורתי עם גילופי עץ, אבן וקרמיקה. ¥10, פתוח גם בימי שני.",
+            "en": "A traditional family compound with wood, stone and ceramic carvings. ¥10, open on Mondays too."
+          },
+          "tip": {
+            "he": "רוב המטיילים ממליצים, אבל כמה מקומיים כותבים ש״זה רק בית ישן״. שעה מספיקה.",
+            "en": "Most travellers recommend it, but some locals write that \"it's just an old house\". An hour is enough."
+          },
+          "rn": 1,
+          "tr": {
+            "he": "🚇 2 תחנות במטרו (לפי פוסט)",
+            "en": "🚇 2 metro stops (according to a post)"
+          }
+        },
+        {
+          "ic": "🏘",
+          "cat": {
+            "he": "שכונה ישנה",
+            "en": "Old neighbourhood"
+          },
+          "slot": {
+            "he": "בוקר",
+            "en": "Morning"
+          },
+          "n": "Yongqingfang",
+          "z": "永庆坊",
+          "g": "Yongqingfang, Guangzhou",
+          "dur": {
+            "he": "כשעה",
+            "en": "About an hour"
+          },
+          "d": {
+            "he": "רחובות הבתים עם הקשתות (骑楼) של העיר הישנה, וגשר הירח 月亮桥. כניסה חופשית.",
+            "en": "The old city's arcaded streets (骑楼) and the Moon Bridge 月亮桥. Free entry."
+          },
+          "tip": {
+            "he": "מקומיים כותבים שהגשר יפה יותר בערב, ובצהריים חם מאוד.",
+            "en": "Locals write that the bridge is prettier in the evening, and midday is very hot."
+          },
+          "rn": 1,
+          "tr": {
+            "he": "🚕 כ־7 דק׳ במונית (לפי פוסט)",
+            "en": "🚕 About 7 min by taxi (according to a post)"
+          }
+        },
+        {
+          "ic": "🌳",
+          "cat": {
+            "he": "טיול רגלי",
+            "en": "Walk"
+          },
+          "slot": {
+            "he": "לפני הצהריים",
+            "en": "Late morning"
+          },
+          "n": "Shamian Island",
+          "z": "沙面",
+          "g": "Shamian Island, Guangzhou",
+          "dur": {
+            "he": "1–2 שעות",
+            "en": "1–2 hours"
+          },
+          "d": {
+            "he": "אי קטן עם בניינים קולוניאליים, כנסיות ושדרות עצי באניאן. הכניסה חופשית, ואת רוב הבניינים רואים רק מבחוץ.",
+            "en": "A small island with colonial buildings, churches and banyan-lined avenues. Free entry; most buildings are seen only from outside."
+          },
+          "tip": {
+            "he": "שמש חזקה: מטרייה, כובע ומים. בסוף שבוע הרבה צילומי חתונה.",
+            "en": "Strong sun: umbrella, hat and water. Lots of wedding photo shoots at weekends."
+          },
+          "rn": 1,
+          "tr": {
+            "he": "🚶 ממשיכים ברגל מזרחה, לאורך הנהר",
+            "en": "🚶 Carry on east on foot, along the river"
+          }
+        },
+        {
+          "ic": "⛪",
+          "cat": {
+            "he": "טיול רגלי",
+            "en": "Walk"
+          },
+          "slot": {
+            "he": "לפני הצהריים",
+            "en": "Late morning"
+          },
+          "n": "Sacred Heart Cathedral",
+          "z": "石室圣心大教堂",
+          "g": "Sacred Heart Cathedral, Guangzhou",
+          "dur": {
+            "he": "כשעה וחצי, כ־2 ק״מ",
+            "en": "About 1.5 hours, about 2 km"
+          },
+          "d": {
+            "he": "מ־Shamian מזרחה, לאורך הבניינים בסגנון האירופי על הנהר, ועד קתדרלת הלב הקדוש: כנסייה גותית שכולה בנויה מאבן גרניט.",
+            "en": "From Shamian east, past the European-style buildings on the river, to the Sacred Heart Cathedral: a Gothic church built entirely of granite."
+          },
+          "hlT": {
+            "he": "בדרך",
+            "en": "On the way"
+          },
+          "hl": [
+            [
+              "Guangdong Customs Museum",
+              "粤海关博物馆",
+              {
+                "he": "בית המכס הישן מ־1916, עם מגדל השעון שלפיו כיוונו פעם את השעונים בעיר",
+                "en": "The old customs house from 1916, with the clock tower the city once set its time by"
+              }
+            ],
+            [
+              "Post Museum",
+              "邮政博物馆",
+              {
+                "he": "בניין הדואר ההיסטורי, ממש ליד",
+                "en": "The historic post office building, right next door"
+              }
+            ],
+            [
+              "Yide Road",
+              "一德路",
+              {
+                "he": "רחוב סיטונאות של פירות ים מיובשים וצעצועים. לפני ראש השנה הסיני הוא מתמלא באדום",
+                "en": "A wholesale street for dried seafood and toys. Before Chinese New Year it fills with red"
+              }
+            ]
+          ],
+          "tip": {
+            "he": "הקתדרלה סגורה בימי שני (Amap, 9.12.2026). בקיץ חם מאוד בשעות האלה: אפשר לקצר, או לעשות את הקטע הזה בערב. בדרך ב־Shamian יש גם את כנסיית Our Lady of Lourdes הקטנה.",
+            "en": "The cathedral is closed on Mondays (Amap, 9.12.2026). In summer these hours are very hot: shorten it, or do this stretch in the evening. On Shamian you also pass the small Our Lady of Lourdes chapel."
+          },
+          "rn": 1,
+          "tr": {
+            "he": "🚕 חזרה למלון למנוחה בשעות החמות (או ברגל, כקילומטר מ־Beijing Road)",
+            "en": "🚕 Back to the hotel for a rest in the hot hours (or on foot, about a kilometre from Beijing Road)"
+          }
+        },
+        {
+          "ic": "🏨",
+          "cat": {
+            "he": "מלון",
+            "en": "Hotel"
+          },
+          "slot": {
+            "he": "צהריים",
+            "en": "Midday"
+          },
+          "n": "Rest",
+          "z": "",
+          "hotel": 1,
+          "dur": {
+            "he": "מנוחה",
+            "en": "Rest"
+          },
+          "d": {
+            "he": "מנוחה בשעות החמות.",
+            "en": "Rest in the hot hours."
+          },
+          "tr": {
+            "he": "🚕 כ־25 דק׳ במונית, או מטרו קו 3 (לפי פוסט)",
+            "en": "🚕 About 25 min by taxi, or metro line 3 (according to a post)"
+          }
+        },
+        {
+          "ic": "🗼",
+          "cat": {
+            "he": "תצפית",
+            "en": "Viewpoint"
+          },
+          "slot": "17:00–18:30",
+          "n": "Canton Tower",
+          "z": "广州塔",
+          "g": "Canton Tower",
+          "dur": {
+            "he": "1–2 שעות",
+            "en": "1–2 hours"
+          },
+          "d": {
+            "he": "תצפית בגובה 433 מ׳, או מרפסת פתוחה בגובה 488 מ׳. מ־19:00 המגדל מואר.",
+            "en": "Observation deck at 433 m, or the open-air deck at 488 m. From 19:00 the tower is lit up."
+          },
+          "tip": {
+            "he": "הדעות חלוקות: חלק אומרים ״חובה לעלות״, ואחרים ממליצים לחסוך ולצלם את המגדל מבחוץ. ביום מעונן הפסגה בעננים.",
+            "en": "Opinions are split: some say \"you must go up\", others suggest saving the money and photographing the tower from outside. On a cloudy day the top is in the clouds."
+          },
+          "rn": 1,
+          "tr": {
+            "he": "🚶 כ־8 דק׳ ברגל (לפי פוסט)",
+            "en": "🚶 About 8 min on foot (according to a post)"
+          }
+        },
+        {
+          "ic": "🌉",
+          "cat": {
+            "he": "רשות",
+            "en": "Optional"
+          },
+          "slot": {
+            "he": "ערב",
+            "en": "Evening"
+          },
+          "n": "Haixin Bridge",
+          "z": "海心桥",
+          "dur": {
+            "he": "כחצי שעה",
+            "en": "About half an hour"
+          },
+          "d": {
+            "he": "גשר להולכי רגל מעל נהר הפנינה, מול המגדל המואר. בחינם.",
+            "en": "A pedestrian bridge over the Pearl River, facing the lit-up tower. Free."
+          },
+          "tip": {
+            "he": "מומלץ בפוסט אחד בלבד.",
+            "en": "Recommended in one post only."
+          },
+          "rn": 1
+        }
+      ]
     }
   }
 }

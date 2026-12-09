@@ -249,16 +249,16 @@
     },
     "d2": {
       "line": {
-        "he": "העיר הישנה בבוקר, המגדל בשקיעה",
-        "en": "The old city in the morning, the tower at sunset"
+        "he": "העיר הישנה והנהר בבוקר, המגדל בשקיעה",
+        "en": "The old city and the river in the morning, the tower at sunset"
       },
       "hours": {
-        "he": "כ־3–4 שעות בבוקר ועוד כ־2 שעות בערב, עם מנוחה בצהריים",
-        "en": "About 3–4 hours in the morning and 2 in the evening, with a midday rest"
+        "he": "כ־4–5 שעות בבוקר ועוד כ־2 שעות בערב, עם מנוחה בצהריים",
+        "en": "About 4–5 hours in the morning and 2 in the evening, with a midday rest"
       },
       "move": {
-        "he": "מטרו ומוניות קצרות, וקצת ברגל",
-        "en": "Metro and short taxi rides, and some walking"
+        "he": "מטרו ומוניות קצרות, והליכה לאורך הנהר",
+        "en": "Metro and short taxi rides, and a walk along the river"
       }
     }
   },
