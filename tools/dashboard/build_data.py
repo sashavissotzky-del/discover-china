@@ -80,7 +80,7 @@ def build(raw):
     # Alex's own photo instead of the dashboard one
     PLACE_IMG_OVERRIDE = {"sh": {"Shanghai Disneyland": "sh_disney"}}
     # Alex's own tip instead of the dashboard one, for one place only (text-fixes.json would change every place with the same text)
-    PLACE_TIP = {"sh": {"Wukang Road": "מסלול הליכה: מתחילים ב־APOLI ITABAKERY, עוברים ליד Wukang Mansion והולכים צפונה לאורך הרחוב, בין וילות ובתי דירות בסגנון אירופי מימי הזיכיון הצרפתי (בעיקר שנות ה־20 וה־30) וחנויות וינטג׳. בדרך: גלידה ב־FLUFFY ICE CREAM, מאצ׳ה ב־THE MATCHA TOKYO וחנות הבשמים 观夏. בקצה הרחוב פונים ל־Anfu Road: צהריים ב־RAC, חנות הדגל של adidas Originals ו־HARMAY. רחוב שקט מתחת לעצים, הכי נעים ברגל.", "Nanjing Road": "הכי נוח להתחיל ב־People's Square וללכת מזרחה לאורך הטיילת עד הבונד, כ־2 ק״מ. בדרך: Rourou Dami, Beigel Tree ו־Qiba Lengmian. בערב אפשר לעלות לגג של EDITION לנוף ולקוקטייל. המלונות המומלצים בהליכה."}}
+    PLACE_TIP = {"sh": {"Wukang Road": "מסלול הליכה: מתחילים ב־APOLI ITABAKERY, עוברים ליד Wukang Mansion והולכים צפונה לאורך הרחוב, בין וילות ובתי דירות בסגנון אירופי מימי הזיכיון הצרפתי (בעיקר שנות ה־20 וה־30) וחנויות וינטג׳. בדרך: גלידה ב־FLUFFY ICE CREAM, מאצ׳ה ב־THE MATCHA TOKYO וחנות הבשמים 观夏. בקצה הרחוב פונים ל־Anfu Road: צהריים ב־RAC, חנות הדגל של adidas Originals ו־HARMAY. רחוב שקט מתחת לעצים, הכי נעים ברגל.", "Nanjing Road": "הכי נוח להתחיל ב־People's Square וללכת מזרחה לאורך הטיילת עד הבונד, כ־1.8 ק״מ. בדרך: Rourou Dami, Beigel Tree ו־Qiba Lengmian. בערב אפשר לעלות לגג של EDITION לנוף ולקוקטייל. המלונות המומלצים בהליכה."}}
     places = {}
     for cid in d["DO"]:
         places[cid] = [{
