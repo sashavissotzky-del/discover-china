@@ -72,7 +72,9 @@ function moveLine(st: Stop[], k: number) {
   const fits = d != null && (!mins || (walking ? d * 1.25 / 4.5 * 60 : 5 + d * 1.3 / 25 * 60) <= mins * 2 && (walking ? d * 1.25 / 4.5 * 60 : 5 + d * 1.3 / 25 * 60) >= mins / 2);
   const ok = d != null && d >= 0.15 && d < 60 && !near && fits;
   const time = ok && (!s.tr || !hasTime(he)) && /^(🚶|🚕|🚗)$/u.test(emo) ? `${lang === 'he' ? 'כ־' : 'about '}${walking ? walkMin(d!) : taxiMin(d!)} ${lang === 'he' ? 'דק׳' : 'min'}` : '';
-  const dist = ok && /🚶|🚕|🚗|🚲|🛵|🚇/u.test(emo) ? `${lang === 'he' ? 'כ־' : 'about '}${distTxt(d!)}` : '';
+  // the text already gives a distance (checked on Amap): the straight-line number would contradict it
+  const ownDist = /\d\s*(?:ק״מ|מ׳|km\b|m\b)/.test(he);
+  const dist = ok && !ownDist && /🚶|🚕|🚗|🚲|🛵|🚇/u.test(emo) ? `${lang === 'he' ? 'כ־' : 'about '}${distTxt(d!)}` : '';
   // why numbers were left out or need a look (kept on the line as data-why, for review)
   const why = d == null ? 'nocoords' : near ? 'near' : !fits ? 'mismatch' : d >= 60 ? 'far' : !s.tr ? 'auto' : /\s/.test(emo) && !time ? 'combo' : (!walking && d < 1) || (walking && d > 2) ? 'odd' : '';
   return { emo, extra: [dist, time].filter(Boolean).join(' · '), auto: !s.tr, walking, why, km: d == null ? '' : d.toFixed(2), next: nx?.n || '' };

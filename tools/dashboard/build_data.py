@@ -126,6 +126,13 @@ def build(raw):
         for k, day in enumerate(out["dayplans"][cid]["days"]):
             if day["id"] in days:
                 out["dayplans"][cid]["days"][k] = days[day["id"]]
+    # One stop's text changed on the site only (text-fixes.json would change every stop with the same text):
+    # _stopFixes: {city: {day id: {stop name: {field: Hebrew text}}}}
+    for cid, days in dx.get("_stopFixes", {}).items():
+        for day in out["dayplans"][cid]["days"]:
+            for st in day.get("stops", []):
+                for field, he in days.get(day["id"], {}).get(st.get("n"), {}).items():
+                    st[field] = tr(he)
     out["day-routes"] = {cid: [{
         "label": tr(r[0]), "summary": r[1], "stops": r[2], "mode": r[3], "extra": tr(r[4]),
     } for r in d["DAYS"][cid]] for cid in d["DO"]}
