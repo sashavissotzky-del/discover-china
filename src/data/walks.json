@@ -300,12 +300,54 @@
         ]
       },
       {
-        "n": "UNIQLO · HAUS NOWHERE · Songmont",
-        "z": "优衣库 · HAUS NOWHERE · 山下有松",
+        "n": "Huaihai Road at Maoming Road",
+        "z": "淮海中路 · 茂名南路",
         "text": {
-          "he": "בקטע הזה החנויות צמודות: סניף הדגל העולמי של Uniqlo, שנפתח מחדש בסוף אוקטובר 2026, ממול HAUS NOWHERE של Gentle Monster, שמרגישה כמו גלריה, ו־Songmont עם התיקים מעור. ליד 茂名南路 שווה להרים את הראש אל קולנוע Cathay 国泰电影院, בניין ותיק ויפה מהתקופה הצרפתית.",
-          "en": "Here the shops stand side by side: the Uniqlo global flagship, reopened at the end of October 2026, HAUS NOWHERE by Gentle Monster across the street, which feels like a gallery, and Songmont with its leather bags. By 茂名南路, look up at the Cathay Cinema 国泰电影院, a lovely old building from the French Concession days."
-        }
+          "he": "בקטע הזה החנויות צמודות זו לזו, ובפינת 茂名南路 שווה להרים את הראש.",
+          "en": "Here the shops stand side by side, and at the corner of 茂名南路 it's worth looking up."
+        },
+        "spots": [
+          {
+            "place": "UNIQLO Flagships",
+            "n": "UNIQLO",
+            "z": "优衣库",
+            "ic": "c_mall",
+            "what": {
+              "he": "סניף הדגל העולמי, שנפתח מחדש בסוף אוקטובר 2026",
+              "en": "The global flagship, reopened at the end of October 2026"
+            }
+          },
+          {
+            "place": "HAUS NOWHERE (Gentle Monster)",
+            "n": "HAUS NOWHERE",
+            "z": "",
+            "ic": "c_mall",
+            "what": {
+              "he": "ממול: החנות של Gentle Monster, שמרגישה כמו גלריה",
+              "en": "Across the street: Gentle Monster's store, which feels like a gallery"
+            }
+          },
+          {
+            "n": "Songmont",
+            "z": "山下有松",
+            "q": "山下有松 淮海中路",
+            "ic": "c_mall",
+            "what": {
+              "he": "תיקים מעור",
+              "en": "Leather bags"
+            }
+          },
+          {
+            "n": "Cathay Cinema",
+            "z": "国泰电影院",
+            "q": "国泰电影院 淮海中路",
+            "ic": "c_sight",
+            "what": {
+              "he": "ליד 茂名南路: בניין קולנוע ותיק ויפה מהתקופה הצרפתית",
+              "en": "By 茂名南路: a lovely old cinema building from the French Concession days"
+            }
+          }
+        ]
       },
       {
         "n": "iAPM",

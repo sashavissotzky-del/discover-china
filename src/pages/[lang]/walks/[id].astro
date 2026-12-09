@@ -13,7 +13,8 @@ import settings from '../../../data/settings.json';
 import { km, walkMin, taxiMin } from '../../../lib/distance';
 
 type Food = { place: string; what: Text };
-type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[] };
+type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
+type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[] };
 type Walk = { city: string; day: string; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
 const W = walks as unknown as Record<string, Walk>;
 
@@ -39,6 +40,8 @@ const leg = (a?: [number, number], b?: [number, number]) => {
   const dist = road < 1 ? t(lang, 'walk.m').replace('{n}', String(Math.max(50, Math.round(road * 1000 / 50) * 50))) : t(lang, 'walk.km').replace('{n}', road.toFixed(1));
   return road <= 1.5 ? { ic: '🚶', dist, min: walkMin(d) } : { ic: '🚕', dist, min: taxiMin(d) };
 };
+// keep a Chinese name on one line inside Hebrew/English text (word joiner between the characters)
+const nb = (s: string) => s.replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, '$1\u2060');
 const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(C.zh)}`;
 ---
 <Base lang={lang} title={tx(w.title, lang)} path={`walks/${id}/`} section="destinations" image={w.img} description={tx(w.hook, lang)}>
@@ -75,7 +78,21 @@ const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURICompon
                 <p class="zh" lang="zh">{s.z}</p>
               </div>
             </div>
-            <p class="wtx">{tx(s.text, lang)}</p>
+            <p class="wtx">{nb(tx(s.text, lang))}</p>
+            {s.spots && (
+              <ul class="wspots">
+                {s.spots.map((x) => { const p = x.place ? place(x.place) : null, im = x.img || p?.img; return (
+                  <li>
+                    {im ? <img src={img(im, true)} alt="" loading="lazy" width="320" height="213" /> : <span class="noimg" aria-hidden="true"><Icon name={x.ic} size={20} /></span>}
+                    <span class="wf">
+                      <b><bdi lang="en">{x.n}</bdi>{x.z && <> <span class="zh" lang="zh">{x.z}</span></>}</b>
+                      <span>{nb(tx(x.what, lang))}</span>
+                      <a class="small" href={am(x.q || p?.mapQuery || `${x.z || x.n} ${C.zh}`)} target="_blank" rel="noopener">Amap 高德</a>
+                    </span>
+                  </li>
+                ); })}
+              </ul>
+            )}
             {s.food && (
               <ul class="wfood">
                 {s.food.map((f) => { const p = place(f.place); return (
@@ -83,7 +100,7 @@ const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURICompon
                     {p?.img ? <img src={img(p.img, true)} alt="" loading="lazy" width="320" height="213" /> : <span class="noimg" aria-hidden="true"><Icon name="c_cafe" size={20} /></span>}
                     <span class="wf">
                       <b><bdi lang="en">{f.place.replace(/ · Korean$/, '').replace(/\s*\((Anfu Road|Bund|Guanxia)\)$/, '').replace(/ Anfu Road$/, '')}</bdi></b>
-                      <span>{tx(f.what, lang)}</span>
+                      <span>{nb(tx(f.what, lang))}</span>
                       {p && <a class="small" href={am(p.mapQuery || `${p.zh} ${C.zh}`)} target="_blank" rel="noopener">Amap 高德</a>}
                     </span>
                   </li>
@@ -147,6 +164,11 @@ const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURICompon
   .wleg > span { position: relative; padding-inline-start: 12px; }
   .wleg .est { font-size: 12px; opacity: .8; }
   .wleg .dots { display: block; height: 10px; }
+  .wspots { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .wspots li { display: flex; gap: 10px; align-items: center; background: var(--sage-l); border-radius: 12px; padding: 8px; }
+  .wspots img, .wspots .noimg { flex: none; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: var(--card); color: var(--forest); }
+  .wspots .wf b { color: var(--ink); }
+  .wspots .zh { font-weight: 400; font-size: 13px; }
   .wfood { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
   .wfood li { display: flex; gap: 10px; align-items: center; background: var(--terra-l); border-radius: 12px; padding: 8px; }
   .wfood img, .wfood .noimg { flex: none; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: var(--card); color: var(--terra-ink); }
