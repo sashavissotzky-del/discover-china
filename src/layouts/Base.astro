@@ -16,13 +16,17 @@ interface Props {
   /** Share preview (WhatsApp, Telegram, Facebook…): a photo id and one sentence. Defaults: the home photo and the site description. */
   image?: string;
   description?: string;
+  /** Personal pages (empty until the visitor saves a trip): kept out of search results */
+  noindex?: boolean;
 }
 
-const { lang, title, path = '', section, image = 'hero_ct', description } = Astro.props;
+const { lang, title, path = '', section, image = 'hero_ct', description, noindex = false } = Astro.props;
 const dir = languages[lang].dir;
-const pageTitle = title ? `${title} · Discover China` : t(lang, 'site.title');
+// Bidi isolates and word joiners keep Hebrew lines tidy on the page, but in a search result or a tab they are noise
+const clean = (x: string) => x.replace(/[\u2060\u2066-\u2069]/g, '');
+const pageTitle = clean(title ? `${title} · Discover China` : t(lang, 'site.title'));
 const base = (Astro.site?.origin ?? Astro.url.origin);
-const desc = description || t(lang, 'site.description');
+const desc = clean(description || t(lang, 'site.description'));
 // JPEG copies made for previews (tools/images/make_og.py): messaging apps don't always show WebP
 const shareImg = `${base}/img/og/${existsSync(`public/img/og/${image}.jpg`) ? image : 'hero_ct'}.jpg`;
 const nav = [
@@ -39,6 +43,8 @@ const nav = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
+    <link rel="canonical" href={`${base}/${lang}/${path}`} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="description" content={desc} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Discover China" />
@@ -57,7 +63,7 @@ const nav = [
     <meta name="theme-color" content="#1B201D" media="(prefers-color-scheme: dark)" />
     <link rel="preload" href={lang === 'he' ? '/fonts/assistant-hebrew-400-normal.woff2' : '/fonts/assistant-latin-400-normal.woff2'} as="font" type="font/woff2" crossorigin />
     {Object.keys(languages).map((l) => <link rel="alternate" hreflang={l} href={`${base}/${l}/${path}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${base}/`} />
+    <link rel="alternate" hreflang="x-default" href={path ? `${base}/en/${path}` : `${base}/`} />
   </head>
   <body>
     <nav class="rail" aria-label={t(lang, 'nav.main')}>

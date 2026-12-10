@@ -75,7 +75,7 @@ const data = {
 const weekdays = lang === 'he' ? ['א׳', 'ב׳', 'ג׳', 'ד׳', 'ה׳', 'ו׳', 'ש׳'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 import { routeName } from '../../../lib/routes';
 ---
-<Base lang={lang} title={t(lang, 'trip.title')} path="trip/" section="trip">
+<Base lang={lang} title={t(lang, 'trip.title')} path="trip/" section="trip" noindex>
   <h1 class="pt">{t(lang, 'trip.title')}</h1>
   <p class="muted intro">{t(lang, 'trip.intro')} <span id="saveNote" data-user={t(lang, 'trip.saveUser')}>{t(lang, 'trip.saveGuest')}</span></p>
 

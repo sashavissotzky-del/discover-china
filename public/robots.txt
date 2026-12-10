@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://discover-china.sashavissotzky.workers.dev/sitemap.xml
