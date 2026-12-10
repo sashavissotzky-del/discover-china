@@ -16,7 +16,7 @@ const lang = Astro.params.lang as Lang;
 // Shanghai first: Alex lives there and it has the most places (9.12); the rest keep their order
 const list = Object.entries(cities).sort(([a], [b]) => Number(b === 'sh') - Number(a === 'sh'));
 ---
-<Base lang={lang} title={t(lang, 'dest.title')} path="destinations/" section="destinations">
+<Base lang={lang} title={t(lang, 'dest.title')} path="destinations/" section="destinations" description={t(lang, 'seo.dest')}>
   <h1 class="pt">{t(lang, 'dest.title')}</h1>
   <p class="muted intro">{t(lang, 'dest.intro')}</p>
   <div class="grid">

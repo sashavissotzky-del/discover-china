@@ -13,6 +13,13 @@ export const ui = {
   en: {
     'site.title': 'Discover China — Smart China Travel Guide',
     'site.description': 'Free China travel guides, interactive maps, itineraries and live travel updates.',
+    // What search results and share previews show under each page title
+    'seo.dest': 'Meet some of China\'s most special cities and discover what\'s worth seeing in each one, where to stop for a meal and when it\'s nicest to visit.',
+    'seo.routes': 'China trip routes, step by step: which route suits you, how much time on the road, and how to move comfortably between the cities.',
+    'seo.prep': 'Everything worth arranging before you travel to China: visa, payment and navigation apps, internet, and what to book ahead so you arrive relaxed.',
+    'seo.contact': 'Planning a trip to China and have a question? Write to me, I\'ll be happy to help.',
+    'seo.privacy': 'Your information stays yours: what is saved in your browser, what is saved in your account, and how to delete it all in one click.',
+    'trip.dayPlan': 'day-by-day plan',
     'lang.switch': 'Language',
     'nav.home': 'Home',
     'nav.destinations': 'Destinations',
@@ -327,6 +334,12 @@ export const ui = {
   he: {
     'site.title': 'Discover China — מדריך חכם לטיול בסין',
     'site.description': 'מדריכי טיול לסין, מפות אינטראקטיביות, מסלולים ועדכונים חיים — בחינם.',
+    'seo.dest': 'הכירו כמה מהערים הכי מיוחדות בסין וגלו מה שווה לראות בכל אחת, איפה כדאי לעצור לאכול ומתי הכי נעים להגיע.',
+    'seo.routes': 'מסלולי טיול בסין צעד אחר צעד: איזה מסלול מתאים לכם, כמה זמן בדרכים, ואיך עוברים בנוחות בין הערים.',
+    'seo.prep': 'כל מה שכדאי לסדר לפני שנוסעים לסין: ויזה, אפליקציות לתשלום ולניווט, אינטרנט, ומה להזמין מראש כדי להגיע רגועים.',
+    'seo.contact': 'מתכננים טיול לסין ויש לכם שאלה? כתבו לי, ואשמח לעזור.',
+    'seo.privacy': 'המידע שלכם נשאר שלכם: מה נשמר בדפדפן, מה נשמר בחשבון, ואיך מוחקים הכול בלחיצה.',
+    'trip.dayPlan': 'תוכנית יום אחר יום',
     'lang.switch': 'שפה',
     'nav.home': 'ראשי',
     'nav.destinations': 'יעדים',

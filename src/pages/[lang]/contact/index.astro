@@ -15,7 +15,7 @@ const C = cities as Record<string, { name: string; zh: string }>;
 const order = ['bj', 'sh', 'zjj', 'ckg', 'gl', 'ys', 'gz'].filter((c) => C[c]);
 const routeCities = Object.fromEntries((routes as any[]).map((r) => [r.id, { '12': r.s12.map((x: any) => x[0]), '14': r.s14.map((x: any) => x[0]) }]));
 ---
-<Base lang={lang} title={t(lang, 'contact.nav')} path="contact/">
+<Base lang={lang} title={t(lang, 'contact.nav')} path="contact/" description={t(lang, 'seo.contact')}>
   <article class="card cbox">
     <h1>{t(lang, 'contact.title')}</h1>
     <p class="lead">{t(lang, 'contact.lead')}</p>

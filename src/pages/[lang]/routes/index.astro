@@ -75,7 +75,7 @@ const hardest = (r: R) => {
   return `${nm(l.from)} ${lang === 'he' ? '←' : '→'} ${nm(l.to)} · ${how}`;
 };
 ---
-<Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes">
+<Base lang={lang} title={t(lang, 'routes.title')} path="routes/" section="routes" description={t(lang, 'seo.routes')}>
   <h1 class="pt">{t(lang, 'routes.title')}</h1>
   <p class="muted intro">{t(lang, 'routes.intro')}</p>
   {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}

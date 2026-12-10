@@ -1,7 +1,7 @@
 ---
 // Privacy: what the site keeps, where, and how to delete it. Linked from the account menu (and needed by Google sign-in).
 import Base from '../../../layouts/Base.astro';
-import { languages, type Lang } from '../../../i18n/ui';
+import { languages, t, type Lang } from '../../../i18n/ui';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -40,7 +40,7 @@ const T = he ? {
   s5: 'Questions', p5: 'For any question about your data, write to me through the',
 };
 ---
-<Base lang={lang} title={T.title} path="privacy/">
+<Base lang={lang} title={T.title} path="privacy/" description={t(lang, 'seo.privacy')}>
   <article class="card priv">
     <h1>{T.title}</h1>
     <p class="small muted">{T.updated}</p>

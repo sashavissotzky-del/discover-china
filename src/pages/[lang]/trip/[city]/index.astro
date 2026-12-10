@@ -174,7 +174,7 @@ import bookLinks from '../../../../data/book-links.json';
 import { alertsFor, attrs, pick } from '../../../../lib/alerts';
 import { routeName } from '../../../../lib/routes';
 ---
-<Base lang={lang} title={`${lang === 'he' ? HE_CITY[id] : c.name} · ${t(lang, 'trip.title')}`} path={`trip/${id}/`} section="trip" image={SHARE_IMG[id] || banner} description={(hooks as any)[id]?.[lang]}>
+<Base lang={lang} title={`${lang === 'he' ? HE_CITY[id] : c.name}: ${t(lang, 'trip.dayPlan')}`} path={`trip/${id}/`} section="trip" image={SHARE_IMG[id] || banner} description={(hooks as any)[id]?.[lang]}>
   <nav class="crumbs small">
     <a id="crumbBack" href={`/${lang}/trip/`}>{t(lang, 'arrow.back')} <span>{t(lang, 'tc.back')}</span></a>
     <span class="muted" id="cityOf"></span>

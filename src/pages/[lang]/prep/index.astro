@@ -17,7 +17,7 @@ const fwd = t(lang, 'arrow.fwd');
 const checked = (d: string) => t(lang, 'prep.checked').replace('{d}', d);
 const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, lang), u: s.u }));
 ---
-<Base lang={lang} title={t(lang, 'nav.prep')} path="prep/" section="prep">
+<Base lang={lang} title={t(lang, 'nav.prep')} path="prep/" section="prep" description={t(lang, 'seo.prep')}>
   <h1 class="pt">{t(lang, 'nav.prep')}</h1>
   <p class="muted intro">{t(lang, 'prep.intro')}</p>
 
