@@ -40,7 +40,8 @@ const wx = wxFor(city);
   .alert .at { color: var(--terra-ink); font-size: 14px; }
   .alert .at bdi + bdi::before { content: ', '; }
   .alert .atx { font-size: 14.5px; line-height: 1.5; }
-  .alert .asrc { color: var(--muted); }
+  /* a touch darker than --muted: on the pink alert background --muted falls just under the 4.5:1 contrast minimum */
+  .alert .asrc { color: color-mix(in srgb, var(--muted) 85%, var(--ink)); }
   .alert .asrc a { color: inherit; }
   .alert.wx { background: var(--sage-l); border-inline-start-color: var(--forest); }
   .alert.wx .at { color: var(--forest); }

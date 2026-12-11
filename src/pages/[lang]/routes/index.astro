@@ -86,7 +86,8 @@ const hardest = (r: R) => {
       <button type="button" data-len="12" aria-pressed="false">12 {t(lang, 'routes.nights')}</button>
       <button type="button" data-len="14" aria-pressed="true" class="on">14 {t(lang, 'routes.nights')}</button>
     </div>
-    <button type="button" role="tab" class="rt rcmpb" data-r="cmp" aria-selected="false">{t(lang, 'routes.compareAll').replace('{n}', String(R.length))}</button>
+    <!-- A tab needs a tablist around it (screen readers); display: contents keeps the layout unchanged -->
+    <div class="rcmpw" role="tablist" aria-label={t(lang, 'routes.compareTab')}><button type="button" role="tab" class="rt rcmpb" data-r="cmp" aria-selected="false">{t(lang, 'routes.compareAll').replace('{n}', String(R.length))}</button></div>
   </div>
   <!-- Comparing lengths here never changes the saved trip; this asks first, with the return dates -->
   <div class="lenask" hidden data-btn={t(lang, 'routes.lenUpd')} data-nights={JSON.stringify(Object.fromEntries(R.map((r) => [r.id, { '12': r.s12.reduce((a, [, n]) => a + n, 0), '14': r.s14.reduce((a, [, n]) => a + n, 0) }])))}>
@@ -428,6 +429,7 @@ const hardest = (r: R) => {
   .intro { margin: 8px 0 8px; max-width: 680px; }
   .lenbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
   /* Compare: a clear action next to the trip length, not a sixth route card (review 3.12) */
+  .rcmpw { display: contents; }
   .rt.rcmpb { display: inline-flex; align-items: center; justify-content: center; margin-inline-start: auto; min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--forest);
     background: var(--card); color: var(--forest); font: 700 15px var(--f-body); cursor: pointer; }
   .rt.rcmpb[aria-selected='true'] { background: var(--forest); color: var(--on-forest); }

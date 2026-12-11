@@ -188,7 +188,9 @@ import { routeName } from '../../../../lib/routes';
       <p class="cbsub" id="cbsub"></p>
       <p class="cbsub cbwx"><span data-wx={id} data-wx-form="trip"></span></p>
     </div>
-    {cr && <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
+    {cr && (cr.href
+      ? <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>
+      : <span class="cbcr">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></span>)}
   </section>
 
   <p class="notmine card" id="notMine" hidden>

@@ -49,7 +49,9 @@ const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
       {lang === 'he' && <p class="cbnames"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p>}
       <p class="cbwx"><span data-wx={id}>{t(lang, 'dest.weather')} · <bdi dir="ltr">{c.weather.temp}</bdi> · <T v={c.weather.desc} lang={lang} /></span></p>
     </div>
-    {cr && <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
+    {cr && (cr.href
+      ? <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>
+      : <span class="cbcr">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></span>)}
   </section>
 
   {lang === 'en' && translationPending && <p class="tr-note">{t(lang, 'common.translating')}</p>}
