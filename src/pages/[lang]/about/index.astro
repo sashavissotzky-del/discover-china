@@ -1,0 +1,94 @@
+---
+// About: Alex's story, in her voice (approved 11.12.2026). Photos are hers; the family photo shows the girls from behind only.
+import Base from '../../../layouts/Base.astro';
+import { languages, t, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const he = lang === 'he';
+const T = he ? {
+  title: 'היי, אני אלכס',
+  p: [
+    'אני גרה בשנגחאי עם בעלי ושתי הבנות שלנו, ואם תשאלו אותנו, סין היא אחד המקומות הכי מפתיעים שיש.',
+    'אבל אני לא אסתיר: היומיים הראשונים שלי כאן היו הלם. הכול היה שונה ממה שהכרתי במערב. האפליקציות, האוכל, הדרך שבה הכול עובד.',
+    'ואז, לאט לאט, זה נפתח. הבנתי באילו אפליקציות משתמשים, גיליתי כמה האוכל הסיני מגוון, והתחלתי לראות עד כמה התרבות כאן עשירה ומדהימה. ומשם, פשוט נהניתי מכל רגע.',
+    'היום אנחנו יוצאים לטייל בכל הזדמנות. לפעמים זה טיול רחוק, ולפעמים מספיק אחר צהריים על האופניים, או רחוב שעוד לא פנינו אליו, כדי שסין תפתיע אותנו מחדש.',
+  ],
+  q: [
+    'את ⁦Discover China⁩ בניתי בשביל מי שקצת חושש. אני רוצה שתדעו שזה לגמרי אפשרי לטייל כאן לבד, בלי טיול מאורגן. האנשים חמים ותמיד שמחים לעזור, והטכנולוגיה של היום הופכת את הכול לפשוט הרבה יותר ממה שנדמה.',
+    'ריכזתי כאן את כל מה שהייתי רוצה לדעת ביום הראשון שלי: באילו אפליקציות להשתמש, מה לאכול, איך לעבור בין הערים, והמקומות שאנחנו הכי אוהבים.',
+    'אז קחו נשימה, התחילו לתכנן, וצאו לדרך. סין מחכה לכם.',
+  ],
+  sign: 'אלכס',
+  alt1: 'אלכס על נדנדה מעל כפר עם בתי עץ בהרים',
+  alt2: 'המשפחה יושבת על ספסל אבן מול יער, מאחור',
+  cta: 'להתחיל לתכנן', ctaHref: 'routes/', ask: 'יש לכם שאלה? כתבו לי',
+} : {
+  title: "Hi, I'm Alex",
+  p: [
+    'I live in Shanghai with my husband and our two daughters, and if you ask us, China is one of the most surprising places there is.',
+    "But I won't hide it: my first couple of days here were a shock. Everything was different from what I knew in the West. The apps, the food, the way everything works.",
+    'Then, little by little, it opened up. I learned which apps to use, discovered how varied Chinese food is, and began to see how rich and amazing the culture here is. From there, I simply enjoyed every moment.',
+    "Today we go travelling whenever we can. Sometimes it's a long trip, and sometimes an afternoon on our bikes, or a street we haven't turned into yet, is enough for China to surprise us all over again.",
+  ],
+  q: [
+    "I built Discover China for anyone who feels a little hesitant. I want you to know it's entirely possible to travel here on your own, without an organised tour. People are warm and always happy to help, and today's technology makes everything much simpler than it seems.",
+    'I gathered here everything I wish I had known on my first day: which apps to use, what to eat, how to get between cities, and the places we love most.',
+    'So take a breath, start planning, and set off. China is waiting for you.',
+  ],
+  sign: 'Alex',
+  alt1: 'Alex on a swing above a village of wooden houses in the mountains',
+  alt2: 'The family sitting on a stone wall facing a forest, seen from behind',
+  cta: 'Start planning', ctaHref: 'routes/', ask: 'Have a question? Write to me',
+};
+const img = (k: string) => ({ src: `/img/site/${k}_m.webp`, srcset: `/img/site/${k}_t.webp 320w, /img/site/${k}_m.webp 800w, /img/site/${k}.webp 1280w` });
+const a = img('about_alex'), f = img('about_family');
+---
+<Base lang={lang} title={he ? 'אודות' : 'About'} path="about/" description={t(lang, 'seo.about')} image="about_alex">
+  <article class="card about">
+    <figure class="ph main">
+      <img src={a.src} srcset={a.srcset} sizes="(min-width: 900px) 360px, 100vw" width="800" height="1000" alt={T.alt1} />
+      <figcaption>{t(lang, 'common.photo')}: Discover China</figcaption>
+    </figure>
+    <div class="txt">
+      <h1>{T.title}</h1>
+      {T.p.map((x) => <p>{x}</p>)}
+      <figure class="ph fam">
+        <img src={f.src} srcset={f.srcset} sizes="(min-width: 900px) 420px, 100vw" width="800" height="1000" alt={T.alt2} loading="lazy" />
+      </figure>
+      {T.q.map((x) => <p>{x}</p>)}
+      <p class="sign">{T.sign}</p>
+      <div class="acts">
+        <a class="b1" href={`/${lang}/${T.ctaHref}`}>{T.cta}</a>
+        <a class="b2" href={`/${lang}/contact/`}>{T.ask}</a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .about { padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .ph { margin: 0; position: relative; }
+  .ph img { display: block; width: 100%; height: auto; }
+  .main img { aspect-ratio: 4 / 5; object-fit: cover; max-height: 70vh; }
+  .ph figcaption { position: absolute; bottom: 8px; inset-inline-start: 10px; font-size: 11px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+  .txt { padding: 24px; max-width: 640px; }
+  .txt h1 { margin: 0 0 14px; }
+  .txt p { margin: 0 0 14px; font-size: 17px; line-height: 1.7; }
+  .fam { margin: 22px 0; border-radius: 16px; overflow: hidden; }
+  .fam img { aspect-ratio: 4 / 5; object-fit: cover; max-height: 520px; }
+  .sign { font-family: var(--f-head, inherit); font-weight: 700; font-size: 20px !important; color: var(--terra-solid, var(--forest)); }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .b1, .b2 { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .b1 { background: var(--forest); color: var(--on-forest); }
+  .b2 { border: 1.5px solid var(--forest); color: var(--forest); }
+  @media (min-width: 900px) {
+    .about { grid-template-columns: 360px minmax(0, 1fr); align-items: start; }
+    .main { position: sticky; top: 0; }
+    .main img { max-height: none; }
+    .txt { padding: 32px 40px; }
+    .fam { max-width: 420px; }
+  }
+</style>

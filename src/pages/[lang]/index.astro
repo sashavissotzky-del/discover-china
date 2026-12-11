@@ -109,7 +109,10 @@ const HD = {
   <section class="why">
     <h2>{t(lang, 'home.why.t')}</h2>
     <p>{t(lang, 'home.why.d')}</p>
-    <a class="wask" href={`/${lang}/contact/`}>{t(lang, 'contact.nudge.go')} {fwd}</a>
+    <div class="wlinks">
+      <a class="wask" href={`/${lang}/about/`}>{t(lang, 'home.why.more')} {fwd}</a>
+      <a class="wask" href={`/${lang}/contact/`}>{t(lang, 'contact.nudge.go')} {fwd}</a>
+    </div>
   </section>
 
   <p class="more">
@@ -274,6 +277,7 @@ const HD = {
 
   .why { margin-top: 40px; max-width: 680px; }
   .why p { font-size: 17px; line-height: 1.7; margin: 0; }
+  .wlinks { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .more { margin: 32px 0 8px; color: var(--muted); }
   .more a { color: var(--forest); font-weight: 700; }
 </style>

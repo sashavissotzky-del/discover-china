@@ -17,7 +17,7 @@ function paths(): string[] {
   const ids = Object.keys(cities as Record<string, unknown>);
   const w = Object.keys(walks).filter((k) => !k.startsWith('_'));
   return [
-    '', 'destinations/', 'routes/', 'prep/', 'contact/', 'privacy/', 'terms/',
+    '', 'destinations/', 'routes/', 'prep/', 'about/', 'contact/', 'privacy/', 'terms/',
     ...ids.map((id) => `destinations/${id}/`),
     ...ids.map((id) => `trip/${id}/`),
     ...w.map((id) => `walks/${id}/`),
