@@ -1,0 +1,57 @@
+---
+// Terms of use. Short, in the site's own voice, based on what similar travel sites include (11.12.2026).
+// When the first affiliate link goes live, add the disclosure section here (see "rules" doc in the project).
+import Base from '../../../layouts/Base.astro';
+import { languages, t, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const he = lang === 'he';
+const T = he ? {
+  title: 'תנאי שימוש',
+  updated: 'עודכן 11.12.2026',
+  sec: [
+    ['כללי', 'Discover China הוא אתר מידע ותכנון לטיולים בסין. השימוש באתר מהווה הסכמה לתנאים אלה.'],
+    ['מידע כללי בלבד', 'התכנים באתר נכתבו בתום לב ומבוססים על מקורות רשמיים, על ניסיון אישי ועל המלצות מטיילים. מחירים, שעות פתיחה, מועדי הזמנה, דרישות ויזה ותנאי תחבורה משתנים לעיתים קרובות, ולכן מומלץ לאמת פרטים חשובים מול המקור הרשמי לפני הזמנה או יציאה לדרך. המידע אינו מהווה ייעוץ משפטי, רפואי או ייעוץ בנושא אשרות.'],
+    ['אחריות', 'השימוש במידע ובכלים שבאתר הוא באחריות המשתמש. האתר אינו אחראי לנזק, להוצאה או לשינוי בתוכניות שנגרמו כתוצאה מהסתמכות על המידע.'],
+    ['הזמנות וקישורים חיצוניים', 'הקישורים לאתרים חיצוניים, כמו אתרי אטרקציות, ⁦Trip.com⁩ ו־⁦Booking.com⁩, נועדו לנוחיותכם. ההזמנה מתבצעת מול אותו אתר, ועליה חלים התנאים ומדיניות הפרטיות שלו. האתר אינו צד להזמנה ואינו אחראי לתוכנם של אתרים חיצוניים.'],
+    ['זכויות יוצרים', 'התכנים והתמונות באתר מיועדים לשימוש אישי בלבד, ואין להעתיק אותם או לעשות בהם שימוש מסחרי ללא אישור. לתמונות ממקורות חיצוניים מצוינים הצלם והרישיון.'],
+    ['חשבון משתמש', 'החשבון נועד לשמירת הטיול שלכם. אפשר למחוק אותו בכל עת, כמפורט בדף הפרטיות.'],
+    ['שינויים', 'התנאים עשויים להתעדכן מעת לעת. תאריך העדכון האחרון מופיע בראש הדף.'],
+    ['דין ושיפוט', 'על תנאים אלה יחול הדין הישראלי בלבד, וסמכות השיפוט הבלעדית בכל עניין הנוגע לאתר נתונה לבתי המשפט המוסמכים בתל אביב־יפו.'],
+  ],
+  contact: 'לכל שאלה אפשר לפנות דרך', contactLink: 'טופס יצירת הקשר', privacy: 'פרטיות',
+} : {
+  title: 'Terms of use',
+  updated: 'Updated 11.12.2026',
+  sec: [
+    ['General', 'Discover China is an information and planning site for travel in China. By using the site you agree to these terms.'],
+    ['General information only', 'The content on the site is written in good faith and based on official sources, personal experience and travellers\' recommendations. Prices, opening hours, booking windows, visa requirements and transport conditions change often, so please check important details with the official source before booking or setting off. The information is not legal, medical or visa advice.'],
+    ['Responsibility', 'You use the information and tools on the site at your own responsibility. The site is not responsible for any damage, expense or change of plans caused by relying on the information.'],
+    ['Bookings and external links', 'Links to external sites, such as attraction sites, Trip.com and Booking.com, are there for your convenience. The booking is made with that site, and its own terms and privacy policy apply. The site is not a party to the booking and is not responsible for the content of external sites.'],
+    ['Copyright', 'The content and photos on the site are for personal use only, and may not be copied or used commercially without permission. Photos from external sources show the photographer and the licence.'],
+    ['User account', 'The account is there to save your trip. You can delete it at any time, as described on the privacy page.'],
+    ['Changes', 'These terms may be updated from time to time. The date of the last update appears at the top of the page.'],
+    ['Governing law', 'These terms are governed by the laws of the State of Israel only, and the competent courts in Tel Aviv-Yafo have exclusive jurisdiction in any matter relating to the site.'],
+  ],
+  contact: 'For any question, write to me through the', contactLink: 'contact form', privacy: 'Privacy',
+};
+---
+<Base lang={lang} title={T.title} path="terms/" description={t(lang, 'seo.terms')}>
+  <article class="card terms">
+    <h1>{T.title}</h1>
+    <p class="small muted">{T.updated}</p>
+    {T.sec.map(([h, p]) => (<><h2>{h}</h2><p>{p}</p></>))}
+    <h2>{he ? 'שאלות' : 'Questions'}</h2>
+    <p>{T.contact} <a href={`/${lang}/contact/`}>{T.contactLink}</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .terms { padding: 24px; max-width: 720px; }
+  .terms h1 { margin: 0 0 4px; }
+  .terms h2 { font-size: 18px; margin: 22px 0 6px; }
+  .terms p { margin: 0; }
+</style>
