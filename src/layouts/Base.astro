@@ -147,5 +147,7 @@ const nav = [
     // Coming back with the browser's Back button can show a page from the cache with old dates or bookings: reload it, so every page shows the same trip
     addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   </script>
+    <!-- Cloudflare Web Analytics: page views only, no cookies, no personal data (see the privacy page) -->
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0eb3cd20dd30458ea14f11971c2e0bb1"}'></script>
 </body>
 </html>
