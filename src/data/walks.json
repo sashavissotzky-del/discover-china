@@ -472,19 +472,20 @@
         }
       },
       {
-        "n": "Yuandang Xiaoguan",
-        "z": "鼋荡小馆",
-        "q": "鼋荡小馆",
+        "n": "Riyuedao Coffee Bookhouse",
+        "z": "日月岛咖啡书屋",
+        "q": "日月岛咖啡书屋",
         "qc": "苏州",
         "text": {
-          "he": "לאורך הדרך יש בתי קפה לעצירה קצרה עם קפה ומאפה. אין מסלול מעגלי קצר יותר, לכן מי שלא רוצה את כל הסיבוב יכול לרכוב עד כאן ולחזור באותה דרך.",
-          "en": "Along the way there are cafés for a short stop with coffee and a pastry. There's no shorter loop, so if you don't want the full ride, cycle as far as here and come back the same way."
+          "he": "עצרנו לקפה בבית הקפה והספרים שעל שפת האגם, עם חלונות גדולים אל העצים והמים. אין מסלול מעגלי קצר יותר, לכן מי שלא רוצה את כל הסיבוב יכול לרכוב עד כאן ולחזור באותה דרך.",
+          "en": "We stopped for coffee at this lakeside café and bookshop, with big windows onto the trees and water. There is no shorter loop, so if you don't want the full ride, cycle this far and come back the same way."
         },
         "img": "sh_yd_coffee",
         "mv": {
           "he": "🚲 על המסלול",
           "en": "🚲 along the loop"
-        }
+        },
+        "amap": "https://surl.amap.com/1kJLLzBU157a0"
       },
       {
         "n": "Qushui Shanwan · Pause SPACE",
