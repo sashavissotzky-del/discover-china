@@ -342,5 +342,85 @@
   "sh_yd_area": {
     "file": "img/site/sh_yd_area.webp",
     "credit": "Amap 高德"
+  },
+  "sh_xj_banner": {
+    "file": "img/site/sh_xj_banner.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_gate": {
+    "file": "img/site/sh_xj_gate.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_hotel": {
+    "file": "img/site/sh_xj_hotel.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_stage": {
+    "file": "img/site/sh_xj_stage.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_coffee": {
+    "file": "img/site/sh_xj_coffee.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_bridge": {
+    "file": "img/site/sh_xj_bridge.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_food": {
+    "file": "img/site/sh_xj_food.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_tea": {
+    "file": "img/site/sh_xj_tea.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_show": {
+    "file": "img/site/sh_xj_show.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g1": {
+    "file": "img/site/sh_xj_g1.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g2": {
+    "file": "img/site/sh_xj_g2.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g3": {
+    "file": "img/site/sh_xj_g3.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g4": {
+    "file": "img/site/sh_xj_g4.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g5": {
+    "file": "img/site/sh_xj_g5.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g6": {
+    "file": "img/site/sh_xj_g6.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g7": {
+    "file": "img/site/sh_xj_g7.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g8": {
+    "file": "img/site/sh_xj_g8.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g9": {
+    "file": "img/site/sh_xj_g9.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_g10": {
+    "file": "img/site/sh_xj_g10.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_area": {
+    "file": "img/site/sh_xj_area.webp",
+    "credit": "Amap 高德"
   }
 }

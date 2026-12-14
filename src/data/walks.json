@@ -611,5 +611,173 @@
         "en": "The area: the lake and the bike rental (元荡湾游客服务中心) at the bottom, and the Zhouzhuang water town (周庄镇) top left"
       }
     }
+  },
+  "sh-xijiang": {
+    "city": "sh",
+    "kind": "trip",
+    "img": "sh_xj_banner",
+    "title": {
+      "he": "שני לילות בכפר המיאו",
+      "en": "Two nights in a Miao village"
+    },
+    "sub": {
+      "he": "⁦西江千户苗寨⁩ · מחוז ⁦Guizhou⁩",
+      "en": "西江千户苗寨 · Guizhou province"
+    },
+    "hook": {
+      "he": "נסענו 8 שעות ברכבת המהירה משנגחאי, והבנות כל כך נהנו שלא הרגשנו את השעות. הכפר קסום: אלפי בתי עץ על צלע ההר, נהר עם גשרים מקורים, ואווירה שאין בשום מקום אחר. הגענו בדצמבר, ושדות האורז כבר היו ריקים, אבל לא היה חסר לנו כלום. פגשנו אנשים מדהימים, ונהג המונית שלנו היה כל כך אדיב שנשארנו איתו בקשר. הוא אפילו לקח אותנו לטיול בכפר שלו, כחצי שעה מכאן.",
+      "en": "We took the 8-hour high-speed train from Shanghai, and the girls enjoyed it so much we hardly felt the time. The village is magical: thousands of wooden houses on the hillside, a river with covered bridges, and an atmosphere like nowhere else. We came in December, when the rice fields were already bare, but we didn't miss a thing. We met wonderful people, and our taxi driver was so kind that we stayed in touch. He even took us to visit his own village, about half an hour away."
+    },
+    "facts": {
+      "start": {
+        "he": "שנגחאי · רכבת מהירה, כ־8 שעות",
+        "en": "Shanghai · high-speed train, about 8 hours"
+      },
+      "end": {
+        "he": "⁦西江千户苗寨⁩, Guizhou, וחזרה ברכבת",
+        "en": "西江千户苗寨, Guizhou, then back by train"
+      },
+      "dist": {
+        "he": "שני לילות בכפר",
+        "en": "Two nights in the village"
+      },
+      "time": {
+        "he": "לשדות זהובים: סוף ספטמבר עד אמצע אוקטובר · מתאים למשפחות",
+        "en": "For golden rice fields: late September to mid-October · good for families"
+      }
+    },
+    "area": {
+      "img": "sh_xj_area",
+      "cap": {
+        "he": "מפת הכפר: המלון, המסעדה והנקודות שלנו",
+        "en": "The village: our hotel, the restaurant and our spots"
+      }
+    },
+    "stops": [
+      {
+        "dh": {
+          "he": "יום 1: הדרך לכפר",
+          "en": "Day 1: getting there"
+        },
+        "n": "High-speed train from Shanghai",
+        "z": "上海 → 西江",
+        "ic": "t_train",
+        "text": {
+          "he": "כ־8 שעות ברכבת המהירה, ובכל זאת עברו מהר. הבנות שיחקו בטאבלט ובמשחקים שהבאנו, ואנחנו נהנינו מהנוף.",
+          "en": "About 8 hours on the high-speed train, and still it flew by. The girls played on the tablet and with the games we brought, and we enjoyed the views."
+        }
+      },
+      {
+        "n": "Xijiang Qianhu Miao Village",
+        "z": "西江千户苗寨",
+        "img": "sh_xj_gate",
+        "q": "西江千户苗寨",
+        "qc": "黔东南",
+        "mv": {
+          "he": "🚕 מונית מתחנת הרכבת",
+          "en": "🚕 taxi from the station"
+        },
+        "text": {
+          "he": "בכניסה לכפר עוברים לשאטל פנימי שמעלה פנימה. בכפר גרים יותר מ־6,000 תושבים, כמעט כולם בני המיאו. השם ⁦千户⁩ פירושו \"אלף משקי בית\".",
+          "en": "At the entrance you switch to the village's own shuttle. More than 6,000 people live here, almost all of them Miao, and 千户 in the name means \"a thousand households\"."
+        }
+      },
+      {
+        "n": "Xijiang Sanchun Liji Garden Meisu",
+        "z": "西江三春里·季花园美宿",
+        "img": "sh_xj_hotel",
+        "amap": "https://surl.amap.com/2AjRNkT81998a",
+        "mv": {
+          "he": "🚌 שאטל פנימי",
+          "en": "🚌 village shuttle"
+        },
+        "text": {
+          "he": "המלון שלנו, ממש ליד תצפית הכפר הראשית, ובכל זאת שקט. מהחלון רואים את הבתים על ההר ואת הטרסות. שילמנו כ־¥727 ללילה בדצמבר 2025. היום יש באתר מחירים גם עם חוויית תלבושת מיאו וסדנת צביעת בדים.",
+          "en": "Our hotel, right by the village's main viewpoint, yet quiet. From the window you see the houses on the hill and the terraces. We paid about ¥727 a night in December 2025. Today some rates include a Miao costume experience and a fabric-dyeing workshop."
+        }
+      },
+      {
+        "n": "Beautiful Xijiang show",
+        "z": "美丽西江表演场",
+        "img": "sh_xj_stage",
+        "amap": "https://surl.amap.com/2bmSUrSy1p8SS",
+        "mv": {
+          "he": "🚶 ברגל בכפר",
+          "en": "🚶 on foot in the village"
+        },
+        "text": {
+          "he": "מופע ריקודים ומוזיקה של בני המיאו, בתלבושות עם כתרי כסף וחלילי במבוק. היה נורא נחמד. לפי Amap, כרטיס למופע הערב מ־¥128 (דצמבר 2026).",
+          "en": "A Miao music and dance show, with silver headdresses and bamboo pipes. It was really lovely. According to Amap, an evening-show ticket starts at ¥128 (December 2026)."
+        }
+      },
+      {
+        "dh": {
+          "he": "יום 2: בכפר",
+          "en": "Day 2: in the village"
+        },
+        "n": "Cunshang Shufang",
+        "z": "村上书房·美术馆",
+        "img": "sh_xj_coffee",
+        "amap": "https://surl.amap.com/2ACCS2zw12g3O",
+        "text": {
+          "he": "קפה מול כל הכפר. גלריה וחדר קריאה על צלע ההר, עם נדנדה מעל הבתים. הכניסה חינם, פתוח ⁦08:30–21:00⁩. העלייה בשביל קצת מתישה.",
+          "en": "Coffee facing the whole village. A gallery and reading room on the hillside, with a swing over the houses. Free entry, open 08:30–21:00. The path up is a bit of a climb."
+        }
+      },
+      {
+        "n": "Wind-and-rain bridges",
+        "z": "风雨桥",
+        "img": "sh_xj_bridge",
+        "q": "西江千户苗寨 风雨桥",
+        "qc": "黔东南",
+        "mv": {
+          "he": "🚶 ירידה ברגל",
+          "en": "🚶 walking down"
+        },
+        "text": {
+          "he": "למטה, לאורך הנהר, נמצאים הגשרים המקורים מעץ. שווה להסתובב בסמטאות, בחנויות התה ובחנות הבדים בכחול־לבן.",
+          "en": "Down by the river are the covered wooden bridges. Wander the lanes, the tea shops and the blue-and-white fabric shop."
+        }
+      },
+      {
+        "n": "Shanfang Panoramic Restaurant",
+        "z": "山房全景餐厅",
+        "img": "sh_xj_food",
+        "amap": "https://surl.amap.com/9a1xNQa1f42F",
+        "mv": {
+          "he": "🚶 ברגל",
+          "en": "🚶 on foot"
+        },
+        "text": {
+          "he": "ארוחה עם נוף לכפר, והיה טעים מאוד. לפי Amap, כ־¥62 לאדם. המנות הפופולריות שם: מרק דגים חמוץ של המיאו, בשר בקר מוקפץ ופטריות במלח ופלפל.",
+          "en": "A meal with a view of the village, and it was delicious. According to Amap, about ¥62 per person. Popular dishes there: Miao sour-soup fish, stir-fried beef and salt-and-pepper mushrooms."
+        }
+      },
+      {
+        "dh": {
+          "he": "וגם: הכפר של הנהג",
+          "en": "And: our driver's village"
+        },
+        "n": "A local village",
+        "z": "苗寨",
+        "ic": "pin",
+        "text": {
+          "he": "נהג המונית שלנו היה כל כך אדיב שנשארנו איתו בקשר. הוא לקח אותנו לכפר שלו, כחצי שעה נסיעה מכאן, לטיול אותנטי לגמרי. זה היה אחד הרגעים הכי מיוחדים בטיול.",
+          "en": "Our taxi driver was so kind that we stayed in touch. He took us to his own village, about half an hour's drive away, for a completely authentic visit. It was one of the most special moments of the trip."
+        }
+      }
+    ],
+    "photos": [
+      "sh_xj_g1",
+      "sh_xj_g2",
+      "sh_xj_g3",
+      "sh_xj_g4",
+      "sh_xj_g5",
+      "sh_xj_g6",
+      "sh_xj_g7",
+      "sh_xj_g8",
+      "sh_xj_g9",
+      "sh_xj_g10"
+    ]
   }
 }
