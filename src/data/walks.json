@@ -758,12 +758,18 @@
           "he": "וגם: הכפר של הנהג",
           "en": "And: our driver's village"
         },
-        "n": "A local village",
-        "z": "苗寨",
-        "ic": "pin",
+        "n": "Beijian Village",
+        "z": "北建古村落",
         "text": {
-          "he": "נהג המונית שלנו היה כל כך אדיב שנשארנו איתו בקשר. הוא לקח אותנו לכפר שלו, כחצי שעה נסיעה מכאן, לטיול אותנטי לגמרי. זה היה אחד הרגעים הכי מיוחדים בטיול.",
-          "en": "Our taxi driver was so kind that we stayed in touch. He took us to his own village, about half an hour's drive away, for a completely authentic visit. It was one of the most special moments of the trip."
+          "he": "נהג המונית שלנו היה כל כך אדיב שנשארנו איתו בקשר, והוא לקח אותנו לכפר שלו. הגענו בדיוק ביום החגיגה לפתיחת עונת הכדורסל ולחנוכת המגרש החדש. בכניסה קיבלו את פנינו נשים בתלבושות המסורתיות עם קערות של יין אורז, ואחר כך כל הכפר צעד בתהלוכה עם חלילי במבוק. אכלנו איתם ארוחה תחת העץ הענק בכיכר. אחד הרגעים הכי מיוחדים בטיול.",
+          "en": "Our taxi driver was so kind that we stayed in touch, and he took us to his own village. We arrived on the very day they celebrated the start of the basketball season and the opening of the new court. At the gate, women in traditional dress welcomed us with bowls of rice wine, and then the whole village marched in a procession with bamboo pipes. We shared a meal with them under the huge tree in the square. One of the most special moments of the trip."
+        },
+        "img": "sh_xj_corn",
+        "q": "北建古村落",
+        "qc": "雷山县",
+        "mv": {
+          "he": "🚕 כחצי שעה ברכב",
+          "en": "🚕 about half an hour by car"
         }
       }
     ],
@@ -777,7 +783,13 @@
       "sh_xj_g7",
       "sh_xj_g8",
       "sh_xj_g9",
-      "sh_xj_g10"
+      "sh_xj_g10",
+      "sh_xj_v1",
+      "sh_xj_v2",
+      "sh_xj_v3",
+      "sh_xj_v4",
+      "sh_xj_v5",
+      "sh_xj_v6"
     ]
   }
 }

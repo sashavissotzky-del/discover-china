@@ -422,5 +422,33 @@
   "sh_xj_area": {
     "file": "img/site/sh_xj_area.webp",
     "credit": "Amap 高德"
+  },
+  "sh_xj_corn": {
+    "file": "img/site/sh_xj_corn.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_v1": {
+    "file": "img/site/sh_xj_v1.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_v2": {
+    "file": "img/site/sh_xj_v2.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_v3": {
+    "file": "img/site/sh_xj_v3.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_v4": {
+    "file": "img/site/sh_xj_v4.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_v5": {
+    "file": "img/site/sh_xj_v5.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_xj_v6": {
+    "file": "img/site/sh_xj_v6.webp",
+    "credit": "@|אלכס, 12.2025"
   }
 }
