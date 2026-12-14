@@ -454,7 +454,8 @@
         "mv": {
           "he": "🚕 כ־12 דק׳ במונית",
           "en": "🚕 about 12 min by taxi"
-        }
+        },
+        "amap": "https://surl.amap.com/3xf1NcOI9jl"
       },
       {
         "n": "Yuandang Lake loop",
@@ -486,7 +487,7 @@
           "he": "🚲 על המסלול",
           "en": "🚲 along the loop"
         },
-        "amap": "https://surl.amap.com/1kJLLzBU157a0"
+        "amap": "https://surl.amap.com/2sKQW2zw85Lh"
       },
       {
         "n": "Qushui Shanwan · Pause SPACE",
@@ -501,7 +502,8 @@
         "mv": {
           "he": "🚕 כ־15 דק׳ נסיעה",
           "en": "🚕 about 15 min by car"
-        }
+        },
+        "amap": "https://surl.amap.com/2t6fjrMKw1Bf"
       },
       {
         "n": "Yuanye Xueshe",
@@ -547,7 +549,8 @@
         "mv": {
           "he": "🚕 כ־30 דק׳ נסיעה",
           "en": "🚕 about 30 min by car"
-        }
+        },
+        "amap": "https://surl.amap.com/2TGf13AE8xa"
       },
       {
         "n": "Back to Shanghai",
@@ -578,7 +581,8 @@
         "mv": {
           "he": "🚇 קו 17",
           "en": "🚇 Line 17"
-        }
+        },
+        "amap": "https://surl.amap.com/1HaRBiS21g1yy"
       }
     ],
     "photos": [
