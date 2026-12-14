@@ -217,7 +217,11 @@
           }
         ]
       }
-    ]
+    ],
+    "linkName": {
+      "he": "מסלול ההליכה ב־⁦Wukang Road⁩",
+      "en": "My walk on Wukang Road"
+    }
   },
   "sh-huaihai": {
     "city": "sh",
@@ -384,6 +388,10 @@
           }
         ]
       }
-    ]
+    ],
+    "linkName": {
+      "he": "מסלול ההליכה ב־⁦Huaihai Road⁩",
+      "en": "My walk on Huaihai Road"
+    }
   }
 }

@@ -250,8 +250,8 @@ import { routeName } from '../../../../lib/routes';
               </span></p>
               <p><Icon name="nav" size={16} /><T v={sm.move} lang={lang} /></p>
             </div>
-            {Object.entries(walks as Record<string, any>).filter(([k, w]) => w.city === id && w.day === d.id).map(([k]) => (
-              <a class="dwalk" href={`/${lang}/walks/${k}/`}>{t(lang, 'walk.story')} {t(lang, 'arrow.fwd')}</a>
+            {Object.entries(walks as Record<string, any>).filter(([k, w]) => w.city === id && w.day === d.id).map(([k, w]) => (
+              <a class="dwalk" href={`/${lang}/walks/${k}/`}>{w.linkName ? tx(w.linkName, lang) : t(lang, 'walk.story')} {t(lang, 'arrow.fwd')}</a>
             ))}
             {(dayMaps as any)[id]?.[d.id] && (() => {
               const pts = (dayMaps as any)[id][d.id].points.map((p: any) => ({ stop: p.stop, ll: p.ll, v: p.v, via: p.via, label: p.label ? tx(p.label, lang) : '' }));
