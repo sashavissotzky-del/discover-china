@@ -69,3 +69,7 @@ img { max-width: 100%; display: block; }
     display: inline-flex; align-items: center; min-height: 44px;
   }
 }
+
+/* Pinyin under Chinese names (src/lib/py.ts): same font as the site, aligned with the Chinese above it */
+.zh .py, .py { font-family: var(--f-body); font-style: normal; font-weight: 400; letter-spacing: .01em; }
+[dir="rtl"] p.zh .py, [dir="rtl"] .zhl .py { text-align: right; }

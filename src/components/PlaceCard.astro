@@ -32,6 +32,7 @@ const cr = credit(p.img, lang);
 const pics = p.img ? gallery(p.img) : [];
 const zhParts = p.zh ? p.zh.split(/ ?· ?/) : [];
 const q = p.mapQuery || `${p.name}, ${cityName}`;
+import { py } from '../lib/py';
 ---
 <article class="pcard card" data-cat={p.cat} data-must={must ? '1' : undefined} data-area={((p as any).area || []).join(' ') || undefined}>
   <div class="pimg">
@@ -55,7 +56,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
     {alerts.map((a) => <span class="atag" {...attrs(a)}>{t(lang, 'alert.title')}: {pick(a.short, lang)}</span>)}
     {zhParts.length > 0 && (
       <p class="zhl">{zhParts.map((z) => (
-        <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}</span><button type="button" class="cp" data-cp={z} title={t(lang, 'common.copy')} aria-label={t(lang, 'common.copy')}>⧉</button></span>
+        <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}<small class="py" lang="zh-Latn" dir="ltr">{py(z)}</small></span><button type="button" class="cp" data-cp={z} title={t(lang, 'common.copy')} aria-label={t(lang, 'common.copy')}>⧉</button></span>
       ))}</p>
     )}
     <p class="meta">{t(lang, `cat.${p.cat}` as UIKey)}{p.time && <> · <T v={p.time} lang={lang} /></>}</p>
@@ -106,6 +107,7 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
     font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
   .pb { padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .pb h3 { font-size: 20px; }
+  .zh .py { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
   .zhl { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); }
   .zhi { display: inline-flex; align-items: center; gap: 2px; }
   .cp { border: 0; background: none; color: var(--muted); cursor: pointer; min-width: 28px; min-height: 28px; border-radius: 8px; font-size: 14px; }

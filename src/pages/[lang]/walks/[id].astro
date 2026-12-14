@@ -45,6 +45,7 @@ const leg = (a?: [number, number], b?: [number, number]) => {
 const nb = (s: string) => s.replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, '$1\u2060');
 const am = (q: string, c?: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(c || C.zh)}`;
 const isTrip = w.kind === 'trip';
+import { py } from '../../../lib/py';
 ---
 <Base lang={lang} title={tx(w.title, lang)} path={`walks/${id}/`} section="destinations" image={w.img} description={tx(w.hook, lang)}>
   <p class="crumbs small"><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · {t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</p>
@@ -86,7 +87,7 @@ const isTrip = w.kind === 'trip';
               </span>
               <div class="wsb">
                 <h2><bdi lang="en">{s.n}</bdi></h2>
-                <p class="zh" lang="zh">{s.z}</p>
+                <p class="zh" lang="zh">{s.z}{py(s.z) && <small class="py" lang="zh-Latn" dir="ltr">{py(s.z)}</small>}</p>
               </div>
             </div>
             <p class="wtx">{nb(tx(s.text, lang))}</p>
@@ -98,7 +99,7 @@ const isTrip = w.kind === 'trip';
                   <li>
                     {im ? <img src={img(im, true)} alt="" loading="lazy" width="320" height="213" /> : <span class="noimg" aria-hidden="true"><Icon name={x.ic} size={20} /></span>}
                     <span class="wf">
-                      <b><bdi lang="en">{x.n}</bdi>{x.z && <> <span class="zh" lang="zh">{x.z}</span></>}</b>
+                      <b><bdi lang="en">{x.n}</bdi>{x.z && <> <span class="zh" lang="zh">{x.z}</span> <small class="py" lang="zh-Latn" dir="ltr">{py(x.z)}</small></>}</b>
                       <span>{nb(tx(x.what, lang))}</span>
                       <a class="small" href={am(x.q || p?.mapQuery || `${x.z || x.n} ${C.zh}`)} target="_blank" rel="noopener">Amap 高德</a>
                     </span>
@@ -199,6 +200,8 @@ const isTrip = w.kind === 'trip';
   .wsb { min-width: 0; }
   .ws h2 { font-size: 18px; margin: 0; line-height: 1.3; }
   .zh { color: var(--muted); font-size: 14px; margin: 2px 0 6px; }
+  .zh .py { display: block; font-size: 12px; }
+  .wspots .py { font-weight: 400; font-size: 12px; color: var(--muted); }
   .wtx { margin: 10px 0 0; line-height: 1.6; font-size: 15px; }
   .wleg { display: flex; align-items: center; min-height: 40px; padding-inline-start: 47px; color: var(--muted); font-size: 14px; position: relative; }
   .wleg::before { content: ''; position: absolute; inset-inline-start: 47px; top: 0; bottom: 0; border-inline-start: 2px dotted #b9c6bd; }
