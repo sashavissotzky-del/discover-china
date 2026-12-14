@@ -14,7 +14,7 @@ import { km, walkMin, taxiMin } from '../../../lib/distance';
 
 type Food = { place: string; what: Text };
 type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
-type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; q?: string; qc?: string; dh?: Text };
+type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; ic?: string; mv?: Text; q?: string; qc?: string; dh?: Text };
 type Walk = { city: string; day?: string; kind?: string; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
 const W = walks as unknown as Record<string, Walk>;
 
@@ -68,11 +68,11 @@ const isTrip = w.kind === 'trip';
       <ol class="wstops">
         {w.stops.map((s, k) => { const im = stopImg(s), lg = k > 0 ? leg(w.stops[k - 1].ll, s.ll) : null; return (<>
           {s.dh && <li class="wday"><h2>{tx(s.dh, lang)}</h2></li>}
-          {k > 0 && !s.dh && <li class="wleg" aria-hidden={lg ? undefined : 'true'}>{lg ? <span>{lg.ic} {lg.dist} · {t(lang, 'walk.min').replace('{n}', String(lg.min))} <span class="est">({t(lang, 'walk.est')})</span></span> : <span class="dots"></span>}</li>}
+          {k > 0 && !s.dh && <li class="wleg" aria-hidden={lg || s.mv ? undefined : 'true'}>{lg ? <span>{lg.ic} {lg.dist} · {t(lang, 'walk.min').replace('{n}', String(lg.min))} <span class="est">({t(lang, 'walk.est')})</span></span> : s.mv ? <span>{tx(s.mv, lang)}</span> : <span class="dots"></span>}</li>}
           <li class="wcard">
             <div class="ws">
               <span class="wthumb">
-                {im ? <img src={img(im, true)} alt="" loading="lazy" width="320" height="213" /> : <span class="noimg" aria-hidden="true"><Icon name="pin" size={22} /></span>}
+                {im ? <img src={img(im, true)} alt="" loading="lazy" width="320" height="213" /> : <span class="noimg" aria-hidden="true"><Icon name={s.ic || 'pin'} size={22} /></span>}
                 <span class="wn">{k + 1}</span>
               </span>
               <div class="wsb">

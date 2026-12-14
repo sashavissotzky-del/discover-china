@@ -304,5 +304,21 @@
   "sh_yd_route": {
     "file": "img/site/sh_yd_route.webp",
     "credit": "@|אלכס, 10.2026"
+  },
+  "sh_yd_banner": {
+    "file": "img/site/sh_yd_banner.webp",
+    "credit": "@|אלכס, 10.2026"
+  },
+  "sh_yd_coffee": {
+    "file": "img/site/sh_yd_coffee.webp",
+    "credit": "@|אלכס, 10.2026"
+  },
+  "sh_yd_hotel": {
+    "file": "img/site/sh_yd_hotel.webp",
+    "credit": "@|אלכס, 10.2026"
+  },
+  "sh_yd_alley": {
+    "file": "img/site/sh_yd_alley.webp",
+    "credit": "@|אלכס, 10.2026"
   }
 }

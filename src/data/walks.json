@@ -397,7 +397,7 @@
   "sh-yuandang": {
     "city": "sh",
     "kind": "trip",
-    "img": "sh_yd_bridge",
+    "img": "sh_yd_banner",
     "title": {
       "he": "סוף שבוע פעיל: אופניים סביב אגם ⁦Yuandang⁩ ועיירת המים ⁦Zhouzhuang⁩",
       "en": "An active weekend: cycling around Yuandang Lake and the Zhouzhuang water town"
@@ -449,6 +449,10 @@
         "text": {
           "he": "שכרנו שלושה זוגות אופניים לכ־3 שעות, בערך ¥98 כל אחד, ומשלמים כשמחזירים. הקטנה, בת 4 באותו זמן, ישבה בעגלה נגררת שקיבלנו בלי תוספת. זה היה הסידור המושלם בשבילנו.",
           "en": "We rented three bikes for about 3 hours, roughly ¥98 each, paid when you return them. Our youngest, 4 at the time, rode in a trailer that came at no extra cost. It was the perfect setup for us."
+        },
+        "mv": {
+          "he": "🚕 כ־12 דק׳ במונית",
+          "en": "🚕 about 12 min by taxi"
         }
       },
       {
@@ -461,7 +465,11 @@
           "he": "המסלול המעגלי הוא כ־22 ק״מ. 🔶 חלק מהמסלול המלא עובר בכביש, אז כדאי לשים לב לסימון. למי שמעדיף מסלול בטוח יותר, אפשר לרכוב רק לאורך האגם.",
           "en": "The loop is about 22 km. 🔶 Part of the full loop runs along a road, so watch the signs. If you prefer a safer ride, you can stay along the lake only."
         },
-        "map": "sh_yd_route"
+        "map": "sh_yd_route",
+        "mv": {
+          "he": "🚲 יוצאים לרכוב",
+          "en": "🚲 off on the bikes"
+        }
       },
       {
         "n": "Yuandang Xiaoguan",
@@ -471,17 +479,26 @@
         "text": {
           "he": "לאורך הדרך יש בתי קפה לעצירה קצרה עם קפה ומאפה. אין מסלול מעגלי קצר יותר, לכן מי שלא רוצה את כל הסיבוב יכול לרכוב עד כאן ולחזור באותה דרך.",
           "en": "Along the way there are cafés for a short stop with coffee and a pastry. There's no shorter loop, so if you don't want the full ride, cycle as far as here and come back the same way."
+        },
+        "img": "sh_yd_coffee",
+        "mv": {
+          "he": "🚲 על המסלול",
+          "en": "🚲 along the loop"
         }
       },
       {
         "n": "Qushui Shanwan · Pause SPACE",
         "z": "曲水善湾·暂停SPACE",
-        "img": "sh_yd_garden",
+        "img": "sh_yd_hotel",
         "q": "曲水善湾·暂停SPACE",
         "qc": "苏州",
         "text": {
           "he": "כ־15 דקות נסיעה מנקודת ההשכרה. כדי לא לחזור הביתה באותו ערב ישנו כאן, והרגשנו ממש בכפר: שדות עם גידולים, בעלי חיים, פעילויות חקלאיות לילדים, אנשים סופר נחמדים. הבנות עפו על המגלשה שיורדת מהקומה הראשונה ישר לחצר.",
           "en": "About 15 minutes' drive from the rental. So we wouldn't have to head home that evening we stayed here, and it felt like real village life: fields of crops, animals, farm activities for kids, and super friendly people. The girls flew down the slide from the first floor straight into the yard."
+        },
+        "mv": {
+          "he": "🚕 כ־15 דק׳ נסיעה",
+          "en": "🚕 about 15 min by car"
         }
       },
       {
@@ -493,6 +510,10 @@
         "text": {
           "he": "ליד המלון: פיקניק תחת העצים על שפת האגם, עם בית קפה שצופה למים. מקום יפה לשבת בו לפני השקיעה.",
           "en": "Near the hotel: a picnic under the trees by the lake, with a café looking out over the water. A lovely spot to sit before sunset."
+        },
+        "mv": {
+          "he": "🚶 ליד המלון",
+          "en": "🚶 near the hotel"
         }
       },
       {
@@ -507,7 +528,8 @@
         "text": {
           "he": "אחרי ארוחת בוקר במלון נוסעים כ־30 דקות ל־⁦Zhouzhuang⁩.",
           "en": "After breakfast at the hotel, it's about a 30-minute drive to Zhouzhuang."
-        }
+        },
+        "img": "sh_yd_alley"
       },
       {
         "n": "Zhouzhuang Ancient Town",
@@ -516,18 +538,12 @@
         "q": "周庄古镇",
         "qc": "苏州",
         "text": {
-          "he": "הכניסה עלתה לנו ¥80 לאדם בסוף שבוע. בהזמנה מראש ב־Amap זה יוצא זול יותר, מ־¥68 למבוגר ו־¥48 לילד. שייט בסירה עלה ¥200. תעלות, גשרים, הרבה חנויות קטנות ואווירה מקסימה. פתוח 08:00–21:00.",
-          "en": "Entry cost us ¥80 per person on a weekend. Booking ahead on Amap is cheaper, from ¥68 for adults and ¥48 for children. A boat ride cost ¥200. Canals, bridges, lots of little shops and a lovely atmosphere. Open 08:00–21:00."
-        }
-      },
-      {
-        "n": "Wujie Coffee",
-        "z": "无界咖啡",
-        "q": "无界咖啡 周庄",
-        "qc": "苏州",
-        "text": {
-          "he": "יצאנו קצת מחוץ לעיירה העתיקה ועצרנו בבית הקפה הזה, עם פיצה נדיבה מאוד בגבינה.",
-          "en": "We stepped a little outside the old town and stopped at this café, for a pizza very generous with the cheese."
+          "he": "הכניסה עלתה לנו ¥80 לאדם בסוף שבוע. בהזמנה מראש ב־Amap זה יוצא זול יותר, מ־¥68 למבוגר ו־¥48 לילד. שייט בסירה עלה ¥200. תעלות, גשרים, הרבה חנויות קטנות ואווירה מקסימה. פתוח ⁦08:00–21:00⁩. יצאנו גם קצת מחוץ לעיירה העתיקה ועצרנו ב־⁦无界咖啡⁩, עם פיצה נדיבה מאוד בגבינה.",
+          "en": "Entry cost us ¥80 per person on a weekend. Booking ahead on Amap is cheaper, from ¥68 for adults and ¥48 for children. A boat ride cost ¥200. Canals, bridges, lots of little shops and a lovely atmosphere. Open 08:00–21:00. We also stepped a little outside the old town and stopped at 无界咖啡, for a pizza very generous with the cheese."
+        },
+        "mv": {
+          "he": "🚕 כ־30 דק׳ נסיעה",
+          "en": "🚕 about 30 min by car"
         }
       },
       {
@@ -538,6 +554,11 @@
         "text": {
           "he": "מונית לתחנת המטרו, ומשם הביתה. כשעתיים בסך הכול. המטרו היה ריק לגמרי, נוח ומהיר, ויש שירותים בתחנה.",
           "en": "A taxi to the metro station, then home. About two hours in all. The metro was completely empty, comfortable and fast, and there are toilets at the station."
+        },
+        "img": "sh_yd_metro",
+        "mv": {
+          "he": "🚕 מונית לתחנת המטרו",
+          "en": "🚕 taxi to the metro"
         }
       },
       {
@@ -548,11 +569,15 @@
         "text": {
           "he": "בדרך חזרה עברנו ליד מרכז האאוטלט הגדול, באזור ⁦Zhaoxiang⁩ על קו 17, ובספונטניות עצרנו לארוחת ערב וקצת קניות. חזרנו עייפים אבל מרוצים.",
           "en": "On the way back we passed the big outlet centre in Zhaoxiang, on Line 17, and on a whim stopped for dinner and a bit of shopping. We got home tired but happy."
+        },
+        "ic": "c_mall",
+        "mv": {
+          "he": "🚇 קו 17",
+          "en": "🚇 Line 17"
         }
       }
     ],
     "photos": [
-      "sh_yd_g1",
       "sh_yd_g2",
       "sh_yd_g3",
       "sh_yd_g4",
@@ -562,7 +587,6 @@
       "sh_yd_g8",
       "sh_yd_g9",
       "sh_yd_g10",
-      "sh_yd_g11",
       "sh_yd_g12",
       "sh_yd_g13"
     ]
