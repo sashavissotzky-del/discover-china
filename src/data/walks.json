@@ -408,8 +408,8 @@
     },
     "facts": {
       "start": {
-        "he": "שנגחאי · מטרו קו 17 עד ⁦东方绿舟⁩",
-        "en": "Shanghai · metro Line 17 to 东方绿舟"
+        "he": "שנגחאי · מטרו קו 17 עד ⁦西岑站⁩",
+        "en": "Shanghai · metro Line 17 to 西岑站"
       },
       "end": {
         "he": "עיירת המים ⁦Zhouzhuang 周庄古镇⁩, וחזרה במטרו",
@@ -431,14 +431,15 @@
           "en": "Day 1: cycling around the lake"
         },
         "n": "Metro Line 17 + taxi",
-        "z": "东方绿舟",
-        "q": "东方绿舟",
+        "z": "西岑站",
+        "q": "西岑站",
         "qc": "上海",
         "text": {
-          "he": "נוסעים בקו 17 עד התחנה האחרונה, ⁦东方绿舟⁩. משם כ־12 דקות במונית לנקודת ההשכרה.",
-          "en": "Take Line 17 to the last stop, 东方绿舟. From there it's about 12 minutes by taxi to the bike rental."
+          "he": "נוסעים בקו 17 עד התחנה האחרונה, ⁦西岑站⁩. משם כ־12 דקות במונית לנקודת ההשכרה.",
+          "en": "Take Line 17 to the last stop, 西岑站. From there it's about 12 minutes by taxi to the bike rental."
         },
-        "img": "sh_yd_metro"
+        "img": "sh_yd_metro",
+        "amap": "https://surl.amap.com/2sjW3c42ye4t"
       },
       {
         "n": "Yuandang Bay Visitor Center (GIANT)",
@@ -551,7 +552,7 @@
       {
         "n": "Back to Shanghai",
         "z": "",
-        "q": "东方绿舟",
+        "q": "西岑站",
         "qc": "上海",
         "text": {
           "he": "מונית לתחנת המטרו, ומשם הביתה. כשעתיים בסך הכול. המטרו היה ריק לגמרי, נוח ומהיר, ויש שירותים בתחנה.",
@@ -561,7 +562,8 @@
         "mv": {
           "he": "🚕 מונית לתחנת המטרו",
           "en": "🚕 taxi to the metro"
-        }
+        },
+        "amap": "https://surl.amap.com/2sjW3c42ye4t"
       },
       {
         "n": "Bailian Outlets Qingpu",
