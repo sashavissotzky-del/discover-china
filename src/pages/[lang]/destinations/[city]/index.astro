@@ -37,7 +37,9 @@ const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !
 import Alerts from '../../../../components/Alerts.astro';
 import walks from '../../../../data/walks.json';
 // Alex's own walks in this city: shown above the places, because they carry experience, not only data
-const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id);
+const allMine = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id);
+const myWalks = allMine.filter(([, w]) => w.kind !== 'trip');
+const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
 ---
 <Base lang={lang} title={lang === 'he' ? HE_CITY[id] : c.name} path={`destinations/${id}/`} section="destinations" image={banner} description={(hooks as any)[id]?.[lang]}>
   <CityTabs lang={lang} active={id} />
@@ -63,6 +65,20 @@ const myWalks = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
       <p class="muted">{t(lang, 'walk.lead')}</p>
       <div class="wgrid">
         {myWalks.map(([k, w]) => (
+          <a class="wcard card" href={`/${lang}/walks/${k}/`}>
+            <img src={img(w.img, true)} alt="" loading="lazy" width="320" height="213" />
+            <span class="wct"><b>{tx(w.title, lang)}</b><span class="small muted">{tx(w.facts.time, lang)} · {tx(w.facts.dist, lang)}</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {myTrips.length > 0 && (
+    <section class="walks">
+      <h2>{lang === 'he' ? t(lang, 'walk.tripsFrom').replace('{c}', HE_CITY[id]) : <>{t(lang, 'walk.tripsFrom').replace('{c}', '')}<bdi lang="en">{c.name}</bdi></>}</h2>
+      <div class="wgrid">
+        {myTrips.map(([k, w]) => (
           <a class="wcard card" href={`/${lang}/walks/${k}/`}>
             <img src={img(w.img, true)} alt="" loading="lazy" width="320" height="213" />
             <span class="wct"><b>{tx(w.title, lang)}</b><span class="small muted">{tx(w.facts.time, lang)} · {tx(w.facts.dist, lang)}</span></span>

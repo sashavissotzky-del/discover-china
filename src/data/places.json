@@ -3165,6 +3165,44 @@
    "area": [
     "hp"
    ]
+  },
+  {
+   "name": "Yuandang Lake Bike Loop",
+   "zh": "元荡湖",
+   "cat": "nature",
+   "desc": {
+    "he": "מסלול אופניים מעגלי של כ־22 ק״מ סביב האגם, בין כפרים, שדות וגשרים. אחד מטיולי סוף השבוע האהובים עלינו עם הבנות.",
+    "en": "A bike loop of about 22 km around the lake, through villages, fields and bridges. One of our favourite weekend trips with the girls."
+   },
+   "time": {
+    "he": "חצי יום",
+    "en": "Half a day"
+   },
+   "tips": {
+    "he": "איך מגיעים: מטרו קו 17 עד 东方绿舟, ומשם כ־12 דקות במונית.\nהשכרה: תחנת GIANT ב־元荡湾游客服务中心, בערך ¥98 לאופניים לכ־3 שעות, ועגלה נגררת לילדים בלי תוספת.\nבטיחות: חלק מהמסלול המלא עובר בכביש. אפשר לרכוב רק לאורך האגם, או עד 鼋荡小馆 ובחזרה.\nהסיפור המלא: \"סוף שבוע פעיל\" בעמוד הזה.",
+    "en": "Getting there: metro Line 17 to 东方绿舟, then about 12 minutes by taxi.\nRental: the GIANT station at 元荡湾游客服务中心, roughly ¥98 a bike for about 3 hours, with a child trailer at no extra cost.\nSafety: part of the full loop runs along a road. You can stay along the lake only, or ride to 鼋荡小馆 and back.\nThe full story: \"Active weekends\" on this page."
+   },
+   "img": "sh_yd_lake",
+   "mapQuery": "元荡湾游客服务中心"
+  },
+  {
+   "name": "Zhouzhuang Water Town",
+   "zh": "周庄古镇",
+   "cat": "sight",
+   "desc": {
+    "he": "עיירת מים עתיקה ליד סוז׳ו: תעלות, גשרי אבן, סירות עץ והרבה חנויות קטנות. כשעה וחצי משנגחאי.",
+    "en": "An old water town near Suzhou: canals, stone bridges, wooden boats and lots of little shops. About an hour and a half from Shanghai."
+   },
+   "time": {
+    "he": "חצי יום",
+    "en": "Half a day"
+   },
+   "tips": {
+    "he": "כניסה: שילמנו ¥80 לאדם בסוף שבוע. בהזמנה מראש ב־Amap מ־¥68 למבוגר ו־¥48 לילד.\nשייט: ¥200 לסירה.\nשעות: 08:00–21:00.\nלאכול: פיצה נדיבה בגבינה ב־无界咖啡, קצת מחוץ לעיירה העתיקה.\nהסיפור המלא: \"סוף שבוע פעיל\" בעמוד הזה.",
+    "en": "Entry: we paid ¥80 per person on a weekend. Booking ahead on Amap is from ¥68 for adults and ¥48 for children.\nBoat ride: ¥200 per boat.\nHours: 08:00–21:00.\nTo eat: a pizza generous with the cheese at 无界咖啡, just outside the old town.\nThe full story: \"Active weekends\" on this page."
+   },
+   "img": "sh_yd_zz",
+   "mapQuery": "周庄古镇"
   }
  ]
 }

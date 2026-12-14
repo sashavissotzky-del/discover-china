@@ -14,8 +14,8 @@ import { km, walkMin, taxiMin } from '../../../lib/distance';
 
 type Food = { place: string; what: Text };
 type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
-type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[] };
-type Walk = { city: string; day: string; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
+type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; q?: string; qc?: string; dh?: Text };
+type Walk = { city: string; day?: string; kind?: string; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
 const W = walks as unknown as Record<string, Walk>;
 
 export function getStaticPaths() {
@@ -33,7 +33,7 @@ const cr = credit(w.img, lang);
 const pts = w.stops.map((s, k) => s.ll ? { stop: k + 1, ll: s.ll, label: `${s.n} ${s.z}` } : null).filter(Boolean);
 // Amap-style list: a card per stop, and between two stops the walk (or taxi) distance and time, from the stop points (estimate)
 const SI = { ...((settings as any).stopImages || {}), "People's Square": 'sh_peoplespark' } as Record<string, string>;
-const stopImg = (n: string) => SI[n] || place(n)?.img || '';
+const stopImg = (s: Stop) => s.img || SI[s.n] || place(s.n)?.img || '';
 const leg = (a?: [number, number], b?: [number, number]) => {
   if (!a || !b) return null;
   const d = km(a, b), road = d * 1.25;
@@ -42,10 +42,11 @@ const leg = (a?: [number, number], b?: [number, number]) => {
 };
 // keep a Chinese name on one line inside Hebrew/English text (word joiner between the characters)
 const nb = (s: string) => s.replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, '$1\u2060');
-const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(C.zh)}`;
+const am = (q: string, c?: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(c || C.zh)}`;
+const isTrip = w.kind === 'trip';
 ---
 <Base lang={lang} title={tx(w.title, lang)} path={`walks/${id}/`} section="destinations" image={w.img} description={tx(w.hook, lang)}>
-  <p class="crumbs small"><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · {t(lang, 'walk.mine')}</p>
+  <p class="crumbs small"><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · {t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</p>
 
   <article class="walk card">
     <div class="wban">
@@ -65,8 +66,9 @@ const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURICompon
       </div>
 
       <ol class="wstops">
-        {w.stops.map((s, k) => { const im = stopImg(s.n), lg = k > 0 ? leg(w.stops[k - 1].ll, s.ll) : null; return (<>
-          {k > 0 && <li class="wleg" aria-hidden={lg ? undefined : 'true'}>{lg ? <span>{lg.ic} {lg.dist} · {t(lang, 'walk.min').replace('{n}', String(lg.min))} <span class="est">({t(lang, 'walk.est')})</span></span> : <span class="dots"></span>}</li>}
+        {w.stops.map((s, k) => { const im = stopImg(s), lg = k > 0 ? leg(w.stops[k - 1].ll, s.ll) : null; return (<>
+          {s.dh && <li class="wday"><h2>{tx(s.dh, lang)}</h2></li>}
+          {k > 0 && !s.dh && <li class="wleg" aria-hidden={lg ? undefined : 'true'}>{lg ? <span>{lg.ic} {lg.dist} · {t(lang, 'walk.min').replace('{n}', String(lg.min))} <span class="est">({t(lang, 'walk.est')})</span></span> : <span class="dots"></span>}</li>}
           <li class="wcard">
             <div class="ws">
               <span class="wthumb">
@@ -79,6 +81,7 @@ const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURICompon
               </div>
             </div>
             <p class="wtx">{nb(tx(s.text, lang))}</p>
+            {s.q && <p class="wam small"><a href={am(s.q, s.qc)} target="_blank" rel="noopener">Amap 高德</a></p>}
             {s.spots && (
               <ul class="wspots">
                 {s.spots.map((x) => { const p = x.place ? place(x.place) : null, im = x.img || p?.img; return (
@@ -116,7 +119,20 @@ const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURICompon
         <div class="dmap" hidden></div>
       </>}
 
-      <p class="wnext"><a class="btn" href={`/${lang}/trip/${w.city}/#${w.day}`}>{t(lang, 'walk.inPlan')} {t(lang, 'arrow.fwd')}</a></p>
+      {w.video && (
+        <figure class="wvid">
+          <video controls muted playsinline preload="none" poster={`/${w.video.poster}`} src={`/${w.video.src}`}></video>
+          <figcaption class="small muted">{tx(w.video.cap, lang)}</figcaption>
+        </figure>
+      )}
+      {w.photos && (
+        <div class="wgal">
+          {w.photos.map((k) => <img src={img(k, true).replace('_t.webp', '_m.webp')} alt="" loading="lazy" width="800" height="1000" />)}
+        </div>
+      )}
+      {w.photos && <p class="small muted">{t(lang, 'common.photo')}: Discover China</p>}
+
+      {w.day && <p class="wnext"><a class="btn" href={`/${lang}/trip/${w.city}/#${w.day}`}>{t(lang, 'walk.inPlan')} {t(lang, 'arrow.fwd')}</a></p>}
     </div>
   </article>
 </Base>
@@ -139,6 +155,13 @@ const am = (q: string) => `https://uri.amap.com/search?keyword=${encodeURICompon
   .crumbs a { color: var(--forest); font-weight: 700; text-decoration: none; }
   .walk { overflow: hidden; padding: 0; max-width: 860px; }
   .wban { position: relative; }
+  .wday h2 { margin: 18px 0 4px; font-size: 1.15rem; color: var(--forest); list-style: none; }
+  .wday { list-style: none; }
+  .wam { margin: 4px 0 0; }
+  .wvid { margin: 18px 0 8px; }
+  .wvid video { width: 100%; max-height: 70vh; border-radius: 14px; background: #000; display: block; }
+  .wgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr)); gap: 8px; margin: 14px 0 6px; }
+  .wgal img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
   .wban img { width: 100%; height: clamp(180px, 32vw, 300px); object-fit: cover; display: block; }
   .wban::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent 55%); }
   .wban h1 { position: absolute; z-index: 1; inset-inline: 20px; bottom: 16px; margin: 0; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }

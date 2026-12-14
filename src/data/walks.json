@@ -393,5 +393,176 @@
       "he": "מסלול ההליכה ב־⁦Huaihai Road⁩",
       "en": "My walk on Huaihai Road"
     }
+  },
+  "sh-yuandang": {
+    "city": "sh",
+    "kind": "trip",
+    "img": "sh_yd_bridge",
+    "title": {
+      "he": "סוף שבוע פעיל: אופניים סביב אגם ⁦Yuandang⁩ ועיירת המים ⁦Zhouzhuang⁩",
+      "en": "An active weekend: cycling around Yuandang Lake and the Zhouzhuang water town"
+    },
+    "hook": {
+      "he": "חיפשנו סוף שבוע פעיל עם מסלול אופניים מעניין ליד שנגחאי, וכך הגענו לכאן. היה פשוט מדהים. הבנות נהנו מכל רגע, גאות בעצמן, ואנחנו נשארנו עם תחושה של עוד. כבר התחלנו לתכנן את טיול האופניים הבא.",
+      "en": "We were looking for an active weekend with an interesting bike route near Shanghai, and that's how we found this place. It was simply amazing. The girls loved every moment and were so proud of themselves, and we came home wanting more. We've already started planning our next bike trip."
+    },
+    "facts": {
+      "start": {
+        "he": "שנגחאי · מטרו קו 17 עד ⁦东方绿舟⁩",
+        "en": "Shanghai · metro Line 17 to 东方绿舟"
+      },
+      "end": {
+        "he": "עיירת המים ⁦Zhouzhuang 周庄古镇⁩, וחזרה במטרו",
+        "en": "The Zhouzhuang water town 周庄古镇, then back by metro"
+      },
+      "dist": {
+        "he": "22 ק״מ רכיבה · יומיים ולילה",
+        "en": "22 km by bike · two days, one night"
+      },
+      "time": {
+        "he": "סוף שבוע · מתאים למשפחות",
+        "en": "A weekend · good for families"
+      }
+    },
+    "stops": [
+      {
+        "dh": {
+          "he": "יום 1: רכיבה סביב האגם",
+          "en": "Day 1: cycling around the lake"
+        },
+        "n": "Metro Line 17 + taxi",
+        "z": "东方绿舟",
+        "q": "东方绿舟",
+        "qc": "上海",
+        "text": {
+          "he": "נוסעים בקו 17 עד התחנה האחרונה, ⁦东方绿舟⁩. משם כ־12 דקות במונית לנקודת ההשכרה.",
+          "en": "Take Line 17 to the last stop, 东方绿舟. From there it's about 12 minutes by taxi to the bike rental."
+        }
+      },
+      {
+        "n": "Yuandang Bay Visitor Center (GIANT)",
+        "z": "元荡湾游客服务中心",
+        "img": "sh_yd_giant",
+        "q": "元荡湾游客服务中心",
+        "qc": "上海",
+        "text": {
+          "he": "שכרנו שלושה זוגות אופניים לכ־3 שעות, בערך ¥98 כל אחד, ומשלמים כשמחזירים. הקטנה, בת 4 באותו זמן, ישבה בעגלה נגררת שקיבלנו בלי תוספת. זה היה הסידור המושלם בשבילנו.",
+          "en": "We rented three bikes for about 3 hours, roughly ¥98 each, paid when you return them. Our youngest, 4 at the time, rode in a trailer that came at no extra cost. It was the perfect setup for us."
+        }
+      },
+      {
+        "n": "Yuandang Lake loop",
+        "z": "元荡湖",
+        "img": "sh_yd_lake",
+        "q": "元荡湖",
+        "qc": "上海",
+        "text": {
+          "he": "המסלול המעגלי הוא כ־22 ק״מ. 🔶 חלק מהמסלול המלא עובר בכביש, אז כדאי לשים לב לסימון. למי שמעדיף מסלול בטוח יותר, אפשר לרכוב רק לאורך האגם.",
+          "en": "The loop is about 22 km. 🔶 Part of the full loop runs along a road, so watch the signs. If you prefer a safer ride, you can stay along the lake only."
+        }
+      },
+      {
+        "n": "Yuandang Xiaoguan",
+        "z": "鼋荡小馆",
+        "q": "鼋荡小馆",
+        "qc": "苏州",
+        "text": {
+          "he": "לאורך הדרך יש בתי קפה לעצירה קצרה עם קפה ומאפה. אין מסלול מעגלי קצר יותר, לכן מי שלא רוצה את כל הסיבוב יכול לרכוב עד כאן ולחזור באותה דרך.",
+          "en": "Along the way there are cafés for a short stop with coffee and a pastry. There's no shorter loop, so if you don't want the full ride, cycle as far as here and come back the same way."
+        }
+      },
+      {
+        "n": "Qushui Shanwan · Pause SPACE",
+        "z": "曲水善湾·暂停SPACE",
+        "img": "sh_yd_garden",
+        "q": "曲水善湾·暂停SPACE",
+        "qc": "苏州",
+        "text": {
+          "he": "כ־15 דקות נסיעה מנקודת ההשכרה. כדי לא לחזור הביתה באותו ערב ישנו כאן, והרגשנו ממש בכפר: שדות עם גידולים, בעלי חיים, פעילויות חקלאיות לילדים, אנשים סופר נחמדים. הבנות עפו על המגלשה שיורדת מהקומה הראשונה ישר לחצר.",
+          "en": "About 15 minutes' drive from the rental. So we wouldn't have to head home that evening we stayed here, and it felt like real village life: fields of crops, animals, farm activities for kids, and super friendly people. The girls flew down the slide from the first floor straight into the yard."
+        }
+      },
+      {
+        "n": "Yuanye Xueshe",
+        "z": "原野学社",
+        "img": "sh_yd_cafe",
+        "q": "原野学社 树下野餐",
+        "qc": "苏州",
+        "text": {
+          "he": "ליד המלון: פיקניק תחת העצים על שפת האגם, עם בית קפה שצופה למים. מקום יפה לשבת בו לפני השקיעה.",
+          "en": "Near the hotel: a picnic under the trees by the lake, with a café looking out over the water. A lovely spot to sit before sunset."
+        }
+      },
+      {
+        "dh": {
+          "he": "יום 2: עיירת המים ⁦Zhouzhuang⁩",
+          "en": "Day 2: the Zhouzhuang water town"
+        },
+        "n": "To Zhouzhuang",
+        "z": "",
+        "q": "周庄古镇",
+        "qc": "苏州",
+        "text": {
+          "he": "אחרי ארוחת בוקר במלון נוסעים כ־30 דקות ל־⁦Zhouzhuang⁩.",
+          "en": "After breakfast at the hotel, it's about a 30-minute drive to Zhouzhuang."
+        }
+      },
+      {
+        "n": "Zhouzhuang Ancient Town",
+        "z": "周庄古镇",
+        "img": "sh_yd_zz",
+        "q": "周庄古镇",
+        "qc": "苏州",
+        "text": {
+          "he": "הכניסה עלתה לנו ¥80 לאדם בסוף שבוע. בהזמנה מראש ב־Amap זה יוצא זול יותר, מ־¥68 למבוגר ו־¥48 לילד. שייט בסירה עלה ¥200. תעלות, גשרים, הרבה חנויות קטנות ואווירה מקסימה. פתוח 08:00–21:00.",
+          "en": "Entry cost us ¥80 per person on a weekend. Booking ahead on Amap is cheaper, from ¥68 for adults and ¥48 for children. A boat ride cost ¥200. Canals, bridges, lots of little shops and a lovely atmosphere. Open 08:00–21:00."
+        }
+      },
+      {
+        "n": "Wujie Coffee",
+        "z": "无界咖啡",
+        "q": "无界咖啡 周庄",
+        "qc": "苏州",
+        "text": {
+          "he": "יצאנו קצת מחוץ לעיירה העתיקה ועצרנו בבית הקפה הזה, עם פיצה נדיבה מאוד בגבינה.",
+          "en": "We stepped a little outside the old town and stopped at this café, for a pizza very generous with the cheese."
+        }
+      },
+      {
+        "n": "Back to Shanghai",
+        "z": "",
+        "q": "东方绿舟",
+        "qc": "上海",
+        "text": {
+          "he": "מונית לתחנת המטרו, ומשם הביתה. כשעתיים בסך הכול. המטרו היה ריק לגמרי, נוח ומהיר, ויש שירותים בתחנה.",
+          "en": "A taxi to the metro station, then home. About two hours in all. The metro was completely empty, comfortable and fast, and there are toilets at the station."
+        }
+      },
+      {
+        "n": "Bailian Outlets Qingpu",
+        "z": "百联奥特莱斯广场",
+        "q": "百联奥特莱斯广场 青浦",
+        "qc": "上海",
+        "text": {
+          "he": "בדרך חזרה עברנו ליד מרכז האאוטלט הגדול, באזור ⁦Zhaoxiang⁩ על קו 17, ובספונטניות עצרנו לארוחת ערב וקצת קניות. חזרנו עייפים אבל מרוצים.",
+          "en": "On the way back we passed the big outlet centre in Zhaoxiang, on Line 17, and on a whim stopped for dinner and a bit of shopping. We got home tired but happy."
+        }
+      }
+    ],
+    "photos": [
+      "sh_yd_g1",
+      "sh_yd_g2",
+      "sh_yd_g3",
+      "sh_yd_g4",
+      "sh_yd_g5",
+      "sh_yd_g6",
+      "sh_yd_g7",
+      "sh_yd_g8",
+      "sh_yd_g9",
+      "sh_yd_g10",
+      "sh_yd_g11",
+      "sh_yd_g12",
+      "sh_yd_g13"
+    ]
   }
 }
