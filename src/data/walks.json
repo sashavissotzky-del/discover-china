@@ -504,7 +504,7 @@
       },
       {
         "n": "Yuanye Xueshe",
-        "z": "原野学社",
+        "z": "原野学社 · 树下野餐",
         "img": "sh_yd_cafe",
         "q": "原野学社 树下野餐",
         "qc": "苏州",
@@ -515,7 +515,8 @@
         "mv": {
           "he": "🚶 ליד המלון",
           "en": "🚶 near the hotel"
-        }
+        },
+        "amap": "https://surl.amap.com/1ldXcK8WT3DI"
       },
       {
         "dh": {
