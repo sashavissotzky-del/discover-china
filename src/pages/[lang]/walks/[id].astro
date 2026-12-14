@@ -15,7 +15,7 @@ import { km, walkMin, taxiMin } from '../../../lib/distance';
 type Food = { place: string; what: Text };
 type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
 type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; amap?: string; ic?: string; mv?: Text; q?: string; qc?: string; dh?: Text };
-type Walk = { city: string; day?: string; kind?: string; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
+type Walk = { city: string; day?: string; kind?: string; sub?: Text; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
 const W = walks as unknown as Record<string, Walk>;
 
 export function getStaticPaths() {
@@ -45,23 +45,18 @@ const leg = (a?: [number, number], b?: [number, number]) => {
 const nb = (s: string) => s.replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, '$1\u2060');
 const am = (q: string, c?: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(c || C.zh)}`;
 const isTrip = w.kind === 'trip';
-const isCyclingWeekend = id === 'sh-yuandang';
-const headline = isCyclingWeekend ? (lang === 'he' ? 'סוף שבוע על שני גלגלים' : 'A weekend on two wheels') : tx(w.title, lang);
-const subtitle = isCyclingWeekend ? (lang === 'he' ? 'מאגם יואנדאנג לעיירת המים ג׳ואוג׳ואנג' : 'From Yuandang Lake to the Zhouzhuang water town') : '';
 ---
 <Base lang={lang} title={tx(w.title, lang)} path={`walks/${id}/`} section="destinations" image={w.img} description={tx(w.hook, lang)}>
   <p class="crumbs small"><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · {t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</p>
 
   <article class="walk card">
+    <header class="wheading">
+      <h1>{tx(w.title, lang)}</h1>
+      {w.sub && <p class="wsubtitle">{tx(w.sub, lang)}</p>}
+    </header>
     <div class="wban">
-      <header class="wheading">
-        <p class="wkicker small">{cityName} · {t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</p>
-        <h1>{headline}</h1>
-        {subtitle && <p class="wsubtitle">{subtitle}</p>}
-        {isCyclingWeekend && lang === 'he' && <p class="wplaces small"><bdi lang="en">Yuandang Lake · Zhouzhuang</bdi></p>}
-        {cr && <a class="wcr small" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
-      </header>
       <img src={img(w.img)} srcset={imgSet(w.img)} sizes="(max-width: 899px) 100vw, 860px" alt="" width="1600" height="900" fetchpriority="high" />
+      {cr && <a class="wcr small" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
     </div>
 
     <div class="wbody">
@@ -175,13 +170,12 @@ const subtitle = isCyclingWeekend ? (lang === 'he' ? 'מאגם יואנדאנג 
   .wvid video { width: 100%; max-height: 70vh; border-radius: 14px; background: #000; display: block; }
   .wgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr)); gap: 8px; margin: 14px 0 6px; }
   .wgal img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
-  .wban img { width: 100%; height: auto; display: block; }
-  .wheading { display: grid; gap: 8px; padding: clamp(18px, 4vw, 32px); text-align: start; background: var(--card); }
-  .wkicker { margin: 0; color: var(--forest); font-weight: 700; }
-  .wheading h1 { margin: 0; color: var(--ink); font-size: clamp(1.75rem, 4.5vw, 2.65rem); line-height: 1.2; overflow-wrap: break-word; text-wrap: balance; }
-  .wsubtitle { margin: 0; color: var(--ink); font-size: clamp(1rem, 2.5vw, 1.25rem); line-height: 1.5; }
-  .wplaces { margin: 0; color: var(--muted); line-height: 1.4; }
-  .wcr { color: var(--muted); width: fit-content; max-width: 100%; overflow-wrap: anywhere; text-underline-offset: 3px; }
+  .wban { position: relative; }
+  .wban img { width: 100%; height: clamp(180px, 36vw, 320px); object-fit: cover; display: block; }
+  .wheading { display: grid; gap: 6px; padding: 18px 20px 14px; }
+  .wheading h1 { margin: 0; color: var(--forest); font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
+  .wsubtitle { margin: 0; color: var(--ink); font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.5; }
+  .wcr { position: absolute; top: 8px; inset-inline-end: 10px; color: #fff; opacity: .9; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.35); text-decoration: none; }
   .wbody { padding: 18px 20px 22px; display: grid; gap: 16px; }
   .hook { margin: 0; font-size: 18px; line-height: 1.7; color: var(--ink); border-inline-start: 3px solid var(--terra); padding-inline-start: 14px; }
   .hook footer { margin-top: 6px; color: var(--muted); font-size: 13px; }

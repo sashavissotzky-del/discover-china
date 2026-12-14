@@ -399,8 +399,8 @@
     "kind": "trip",
     "img": "sh_yd_banner",
     "title": {
-      "he": "סוף שבוע פעיל: אופניים סביב אגם ⁦Yuandang⁩ ועיירת המים ⁦Zhouzhuang⁩",
-      "en": "An active weekend: cycling around Yuandang Lake and the Zhouzhuang water town"
+      "he": "סוף שבוע על אופניים",
+      "en": "A weekend on two wheels"
     },
     "hook": {
       "he": "חיפשנו סוף שבוע פעיל עם מסלול אופניים מעניין ליד שנגחאי, וכך הגענו לכאן. היה פשוט מדהים. הבנות נהנו מכל רגע, גאות בעצמן, ואנחנו נשארנו עם תחושה של עוד. כבר התחלנו לתכנן את טיול האופניים הבא.",
@@ -591,6 +591,10 @@
       "sh_yd_g10",
       "sh_yd_g12",
       "sh_yd_g13"
-    ]
+    ],
+    "sub": {
+      "he": "אגם ⁦Yuandang⁩ ועיירת המים ⁦Zhouzhuang⁩",
+      "en": "Yuandang Lake and the Zhouzhuang water town"
+    }
   }
 }
