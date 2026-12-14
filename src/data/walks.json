@@ -437,7 +437,8 @@
         "text": {
           "he": "נוסעים בקו 17 עד התחנה האחרונה, ⁦东方绿舟⁩. משם כ־12 דקות במונית לנקודת ההשכרה.",
           "en": "Take Line 17 to the last stop, 东方绿舟. From there it's about 12 minutes by taxi to the bike rental."
-        }
+        },
+        "img": "sh_yd_metro"
       },
       {
         "n": "Yuandang Bay Visitor Center (GIANT)",
@@ -459,7 +460,8 @@
         "text": {
           "he": "המסלול המעגלי הוא כ־22 ק״מ. 🔶 חלק מהמסלול המלא עובר בכביש, אז כדאי לשים לב לסימון. למי שמעדיף מסלול בטוח יותר, אפשר לרכוב רק לאורך האגם.",
           "en": "The loop is about 22 km. 🔶 Part of the full loop runs along a road, so watch the signs. If you prefer a safer ride, you can stay along the lake only."
-        }
+        },
+        "map": "sh_yd_route"
       },
       {
         "n": "Yuandang Xiaoguan",

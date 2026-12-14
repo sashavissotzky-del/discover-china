@@ -296,5 +296,13 @@
   "sh_yd_g13": {
     "file": "img/site/sh_yd_g13.webp",
     "credit": "@|אלכס, 10.2026"
+  },
+  "sh_yd_metro": {
+    "file": "img/site/sh_yd_metro.webp",
+    "credit": "@|אלכס, 10.2026"
+  },
+  "sh_yd_route": {
+    "file": "img/site/sh_yd_route.webp",
+    "credit": "@|אלכס, 10.2026"
   }
 }
