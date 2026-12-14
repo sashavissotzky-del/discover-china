@@ -320,5 +320,15 @@
   "sh_yd_alley": {
     "file": "img/site/sh_yd_alley.webp",
     "credit": "@|אלכס, 10.2026"
+  },
+  "sh_donglin": {
+    "file": "img/site/sh_donglin.webp",
+    "credit": "@|אלכס, 11.2026",
+    "more": [
+      "img/site/sh_donglin_2.webp",
+      "img/site/sh_donglin_3.webp",
+      "img/site/sh_donglin_4.webp",
+      "img/site/sh_donglin_5.webp"
+    ]
   }
 }

@@ -3203,6 +3203,25 @@
    },
    "img": "sh_yd_zz",
    "mapQuery": "周庄古镇"
+  },
+  {
+   "name": "Donglin Temple",
+   "zh": "东林寺",
+   "cat": "sight",
+   "desc": {
+    "he": "מקדש מרשים במיוחד בפאתי שנגחאי, שבנוי בתוך הר מלאכותי ועל ראשו כתר בודהה ענק. היה נחמד מאוד, אבל בכנות, לא שווה נסיעה מיוחדת. אם אתם באזור, היכנסו להתרשם.",
+    "en": "A striking temple on the edge of Shanghai, built into a man-made mountain topped by a giant Buddha crown. We enjoyed it, but honestly it isn't worth a special trip. If you're in the area, pop in and have a look."
+   },
+   "time": {
+    "he": "כשעתיים",
+    "en": "About 2 hours"
+   },
+   "tips": {
+    "he": "איך מגיעים: 金山区朱泾镇东林街150号, כשעה וחצי במכונית ממרכז העיר.\nשעות: ⁦08:00–16:30⁩, הקופות נסגרות ב־16:00.\nכניסה: חינם. רק העלייה לקומה 7 בתשלום, כ־¥30.\nשלושה שיאי גינס: פסל גואניין בעלת אלף הידיים, הגבוה בעולם בתוך מבנה; שער ברונזה בגובה כ־20 מ׳ עם 999 דמויות; ופסל צלואזונה של ילד בגובה 5.4 מ׳ בבריכה.\nלא לפספס: זורקים מטבע לפי דגי הקרפיון ושומעים ברכה. מעלית לקומה 7 מובילה לתצפית ליד הכתר.\nמשלבים עם: Fengjing Ancient Town הסמוכה.",
+    "en": "Getting there: 金山区朱泾镇东林街150号, about an hour and a half by car from the city centre.\nHours: 08:00–16:30, ticket office closes at 16:00.\nEntry: free. Only the lift to the 7th floor is paid, about ¥30.\nThree Guinness records: the Thousand-Hand Guanyin, the world's tallest indoor Guanyin statue; a bronze gate about 20 m high with 999 figures; and a 5.4 m cloisonné statue of a child in the pool.\nDon't miss: toss a coin into the carp's mouths and hear a blessing. A lift to the 7th floor leads up to the viewpoint by the crown.\nCombine with: nearby Fengjing Ancient Town."
+   },
+   "img": "sh_donglin",
+   "mapQuery": "东林寺 金山"
   }
  ]
 }
