@@ -45,15 +45,23 @@ const leg = (a?: [number, number], b?: [number, number]) => {
 const nb = (s: string) => s.replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, '$1\u2060');
 const am = (q: string, c?: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(c || C.zh)}`;
 const isTrip = w.kind === 'trip';
+const isCyclingWeekend = id === 'sh-yuandang';
+const headline = isCyclingWeekend ? (lang === 'he' ? 'סוף שבוע על שני גלגלים' : 'A weekend on two wheels') : tx(w.title, lang);
+const subtitle = isCyclingWeekend ? (lang === 'he' ? 'מאגם יואנדאנג לעיירת המים ג׳ואוג׳ואנג' : 'From Yuandang Lake to the Zhouzhuang water town') : '';
 ---
 <Base lang={lang} title={tx(w.title, lang)} path={`walks/${id}/`} section="destinations" image={w.img} description={tx(w.hook, lang)}>
   <p class="crumbs small"><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · {t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</p>
 
   <article class="walk card">
     <div class="wban">
+      <header class="wheading">
+        <p class="wkicker small">{cityName} · {t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</p>
+        <h1>{headline}</h1>
+        {subtitle && <p class="wsubtitle">{subtitle}</p>}
+        {isCyclingWeekend && lang === 'he' && <p class="wplaces small"><bdi lang="en">Yuandang Lake · Zhouzhuang</bdi></p>}
+        {cr && <a class="wcr small" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
+      </header>
       <img src={img(w.img)} srcset={imgSet(w.img)} sizes="(max-width: 899px) 100vw, 860px" alt="" width="1600" height="900" fetchpriority="high" />
-      <h1>{tx(w.title, lang)}</h1>
-      {cr && <a class="wcr small" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>}
     </div>
 
     <div class="wbody">
@@ -156,7 +164,7 @@ const isTrip = w.kind === 'trip';
   .crumbs { margin: 0 0 10px; }
   .crumbs a { color: var(--forest); font-weight: 700; text-decoration: none; }
   .walk { overflow: hidden; padding: 0; max-width: 860px; }
-  .wban { position: relative; }
+  .wban { background: var(--card); }
   .wday h2 { margin: 18px 0 4px; font-size: 1.15rem; color: var(--forest); list-style: none; }
   .wday { list-style: none; }
   .wam { margin: 4px 0 0; }
@@ -167,10 +175,13 @@ const isTrip = w.kind === 'trip';
   .wvid video { width: 100%; max-height: 70vh; border-radius: 14px; background: #000; display: block; }
   .wgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr)); gap: 8px; margin: 14px 0 6px; }
   .wgal img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
-  .wban img { width: 100%; height: clamp(180px, 32vw, 300px); object-fit: cover; display: block; }
-  .wban::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent 55%); }
-  .wban h1 { position: absolute; z-index: 1; inset-inline: 20px; bottom: 16px; margin: 0; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
-  .wcr { position: absolute; z-index: 1; top: 10px; inset-inline-end: 12px; color: #fff; opacity: .85; }
+  .wban img { width: 100%; height: auto; display: block; }
+  .wheading { display: grid; gap: 8px; padding: clamp(18px, 4vw, 32px); text-align: start; background: var(--card); }
+  .wkicker { margin: 0; color: var(--forest); font-weight: 700; }
+  .wheading h1 { margin: 0; color: var(--ink); font-size: clamp(1.75rem, 4.5vw, 2.65rem); line-height: 1.2; overflow-wrap: break-word; text-wrap: balance; }
+  .wsubtitle { margin: 0; color: var(--ink); font-size: clamp(1rem, 2.5vw, 1.25rem); line-height: 1.5; }
+  .wplaces { margin: 0; color: var(--muted); line-height: 1.4; }
+  .wcr { color: var(--muted); width: fit-content; max-width: 100%; overflow-wrap: anywhere; text-underline-offset: 3px; }
   .wbody { padding: 18px 20px 22px; display: grid; gap: 16px; }
   .hook { margin: 0; font-size: 18px; line-height: 1.7; color: var(--ink); border-inline-start: 3px solid var(--terra); padding-inline-start: 14px; }
   .hook footer { margin-top: 6px; color: var(--muted); font-size: 13px; }
