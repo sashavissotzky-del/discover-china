@@ -15,7 +15,7 @@ import { km, walkMin, taxiMin } from '../../../lib/distance';
 type Food = { place: string; what: Text };
 type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
 type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; amap?: string; ic?: string; mv?: Text; q?: string; qc?: string; dh?: Text };
-type Walk = { city: string; day?: string; kind?: string; sub?: Text; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
+type Walk = { city: string; day?: string; kind?: string; sub?: Text; area?: { img: string; cap: Text }; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
 const W = walks as unknown as Record<string, Walk>;
 
 export function getStaticPaths() {
@@ -68,6 +68,11 @@ const isTrip = w.kind === 'trip';
         <p><Icon name="route" size={16} /><span>{tx(w.facts.dist, lang)}</span></p>
         <p><Icon name="clock" size={16} /><span>{tx(w.facts.time, lang)}</span></p>
       </div>
+
+      {w.area && <figure class="warea">
+        <img src={img(w.area.img).replace('.webp', '_m.webp')} srcset={`${img(w.area.img).replace('.webp', '_m.webp')} 800w, ${img(w.area.img)} 1189w`} sizes="(max-width: 899px) 90vw, 760px" alt={tx(w.area.cap, lang)} loading="lazy" width="800" height="770" />
+        <figcaption class="small">{tx(w.area.cap, lang)} · Amap 高德</figcaption>
+      </figure>}
 
       <ol class="wstops">
         {w.stops.map((s, k) => { const im = stopImg(s), lg = k > 0 ? leg(w.stops[k - 1].ll, s.ll) : null; return (<>
@@ -176,6 +181,9 @@ const isTrip = w.kind === 'trip';
   .wheading h1 { margin: 0; color: var(--forest); font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.2; text-wrap: balance; }
   .wsubtitle { margin: 0; color: var(--ink); font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.5; }
   .wcr { position: absolute; top: 8px; inset-inline-end: 10px; color: #fff; opacity: .9; padding: 2px 8px; border-radius: 999px; background: rgba(0,0,0,.35); text-decoration: none; }
+  .warea { margin: 0; }
+  .warea img { width: 100%; height: auto; border-radius: 12px; display: block; }
+  .warea figcaption { margin-top: 6px; color: var(--muted); }
   .wbody { padding: 18px 20px 22px; display: grid; gap: 16px; }
   .hook { margin: 0; font-size: 18px; line-height: 1.7; color: var(--ink); border-inline-start: 3px solid var(--terra); padding-inline-start: 14px; }
   .hook footer { margin-top: 6px; color: var(--muted); font-size: 13px; }

@@ -597,6 +597,13 @@
     "sub": {
       "he": "אגם ⁦Yuandang⁩ ועיירת המים ⁦Zhouzhuang⁩",
       "en": "Yuandang Lake and the Zhouzhuang water town"
+    },
+    "area": {
+      "img": "sh_yd_area",
+      "cap": {
+        "he": "מפת האזור: האגם ונקודת ההשכרה ⁦(元荡湾游客服务中心)⁩ למטה, ועיירת המים ⁦Zhouzhuang (周庄镇)⁩ למעלה משמאל",
+        "en": "The area: the lake and the bike rental (元荡湾游客服务中心) at the bottom, and the Zhouzhuang water town (周庄镇) top left"
+      }
     }
   }
 }
