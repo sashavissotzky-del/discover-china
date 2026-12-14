@@ -330,5 +330,13 @@
       "img/site/sh_donglin_4.webp",
       "img/site/sh_donglin_5.webp"
     ]
+  },
+  "sh_yd_g14": {
+    "file": "img/site/sh_yd_g14.webp",
+    "credit": "@|אלכס, 10.2026"
+  },
+  "sh_yd_g15": {
+    "file": "img/site/sh_yd_g15.webp",
+    "credit": "@|אלכס, 10.2026"
   }
 }
