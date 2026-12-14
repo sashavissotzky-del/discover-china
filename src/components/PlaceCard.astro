@@ -70,7 +70,9 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
           {pr?.hours && <div class="row"><b>{t(lang, 'dest.hours')}</b> <T v={pr.hours} lang={lang} /></div>}
           {pr?.booking && <div class="row"><b>{t(lang, 'dest.tickets')}</b> <T v={pr.booking} lang={lang} /></div>}
           {pr?.advice && <div class="row"><b>{t(lang, 'dest.tips')}</b> <T v={pr.advice} lang={lang} /></div>}
-          {hasTips && <T v={p.tips} lang={lang} as="div" class="row tips" />}
+          {hasTips && (tx(p.tips, lang).includes('\n')
+            ? <ul class="row tips tipl">{tx(p.tips, lang).split('\n').map((ln) => { const m = ln.match(/^([^:：]{2,24})[:：]\s*(.*)$/); return <li>{m ? <><b>{m[1]}:</b> <T v={m[2]} lang={lang} /></> : <T v={ln} lang={lang} />}</li>; })}</ul>
+            : <T v={p.tips} lang={lang} as="div" class="row tips" />)}
           {win && <div class="row"><b>{t(lang, 'dest.winter')}</b> {win[lang]}</div>}
           {pr?.source && <div class="src"><SrcInfo lang={lang} src={pr.source} checked={pr.checked} /></div>}
         </div>
@@ -112,6 +114,8 @@ const q = p.mapQuery || `${p.name}, ${cityName}`;
   .cp.ok { color: var(--forest); }
   .meta { margin: 0; font-size: 14px; color: var(--muted); }
   .desc { margin: 0; }
+  .tipl { margin: 0; padding-inline-start: 20px; display: grid; gap: 4px; }
+  .tipl b { color: var(--forest); }
   .pinfo { border-top: 1px solid var(--sage-l); padding-top: 6px; }
   .pinfo summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 36px; font-size: 14px; }
   .pinfo summary::-webkit-details-marker { display: none; }

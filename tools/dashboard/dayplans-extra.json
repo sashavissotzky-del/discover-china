@@ -15,6 +15,10 @@
         {
           "he": "The Bund: להגיע בסביבות 19:00 לאורות",
           "en": "The Bund: arrive around 19:00 for the lights"
+        },
+        {
+          "he": "ביום גשום: Global Harbor, קניון ענק עם מסעדות ומשחקיות, ישר מהמטרו (Jinshajiang Road). הפרטים בכרטיס בעמוד היעד",
+          "en": "On a rainy day: Global Harbor, a huge mall with restaurants and play areas, straight from the metro (Jinshajiang Road). Details on its card on the destination page"
         }
       ],
       "book": [],
@@ -153,7 +157,12 @@
         "he": "Jing'an Temple בבוקר, ואז ברגל ב־Wukang Road וב־Anfu Road",
         "en": "Jing'an Temple in the morning, then on foot along Wukang Road and Anfu Road"
       },
-      "anchors": [],
+      "anchors": [
+        {
+          "he": "ביום גשום: Global Harbor, קניון ענק עם מסעדות ומשחקיות, ישר מהמטרו (Jinshajiang Road). הפרטים בכרטיס בעמוד היעד",
+          "en": "On a rainy day: Global Harbor, a huge mall with restaurants and play areas, straight from the metro (Jinshajiang Road). Details on its card on the destination page"
+        }
+      ],
       "book": [],
       "stops": [
         {

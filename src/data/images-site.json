@@ -189,5 +189,36 @@
   "sh_rac": {
     "file": "img/site/sh_rac.webp",
     "credit": "@|אלכס, 12.2026"
+  },
+  "sh_gharbor": {
+    "file": "img/site/sh_gharbor.webp",
+    "credit": "@|אלכס, 12.2026",
+    "more": [
+      "sh_gharbor_2",
+      "sh_gharbor_3",
+      "sh_gharbor_4",
+      "sh_gharbor_5",
+      "sh_gharbor_6"
+    ]
+  },
+  "sh_gharbor_2": {
+    "file": "img/site/sh_gharbor_2.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_gharbor_3": {
+    "file": "img/site/sh_gharbor_3.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_gharbor_4": {
+    "file": "img/site/sh_gharbor_4.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_gharbor_5": {
+    "file": "img/site/sh_gharbor_5.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_gharbor_6": {
+    "file": "img/site/sh_gharbor_6.webp",
+    "credit": "@|אלכס, 12.2026"
   }
 }
