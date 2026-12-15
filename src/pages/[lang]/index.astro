@@ -1,5 +1,6 @@
 ---
 import TripCard from '../../components/TripCard.astro';
+import Icon from '../../components/Icon.astro';
 import walksData from '../../data/walks.json';
 import { HE_CITY as HC } from '../../lib/cities';
 // Home — inspiration first: a captioned opening photo, three experiences to choose by feeling,
@@ -22,6 +23,8 @@ export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
+const TODAY = new Date().toISOString().slice(0, 10);
+const NEWS = (alertsData as any).alerts.filter((a: any) => !a.to || a.to >= TODAY);
 const hero = credit('hero_ct', lang);
 const C = cities as Record<string, { name: string; zh: string }>;
 // Each card leads to the exact day it promises (the day-by-day plan opens on that day)
@@ -83,6 +86,12 @@ const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (wal
     </p>
   </section>
 
+  <ul class="vals" aria-label={t(lang, 'home.vals.l')}>
+    <li><Icon name="home" size={20} /><span><b>{t(lang, 'home.v1.t')}</b> {t(lang, 'home.v1.d')}</span></li>
+    <li><Icon name="route" size={20} /><span><b>{t(lang, 'home.v2.t')}</b> {t(lang, 'home.v2.d')}</span></li>
+    <li><Icon name="i_news" size={20} /><span><b>{t(lang, 'home.v3.t')}</b> {t(lang, 'home.v3.d')}</span></li>
+  </ul>
+
   <section class="exp" id="discover">
     <h2>{t(lang, 'home.exp')}</h2>
     <div class="eg">
@@ -111,6 +120,25 @@ const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (wal
     <div class="ogrid">{HOME_TRIPS.map((k) => { const w = (walksData as any)[k]; return <TripCard id={k} w={w} lang={lang} cityName={lang === 'he' ? (HC as any)[w.city] : 'Shanghai'} />; })}</div>
   </section>
 
+  {NEWS.length > 0 && (
+    <section class="news" id="news">
+      <h2>{t(lang, 'home.news.t')}</h2>
+      <p class="muted">{t(lang, 'home.news.d')}</p>
+      <ul class="nl">
+        {NEWS.map((a: any) => (
+          <li class="card" data-to={a.to || ''}>
+            <span class="ni"><Icon name="i_warn" size={20} /></span>
+            <span class="nb">
+              <span class="nk small">{lang === 'he' ? HE_CITY[a.city] : (cities as any)[a.city].name} · <bdi>{a.places[0]}</bdi></span>
+              <span class="nt">{tx(a.text, lang)}</span>
+              <span class="nm small muted">{t(lang, 'bk.alertChk')} {a.checked.split('-').reverse().join('.')} · <a href={a.source} target="_blank" rel="noopener">{t(lang, 'bk.alertSrc')}</a> · <a href={`/${lang}/destinations/${a.city}/#alert-${a.id}`}>{t(lang, 'home.news.go')}</a></span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <section class="band">
     <div>
       <h2>{t(lang, 'home.routes.t')}</h2>
@@ -131,6 +159,13 @@ const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (wal
   <p class="more">
     <a href={`/${lang}/destinations/`}>{t(lang, 'home.all')}</a> · <a href={`/${lang}/prep/`}>{t(lang, 'home.prep')}</a>
   </p>
+  <script>
+    // Hide an update the day after it ends (the build may be older than today); hide the section if none is left.
+    const d = new Date(); const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const items = [...document.querySelectorAll<HTMLElement>('.nl li')];
+    items.forEach((li) => { if (li.dataset.to && li.dataset.to < today) li.hidden = true; });
+    const sec = document.getElementById('news'); if (sec && items.length && items.every((li) => li.hidden)) sec.hidden = true;
+  </script>
 </Base>
 
 <script>
@@ -282,6 +317,21 @@ const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (wal
   .eall { font-size: 13px; color: var(--muted); }
   .ecr { font-size: 11px; color: var(--muted); }
 
+  .vals { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; }
+  .vals li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .vals li :global(svg) { color: var(--forest); flex: none; margin-top: 1px; }
+  .vals b { color: var(--forest); }
+  @media (max-width: 699px) { .vals { grid-template-columns: 1fr; gap: 6px; } }
+  .news { margin-top: 44px; }
+  .news h2 { margin: 0; }
+  .news > p { margin: 4px 0 14px; }
+  .nl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .nl li { display: flex; gap: 12px; padding: 14px 16px; border-inline-start: 4px solid var(--clay, #c46a4a); }
+  .ni { color: var(--clay, #c46a4a); flex: none; margin-top: 2px; }
+  .nb { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .nk { color: var(--clay, #c46a4a); font-weight: 700; }
+  .nt { line-height: 1.5; }
+  .nm a { color: var(--forest); font-weight: 700; }
   .ours { margin-top: 44px; }
   .oh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .oh h2 { margin: 0; }
