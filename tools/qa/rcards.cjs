@@ -6,6 +6,7 @@ const { chromium } = require('playwright');
   for (const [w, dark, lang] of [[1280, 0, 'he'], [390, 0, 'he'], [1280, 1, 'en'], [390, 1, 'he']]) {
     const p = await b.newPage({ viewport: { width: w, height: 900 }, colorScheme: dark ? 'dark' : 'light' });
     await p.goto(`http://localhost:4321/${lang}/routes/`, { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
+    await p.click('.must-s'); await p.waitForTimeout(150); // the city filter sits in a collapsible (15.12)
     await p.click('.cchips button[data-c="bj"]'); await p.waitForTimeout(200);
     const off = await p.$$eval('.rt.off', (a) => a.map((x) => x.dataset.r).join(''));
     const txt = await p.$eval('#cityFt', (e) => e.textContent);
@@ -18,7 +19,8 @@ const { chromium } = require('playwright');
     const firstTwo = await p.$$eval('.rtabs .rt[data-r]', (a) => a.map((x) => ({ r: x.dataset.r, off: x.classList.contains('off'), x: x.getBoundingClientRect() }))
       .sort((m, n) => document.dir === 'rtl' ? n.x.right - m.x.right : m.x.left - n.x.left).slice(0, 2).map((m) => m.r + (m.off ? '(off)' : '') + (m.x.left >= -1 && m.x.right <= innerWidth + 1 ? '' : '(off-screen)')));
     console.log('   first two cards with bj+ys+ckg:', firstTwo.join(' '));
-    if (firstTwo.some((t) => /off/.test(t)) && w > 380) bad++;
+    // On phones a card is 62vw wide (15.12), so only the first card must be fully on screen
+    if (firstTwo.some((t) => /off/.test(t)) && w > 800) bad++;
     if (firstTwo[0].includes('off')) bad++;
     await p.click('#cityFx');
     const ov = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
