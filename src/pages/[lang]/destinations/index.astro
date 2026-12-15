@@ -7,7 +7,8 @@ import { img, imgSet } from '../../../lib/content';
 import cities from '../../../data/cities.json';
 import places from '../../../data/places.json';
 import hooks from '../../../data/city-hooks.json';
-import { HE_CITY } from '../../../lib/cities';
+import { HE_CITY, LIVED } from '../../../lib/cities';
+import Icon from '../../../components/Icon.astro';
 
 export function getStaticPaths() {
   return Object.keys(languages).map((lang) => ({ params: { lang } }));
@@ -24,6 +25,7 @@ const list = Object.entries(cities).sort(([a], [b]) => Number(b === 'sh') - Numb
       <a class="city card" href={`/${lang}/destinations/${id}/`}>
         <div class="ci"><img src={img(c.images[0])} srcset={imgSet(c.images[0])} sizes="(max-width: 699px) 100vw, 340px" alt="" loading="lazy" width="800" height="500" /></div>
         <div class="cb">
+          <p class="srcl"><Icon name={LIVED.has(id) ? 'home' : 'route'} size={16} />{t(lang, LIVED.has(id) ? 'dest.lived' : 'dest.planned')}</p>
           {lang === 'he'
             ? <><h2>{HE_CITY[id]}</h2><p class="names"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p></>
             : <h2><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></h2>}
@@ -52,5 +54,6 @@ const list = Object.entries(cities).sort(([a], [b]) => Number(b === 'sh') - Numb
   .cb p { margin: 4px 0 0; font-size: 14px; }
   .cb .names { margin: 0; font-size: 13px; color: var(--muted); }
   .cb .hook { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .cb .srcl { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--clay, #c46a4a); }
   .cb .meta { margin-top: 8px; font-size: 13px; }
 </style>

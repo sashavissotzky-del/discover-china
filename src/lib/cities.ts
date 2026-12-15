@@ -19,3 +19,6 @@ export const heCities = (s: string) =>
     // a Hebrew prefix joins the Hebrew name without the hyphen: ב־Chongqing → בצ׳ונגצ׳ינג
     .replace(/\bTel Aviv\b/g, 'תל אביב')
     .replace(HE_PREFIX, '$1$2');
+
+// Where Alex's family has been (15.12.2026, from her questionnaire): Shanghai is home, every place on its page is one they visited. The other cities are planned in depth for future trips.
+export const LIVED = new Set(['sh']);

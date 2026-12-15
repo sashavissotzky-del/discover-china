@@ -1,7 +1,7 @@
 ---
 // City page in "Destinations": banner, filters and all places (viewing only, no plan or hotels).
 import hooks from '../../../../data/city-hooks.json';
-import { HE_CITY } from '../../../../lib/cities';
+import { HE_CITY, LIVED } from '../../../../lib/cities';
 import Base from '../../../../layouts/Base.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import PlaceCard from '../../../../components/PlaceCard.astro';
@@ -66,6 +66,7 @@ const PAGE = 24;
   </section>
 
   {lang === 'en' && translationPending && <p class="tr-note">{t(lang, 'common.translating')}</p>}
+  <p class="srcnote"><Icon name={LIVED.has(id) ? 'home' : 'route'} size={18} /><span>{t(lang, LIVED.has(id) ? 'dest.livedNote' : 'dest.plannedNote')}</span></p>
   <Alerts lang={lang} city={id} />
 
   {myWalks.length > 0 && (
@@ -275,4 +276,6 @@ const PAGE = 24;
     .dd { position: static; }
     .menu { inset-inline: 0; width: auto; }
   }
+  .srcnote { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .srcnote :global(svg) { color: var(--clay, #c46a4a); flex: none; margin-top: 2px; }
 </style>
