@@ -91,7 +91,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
                 <span class="wn">{k + 1}</span>
               </span>
               <div class="wsb">
-                <h2><bdi lang="en">{s.n}</bdi></h2>
+                <h2>{s.nh ? <bdi>{tx(s.nh, lang)}</bdi> : <bdi lang="en">{s.n}</bdi>}</h2>
                 <p class="zh" lang="zh">{s.z}{py(s.z) && <small class="py" lang="zh-Latn" dir="ltr">{py(s.z)}</small>}</p>
               </div>
             </div>

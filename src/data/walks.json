@@ -439,7 +439,11 @@
           "en": "Take Line 17 to the last stop, 西岑站. From there it's about 12 minutes by taxi to the bike rental."
         },
         "img": "sh_yd_metro",
-        "amap": "https://surl.amap.com/2sjW3c42ye4t"
+        "amap": "https://surl.amap.com/2sjW3c42ye4t",
+        "nh": {
+          "he": "מטרו קו 17 ומונית",
+          "en": "Metro Line 17 and a taxi"
+        }
       },
       {
         "n": "Yuandang Bay Visitor Center (GIANT)",
@@ -471,6 +475,10 @@
         "mv": {
           "he": "🚲 יוצאים לרכוב",
           "en": "🚲 off on the bikes"
+        },
+        "nh": {
+          "he": "הסיבוב סביב אגם ⁦Yuandang⁩",
+          "en": "Yuandang Lake loop"
         }
       },
       {
@@ -534,7 +542,11 @@
           "he": "אחרי ארוחת בוקר במלון נוסעים כ־30 דקות ל־⁦Zhouzhuang⁩.",
           "en": "After breakfast at the hotel, it's about a 30-minute drive to Zhouzhuang."
         },
-        "img": "sh_yd_alley"
+        "img": "sh_yd_alley",
+        "nh": {
+          "he": "בדרך ל־⁦Zhouzhuang⁩",
+          "en": "To Zhouzhuang"
+        }
       },
       {
         "n": "Zhouzhuang Ancient Town",
@@ -566,7 +578,11 @@
           "he": "🚕 מונית לתחנת המטרו",
           "en": "🚕 taxi to the metro"
         },
-        "amap": "https://surl.amap.com/2sjW3c42ye4t"
+        "amap": "https://surl.amap.com/2sjW3c42ye4t",
+        "nh": {
+          "he": "חזרה לשנגחאי",
+          "en": "Back to Shanghai"
+        }
       },
       {
         "n": "Bailian Outlets Qingpu",
@@ -669,6 +685,10 @@
         "text": {
           "he": "כ־8 שעות ברכבת המהירה, ובכל זאת עברו מהר. הבנות שיחקו בטאבלט ובמשחקים שהבאנו, ואנחנו נהנינו מהנוף.",
           "en": "About 8 hours on the high-speed train, and still it flew by. The girls played on the tablet and with the games we brought, and we enjoyed the views."
+        },
+        "nh": {
+          "he": "ברכבת המהירה משנגחאי",
+          "en": "High-speed train from Shanghai"
         }
       },
       {
@@ -741,6 +761,10 @@
         "text": {
           "he": "למטה, לאורך הנהר, נמצאים הגשרים המקורים מעץ. שווה להסתובב בסמטאות, בחנויות התה ובחנות הבדים בכחול־לבן.",
           "en": "Down by the river are the covered wooden bridges. Wander the lanes, the tea shops and the blue-and-white fabric shop."
+        },
+        "nh": {
+          "he": "גשרי הרוח והגשם",
+          "en": "Wind-and-rain bridges"
         }
       },
       {
