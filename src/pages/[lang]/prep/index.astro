@@ -18,7 +18,7 @@ const checked = (d: string) => t(lang, 'prep.checked').replace('{d}', d);
 const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, lang), u: s.u }));
 ---
 <Base lang={lang} title={t(lang, 'nav.prep')} path="prep/" section="prep" description={t(lang, 'seo.prep')}>
-  <h1 class="pt">{t(lang, 'nav.prep')}</h1>
+  <h1 class="pt">{t(lang, 'prep.h')}</h1>
   <p class="muted intro">{t(lang, 'prep.intro')}</p>
   <!-- Progress over every tick on the page (checks, forms, apps), kept in this browser like the ticks -->
   <section class="card prog" aria-live="polite" data-tpl={t(lang, 'prep.prog')}>
