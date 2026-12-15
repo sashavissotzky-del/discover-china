@@ -20,6 +20,11 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
 <Base lang={lang} title={t(lang, 'nav.prep')} path="prep/" section="prep" description={t(lang, 'seo.prep')}>
   <h1 class="pt">{t(lang, 'nav.prep')}</h1>
   <p class="muted intro">{t(lang, 'prep.intro')}</p>
+  <!-- Progress over every tick on the page (checks, forms, apps), kept in this browser like the ticks -->
+  <section class="card prog" aria-live="polite" data-tpl={t(lang, 'prep.prog')}>
+    <div class="prog-top"><b>{t(lang, 'prep.progT')}</b><span class="prog-n small"></span></div>
+    <div class="prog-bar" role="progressbar" aria-label={t(lang, 'prep.progT')} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+  </section>
 
   <div class="two">
       <section class="card blk a-chk">
@@ -130,13 +135,28 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
       try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {}
       if (bid) { const bk = book(); bk[bid] = { ...bk[bid], s: cb.checked ? 2 : 0 }; try { localStorage.setItem('dc-book', JSON.stringify(bk)); } catch {} }
       cb.closest('.item, li')?.classList.toggle('done', cb.checked);
+      prog();
     });
   });
+  function prog() {
+    const all = [...document.querySelectorAll<HTMLInputElement>('input[data-k]')], d = all.filter((c) => c.checked).length;
+    const box = document.querySelector<HTMLElement>('.prog'); if (!box) return;
+    const pct = all.length ? Math.round((d / all.length) * 100) : 0;
+    box.querySelector('.prog-n')!.textContent = (box.dataset.tpl || '').replace('{d}', String(d)).replace('{n}', String(all.length));
+    const bar = box.querySelector<HTMLElement>('.prog-bar')!; bar.setAttribute('aria-valuenow', String(pct));
+    bar.querySelector<HTMLElement>('span')!.style.width = pct + '%';
+  }
+  prog();
 </script>
 
 <style>
   .pt { margin-bottom: 4px; }
   .intro { margin: 0 0 18px; }
+  .prog { padding: 14px 18px; margin-bottom: 16px; }
+  .prog-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .prog-n { color: var(--muted); }
+  .prog-bar { height: 10px; border-radius: 999px; background: var(--sage-l); overflow: hidden; }
+  .prog-bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--forest); transition: width .3s; }
   .blk { padding: 18px; margin-bottom: 16px; }
   .blk h2 { font-size: 20px; margin: 0; }
   .blk > .small.muted { margin: 4px 0 14px; }
