@@ -789,6 +789,7 @@
       "sh_xj_v3",
       "sh_xj_v4",
       "sh_xj_v5"
-    ]
+    ],
+    "hub": true
   }
 }

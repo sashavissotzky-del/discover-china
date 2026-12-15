@@ -1,4 +1,7 @@
 ---
+import TripCard from '../../components/TripCard.astro';
+import walksData from '../../data/walks.json';
+import { HE_CITY as HC } from '../../lib/cities';
 // Home — inspiration first: a captioned opening photo, three experiences to choose by feeling,
 // then how they fit into a route, and Alex's own note. A returning visitor with a chosen route
 // sees "Continue to my trip" at the top, so planning stays one click away.
@@ -47,6 +50,7 @@ const HD = {
   alerts: (alertsData as any).alerts.map((a: any) => ({ id: a.id, c: a.city, from: a.from, to: a.to, t: a.short[lang] || a.short.he, p: a.places[0] })),
   t: Object.fromEntries(['mt.k', 'mt.until', 'mt.today1', 'mt.todayN', 'mt.after', 'mt.noDate', 'mt.next', 'mt.now', 'mt.chk', 'mt.chk1', 'mt.prev', 'mt.prev1', 'mt.todayGo', 'mt.alert', 'mt.go', 'mt.pick', 'mt.fc', 'mt.ringN', 'mt.ring1', 'mt.ringOf', 'mt.ringA'].map((k) => [k, t(lang, k as UIKey)])),
 };
+const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (walksData as any)[k]);
 ---
 <Base lang={lang} section="home">
   <!-- Returning visitor: their trip at a glance (countdown or "today", next booking, what needs checking, official updates) -->
@@ -96,6 +100,12 @@ const HD = {
         </article>
       ))}
     </div>
+  </section>
+
+  <section class="ours">
+    <div class="oh"><h2>{t(lang, 'home.trips.t')}</h2><a href={`/${lang}/trips/`}>{t(lang, 'home.trips.all')}</a></div>
+    <p class="muted">{t(lang, 'home.trips.d')}</p>
+    <div class="ogrid">{HOME_TRIPS.map((k) => { const w = (walksData as any)[k]; return <TripCard id={k} w={w} lang={lang} cityName={lang === 'he' ? (HC as any)[w.city] : 'Shanghai'} />; })}</div>
   </section>
 
   <section class="band">
@@ -269,6 +279,13 @@ const HD = {
   .eall { font-size: 13px; color: var(--muted); }
   .ecr { font-size: 11px; color: var(--muted); }
 
+  .ours { margin-top: 44px; }
+  .oh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .oh h2 { margin: 0; }
+  .oh a { color: var(--forest); font-weight: 700; white-space: nowrap; }
+  .ours > p { margin: 4px 0 14px; }
+  .ogrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 899px) { .ogrid { grid-template-columns: repeat(3, 72vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; } .ogrid > :global(*) { scroll-snap-align: start; } }
   .band { margin-top: 36px; padding: clamp(20px, 3vw, 30px); border-radius: 20px; background: var(--forest); color: var(--on-forest);
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
   .band h2 { color: var(--on-forest); margin: 0 0 6px; }

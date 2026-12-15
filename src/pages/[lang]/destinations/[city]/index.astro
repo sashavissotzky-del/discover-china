@@ -37,7 +37,7 @@ const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !
 import Alerts from '../../../../components/Alerts.astro';
 import walks from '../../../../data/walks.json';
 // Alex's own walks in this city: shown above the places, because they carry experience, not only data
-const allMine = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id);
+const allMine = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id && !w.hub);
 const myWalks = allMine.filter(([, w]) => w.kind !== 'trip');
 const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
 ---

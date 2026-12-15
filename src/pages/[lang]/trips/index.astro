@@ -1,0 +1,31 @@
+---
+// "Our trips": every trip and walk Alex wrote herself (walks.json), in one place. Trips first, then walks.
+import Base from '../../../layouts/Base.astro';
+import TripCard from '../../../components/TripCard.astro';
+import { languages, t, type Lang } from '../../../i18n/ui';
+import { HE_CITY } from '../../../lib/cities';
+import walks from '../../../data/walks.json';
+import cities from '../../../data/cities.json';
+
+export function getStaticPaths() {
+  return Object.keys(languages).map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const all = Object.entries(walks as Record<string, any>).filter(([k]) => !k.startsWith('_'));
+const trips = all.filter(([, w]) => w.kind === 'trip');
+const strolls = all.filter(([, w]) => w.kind !== 'trip');
+const cn = (c: string) => (lang === 'he' ? (HE_CITY as any)[c] : (cities as any)[c].name);
+---
+<Base title={t(lang, 'trips.t')} description={t(lang, 'trips.lead')} lang={lang} active="destinations">
+  <h1>{t(lang, 'trips.t')}</h1>
+  <p class="muted lead">{t(lang, 'trips.lead')}</p>
+  <h2>{t(lang, 'trips.trips')}</h2>
+  <div class="tgrid">{trips.map(([k, w]) => <TripCard id={k} w={w} lang={lang} cityName={cn(w.city)} />)}</div>
+  <h2>{t(lang, 'trips.walks')}</h2>
+  <div class="tgrid">{strolls.map(([k, w]) => <TripCard id={k} w={w} lang={lang} cityName={cn(w.city)} />)}</div>
+</Base>
+<style>
+  .lead { margin: 0 0 8px; max-width: 640px; }
+  h2 { margin: 28px 0 12px; }
+  .tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+</style>

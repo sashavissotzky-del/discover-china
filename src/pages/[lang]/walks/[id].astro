@@ -48,7 +48,7 @@ const isTrip = w.kind === 'trip';
 import { py } from '../../../lib/py';
 ---
 <Base lang={lang} title={tx(w.title, lang)} path={`walks/${id}/`} section="destinations" image={w.img} description={tx(w.hook, lang)}>
-  <p class="crumbs small"><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · {t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</p>
+  <p class="crumbs small">{(w as any).hub ? <a href={`/${lang}/trips/`}>{t(lang, 'trips.t')}</a> : <><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · <a href={`/${lang}/trips/`}>{t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</a></>}</p>
 
   <article class="walk card">
     <header class="wheading">

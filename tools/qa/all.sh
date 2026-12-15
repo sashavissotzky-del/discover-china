@@ -10,5 +10,6 @@ for f in t10 t3 hcard allmaps wint wx grid intro rcards home raft nav bkgroups p
   tail -2 /tmp/shots/qa_$f.log
 done
 echo "== bookcheck"; node tools/qa/bookcheck.mjs || fail=1
+echo "== links"; node tools/qa/links.mjs || fail=1
 [ $fail = 0 ] && echo "ALL PASSED" || echo "SOME CHECKS FAILED"
 exit $fail

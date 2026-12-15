@@ -317,7 +317,7 @@ const hardest = (r: R) => {
       box.addEventListener('mouseenter', () => {
         imgs.forEach((m) => { if (!m.src) m.src = m.dataset.src!; });
         i = 0; show(i);
-        t = window.setInterval(() => { i = (i + 1) % imgs.length; show(i); }, 1400);
+        t = window.setInterval(() => { i = (i + 1) % imgs.length; show(i); }, 2500);
       });
       box.addEventListener('mouseleave', () => { clearInterval(t); i = -1; show(-1); });
     });
