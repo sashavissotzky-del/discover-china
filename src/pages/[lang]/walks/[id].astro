@@ -135,6 +135,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
         <div class="dmap" hidden></div>
       </>}
 
+      {(w as any).tips && (
+        <section class="wtips">
+          <h2>{t(lang, 'walk.tips')}</h2>
+          <ul>{((w as any).tips[lang] || (w as any).tips.he).map((x: string) => <li>{x}</li>)}</ul>
+        </section>
+      )}
+
       {w.video && (
         <figure class="wvid">
           <video controls muted playsinline preload="none" poster={`/${w.video.poster}`} src={`/${w.video.src}`}></video>
@@ -167,6 +174,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
 </script>
 
 <style>
+  .wtips { margin: 22px 0 18px; padding: 16px 18px; border-radius: 16px; background: var(--sage-l); }
+  .wtips h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--forest); }
+  .wtips ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; line-height: 1.55; }
+  .wtips li::marker { color: var(--forest); }
   .crumbs { margin: 0 0 10px; }
   .crumbs a { color: var(--forest); font-weight: 700; text-decoration: none; }
   .walk { overflow: hidden; padding: 0; max-width: 860px; }

@@ -221,6 +221,10 @@
     "linkName": {
       "he": "מסלול ההליכה ב־⁦Wukang Road⁩",
       "en": "My walk on Wukang Road"
+    },
+    "card": {
+      "he": "אחד הבקרים האהובים עליי בשנגחאי: מתחילים במאפה טוב, עוצרים לגלידה ומאצ'ה, ומשוטטים ברחובות המוצלים של הרובע הצרפתי.",
+      "en": "One of my favourite mornings in Shanghai: start with a good pastry, stop for ice cream and matcha, and wander the shady streets of the French Concession."
     }
   },
   "sh-huaihai": {
@@ -630,6 +634,28 @@
     "desc": {
       "he": "סוף שבוע על אופניים ליד שנגחאי: סיבוב אגם Yuandang, לינה בכפר ועיירת המים Zhouzhuang. מחירים, מלון ומה כדאי לדעת לפני.",
       "en": "A cycling weekend near Shanghai: the Yuandang Lake loop, a night in a village and the Zhouzhuang water town, with prices, hotel and tips."
+    },
+    "card": {
+      "he": "שלושה זוגות אופניים, עגלה נגררת לקטנה, לילה בכפר וביקור בעיירת מים עתיקה. הבנות חזרו גאות בעצמן, ואנחנו כבר התחלנו לתכנן את טיול האופניים הבא.",
+      "en": "Three bikes, a trailer for the little one, a night in the village and a visit to an old water town. The girls came back proud of themselves, and we've already started planning the next bike trip."
+    },
+    "tips": {
+      "he": [
+        "לא חייבים להשלים את כל 22 הק״מ. אפשר לרכוב עד בית הקפה ⁦日月岛⁩ ולחזור באותה הדרך.",
+        "מטיילים עם ילדים קטנים? בנקודת ההשכרה קיבלנו עגלה נגררת ללא תוספת תשלום. כדאי לבדוק זמינות מראש.",
+        "חלק מהמסלול המעגלי עובר בכביש. עם ילדים הייתי מעדיפה להישאר בשביל שלאורך האגם.",
+        "ממליצה לשלב לילה בכפר ליד האגם וביקור בעיירת המים ⁦Zhouzhuang⁩ למחרת. השילוב הזה עבד לנו מצוין.",
+        "כדאי לבדוק מראש את מחירי הכניסה לעיירת המים ב־Amap. לעיתים ההזמנה מראש זולה יותר.",
+        "ההגעה בקו 17 של המטרו הייתה פשוטה ונוחה."
+      ],
+      "en": [
+        "You don't have to ride the full 22 km. You can ride to the 日月岛 café and come back the same way.",
+        "Travelling with small children? At the rental point we got a bike trailer at no extra cost. Check availability ahead.",
+        "Part of the loop runs on the road. With kids I'd rather stay on the path along the lake.",
+        "I recommend combining a night in the village by the lake with a visit to the Zhouzhuang water town the next day. It worked perfectly for us.",
+        "Check the water town entry prices on Amap ahead of time. Booking ahead is sometimes cheaper.",
+        "Getting there on metro Line 17 was simple and comfortable."
+      ]
     }
   },
   "sh-xijiang": {
@@ -830,6 +856,22 @@
     "card": {
       "he": "נהג המונית שלנו לקח אותנו לכפר שלו: פתיחת עונת הכדורסל, תהלוכה וארוחה עם המקומיים.",
       "en": "Our taxi driver took us to his own village: a basketball-season opening, a procession and a meal with the locals."
+    },
+    "tips": {
+      "he": [
+        "גם שמונה שעות ברכבת עם ילדים יכולות לעבור בכיף. אנחנו הבאנו טאבלט ומשחקים, והזמן עבר מהר משציפינו.",
+        "ממליצה לחפש מלון באזור התצפית הראשית. המלון שלנו היה שקט, עם נוף מקסים לכפר.",
+        "אל תפסלו ביקור בחורף. אנחנו הגענו בדצמבר, כששדות האורז כבר היו ריקים, ועדיין נהנינו מאוד.",
+        "העלייה לבית הקפה ⁦村上书房⁩ קצת מאתגרת, אבל הנוף מלמעלה שווה את המאמץ. כשהיינו שם הכניסה הייתה חופשית.",
+        "אם אתם רוצים להכיר קצת יותר את התרבות המקומית, כדאי לשלב את מופע הערב המסורתי של בני המיאו."
+      ],
+      "en": [
+        "Even eight hours on a train with kids can be fun. We brought a tablet and games, and the time went faster than we expected.",
+        "I recommend looking for a hotel near the main viewpoint. Ours was quiet, with a lovely view of the village.",
+        "Don't rule out a winter visit. We came in December, when the rice fields were already bare, and still enjoyed it a lot.",
+        "The climb to the 村上书房 café is a bit of a challenge, but the view from the top is worth it. When we were there, entry was free.",
+        "If you'd like to get to know the local culture a little more, include the traditional Miao evening show."
+      ]
     }
   }
 }
