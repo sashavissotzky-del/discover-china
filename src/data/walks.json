@@ -610,6 +610,10 @@
         "he": "מפת האזור: האגם ונקודת ההשכרה ⁦(元荡湾游客服务中心)⁩ למטה, ועיירת המים ⁦Zhouzhuang (周庄镇)⁩ למעלה משמאל",
         "en": "The area: the lake and the bike rental (元荡湾游客服务中心) at the bottom, and the Zhouzhuang water town (周庄镇) top left"
       }
+    },
+    "desc": {
+      "he": "סוף שבוע על אופניים ליד שנגחאי: סיבוב אגם Yuandang, לינה בכפר ועיירת המים Zhouzhuang. מחירים, מלון ומה כדאי לדעת לפני.",
+      "en": "A cycling weekend near Shanghai: the Yuandang Lake loop, a night in a village and the Zhouzhuang water town, with prices, hotel and tips."
     }
   },
   "sh-xijiang": {
@@ -790,6 +794,10 @@
       "sh_xj_v4",
       "sh_xj_v5"
     ],
-    "hub": true
+    "hub": true,
+    "desc": {
+      "he": "שני לילות בכפר המיאו הגדול בסין: איך מגיעים ברכבת משנגחאי, איפה ישנו, המופע, הקפה עם הנוף והביקור בכפר של נהג המונית שלנו.",
+      "en": "Two nights in China's largest Miao village: the train from Shanghai, where we stayed, the show, coffee with a view and a visit to our driver's village."
+    }
   }
 }

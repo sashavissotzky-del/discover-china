@@ -16,7 +16,7 @@ const trips = all.filter(([, w]) => w.kind === 'trip');
 const strolls = all.filter(([, w]) => w.kind !== 'trip');
 const cn = (c: string) => (lang === 'he' ? (HE_CITY as any)[c] : (cities as any)[c].name);
 ---
-<Base title={t(lang, 'trips.t')} description={t(lang, 'trips.lead')} lang={lang} active="destinations">
+<Base title={t(lang, 'trips.t')} description={t(lang, 'trips.lead')} lang={lang} path="trips/" section="destinations">
   <h1>{t(lang, 'trips.t')}</h1>
   <p class="muted lead">{t(lang, 'trips.lead')}</p>
   <h2>{t(lang, 'trips.trips')}</h2>

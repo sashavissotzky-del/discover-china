@@ -40,8 +40,17 @@ import walks from '../../../../data/walks.json';
 const allMine = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id && !w.hub);
 const myWalks = allMine.filter(([, w]) => w.kind !== 'trip');
 const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
+// Search: a title that says what the page holds, and schema.org data (a destination and the list of its places)
+const SITE = 'https://discoverchinatravel.com';
+const cityN = lang === 'he' ? HE_CITY[id] : c.name;
+const seoTitle = lang === 'he' ? `${cityN}: מדריך מקומי, ${list.length} מקומות${myWalks.length ? ', מסלולי הליכה' : ''} וטיפים` : `${c.name} travel guide: ${list.length} places${myWalks.length ? ', walks' : ''} and tips`;
+const ld = [{ '@context': 'https://schema.org', '@type': 'TouristDestination', name: c.name, alternateName: [c.zh, HE_CITY[id]], url: `${SITE}/${lang}/destinations/${id}/`, inLanguage: lang,
+  touristType: lang === 'he' ? 'משפחות וזוגות שמטיילים לבד' : 'Independent travellers and families' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: seoTitle, numberOfItems: list.length,
+    itemListElement: sorted.map((p, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': ['sight','nature','fun'].includes(p.cat) ? 'TouristAttraction' : p.cat === 'eat' || p.cat === 'cafe' ? 'FoodEstablishment' : 'Place', name: p.name, alternateName: p.zh || undefined } })) }];
+const PAGE = 24;
 ---
-<Base lang={lang} title={lang === 'he' ? HE_CITY[id] : c.name} path={`destinations/${id}/`} section="destinations" image={banner} description={(hooks as any)[id]?.[lang]}>
+<Base lang={lang} title={lang === 'he' ? HE_CITY[id] : c.name} seoTitle={seoTitle} ld={ld} path={`destinations/${id}/`} section="destinations" image={banner} description={(hooks as any)[id]?.[lang]}>
   <CityTabs lang={lang} active={id} />
 
   <section class="cityban">
@@ -121,6 +130,7 @@ const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
   <div class="cards">
     {sorted.map((p) => <PlaceCard p={p} lang={lang} must={must.has(p.name)} cityName={c.name} cityZh={c.zh} area={areaLabel(p)} city={id} />)}
   </div>
+  <p class="more-w"><button type="button" class="f more" id="moreBtn" hidden data-tpl={t(lang, 'dest.more')}></button></p>
   <p class="empty muted" hidden>{t(lang, 'dest.empty')}</p>
 </Base>
 
@@ -133,15 +143,20 @@ const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
   const cards = document.querySelectorAll<HTMLElement>('.cards .pcard');
   const empty = document.querySelector<HTMLElement>('.empty');
   const st = { cat: 'all', area: 'all', must: false };
-  const apply = () => {
+  // Long lists show a first page and a "show more" button; any filter change starts again from the first page
+  const PAGE = 24;
+  let limit = PAGE; const moreBtn = document.getElementById('moreBtn') as HTMLButtonElement | null;
+  const apply = (keepLimit = false) => {
+    if (!keepLimit) limit = PAGE;
     let shown = 0;
     cards.forEach((c) => {
       const ok = (st.cat === 'all' || c.dataset.cat === st.cat)
         && (st.area === 'all' || (c.dataset.area || '').split(' ').some((a) => a === st.area || a === '*'))
         && (!st.must || c.dataset.must === '1');
-      c.hidden = !ok; if (ok) shown++;
+      c.hidden = !ok || shown >= limit; if (ok) shown++;
     });
     if (empty) empty.hidden = shown > 0;
+    if (moreBtn) { const rest = shown - limit; moreBtn.hidden = rest <= 0; moreBtn.textContent = (moreBtn.dataset.tpl || '').replace('{n}', String(Math.min(rest, PAGE))).replace('{t}', String(rest)); }
     // Keep the filters in the address, so switching language or sharing the link keeps them
     const q = new URLSearchParams(location.search);
     (['cat', 'area'] as const).forEach((k) => (st[k] === 'all' ? q.delete(k) : q.set(k, st[k])));
@@ -153,6 +168,7 @@ const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
     document.querySelectorAll<HTMLElement>('#areaMenu [data-area]').forEach((b) => { b.querySelector(':scope > span')!.textContent = String(count(st.cat, b.dataset.area!)); });
     document.querySelectorAll<HTMLElement>('#typeMenu [data-cat]').forEach((b) => { b.querySelector(':scope > span')!.textContent = String(count(b.dataset.cat!, st.area)); });
   };
+  moreBtn?.addEventListener('click', () => { limit += PAGE; apply(true); });
   const menus = [...document.querySelectorAll<HTMLElement>('.dd')];
   const closeAll = (except?: HTMLElement) => menus.forEach((d) => {
     if (d === except) return;
@@ -194,6 +210,7 @@ const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
     pickIn('typeMenu', 'cat', q.get('cat')); pickIn('areaMenu', 'area', q.get('area'));
     if (q.get('must') === '1') mustBtn.click();
     closeAll();
+    apply();
   }
   // Copy Chinese names
   document.addEventListener('click', async (e) => {
@@ -229,6 +246,8 @@ const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
   .see { margin: 28px 0 4px; font-size: 24px; }
   .seeh { margin: 0 0 12px; font-size: 14px; }
   .seeh a { color: var(--forest); font-weight: 700; }
+  .more-w { text-align: center; margin: 18px 0 0; }
+  .more { min-width: 200px; justify-content: center; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .f { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--card); box-shadow: var(--shadow);
     color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }

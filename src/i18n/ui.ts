@@ -277,7 +277,7 @@ export const ui = {
     'dest.checked': 'Checked',
     'dest.time': 'Time to allow',
     'dest.locNote': 'Google Maps has no exact location for this place. Check these names in Amap:',
-    'dest.empty': 'No places in this category.',
+    'dest.more': 'Show {n} more ({t} left)', 'dest.more': 'להציג עוד {n} (נשארו {t})', 'dest.empty': 'No places in this category.',
     'routes.title': 'Routes',
     'routes.intro': 'Ready-made routes through the destinations. Choose a trip length, look at each route on the map, and compare.',
     'routes.len': 'Trip length',

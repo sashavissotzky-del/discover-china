@@ -52,7 +52,10 @@ const HD = {
 };
 const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (walksData as any)[k]);
 ---
-<Base lang={lang} section="home">
+<Base lang={lang} section="home" ld={[
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Discover China', url: 'https://discoverchinatravel.com/', inLanguage: ['he', 'en'] },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'Discover China', url: 'https://discoverchinatravel.com/', logo: 'https://discoverchinatravel.com/icon-512.png', founder: { '@type': 'Person', name: 'Alex' } },
+]}>
   <!-- Returning visitor: their trip at a glance (countdown or "today", next booking, what needs checking, official updates) -->
   <section class="mytrip card" id="myTrip" hidden>
     <!-- Countdown ring, as in the dashboard: days to landing (fills over the last year), or "day N of M" during the trip -->
