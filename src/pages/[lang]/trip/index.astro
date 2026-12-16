@@ -8,6 +8,7 @@ import { img, tx, type Text } from '../../../lib/content';
 import routes from '../../../data/routes.json';
 import cities from '../../../data/cities.json';
 import holidays from '../../../data/calendar-holidays.json';
+import world from '../../../data/holidays-world.json';
 import dayplans from '../../../data/dayplans.json';
 import daySummary from '../../../data/day-summary.json';
 import dayMaps from '../../../data/day-maps.json';
@@ -55,6 +56,9 @@ const data = {
   holidays: Object.fromEntries(Object.entries(holidays as Record<string, any>).filter(([d]) => !d.startsWith('_'))
     .map(([d, list]) => [d, (list as { c: string; w?: number; he: string; en: string }[]).map((h) => ({ t: lang === 'en' ? h.en : h.he, c: h.c, w: h.w || 0 }))])),
   cnYears: (holidays as any)._about.cnYears as number[],
+  // Holidays of the traveller's own country (chosen in the calendar): Israel from the Hebrew calendar, the rest from holidays-world.json
+  world: (world as any).days as Record<string, Record<string, string[]>>,
+  homes: ['il', 'us', 'gb', 'ca', 'au', 'de', 'fr'].map((k) => [k, t(lang, `home.c.${k}` as any)]),
   days: cityDays(), cnHol: cnHolidayDates(),
   dayStops: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; title: Text; stops: { n: string }[] }[] }>).map(([c, v]) =>
     [c, v.days.filter((d) => !d.id.startsWith('x')).map((d) => [...d.stops.map((x) => x.n), tx(d.title, 'he')])])),
@@ -67,7 +71,7 @@ const data = {
   dayTabs: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text }[] }>).map(([c, v]) => [c, Object.fromEntries(v.days.map((d) => [d.id, tx(d.tab, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')]))])),
   txt: {
     nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'), cities: t(lang, 'routes.cities'),
-    landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), cnMissing: t(lang, 'trip.cnMissing'),
+    landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), holIn: t(lang, 'trip.holIn'), holNoteCn: t(lang, 'trip.holNoteCn'), holNoteIl: t(lang, 'trip.holNoteIl'), holNoteW: t(lang, 'trip.holNoteW'), cnMissing: t(lang, 'trip.cnMissing'),
     citiesIn: t(lang, 'trip.citiesIn'), landShort: t(lang, 'trip.landShort'), backShort: t(lang, 'trip.backShort'),
     wTitle: t(lang, 'warn.title'), wClosed: t(lang, 'warn.closed'), wDay: t(lang, 'warn.day'), wHint: t(lang, 'warn.hint'),
   },
@@ -150,16 +154,19 @@ import { routeName } from '../../../lib/routes';
       <h2>{t(lang, 'trip.cal')} <span class="calrange small muted" id="calRange"></span></h2>
       <div class="cals" id="cals"></div>
       <ul class="legend small" id="legend"></ul>
+      <label class="holsel small">{t(lang, 'trip.holHome')}
+        <select id="holHome"><option value="">{t(lang, 'trip.holNone')}</option></select>
+      </label>
       <ul class="legend small">
         <li><i class="hm hcn"></i>{t(lang, 'trip.holCn')}</li>
-        <li><i class="hm hil"></i>{t(lang, 'trip.holIl')}</li>
+        <li id="holHomeLg" hidden><i class="hm hil"></i><span></span></li>
         <li><i class="hm hcnw"></i>{t(lang, 'trip.holWork')}</li>
       </ul>
       <p class="small cnmiss" id="cnMissing" hidden></p>
       <details class="hols" id="holBox">
         <summary><span>{t(lang, 'trip.holList')} (<span id="holCount">0</span>)</span><i class="chev" aria-hidden="true"></i></summary>
         <ul id="holList" class="small"></ul>
-        <p class="small muted">{t(lang, 'trip.holNote')}</p>
+        <p class="small muted" id="holNote">{t(lang, 'trip.holNote')}</p>
       </details>
     </section>
     </div>
@@ -226,7 +233,7 @@ import { routeName } from '../../../lib/routes';
   type Route = { id: string; name: string; tag: string; col: string; s12: [string, number][]; s14: [string, number][]; legs: { from: string; to: string; m: string; pp: number; car: number }[]; intl: number };
   const D = JSON.parse(document.getElementById('tripData')!.textContent!) as {
     lang: string; routes: Route[]; cities: Record<string, City>;
-    holidays: Record<string, { t: string; c: string; w: number }[]>; cnYears: number[]; txt: Record<string, string>;
+    holidays: Record<string, { t: string; c: string; w: number }[]>; cnYears: number[]; world: Record<string, Record<string, string[]>>; homes: [string, string][]; txt: Record<string, string>;
     days: Record<string, { id: string; closedMon: string[] }[]>; cnHol: string[]; dayTabs: Record<string, Record<string, string>>;
     dayStops: Record<string, string[][]>; bk: Record<string, string>;
     hotelBase: Record<string, number>; cal: Record<string, string>; daySum: Record<string, [string, string, number][]>; planTxt: Record<string, string[]>; fx: { usd: number; cny: number; cnyD: string; cnySrc: string }; cost: Record<string, string>;
@@ -244,6 +251,14 @@ import { routeName } from '../../../lib/routes';
   const nightsWord = (n: number) => (n === 1 ? D.txt.night : D.txt.nights);
 
   let setOpen = false;
+  // Whose holidays to show next to China's: saved per browser; Hebrew pages start with Israel
+  let HOME = (() => { try { const v = localStorage.getItem('dc-hol-home'); return v !== null ? v : D.lang === 'he' ? 'il' : ''; } catch { return D.lang === 'he' ? 'il' : ''; } })();
+  const homeName = () => (D.homes.find(([k]) => k === HOME) || ['', ''])[1];
+  const holsOn = (key: string) => {
+    const hs = (D.holidays[key] || []).filter((h) => h.c === 'cn' || (h.c === 'il' && HOME === 'il'));
+    if (HOME && HOME !== 'il') (D.world[HOME]?.[key] || []).forEach((n) => hs.push({ t: `${homeName()}: ${n}`, c: HOME, w: 0 }));
+    return hs;
+  };
   function render() {
     const trip = getTrip();
     const r = D.routes.find((x) => x.id === trip.route);
@@ -310,8 +325,8 @@ import { routeName } from '../../../lib/routes';
     const mShort = (t: number) => new Date(t).toLocaleDateString(D.lang === 'he' ? 'he-IL' : 'en-GB', { month: 'short', timeZone: 'UTC' });
     let cells = '';
     for (let t = from; t <= to; t = addDays(t, 1)) {
-      const key = iso(t), dd = new Date(t).getUTCDate(), dc = dayCity.get(key), hs = D.holidays[key] || [];
-      const cn = hs.find((h) => h.c === 'cn'), il = hs.some((h) => h.c === 'il');
+      const key = iso(t), dd = new Date(t).getUTCDate(), dc = dayCity.get(key), hs = holsOn(key);
+      const cn = hs.find((h) => h.c === 'cn'), il = hs.some((h) => h.c !== 'cn');
       const cls = [dc ? 'in' : '', cn ? (cn.w ? 'hcnw' : 'hcn') : '', il ? 'hil' : '', key === iso(start) ? 'land' : '', key === iso(end) ? 'fly' : ''].join(' ');
       const style = dc ? ` style="--cc:${D.cities[dc.c].color}"` : '';
       const title = [dc ? D.cities[dc.c].local : '', ...hs.map((h) => h.t)].filter(Boolean).join(' · ');
@@ -345,7 +360,7 @@ import { routeName } from '../../../lib/routes';
     $('legend').innerHTML = spans.map((s, i) => `<li><i class="sw" style="--cc:${D.cities[s.c].color}"></i>${i + 1} <bdi>${esc(D.cities[s.c].local)}</bdi></li>`).join('');
     // Holidays in the weeks shown; consecutive days with the same name are joined (e.g. 1.10–7.10)
     const rows: { a: string; b: string; c: string; w: number; t: string }[] = [];
-    Object.entries(D.holidays).filter(([d]) => d >= iso(from) && d <= iso(to)).sort()
+    [...new Set([...Object.keys(D.holidays), ...Object.keys(D.world[HOME] || {})])].filter((d) => d >= iso(from) && d <= iso(to)).sort().map((d) => [d, holsOn(d)] as [string, ReturnType<typeof holsOn>])
       .forEach(([d, hs]) => hs.forEach((h) => {
         const prev = rows.find((r) => r.t === h.t && r.c === h.c && iso(addDays(parse(r.b), 1)) === d);
         if (prev) prev.b = d; else rows.push({ a: d, b: d, c: h.c, w: h.w, t: h.t });
@@ -353,6 +368,8 @@ import { routeName } from '../../../lib/routes';
     rows.sort((x, y) => x.a.localeCompare(y.a));
     $('holCount').textContent = String(rows.length);
     $('holBox').hidden = !rows.length;   // no empty "Holidays (0)"
+    const lg = $('holHomeLg'); lg.hidden = !HOME; (lg.querySelector('span') as HTMLElement).textContent = D.txt.holIn.replace('{c}', homeName());
+    $('holNote').textContent = D.txt.holNoteCn + (HOME === 'il' ? ' ' + D.txt.holNoteIl : HOME ? ' ' + D.txt.holNoteW : '');
     $('holList').innerHTML = rows.length
       ? rows.map((r) => `<li><i class="hm ${r.c === 'cn' ? (r.w ? 'hcnw' : 'hcn') : 'hil'}"></i><bdi dir="ltr">${short(parse(r.a))}${r.b !== r.a ? '–' + short(parse(r.b)) : ''}</bdi> · ${esc(r.t)}</li>`).join('')
       : `<li class="muted">${D.txt.noHol}</li>`;
@@ -363,6 +380,10 @@ import { routeName } from '../../../lib/routes';
 
   document.querySelectorAll<HTMLButtonElement>('.settings .seg button').forEach((b) =>
     b.addEventListener('click', () => { setLen(b.dataset.len as '12' | '14'); render(); renderBook(); }));
+  { const sel = $('holHome') as HTMLSelectElement;
+    sel.insertAdjacentHTML('beforeend', D.homes.map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(''));
+    sel.value = HOME;
+    sel.addEventListener('change', () => { HOME = sel.value; try { localStorage.setItem('dc-hol-home', HOME); } catch {} render(); renderCost(); }); }
   ($('startIn') as HTMLInputElement).addEventListener('change', (e) => {
     const v = (e.target as HTMLInputElement).value; setTrip({ start: v || null }); render(); renderBook();
   });
@@ -414,7 +435,7 @@ import { routeName } from '../../../lib/routes';
     const rooms = cs.room === 'f' ? 1.6 : Number(cs.room);
     const hotel = stops.reduce((a, [c, n]) => a + (D.hotelBase[c] || 0) * n, 0) * rooms;
     const parts: [string, number, string][] = [
-      ...(cs.intl ? [[X.cIntl, r.intl * p * fx.usd, '#C77B61'] as [string, number, string]] : []),
+      ...(cs.intl && HOME === 'il' ? [[X.cIntl, r.intl * p * fx.usd, '#C77B61'] as [string, number, string]] : []),
       [X.cDom, fl * fx.cny, '#D9A28C'], [X.cTrain, tr * fx.cny, '#5A7355'], [X.cGround, (cars + local) * fx.cny, '#879B82'], [X.cHotel, hotel * fx.cny, '#B9C6B4'],
     ];
     const total = parts.reduce((a, x) => a + x[1], 0);
@@ -425,6 +446,7 @@ import { routeName } from '../../../lib/routes';
     document.querySelectorAll<HTMLButtonElement>('#roomSeg button').forEach((b) => { const on = b.dataset.room === cs.room; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     document.querySelectorAll<HTMLButtonElement>('#curSeg button').forEach((b) => { const on = b.dataset.cur === cs.cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     ($('intlChk') as HTMLInputElement).checked = cs.intl;
+    ($('intlChk').closest('label') as HTMLElement).hidden = HOME !== 'il';
     $('costSub').textContent = `· ${stops.reduce((a, [, n]) => a + n, 0)} ${D.txt.nights}`;
     $('cBar').innerHTML = parts.filter((x) => x[1] > 0).map((x) => `<span style="width:${(x[1] / total) * 100}%;background:${x[2]}"></span>`).join('');
     $('cTab').innerHTML = parts.map((x) => `<tr><td><i class="sw" style="background:${x[2]}"></i>${esc(x[0])}</td><td>${f(x[1])}</td></tr>`).join('') +
@@ -1008,6 +1030,9 @@ import { routeName } from '../../../lib/routes';
   .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--bg); border-radius: 999px; padding: 4px; width: fit-content; }
   .stepper button { width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--card); color: var(--forest); font: 700 18px var(--f-body); cursor: pointer; }
   .stepper b { min-width: 28px; text-align: center; font-size: 16px; }
+  .holsel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 2px; }
+  .holsel select { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); min-height: 40px; }
+  .intlchk[hidden] { display: none; }
   .intlchk { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; width: fit-content; }
   .intlchk input { width: 18px; height: 18px; accent-color: var(--forest); }
   .cbar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--bg); }

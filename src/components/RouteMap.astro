@@ -22,10 +22,12 @@ const EMO: Record<string, string> = { flight: '✈', train: '🚄', car: '🚐',
 // Short times for the map pills, as in the original dashboard (shortT); other legs use their usual time
 const SHORT: Record<string, Text> = {
   gl_ys: { he: 'שיט 4 שעות', en: '4-hour cruise' },
-  ys_ckg: { he: 'שעה ורבע רכב + 4 ש׳ רכבת', en: '1¼ h car + 4 h train' },
-  ys_sh: { he: 'שעה ורבע רכב + שעתיים ורבע טיסה', en: '1¼ h car + 2¼ h flight' },
+  ys_ckg: { he: 'מונית לגווילין + 4 ש׳ רכבת', en: 'Taxi to Guilin + 4 h train' },
+  ys_sh: { he: 'מונית לגווילין + שעתיים ורבע טיסה', en: 'Taxi to Guilin + 2¼ h flight' },
   zjj_gl: { he: '7 שעות · פעם ביום', en: '7 h · once a day' },
 };
+// Leaving Yangshuo: there is no airport or fast-train station, so the line first goes back to Guilin (by taxi), then on
+const VIA: Record<string, string> = { ys_sh: 'gl', ys_ckg: 'gl' };
 const dash: Record<string, string | undefined> = { flight: '2 9', train: undefined, boat: '10 6', car: '10 6' };
 
 const box = (pts: { x: number; y: number }[], pad: number, min: number) => {
@@ -42,11 +44,11 @@ const lines = legs
   .filter((l) => l.modes && !l.intl && C[l.from] && C[l.to])
   .map((l, i) => {
     const m = l.modes.find((x) => x.rec) || l.modes[0];
-    const a = C[l.from].map, b = C[l.to].map;
+    const a0 = C[l.from].map, v = VIA[l.key] ? C[VIA[l.key]].map : null, a = v || a0, b = C[l.to].map;
     // a gentle curve, so lines don't overlap with straight edges
     const mx = (a.x + b.x) / 2 - (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 + (b.x - a.x) * 0.12;
     return {
-      i, m: m.m, d: `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`, box: box([a, b], 70, 170),
+      i, m: m.m, d: `M${a0.x},${a0.y}${v ? ` L${v.x},${v.y}` : ''} Q${mx},${my} ${b.x},${b.y}`, box: box([a0, a, b], 70, 170),
       // the middle of the curve, where the transfer's emoji sits
       cx: Math.round((a.x + 2 * mx + b.x) / 4), cy: Math.round((a.y + 2 * my + b.y) / 4),
       from: C[l.from].name, to: C[l.to].name, time: tx(m.t, lang), flag: tx(m.flag, lang),
