@@ -581,18 +581,53 @@ import { routeName } from '../../../lib/routes';
       $('nextBox').hidden = false; nextAct = 'book'; $('nextGo').textContent = B.nextAll;
       $('nextTxt').textContent = [chg.length && B.nextChk.replace('{n}', String(chg.length)), prev.length && B.nextPrev.replace('{n}', String(prev.length))].filter(Boolean).join(' ');
     }
-    $('bkBadge').hidden = !urgent.length; $('bkBadge').textContent = String(urgent.length);
+    void urgent;
 
     const flag = (x: Item) => chg.includes(x) ? `<span class="flag chg">${B.chgT}</span>` : S(x) === 2 ? '' : daysTo(x.due) < 0 ? `<span class="flag">${x.k === 'rec' ? B.nowRec : B.late}</span>` : daysTo(x.due) <= 30 ? `<span class="flag">${B.daysLeft.replace('{n}', String(daysTo(x.due)))}</span>` : '';
     // An official update about this place that is in force on the day of the visit (or has no end date)
     const alertFor = (x: Item) => (D.alerts as any[]).filter((a) => a.places.some((pl: string) => x.t.includes(pl))
       && (!x.on || ((!a.from || x.on >= Date.parse(a.from)) && (!a.to || x.on <= Date.parse(a.to) + 86400000))));
+    // One status per item, so the list reads at a glance (Alex, 16.12): now / overdue / sales not open yet / booked / optional
+    const stOf = (x: Item): string => {
+      if (chg.includes(x)) return 'chg';
+      const s = S(x); if (s === 2) return 'ok'; if (s === 1) return 'prog';
+      if (x.opt) return 'opt';
+      const n = daysTo(x.due);
+      if (x.k === 'open' && n > 0) return 'open';
+      if (n < 0) return x.k === 'rec' ? 'now' : 'late';
+      return n <= 14 ? 'now' : 'calm';
+    };
+    const DUE = (x: Item) => `<bdi dir="ltr">${dueTxt(x.due)}</bdi>`;
+    const left = (x: Item) => { const n = daysTo(x.due); return n === 0 ? B.today : B.inDays.replace('{n}', String(n)); };
+    const chipOf = (x: Item, k: string) => {
+      const n = daysTo(x.due);
+      const chip = { chg: B.chgT, ok: B.s2, prog: B.s1, opt: B.cOpt, open: B.cOpen.replace('{d}', DUE(x)), late: B.cLate, now: B.nowRec, calm: '' }[k] || '';
+      const meta = k === 'ok' ? (st[x.id]?.fc ? `${B.fcS} <bdi dir="ltr">${dueTxt(utcOf(st[x.id].fc!))}</bdi>` : '')
+        : k === 'open' ? left(x)
+        : k === 'late' ? `${kl(x)}${DUE(x)}`
+        : k === 'now' ? (n < 0 ? '' : `${kl(x)}${DUE(x)} · ${left(x)}`)
+        : k === 'chg' || k === 'prog' ? (n < 0 && x.k === 'rec' ? '' : `${kl(x)}${DUE(x)}`)
+        : `${kl(x)}${DUE(x)}`;
+      return `${chip ? `<span class="stc st-${k}">${chip}</span>` : ''}${meta ? `<span class="brd">${meta}</span>` : ''}`;
+    };
+    // Name on top, details under it ("Hotel in Beijing" / "4 nights (31.12–4.1)")
+    const split = (t: string) => { const u = t.replace(/^(אופציונלי|Optional) · /, ''); const i = u.lastIndexOf(' · '); return i > 0 ? [u.slice(0, i), u.slice(i + 3)] : [u, '']; };
+    const isHotel = (x: Item) => x.cat === 'ht';
+    const actOf = (x: Item, k: string) => {
+      if (!['now', 'late', 'calm', 'chg'].includes(k)) return '';
+      if (x.u && x.id !== 'fl_intl') return `<a class="bact" href="${esc(x.u)}" target="_blank" rel="noopener">${B.actBook}</a>`;
+      if (isHotel(x) || x.id === 'fl_intl') return `<button type="button" class="bact" data-openrow="${x.id}">${B.actBook}</button>`;
+      return '';
+    };
     const row = (x: Item) => {
       const s = S(x);
       const c = chg.includes(x);
-      return `<details class="br${c ? ' bchg' : ''}" data-id="${x.id}"${c ? ' open' : ''}>
+      const k = stOf(x);
+      const [nm, sub] = split(x.t);
+      return `<details class="br st-row-${k}${c ? ' bchg' : ''}" data-id="${x.id}"${c ? ' open' : ''}>
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
-          <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}${s === 2 && st[x.id]?.conf ? `<small class="bhn">${B.confS} <bdi dir="ltr">${esc(st[x.id].conf!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${s === 2 ? (st[x.id]?.fc ? `${B.fcS} <bdi dir="ltr">${dueTxt(utcOf(st[x.id].fc!))}</bdi>` : B.s2) : `${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi>`}</span><i class="chev"></i></summary>
+          <span class="brt"><span class="brn">${esc(nm)}</span>${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}${s === 2 && st[x.id]?.conf ? `<small class="bhn">${B.confS} <bdi dir="ltr">${esc(st[x.id].conf!)}</bdi></small>` : ''}
+            <span class="bl2">${sub ? `<span class="bsub">${/^\d{1,2}\.\d{1,2}(\.\d{4})?$/.test(sub) ? B.onD.replace('{d}', `<bdi dir="ltr">${esc(sub)}</bdi>`) : esc(sub)}</span>` : ''}${chipOf(x, k)}</span></span>${actOf(x, k)}<i class="chev"></i></summary>
         <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.id === 'fl_intl' ? flightLinks(x, 'hlinks') : x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : /google\.com\/travel/.test(x.u) ? B.goGF : B.goOff}</a>` : ''}${hotelLinks(x, 'hlinks')}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           ${s ? `<div class="bdet"><label class="small">${B.conf}<input type="text" data-conf="${x.id}" value="${esc(st[x.id]?.conf || '')}" autocomplete="off" dir="ltr" /></label><label class="small">${B.fc}<input type="date" data-fc="${x.id}" value="${esc(st[x.id]?.fc || '')}" /></label></div>` : ''}
@@ -613,36 +648,50 @@ import { routeName } from '../../../lib/routes';
       const mName = (d: Date) => new Intl.DateTimeFormat(document.documentElement.lang === 'he' ? 'he-IL' : 'en-GB', { month: 'long', year: 'numeric' }).format(d);
       const ym = (x: Item) => { const d = new Date(x.due); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
       const months = [...new Set(later.map(ym))].sort();
+      // By urgency (Alex, 16.12): act now (overdue first) · sales opening soon · the rest of the next 60 days · later months · optional · booked
+      const ord = { late: 0, now: 1 } as Record<string, number>;
+      const nowL = todo.filter((x) => ['late', 'now'].includes(stOf(x))).sort((a, b) => ord[stOf(a)] - ord[stOf(b)] || a.due - b.due);
+      const openL = todo.filter((x) => stOf(x) === 'open' && daysTo(x.due) <= 60);
+      const calm = todo.filter((x) => stOf(x) === 'calm' && daysTo(x.due) <= 60);
+      const laterL = later.filter((x) => !x.opt && !nowL.includes(x) && !openL.includes(x));
+      const monthsL = [...new Set(laterL.map(ym))].sort();
       groups = [[B.gProg, shown.filter((x) => S(x) === 1)],
-        // A "recommended by" date that has passed is not overdue: it can still be booked, so it goes with "soon"
-        [B.gLate, todo.filter((x) => daysTo(x.due) < 0 && x.k !== 'rec')],
-        [B.gSoon, todo.filter((x) => (daysTo(x.due) < 0 && x.k === 'rec') || (daysTo(x.due) >= 0 && daysTo(x.due) <= 60))],
-        ...months.map((m) => [B.gMonth.replace('{m}', mName(new Date(+m.slice(0, 4), +m.slice(5) - 1, 1))), later.filter((x) => ym(x) === m)] as [string, Item[]]),
+        [B.gNow, nowL], [B.gOpen, openL], [B.gSoonCalm, calm],
+        ...monthsL.map((m) => [B.gMonth.replace('{m}', mName(new Date(+m.slice(0, 4), +m.slice(5) - 1, 1))), laterL.filter((x) => ym(x) === m)] as [string, Item[]]),
+        [B.gOpt, todo.filter((x) => x.opt && !nowL.includes(x))],
         [B.gDone, shown.filter((x) => S(x) === 2)]];
+      void months;
     }
     groups = [[B.gChk, chg] as [string, Item[]], ...groups].filter(([, l]) => l.length);
     // In the deadline view, only the first groups are open; later months start folded
-    const openG = (i: number) => bkOrder !== 'due' || i < 2 || groups[i][0] === B.gChk || groups[i][0] === B.gProg || groups[i][0] === B.gLate || groups[i][0] === B.gSoon;
+    const openG = (i: number) => bkOrder !== 'due' || i < 2 || [B.gChk, B.gProg, B.gNow, B.gOpen, B.gSoonCalm].includes(groups[i][0]);
+    const gid = (g: string) => g === B.gNow ? ' id="bg-now"' : g === B.gOpen ? ' id="bg-open"' : g === B.gDone ? ' id="bg-done"' : '';
+    const cNow = open.filter((x) => ['late', 'now', 'chg'].includes(stOf(x))).length + chg.filter((x) => S(x) === 2).length;
+    const cOpen = open.filter((x) => stOf(x) === 'open').length;
+    $('bkBadge').hidden = !cNow; $('bkBadge').textContent = String(cNow);
     const done = items.length - open.length;
     const inProg = open.filter((x) => S(x) === 1).length;
     const marked = Object.values(st).filter((v) => v.s).length;
     $('bkBody').innerHTML = `
       <section class="card bnext">
-        <h2>${urgent.length ? B.closeNow : B.progress}</h2>
+        <div class="btiles">
+          <button type="button" class="bt bt-now" data-go="now"><b>${cNow}</b><span>${B.tNow}</span></button>
+          <button type="button" class="bt bt-open" data-go="open"><b>${cOpen}</b><span>${B.tOpen}</span></button>
+          <button type="button" class="bt bt-ok" data-go="done"><b>${done}</b><span>${B.tDone}</span></button>
+        </div>
         <div class="bar"><i style="width:${Math.round(100 * done / items.length)}%"></i><i class="ip" style="width:${Math.round(100 * inProg / items.length)}%"></i></div>
         <p class="small muted">${open.length ? [done && B.sDone.replace('{n}', String(done)), inProg && B.sProg.replace('{n}', String(inProg)), B.sTodo.replace('{n}', String(open.length - inProg))].filter(Boolean).join(' · ') : B.allDone}</p>
-        ${urgent.length ? `<p class="urg">${B.urgent.replace('{n}', String(urgent.length))}</p>` : ''}
       </section>
       <div class="bkctl">
         <div class="seg">${(['todo', 'done', 'all'] as const).map((f) => `<button type="button" data-f="${f}" class="${f === bkFilter ? 'on' : ''}">${B[{ todo: 'fTodo', done: 'fDone', all: 'fAll' }[f]]}</button>`).join('')}</div>
-        <span class="small muted">${B.sort}</span>
-        <div class="pills">${(['due', 'city', 'type'] as const).map((o) => `<button type="button" data-o="${o}" class="${o === bkOrder ? 'on' : ''}">${B[{ due: 'oDue', city: 'oCity', type: 'oType' }[o]]}</button>`).join('')}</div>
+        <label class="bsort small"><span class="muted">${B.sort}</span>
+          <select data-sel="o">${(['due', 'city', 'type'] as const).map((o) => `<option value="${o}"${o === bkOrder ? ' selected' : ''}>${B[{ due: 'oUrg', city: 'oCity', type: 'oType' }[o]]}</option>`).join('')}</select></label>
         ${undo ? `<span class="rst"><span class="small">${B.resetDone}</span> <button type="button" data-rst="undo">${B.undo}</button></span>`
           : confirmReset ? `<span class="rst on"><span class="small">${B.resetQ.replace('{n}', String(marked))}</span> <button type="button" class="dang" data-rst="yes">${B.resetYes}</button> <button type="button" data-rst="no">${B.cancel}</button></span>`
           : marked ? `<button type="button" class="rstb" data-rst="ask">${B.reset}</button>` : ''}
       </div>
       ${prev.length ? `<details class="bgrp" open><summary>${esc(B.gPrev)} <span class="muted">(${prev.length})</span></summary>${prev.map(prow).join('')}</details>` : ''}
-      ${groups.length ? groups.map(([g, l], i) => `<details class="bgrp"${openG(i) ? ' open' : ''}><summary>${esc(g)} <span class="muted">(${l.length})</span></summary>${l.map(row).join('')}</details>`).join('') : (bkFilter === 'done' ? `<p class="muted">${B.emptyDone} <button type="button" class="lnk" data-f="todo">${B.toOpen}</button></p>` : `<p class="muted">${B.empty}</p>`)}`;
+      ${groups.length ? groups.map(([g, l], i) => `<details class="bgrp"${gid(g)}${openG(i) ? ' open' : ''}><summary>${esc(g)} <span class="muted">(${l.length})</span></summary>${l.map(row).join('')}</details>`).join('') : (bkFilter === 'done' ? `<p class="muted">${B.emptyDone} <button type="button" class="lnk" data-f="todo">${B.toOpen}</button></p>` : `<p class="muted">${B.empty}</p>`)}`;
   }
 
   // One listener for all clicks and typing inside the bookings panel
@@ -660,6 +709,18 @@ import { routeName } from '../../../lib/routes';
       if (s === 2 && el.dataset.set) { const d = document.querySelector<HTMLDetailsElement>(`#bkBody details.br[data-id="${id}"]`); if (d) { const g = d.closest<HTMLDetailsElement>('details.bgrp'); if (g) g.open = true; d.open = true; d.scrollIntoView({ block: 'center' }); d.querySelector<HTMLInputElement>('input[data-conf]')?.focus({ preventScroll: true }); } }
       if (id === 'visa') prepVisa(s === 2);
       toast(B.toastS.replace('{s}', [B.s0, B.s1, B.s2][s]), () => { const b2 = getBook(); if (was) b2[id] = was; else delete b2[id]; setBook(b2); renderBook(); if (id === 'visa') prepVisa(was?.s === 2); });
+    }
+    else if (el.dataset.openrow) {
+      e.preventDefault();
+      const d = document.querySelector<HTMLDetailsElement>(`#bkBody details.br[data-id="${el.dataset.openrow}"]`);
+      if (d) { d.open = true; d.querySelector('.hlinks')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }
+    else if (el.dataset.go) {
+      const go = el.dataset.go;
+      const need = go === 'done' ? (bkFilter === 'todo') : (bkFilter === 'done');
+      if (bkOrder !== 'due' || need) { bkOrder = 'due'; if (need) bkFilter = 'all'; try { localStorage.setItem('dc-bk-order', bkOrder); } catch {} renderBook(); }
+      const g = document.getElementById('bg-' + go) as HTMLDetailsElement | null;
+      if (g) { g.open = true; g.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
     else if (el.dataset.ok) { const id = el.dataset.ok; st[id] = stamp(id, { ...st[id] }); setBook(st); renderBook(); render(); }
     else if (el.dataset.prev) { delete st[el.dataset.prev]; setBook(st); renderBook(); }
@@ -694,7 +755,9 @@ import { routeName } from '../../../lib/routes';
   });
   // the date field fires "change" (not "input") in some browsers; redraw so the row shows the new date
   $('bkBody').addEventListener('change', (e) => {
-    const el = e.target as HTMLInputElement; if (!el.dataset.fc) return;
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.sel === 'o') { bkOrder = el.value; try { localStorage.setItem('dc-bk-order', bkOrder); } catch {} renderBook(); return; }
+    if (!el.dataset.fc) return;
     const st = getBook(); st[el.dataset.fc] = { ...st[el.dataset.fc], fc: el.value }; setBook(st);
     const open = el.closest('details')?.dataset.id; renderBook();
     if (open) { const d = document.querySelector<HTMLDetailsElement>(`#bkBody details[data-id="${open}"]`); if (d) d.open = true; }
@@ -979,7 +1042,44 @@ import { routeName } from '../../../lib/routes';
   #bkBody :global(.brc.s1)::before { border-color: #B0874A; }
   #bkBody :global(.brc.s2) { color: #fff; }
   #bkBody :global(.brc.s2)::before { border-color: #5B8466; background: #5B8466; }
-  #bkBody :global(.brt) { flex: 1; min-width: 200px; font-size: 14px; font-weight: 600; }
+  #bkBody :global(.brt) { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  #bkBody :global(.brn) { font-size: 15px; font-weight: 700; color: var(--ink); }
+  #bkBody :global(.bl2) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; }
+  #bkBody :global(.bsub) { color: var(--ink); opacity: .8; }
+  #bkBody :global(.bl2 > span + span)::before { content: none; }
+  #bkBody :global(.br > summary) { flex-wrap: nowrap; align-items: flex-start; }
+  #bkBody :global(.br > summary .brc) { margin-top: -6px; }
+  #bkBody :global(.br > summary .chev) { margin-top: 10px; flex: none; }
+  /* Status chips: the colour sits on the chip only, so the list stays calm */
+  #bkBody :global(.stc) { --c: #6B6B66; display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 13%, transparent); white-space: nowrap; }
+  #bkBody :global(.st-now) { --c: #A9531F; }
+  #bkBody :global(.st-late) { --c: #B42F2F; }
+  #bkBody :global(.st-open) { --c: #3E6189; }
+  #bkBody :global(.st-ok) { --c: #3F7A51; }
+  #bkBody :global(.st-prog) { --c: #8A6420; }
+  #bkBody :global(.st-chg) { --c: #9E5238; }
+  #bkBody :global(.st-opt) { --c: #6B6B66; }
+  @media (prefers-color-scheme: dark) {
+    #bkBody :global(.st-now) { --c: #F0A57A; } #bkBody :global(.st-late) { --c: #F08A8A; } #bkBody :global(.st-open) { --c: #93B4DA; }
+    #bkBody :global(.st-ok) { --c: #8FC79F; } #bkBody :global(.st-prog) { --c: #E0BC77; } #bkBody :global(.st-chg) { --c: #E7A38A; } #bkBody :global(.st-opt) { --c: #B5B5AE; }
+  }
+  #bkBody :global(.br.st-row-late) { border-inline-start: 3px solid #B42F2F; }
+  @media (max-width: 600px) {
+    #bkBody :global(.br > summary) { flex-wrap: wrap; }
+    #bkBody :global(.br > summary .brt) { flex: 1 1 calc(100% - 70px); }
+    #bkBody :global(.br > summary .chev) { order: 2; }
+    #bkBody :global(.br > summary .bact) { order: 3; margin-inline-start: 36px; min-height: 34px; }
+  }
+  #bkBody :global(.bact) { flex: none; align-self: center; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--terra-solid); color: #fff; font: 700 13px var(--f-body); text-decoration: none; cursor: pointer; white-space: nowrap; }
+  #bkBody :global(.st-row-calm .bact) { background: var(--sage-l); color: var(--forest); }
+  #bkBody :global(.btiles) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  #bkBody :global(.bt) { display: grid; justify-items: center; gap: 2px; padding: 10px 6px; border: 0; border-radius: 14px; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; box-shadow: var(--shadow); }
+  #bkBody :global(.bt b) { font: 700 26px var(--f-head); line-height: 1.1; }
+  #bkBody :global(.bt span) { font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
+  #bkBody :global(.bt-now b) { color: #A9531F; } #bkBody :global(.bt-open b) { color: #3E6189; } #bkBody :global(.bt-ok b) { color: #3F7A51; }
+  @media (prefers-color-scheme: dark) { #bkBody :global(.bt-now b) { color: #F0A57A; } #bkBody :global(.bt-open b) { color: #93B4DA; } #bkBody :global(.bt-ok b) { color: #8FC79F; } }
+  #bkBody :global(.bsort) { display: inline-flex; align-items: center; gap: 8px; }
+  #bkBody :global(.bsort select) { min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--sage); background: var(--card); color: var(--ink); font: 600 13px var(--f-body); }
   #bkBody :global(.bhn) { display: block; color: var(--forest); font-weight: 600; font-size: 13px; margin-top: 2px; }
   #bkBody :global(.brd) { font-size: 12px; color: var(--muted); }
   #bkBody :global(.flag) { font-size: 12px; font-weight: 700; color: #fff; background: var(--terra-solid); padding: 1px 8px; border-radius: 999px; }
