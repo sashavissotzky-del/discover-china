@@ -12,18 +12,18 @@ const wx = wxFor(city);
 {(list.length > 0 || wx.length > 0) && (
   <section class="alerts" aria-label={t(lang, 'alert.title')}>
     {wx.length > 0 && (
-      <div class="alert wx" data-alert-from={wx[0].date} data-alert-to={wx[wx.length - 1].date}>
-        <b class="at">{t(lang, 'wx.title')}</b>
+      <details class="alert wx" data-alert-from={wx[0].date} data-alert-to={wx[wx.length - 1].date}>
+        <summary><b class="at">{t(lang, 'wx.title')}</b> <span class="asum">{wx.length === 1 ? <><bdi dir="ltr">{dm(wx[0].date)}</bdi>: {wxText(wx[0], lang)}</> : t(lang, 'wx.days').replace('{n}', String(wx.length))}</span> <span class="amore">{t(lang, 'alert.more')}</span></summary>
         <ul class="wxl">{wx.map((w) => <li data-alert-from={w.date} data-alert-to={w.date}><bdi dir="ltr">{dm(w.date)}</bdi>: {wxText(w, lang)}</li>)}</ul>
         <span class="asrc small">{t(lang, 'wx.src').replace('{d}', WX_UPDATED ? dm(WX_UPDATED) : '')}</span>
-      </div>
+      </details>
     )}
     {list.map((a) => (
-      <div class="alert" id={`alert-${a.id}`} {...attrs(a)}>
-        <b class="at">{t(lang, 'alert.title')} · {a.places.map((p) => <bdi lang="en">{p}</bdi>)}</b>
+      <details class="alert" id={`alert-${a.id}`} {...attrs(a)}>
+        <summary><b class="at">{t(lang, 'alert.title')} · {a.places.map((p) => <bdi lang="en">{p}</bdi>)}</b> <span class="asum">{pick(a.short, lang)}</span> <span class="amore">{t(lang, 'alert.more')}</span></summary>
         <span class="atx">{pick(a.text, lang)}</span>
         <span class="asrc small">{t(lang, 'dest.source')}: <a href={a.source} target="_blank" rel="noopener"><bdi dir="ltr">{host(a.source)}</bdi></a> · {t(lang, 'alert.checked')} {dmy(a.checked)}</span>
-      </div>
+      </details>
     ))}
   </section>
 )}
@@ -31,12 +31,15 @@ const wx = wxFor(city);
   // Hide updates whose end date has passed (shared by every alert tag on the page)
   document.addEventListener('DOMContentLoaded', () => { const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     document.querySelectorAll('[data-alert-to]').forEach((e) => { if (e.dataset.alertTo && e.dataset.alertTo < today) e.hidden = true; });
-    document.querySelectorAll('.alerts').forEach((s) => { if (![...s.children].some((c) => !c.hidden)) s.hidden = true; }); });
+    document.querySelectorAll('.alerts').forEach((s) => { if (![...s.children].some((c) => !c.hidden)) s.hidden = true; });
+    // A link to #alert-… (e.g. "what to do instead" on a hotel card) opens that update
+    const openHash = () => { const el = location.hash.startsWith('#alert-') && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); } };
+    openHash(); addEventListener('hashchange', openHash); });
 </script>
 <style>
   .alerts { display: grid; gap: 8px; margin: 14px 0; }
   .alerts[hidden], .alert[hidden] { display: none; }
-  .alert { scroll-margin-top: 90px; display: grid; gap: 3px; padding: 12px 14px; border-radius: 14px; background: var(--terra-l); border-inline-start: 4px solid var(--terra); }
+  .alert { scroll-margin-top: 90px; display: block; padding: 10px 14px; border-radius: 14px; background: var(--terra-l); border-inline-start: 4px solid var(--terra); }
   .alert .at { color: var(--terra-ink); font-size: 14px; }
   .alert .at bdi + bdi::before { content: ', '; }
   .alert .atx { font-size: 14.5px; line-height: 1.5; }
@@ -45,6 +48,16 @@ const wx = wxFor(city);
   .alert .asrc a { color: inherit; }
   .alert.wx { background: var(--sage-l); border-inline-start-color: var(--forest); }
   .alert.wx .at { color: var(--forest); }
+  .alert .atx, .alert .asrc { display: block; margin-top: 6px; }
+  .alert .wxl { margin-top: 6px; }
+  .alert summary { cursor: pointer; list-style: none; font-size: 14px; line-height: 1.5; min-height: 28px; }
+  .alert summary::-webkit-details-marker { display: none; }
+  .alert .asum { font-size: 14px; }
+  .alert .amore { color: var(--terra-ink); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .alert.wx .amore { color: var(--forest); }
+  .alert .amore::after { content: ' ▾'; }
+  .alert[open] .amore { display: none; }
+  .alert .at::after { content: ':'; }
   .wxl { margin: 0; padding-inline-start: 18px; font-size: 14.5px; }
   .wxl li[hidden] { display: none; }
 </style>
