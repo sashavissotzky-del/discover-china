@@ -1128,6 +1128,14 @@
         "Chengkan village is about 20 minutes' drive from the station. If you go by taxi, ask the driver to wait nearby until you're done. It's very hard to get a DiDi there."
       ]
     },
-    "alerts": "hs"
+    "alerts": "hs",
+    "video": {
+      "src": "video/sh_hs_cable.mp4",
+      "poster": "video/sh_hs_cable.jpg",
+      "cap": {
+        "he": "עולים ברכבל ⁨Yungu⁩, דצמבר 2025",
+        "en": "Riding up the Yungu cable car, December 2025"
+      }
+    }
   }
 }
