@@ -252,8 +252,8 @@
         "en": null
       },
       "t": {
-        "he": "לבדוק את כללי הוויזה לפי הדרכון. ישראלים צריכים ויזת תייר לסין (אומת 23.11.2026). לוודא שלדרכון יש תוקף של 6 חודשים לפחות.",
-        "en": null
+        "he": "כללי הוויזה לסין משתנים לפי הדרכון. בדקו באתר השגרירות של סין במדינה שלכם. לדרכון צריך תוקף של 6 חודשים לפחות.",
+        "en": "China's visa rules depend on your passport. Check the website of the Chinese embassy in your country, and make sure your passport is valid for at least 6 more months."
       }
     },
     {
@@ -265,28 +265,6 @@
       "t": {
         "he": "נפתחות למכירה כ־15 יום מראש. בקיץ 2025 חלק מהרכבות Chongqing–Zhangjiajie פעלו רק בסופי שבוע.",
         "en": null
-      }
-    },
-    {
-      "id": "rooms",
-      "k": {
-        "he": "חדרים",
-        "en": null
-      },
-      "t": {
-        "he": "למשפחה: שני חדרים (רצוי צמודים), או חדר משפחתי אחד. לבדוק כמה מיטות באמת כלולות בחדר, ושהוא מתאים לכל הנוסעים.",
-        "en": null
-      }
-    },
-    {
-      "id": "school",
-      "k": {
-        "he": "לימודים",
-        "en": null
-      },
-      "t": {
-        "he": "מי שנוסע עם ילדים בזמן הלימודים: לבדוק מול בית הספר. החגים בישראל מסומנים בלוח התאריכים בטיול שלי.",
-        "en": "Travelling with children during the school year: check with the school. Israeli holidays are marked in the date calendar in My trip."
       }
     }
   ],
@@ -332,12 +310,12 @@
       },
       {
         "k": {
-          "he": "טיסות מישראל",
-          "en": "Flights from Israel"
+          "he": "טיסות",
+          "en": "Flights"
         },
         "t": {
-          "he": "המחיר משתנה לפי העונה ולפי החגים בישראל. כדאי לבדוק ב־Google Flights כמה תאריכים סביב התאריך שבחרתם.",
-          "en": "The fare changes with the season and with Israeli holidays. Check a few dates around yours on Google Flights."
+          "he": "המחיר משתנה לפי העונה ולפי החגים במדינה שלכם. כדאי לבדוק ב־Google Flights כמה תאריכים סביב התאריך שבחרתם.",
+          "en": "Prices change with the season and with holidays in your country. Check a few dates around your chosen one on Google Flights."
         }
       },
       {
