@@ -3,6 +3,7 @@
 // Updates that have ended are hidden in the browser (script below), so a static page never shows a stale one.
 import { alertsFor, dmy, host, attrs, pick } from '../lib/alerts';
 import { t, type Lang } from '../i18n/ui';
+import { zhRuby } from '../lib/py';
 import { wxFor, wxText, dm, WX_UPDATED } from '../lib/weather-alerts';
 interface Props { lang: Lang; city: string }
 const { lang, city } = Astro.props;
@@ -21,7 +22,7 @@ const wx = wxFor(city);
     {list.map((a) => (
       <details class="alert" id={`alert-${a.id}`} {...attrs(a)}>
         <summary><b class="at">{t(lang, 'alert.title')} · {a.places.map((p) => <bdi lang="en">{p}</bdi>)}</b> <span class="asum">{pick(a.short, lang)}</span> <span class="amore">{t(lang, 'alert.more')}</span></summary>
-        <span class="atx">{pick(a.text, lang)}</span>
+        <span class="atx" set:html={zhRuby(pick(a.text, lang))} />
         <span class="asrc small">{t(lang, 'dest.source')}: <a href={a.source} target="_blank" rel="noopener"><bdi dir="ltr">{host(a.source)}</bdi></a> · {t(lang, 'alert.checked')} {dmy(a.checked)}</span>
       </details>
     ))}
@@ -37,6 +38,8 @@ const wx = wxFor(city);
     openHash(); addEventListener('hashchange', openHash); });
 </script>
 <style>
+  .atx :global(ruby.zr) { ruby-position: under; ruby-align: center; white-space: nowrap; }
+  .atx :global(ruby.zr rt) { font-size: 0.62em; color: var(--muted); }
   .alerts { display: grid; gap: 8px; margin: 14px 0; }
   .alerts[hidden], .alert[hidden] { display: none; }
   .alert { scroll-margin-top: 90px; display: block; padding: 10px 14px; border-radius: 14px; background: var(--terra-l); border-inline-start: 4px solid var(--terra); }

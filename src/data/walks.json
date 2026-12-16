@@ -892,8 +892,8 @@
       "en": "Anhui"
     },
     "hook": {
-      "he": "עלינו ברכבל להר הצהוב והלכנו חצי שעה בנוף עוצר נשימה עד המלון. כשהגענו להר כבר היה מאוחר מאוד, והרכבל הקרוב למלון היה סגור, אז הגענו לרכבל ממש ברגע האחרון לפני שנסגר והספקנו לעלות לקראת השקיעה. בגלל רגעים כאלה הוספנו לאתר עדכונים ממקורות רשמיים. למחרת ירדנו לישון בעיר, ובדרך לרכבת ביקרנו בכפר חמוד שנשארו בו מבנים של סין של פעם.",
-      "en": "We rode the cable car up the Yellow Mountain and walked half an hour to the hotel through breathtaking views. We reached the mountain very late, and the cable car closest to the hotel was closed, so we got to the one we used at the very last minute before it closed, and made it up just in time for sunset. Moments like this are why we added updates from official sources to this site. The next day we came down to sleep in town, and on the way to the train we visited a lovely village where old Chinese buildings still stand."
+      "he": "הגענו לרכבל ממש ברגע האחרון. הרכבל הקרוב למלון היה סגור, ועד שהגענו לרכבל ⁨Yungu⁩ כמעט פספסנו גם אותו. בסוף הספקנו לעלות, הלכנו כחצי שעה עד המלון, וראינו את השקיעה מהתצפית שלידו. למחרת ירדנו לישון בעיר, ובדרך לרכבת הביתה עצרנו בכפר ⁨呈坎⁩.",
+      "en": "We reached the cable car at the very last minute. The one closest to our hotel was closed, and by the time we got to the Yungu cable car we nearly missed that one too. In the end we made it up, walked about half an hour to the hotel, and watched the sunset from the viewpoint next to it. The next day we came down to sleep in town, and on the way to the train home we stopped at Chengkan village."
     },
     "facts": {
       "start": {
@@ -951,8 +951,12 @@
           "en": "🚕 taxi, about 50 minutes"
         },
         "text": {
-          "he": "מהתחנה נסענו במונית לעיירה ⁨Tangkou⁩, שלמרגלות ההר. משם עולים לאוטובוס של הפארק, שמביא עד הרכבל.",
-          "en": "From the station we took a taxi to Tangkou, at the foot of the mountain. From there the park bus takes you to the cable car."
+          "he": "מתחנת ⁨Huangshan North⁩ נסענו כ־50 דקות במונית למרכז ההסעות ב־⁨Tangkou⁩. שם עברנו לאוטובוס של הפארק, שלקח אותנו לתחנה התחתונה של רכבל ⁨Yungu⁩.",
+          "en": "From Huangshan North station we took a taxi, about 50 minutes, to the Tangkou transfer center. There we changed to the park bus, which took us to the lower station of the Yungu cable car."
+        },
+        "nh": {
+          "he": "מרכז ההסעות ב־⁨Tangkou⁩",
+          "en": "Tangkou transfer center"
         }
       },
       {
@@ -967,6 +971,10 @@
         "text": {
           "he": "כשהגענו להר כבר היה מאוחר מאוד. לא ידענו שהרכבל הקרוב ביותר למלון סגור, ובזבזנו שעה וחצי כדי לחזור לרכבל ⁨Yungu⁩, שבו עלינו בסוף. הגענו אליו ממש ברגע האחרון לפני שנסגר. לפי Amap, בדצמבר הרכבל פועל עד 16:40 (השעות משתנות לפי עונה). את הכרטיסים לפארק ולרכבל מזמינים מראש במיני־אפליקציה הרשמית ב־WeChat.",
           "en": "By the time we reached the mountain it was very late. We didn't know the cable car closest to our hotel was closed, and lost an hour and a half getting back to the Yungu cable car, which we finally took up. We reached it at the very last minute before it closed. According to Amap, in December it runs until 16:40 (hours change by season). Park and cable-car tickets are booked ahead in the official WeChat mini-program."
+        },
+        "nh": {
+          "he": "עולים ברכבל ⁨Yungu⁩",
+          "en": "Up the Yungu cable car"
         }
       },
       {
@@ -979,8 +987,12 @@
           "en": "🚡 cable car"
         },
         "text": {
-          "he": "מהתחנה העליונה הלכנו כחצי שעה עד המלון, בנוף עוצר נשימה.",
-          "en": "From the top station we walked about half an hour to the hotel, through breathtaking views."
+          "he": "מהתחנה העליונה הלכנו כחצי שעה עד המלון, בנוף מרהיב.",
+          "en": "From the top station we walked about half an hour to the hotel, through stunning views."
+        },
+        "nh": {
+          "he": "מהרכבל למלון ברגל",
+          "en": "From the cable car to the hotel on foot"
         }
       },
       {
@@ -993,8 +1005,8 @@
           "en": "🚶 about half an hour on foot"
         },
         "text": {
-          "he": "המלון היה פינוק אמיתי אחרי הליכה כל כך ארוכה ויום מלא בנסיעות. הוא בגובה 1,600 מטר, כמו שחקוק על האבן ליד הכניסה.",
-          "en": "The hotel was a real treat after such a long walk and a whole day of travel. It sits at 1,600 metres, as the stone by the entrance says."
+          "he": "אחרי הליכה כל כך ארוכה ויום מלא בנסיעות, המלון היה פינוק אמיתי. על האבן בכניסה חקוק הגובה: 1,600 מטר.",
+          "en": "After such a long walk and a whole day of travel, the hotel was a real treat. The altitude is carved on the stone by the entrance: 1,600 metres."
         }
       },
       {
@@ -1044,8 +1056,8 @@
           "en": "🚕 into town"
         },
         "text": {
-          "he": "בחרנו לישון לילה בעיר בגלל הנסיעות הארוכות. לא רצינו לחזור הביתה גמורים באותו יום. ישנו ממש ברחוב מרכזי בתוך הרחוב העתיק. המלון מעוצב מאוד יפה בסגנון סיני, ולבנות הייתה מיטה למעלה, כמו בחדר סטודיו. גם האווירה וגם העיצוב היו מדהימים.",
-          "en": "We chose to spend a night in town because of the long journeys: we didn't want to get home exhausted the same day. We stayed right on a main lane of the old street. The hotel is beautifully designed in Chinese style, and the girls had a bed upstairs, like a studio loft. Both the atmosphere and the design were wonderful."
+          "he": "ישנו ממש ברחוב העתיק. המלון מעוצב מאוד יפה בסגנון סיני, ולבנות הייתה מיטה במפלס העליון, כמו בלופט. גם האווירה וגם העיצוב היו מדהימים.",
+          "en": "We stayed right on the old street. The hotel is beautifully designed in Chinese style, and the girls had a bed on the upper level, like a loft. Both the atmosphere and the design were wonderful."
         }
       },
       {
@@ -1073,8 +1085,8 @@
         "img": "sh_hs_chengkan",
         "amap": "https://surl.amap.com/2ejTzcims17L",
         "text": {
-          "he": "כפר חמוד, ומעניין מאוד, שנשארו בו מבנים של סין של פעם. הוא כ־20 דקות נסיעה מתחנת הרכבת, אז הוא השתלב מושלם בדרך חזרה. ביקשנו מנהג המונית לחכות באזור עד שנסיים, וכך היה.",
-          "en": "A lovely and very interesting village where old Chinese buildings still stand. It's about 20 minutes' drive from the station, so it fit perfectly on the way back. We asked the taxi driver to wait nearby until we were done, and he did."
+          "he": "בדרך לרכבת הביתה עצרנו בכפר ⁨呈⁠坎⁩, כ־20 דקות מתחנת ⁨Huangshan North⁩. כפר מעניין מאוד, שנשארו בו מבנים של סין של פעם, ואהבנו במיוחד את הסמטאות הצרות. ביקשנו מנהג המונית לחכות לנו בזמן שטיילנו בכפר, וכך היה. אין צורך להזמין מדריך מראש. כשתגיעו לכפר, תושבות מקומיות יציעו לכם סיור בין הסמטאות תמורת 12 עד 20 יואן (דצמבר 2024). זו דרך נחמדה להכיר את הכפר דרך העיניים של מי שחיות בו, ובמקביל לתמוך בתושבות המקומיות.",
+          "en": "On the way to the train home we stopped at Chengkan village, about 20 minutes from Huangshan North station. A really interesting village where old Chinese buildings still stand, and we especially loved the narrow lanes. We asked the taxi driver to wait while we walked around, and he did. There's no need to book a guide in advance. When you arrive, local women will offer you a tour of the lanes for 12 to 20 yuan (December 2024). It's a lovely way to see the village through the eyes of the people who live there, and to support them at the same time."
         }
       },
       {
@@ -1114,16 +1126,16 @@
     ],
     "tips": {
       "he": [
-        "לפני שיוצאים, בדקו שהרכבלים לא סגורים לתחזוקה. זו בדיוק הסיבה שהוספנו לאתר עדכונים ממקורות רשמיים: הם חוסכים הרבה זמן ומקלים על התכנון.",
-        "עם ילדים לא תכננו את המסלול העוקף של שלוש שעות, והסתפקנו בהליכה למלון.",
-        "עלינו להר ביום שישי. בשבת, בדרך חזרה, כבר היה מלא באנשים, גם בתור לרכבל וגם בנקודות התצפית. לכן לא כדאי לטייל בהר בשבת ובראשון.",
+        "לפני שיוצאים, בדקו שהרכבלים לא סגורים לתחזוקה. אנחנו לא ידענו, ובזבזנו שעה וחצי. זו בדיוק הסיבה שהוספנו לאתר עדכונים ממקורות רשמיים.",
+        "עם הבנות לא עשינו את המסלול הארוך של שלוש שעות, והלכנו מהתחנה העליונה ישר למלון.",
+        "אם יש לכם גמישות, עדיף לעלות להר באמצע השבוע. אנחנו עלינו ביום שישי, וכשירדנו בשבת כבר היו תורים ברכבל ועומס בתצפיות.",
         "אחרי הירידה ברכבל, האוטובוס והמונית, החלטנו לא לחזור הביתה באותו יום. לילה אחד בעיר חסך לנו יום נסיעות מתיש, ונתן לנו בוקר רגוע לפני הכפר והרכבת.",
-        "הכפר ⁨呈坎⁩ נמצא כ־20 דקות נסיעה מתחנת הרכבת. אם נוסעים במונית, בקשו מהנהג לחכות באזור עד שתסיימו. קשה מאוד לתפוס שם מונית ב־DiDi."
+        "הכפר ⁨呈⁠坎⁩ נמצא כ־20 דקות נסיעה מתחנת הרכבת. אם נוסעים במונית, בקשו מהנהג לחכות באזור עד שתסיימו. קשה מאוד לתפוס שם מונית ב־DiDi."
       ],
       "en": [
-        "Before you go, check the cable cars aren't closed for maintenance. That's exactly why we added updates from official sources to this site: they save a lot of time and make planning easier.",
-        "With kids we didn't plan the three-hour loop, and just did the walk to the hotel.",
-        "We went up on Friday. On Saturday, on the way back, it was already packed, both in the cable-car queue and at the viewpoints. So it's best not to visit the mountain on Saturday and Sunday.",
+        "Before you go, check the cable cars aren't closed for maintenance. We didn't know, and lost an hour and a half. That's exactly why we added updates from official sources to this site.",
+        "With the girls we skipped the long three-hour route and walked from the top station straight to the hotel.",
+        "If you can, go up on a weekday. We went up on Friday, and when we came down on Saturday there were already queues at the cable car and crowds at the viewpoints.",
         "After the cable car down, the bus and the taxi, we decided not to go home the same day. One night in town saved us an exhausting day of travel and gave us a calm morning before the village and the train.",
         "Chengkan village is about 20 minutes' drive from the station. If you go by taxi, ask the driver to wait nearby until you're done. It's very hard to get a DiDi there."
       ]
@@ -1136,6 +1148,71 @@
         "he": "עולים ברכבל ⁨Yungu⁩, דצמבר 2024",
         "en": "Riding up the Yungu cable car, December 2024"
       }
-    }
+    },
+    "more": [
+      {
+        "he": "כרטיס הכניסה מאפשר כניסה נוספת להר בתוך שלושה ימים. כדי שהיא תעבוד, צריך לעלות ביום שהזמנתם (אפשר רק ברכבל), ואת הכניסה השנייה מסדרים במיני־אפליקציה או בשער הדרומי עם תעודה מזהה.",
+        "en": "Your ticket allows a second entry within three days. For it to work you must go up on the booked day (the cable car alone is enough); the second entry is arranged in the mini-program or at the South Gate with ID.",
+        "src": "RedNote",
+        "d": {
+          "he": "מטיילים ב־RedNote ו־Sina, דצמבר 2026",
+          "en": "travellers on RedNote and Sina, December 2026"
+        }
+      },
+      {
+        "he": "רכבל ⁨Yungu⁩ מתאים למתחילים: העלייה ממנו פחות תלולה, והקטע עד \"הקוף שמביט בים\" (⁨猴⁠子⁠观⁠海⁩) נוח והולכים בו בנחת. אחריו יש שעתיים־שלוש של עלייה בלי חנויות, אז כדאי לאכול לפני.",
+        "en": "The Yungu cable car suits beginners: the climb from it is gentler, and the stretch to Monkey Watching the Sea (猴⁠子⁠观⁠海) is an easy stroll. After that come two to three hours of uphill with no shops, so eat before.",
+        "src": "https://gs.ctrip.com/html5/you/sight/120061/1676483.html",
+        "d": {
+          "he": "Ctrip ו־RedNote, דצמבר 2026",
+          "en": "Ctrip and RedNote, December 2026"
+        }
+      },
+      {
+        "he": "בחורף על ההר קר ב־8–10 מעלות יותר מלמטה. כדאי ללבוש שכבות ומעיל רוח, ולא מעיל עבה אחד, כי בהליכה מתחממים. כשיש קרח, מטיילים ממליצים על דורבנות נגד החלקה (⁨冰⁠爪⁩), ולילדים: כובע, כפפות ומעיל רוח.",
+        "en": "In winter the summit is 8–10°C colder than below. Wear layers and a windproof jacket rather than one thick coat, since you warm up walking. When there is ice, travellers recommend slip-on crampons (冰⁠爪), and for kids a hat, gloves and a windproof coat.",
+        "src": "https://uk.trip.com/moments/detail/huangshan-120061-138361980",
+        "d": {
+          "he": "Trip.com ו־RedNote, דצמבר 2026",
+          "en": "Trip.com and RedNote, December 2026"
+        }
+      },
+      {
+        "he": "כניסה לפארק: 150 יואן בחורף ו־190 בעונה. בני 6–18 משלמים חצי, ומתחת לגיל 6 נכנסים חינם. מזמינים מראש במיני־אפליקציה הרשמית ב־WeChat.",
+        "en": "Park entry: 150 yuan in winter, 190 in season. Ages 6–18 pay half, under 6 free. Book ahead in the official WeChat mini-program.",
+        "src": "https://www.sina.cn/news/article/nikcpvy8648705.html",
+        "d": {
+          "he": "נבדק 16.12.2026",
+          "en": "checked 16.12.2026"
+        }
+      },
+      {
+        "he": "ביום גשום, כשההר בעננים, מטיילים מציעים את עמק ⁨翡⁠翠⁠谷⁩ או את מפל ⁨九⁠龙⁠瀑⁩ למרגלות ההר.",
+        "en": "On a rainy day, when the mountain is in cloud, travellers suggest Emerald Valley (翡⁠翠⁠谷) or the Nine Dragon Waterfall (九⁠龙⁠瀑) at the foot of the mountain.",
+        "src": "https://sina.cn/detail/niizvpc1236942",
+        "d": {
+          "he": "Sina, 2026",
+          "en": "Sina, 2026"
+        }
+      },
+      {
+        "he": "ב־⁨Tunxi⁩: מעבר לגשר מהרחוב העתיק נמצא ⁨黎⁠阳in巷⁩, רחוב עתיק מחודש עם בתי קפה ומסעדות, בלי תשלום כניסה. מטיילים ממליצים גם על מוזיאון המטבח המקומי (⁨中⁠国⁠徽⁠菜⁠博⁠物⁠馆⁩), ולטעום טופו \"שעיר\" (⁨毛⁠豆⁠腐⁩) ועוגות שומשום (⁨黄⁠山⁠烧⁠饼⁩).",
+        "en": "In Tunxi: across the bridge from the old street is Liyang in Lane (黎⁠阳in巷), a revived old street with cafés and restaurants, free to enter. Travellers also recommend the Huizhou Cuisine Museum (中⁠国⁠徽⁠菜⁠博⁠物⁠馆), and tasting \"hairy\" tofu (毛⁠豆⁠腐) and sesame cakes (黄⁠山⁠烧⁠饼).",
+        "src": "https://gs.ctrip.com/html5/you/sight/huangshancity120061/1714202.html",
+        "d": {
+          "he": "Ctrip ו־RedNote, דצמבר 2026",
+          "en": "Ctrip and RedNote, December 2026"
+        }
+      },
+      {
+        "he": "בכפר ⁨呈⁠坎⁩ הסמטאות בנויות כמו מבוך, לפי מבנה הבאגואה (שמונה הטריגרמות).",
+        "en": "In Chengkan the lanes are laid out like a maze, following the bagua (eight trigrams) plan.",
+        "src": "https://gs.ctrip.com/html5/you/sight/120061/20485.html",
+        "d": {
+          "he": "Ctrip, 2026",
+          "en": "Ctrip, 2026"
+        }
+      }
+    ]
   }
 }

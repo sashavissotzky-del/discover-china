@@ -4,6 +4,7 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import Alerts from '../../../components/Alerts.astro';
+import SrcInfo from '../../../components/SrcInfo.astro';
 import { languages, t, type Lang } from '../../../i18n/ui';
 import { img, imgSet, credit, tx, type Text } from '../../../lib/content';
 import { HE_CITY } from '../../../lib/cities';
@@ -46,7 +47,7 @@ const leg = (a?: [number, number], b?: [number, number]) => {
 const nb = (s: string) => s.replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, '$1\u2060');
 const am = (q: string, c?: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(c || C.zh)}`;
 const isTrip = w.kind === 'trip';
-import { py } from '../../../lib/py';
+import { zhRuby, py } from '../../../lib/py';
 // Search: schema.org trip with its stops; an optional short description (w.desc) for the search result
 const SITE = 'https://discoverchinatravel.com';
 const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(w.title, lang).replace(/[\u2066-\u2069]/g, ''), url: `${SITE}/${lang}/walks/${id}/`, inLanguage: lang,
@@ -59,7 +60,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
   <article class="walk card">
     <header class="wheading">
       <h1>{tx(w.title, lang)}</h1>
-      {w.sub && <p class="wsubtitle">{tx(w.sub, lang)}</p>}
+      {w.sub && <p class="wsubtitle" set:html={zhRuby(tx(w.sub, lang))} />}
     </header>
     <div class="wban">
       <img src={img(w.img)} srcset={imgSet(w.img)} sizes="(max-width: 899px) 100vw, 860px" alt="" width="1600" height="900" fetchpriority="high" />
@@ -67,13 +68,13 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
     </div>
 
     <div class="wbody">
-      <blockquote class="hook">{tx(w.hook, lang)}<footer class="small">{t(lang, 'walk.by')}</footer></blockquote>
+      <blockquote class="hook"><span set:html={zhRuby(tx(w.hook, lang))} /><footer class="small">{t(lang, 'walk.by')}</footer></blockquote>
 
       <div class="wfacts small">
-        <p><Icon name="pin" size={16} /><span><b>{t(lang, 'walk.start')}</b> {tx(w.facts.start, lang)}</span></p>
-        <p><Icon name="check" size={16} /><span><b>{t(lang, 'walk.end')}</b> {tx(w.facts.end, lang)}</span></p>
-        <p><Icon name="route" size={16} /><span>{tx(w.facts.dist, lang)}</span></p>
-        <p><Icon name="clock" size={16} /><span>{tx(w.facts.time, lang)}</span></p>
+        <p><Icon name="pin" size={16} /><span><b>{t(lang, 'walk.start')}</b> <span set:html={zhRuby(tx(w.facts.start, lang))} /></span></p>
+        <p><Icon name="check" size={16} /><span><b>{t(lang, 'walk.end')}</b> <span set:html={zhRuby(tx(w.facts.end, lang))} /></span></p>
+        <p><Icon name="route" size={16} /><span><span set:html={zhRuby(tx(w.facts.dist, lang))} /></span></p>
+        <p><Icon name="clock" size={16} /><span><span set:html={zhRuby(tx(w.facts.time, lang))} /></span></p>
       </div>
 
       {/* Official updates for a trip outside the cities (e.g. Huangshan cableways: alerts.json city "hs"); shown only when there is one */}
@@ -99,7 +100,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
                 <p class="zh" lang="zh">{s.z}{py(s.z) && <small class="py" lang="zh-Latn" dir="ltr">{py(s.z)}</small>}</p>
               </div>
             </div>
-            <p class="wtx">{nb(tx(s.text, lang))}</p>
+            <p class="wtx" set:html={zhRuby(tx(s.text, lang))} />
             {s.map && <img class="wroute" src={img(s.map).replace('.webp', '_m.webp')} srcset={`${img(s.map).replace('.webp', '_m.webp')} 800w, ${img(s.map)} 1438w`} sizes="(max-width: 899px) 90vw, 760px" alt="" loading="lazy" width="800" height="295" />}
             {(s.amap || s.q) && <p class="wam small"><a href={s.amap || am(s.q!, s.qc)} target="_blank" rel="noopener">Amap 高德</a></p>}
             {s.spots && (
@@ -142,8 +143,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
       {(w as any).tips && (
         <section class="wtips">
           <h2>{t(lang, 'walk.tips')}</h2>
-          <ul>{((w as any).tips[lang] || (w as any).tips.he).map((x: string) => <li>{x}</li>)}</ul>
+          <ul>{((w as any).tips[lang] || (w as any).tips.he).map((x: string) => <li set:html={zhRuby(x)} />)}</ul>
         </section>
+      )}
+
+      {/* "Worth knowing": travellers' recommendations, kept apart from Alex's own voice; folded, source behind (i) */}
+      {(w as any).more && (
+        <details class="wmore">
+          <summary>{t(lang, 'walk.more')} <span class="muted small">· {t(lang, 'walk.moreBy')}</span></summary>
+          <ul>{(w as any).more.map((x: any) => <li><span set:html={zhRuby(x[lang] || x.he)} /> <SrcInfo lang={lang} src={x.src} checked={x.d} /></li>)}</ul>
+        </details>
       )}
 
       {w.video && (
@@ -182,6 +191,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
   .wtips h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--forest); }
   .wtips ul { margin: 0; padding-inline-start: 20px; display: grid; gap: 8px; line-height: 1.55; }
   .wtips li::marker { color: var(--forest); }
+  .wbody :global(ruby.zr), .wheading :global(ruby.zr) { ruby-position: under; ruby-align: center; white-space: nowrap; }
+  .wheading :global(ruby.zr rt), .wbody :global(ruby.zr rt) { font-size: 0.62em; color: var(--muted); letter-spacing: 0; font-weight: 400; }
+  .wmore { margin: -6px 0 18px; padding: 12px 18px; border-radius: 16px; border: 1px solid var(--sage-l); background: var(--card); }
+  .wmore > summary { cursor: pointer; font: 700 1.05rem var(--f-head); color: var(--forest); min-height: 40px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wmore ul { margin: 6px 0 4px; padding-inline-start: 20px; display: grid; gap: 8px; line-height: 1.55; }
   .crumbs { margin: 0 0 10px; }
   .crumbs a { color: var(--forest); font-weight: 700; text-decoration: none; }
   .walk { overflow: hidden; padding: 0; max-width: 860px; }
