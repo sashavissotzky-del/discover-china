@@ -228,6 +228,9 @@ import { routeName } from '../../../lib/routes';
     const u = hotelSearch(x.city, D.cities[x.city].name, iso(x.on), iso(x.end), ad, rm, x.id === 'ht_zjjc' ? 'Zhangjiajie West Railway Station, Zhangjiajie' : undefined);
     return `<span class="${cls}"><a href="${u.trip}" target="_blank" rel="noopener">${D.bk.bookTrip}</a><a href="${u.booking}" target="_blank" rel="noopener">Booking.com</a></span>`;
   };
+  // International flights: the traveller picks the site (Trip.com or Google Flights), Alex 16.12
+  const flightLinks = (x: Item | undefined, cls: string) => (!x || x.id !== 'fl_intl') ? '' :
+    `<span class="${cls}"><a href="https://www.trip.com/flights/" target="_blank" rel="noopener">${D.bk.bookTrip}</a>${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">Google Flights</a>` : ''}</span>`;
   // One honest line about where the trip is saved: this browser (guest) or the account (signed in)
   { const n = document.getElementById('saveNote')!, guest = n.textContent;
     onSync((_, u) => { n.textContent = u ? n.dataset.user! : guest; }); }
@@ -570,7 +573,7 @@ import { routeName } from '../../../lib/routes';
       return `<details class="br${c ? ' bchg' : ''}" data-id="${x.id}"${c ? ' open' : ''}>
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
           <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}${s === 2 && st[x.id]?.conf ? `<small class="bhn">${B.confS} <bdi dir="ltr">${esc(st[x.id].conf!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${s === 2 ? (st[x.id]?.fc ? `${B.fcS} <bdi dir="ltr">${dueTxt(utcOf(st[x.id].fc!))}</bdi>` : B.s2) : `${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi>`}</span><i class="chev"></i></summary>
-        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : /google\.com\/travel/.test(x.u) ? B.goGF : B.goOff}</a>` : ''}${hotelLinks(x, 'hlinks')}
+        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.id === 'fl_intl' ? flightLinks(x, 'hlinks') : x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : /google\.com\/travel/.test(x.u) ? B.goGF : B.goOff}</a>` : ''}${hotelLinks(x, 'hlinks')}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           ${s ? `<div class="bdet"><label class="small">${B.conf}<input type="text" data-conf="${x.id}" value="${esc(st[x.id]?.conf || '')}" autocomplete="off" dir="ltr" /></label><label class="small">${B.fc}<input type="date" data-fc="${x.id}" value="${esc(st[x.id]?.fc || '')}" /></label></div>` : ''}
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
@@ -714,7 +717,7 @@ import { routeName } from '../../../lib/routes';
       // not booked yet: a small quiet tag that leads to Bookings (accented only when it's due within two weeks)
       const when = daysTo(x.due) < 0 && !x.opt ? T.now : `${esc(kl(x))}${dueTxt(x.due)}`;
       const soon = !x.opt && daysTo(x.due) <= 14;
-      return `<a href="${x.u ? esc(x.u) : '#book'}"${x.u ? ' target="_blank" rel="noopener"' : ''} class="bchip bxa${soon ? ' soon' : ''}${s === 1 ? ' mid' : ''}">${s === 1 ? `${T.inProg} · ` : ''}${when}</a>`;
+      return `<a href="#book" class="bchip bxa${soon ? ' soon' : ''}${s === 1 ? ' mid' : ''}">${s === 1 ? `${T.inProg} · ` : ''}${when}</a>`;
     };
     // pills
     $('dbdPills').innerHTML = days.map((d, i) => {
@@ -729,7 +732,7 @@ import { routeName } from '../../../lib/routes';
     const row = (slot: string, ic: string, name: string, note: string, extra = '', cls = '', g = '') =>
       rows.push(`<li class="st ${cls}"><span class="tm">${esc(slot)}</span><span class="ic">${iconSvg(ic as any, 18)}</span><div><div class="nm"><bdi>${esc(name)}</bdi>${g ? `<a class="gm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g)}" target="_blank" rel="noopener" aria-label="Google Maps: ${esc(name)}" title="Google Maps">${iconSvg('pin', 16)}</a>` : ''}</div>${note ? `<div class="nt">${esc(note)}</div>` : ''}${extra}</div></li>`);
     const flight = items.find((x) => x.id === 'fl_intl');
-    if (i === 0) row(T.landSlot, 't_plane', T.landIn.replace('{c}', cityN(c)), '', bx(flight), 'tr');
+    if (i === 0) row(T.landSlot, 't_plane', T.landIn.replace('{c}', cityN(c)), '', bx(flight) + ((st[flight?.id || '']?.s || 0) !== 2 ? flightLinks(flight, 'hlinks') : ''), 'tr');
     if (d.first && d.j > 0) {
       const lg = r.legs[d.j - 1] as any, it = items.find((x) => x.id === `lg_${lg.from}_${lg.to}`);
       const ic = { flight: 't_plane', train: 't_train', boat: 's_boat', car: 't_car' }[lg.m as string] || 'route';
@@ -750,7 +753,7 @@ import { routeName } from '../../../lib/routes';
       tip = plan.tip;
       if (plan.vars) tip = (fits ? plan.vars[0][1] : plan.vars[1][1]) + (tip ? ' · ' + tip : '');
     } else if (!d.home) rows.push(`<li class="free">${esc(T.free)} <a href="/${D.lang}/destinations/${c}/">${esc(T.ideas.replace('{c}', cityN(c)))}</a></li>`);
-    if (d.home) row(T.homeSlot, 't_plane', T.homeFrom.replace('{c}', cityN(c)), '', bx(flight), 'tr');
+    if (d.home) row(T.homeSlot, 't_plane', T.homeFrom.replace('{c}', cityN(c)), '', bx(flight) + ((st[flight?.id || '']?.s || 0) !== 2 ? flightLinks(flight, 'hlinks') : ''), 'tr');
     // tonight's hotel
     let stay = '';
     if (!d.home) {
