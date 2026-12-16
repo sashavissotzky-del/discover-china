@@ -129,9 +129,9 @@ const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (wal
           <li class="card" data-to={a.to || ''}>
             <span class="ni"><Icon name="i_warn" size={20} /></span>
             <span class="nb">
-              <span class="nk small">{lang === 'he' ? HE_CITY[a.city] : (cities as any)[a.city].name} · <bdi>{a.places[0]}</bdi></span>
+              <span class="nk small">{a.area ? tx(a.area, lang) : lang === 'he' ? HE_CITY[a.city] : (cities as any)[a.city].name} · <bdi>{a.places[0]}</bdi></span>
               <span class="nt">{tx(a.text, lang)}</span>
-              <span class="nm small muted">{t(lang, 'bk.alertChk')} {a.checked.split('-').reverse().join('.')} · <a href={a.source} target="_blank" rel="noopener">{t(lang, 'bk.alertSrc')}</a> · <a href={`/${lang}/destinations/${a.city}/#alert-${a.id}`}>{t(lang, 'home.news.go')}</a></span>
+              <span class="nm small muted">{t(lang, 'bk.alertChk')} {a.checked.split('-').reverse().join('.')} · <a href={a.source} target="_blank" rel="noopener">{t(lang, 'bk.alertSrc')}</a> · <a href={a.link ? `/${lang}/${a.link}#alert-${a.id}` : `/${lang}/destinations/${a.city}/#alert-${a.id}`}>{t(lang, a.link ? 'home.news.goTrip' : 'home.news.go')}</a></span>
             </span>
           </li>
         ))}

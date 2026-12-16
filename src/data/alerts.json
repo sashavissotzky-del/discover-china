@@ -4,10 +4,15 @@
     {
       "id": "ckg-cableway-2026-12",
       "city": "ckg",
-      "places": ["Yangtze River Cableway"],
+      "places": [
+        "Yangtze River Cableway"
+      ],
       "from": "2026-12-07",
       "to": "2026-12-21",
-      "short": { "he": "סגור 7–21.12", "en": "Closed 7–21 Dec" },
+      "short": {
+        "he": "סגור 7–21.12",
+        "en": "Closed 7–21 Dec"
+      },
       "text": {
         "he": "סגור לתחזוקה שנתית מ־7 עד 21 בדצמבר 2026. הפתיחה מחדש צפויה ב־22 בדצמבר, לפי ההודעה הרשמית.",
         "en": "Closed for annual maintenance from 7 to 21 December 2026. It is expected to reopen on 22 December, according to the official notice."
@@ -18,16 +23,45 @@
     {
       "id": "zjj-tianmen-cableway-2026",
       "city": "zjj",
-      "places": ["Tianmen Mountain"],
+      "places": [
+        "Tianmen Mountain"
+      ],
       "from": "2026-10-13",
       "to": null,
-      "short": { "he": "רכבל העיר סגור", "en": "City cableway closed" },
+      "short": {
+        "he": "רכבל העיר סגור",
+        "en": "City cableway closed"
+      },
       "text": {
         "he": "הרכבל הארוך מהעיר סגור לשיפוץ מ־13 באוקטובר 2026, עד הודעה חדשה. פתוח רק מסלול C: נכנסים בשער ההר, עולים ויורדים ברכבל המהיר אל מערת Tianmen, ומשם מדרגות נעות לפסגה.",
         "en": "The long cableway from the city is closed for an upgrade from 13 October 2026, until further notice. Only Route C is open: enter at the mountain gate, ride the express cableway up to Tianmen Cave and back, with escalators from the cave to the summit."
       },
       "source": "https://m.voc.com.cn/rmt/article/18128145.html",
       "checked": "2026-12-02"
+    },
+    {
+      "id": "hs-winter-closures-2026",
+      "city": "hs",
+      "area": {
+        "he": "ההר הצהוב",
+        "en": "Yellow Mountain"
+      },
+      "link": "walks/sh-huangshan/",
+      "places": [
+        "Huangshan"
+      ],
+      "from": "2026-12-01",
+      "to": null,
+      "short": {
+        "he": "הקניון המערבי ופסגות Tiandu ו־Lotus סגורים לחורף",
+        "en": "West Sea Grand Canyon, Tiandu and Lotus peaks closed for winter"
+      },
+      "text": {
+        "he": "מ־1 בדצמבר 2026 הקניון המערבי (⁨西⁠海⁠大⁠峡⁠谷⁩) ופסגת ⁨天⁠都⁠峰⁩ סגורים לתחזוקת חורף, וגם האזור של השער המערבי והרכבל של הקניון. פסגת הלוטוס (⁨莲⁠花⁠峰⁩) ממשיכה להיות סגורה. הפתיחה תפורסם בהודעה חדשה. מה עושים במקום: ההר עצמו פתוח, והרכבלים ⁨Yungu⁩, ⁨Yuping⁩ ו־⁨Taiping⁩ פועלים. אפשר ללכת לפסגת ⁨始⁠信⁠峰⁩, ל־⁨光⁠明⁠顶⁩ ולעץ ⁨迎⁠客⁠松⁩.",
+        "en": "From 1 December 2026 the West Sea Grand Canyon (西⁠海⁠大⁠峡⁠谷) and Tiandu Peak (天⁠都⁠峰) are closed for winter maintenance, along with the West Gate area and the canyon's sightseeing railway. Lotus Peak (莲⁠花⁠峰) stays closed. Reopening will be announced. What to do instead: the mountain itself is open and the Yungu, Yuping and Taiping cable cars run. You can walk to Shixin Peak (始⁠信⁠峰), Bright Summit (光⁠明⁠顶) and the Welcoming Pine (迎⁠客⁠松)."
+      },
+      "source": "https://news.qq.com/rain/a/20261127A07NW400",
+      "checked": "2026-12-16"
     }
   ]
 }
