@@ -40,7 +40,8 @@ import walks from '../../../../data/walks.json';
 // Alex's own walks in this city: shown above the places, because they carry experience, not only data
 const allMine = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id && !w.hub);
 const myWalks = allMine.filter(([, w]) => w.kind !== 'trip');
-const myTrips = allMine.filter(([, w]) => w.kind === 'trip');
+// Trips from this city: its own (e.g. Yuandang) and the ones further away that we set out on from here (Huangshan, the Miao village; Alex, 16.12)
+const myTrips = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id && w.kind === 'trip');
 // Search: a title that says what the page holds, and schema.org data (a destination and the list of its places)
 const SITE = 'https://discoverchinatravel.com';
 const cityN = lang === 'he' ? HE_CITY[id] : c.name;
