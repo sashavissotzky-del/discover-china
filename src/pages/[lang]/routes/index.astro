@@ -1,4 +1,5 @@
 ---
+import ext from '../../../data/extensions.json';
 // Routes: look at each of the five routes on the map and compare them (viewing only — choosing comes with "My trip").
 import Base from '../../../layouts/Base.astro';
 import RouteMap from '../../../components/RouteMap.astro';
@@ -232,6 +233,19 @@ const hardest = (r: R) => {
               <div><h3>{t(lang, 'routes.cons')}</h3><ul>{r.cons.map((x) => <T v={x} lang={lang} as="li" />)}</ul></div>
             </div>
             <p class="best"><b>{t(lang, 'routes.best')}:</b> <T v={r.best} lang={lang} /></p>
+            {(() => {
+              const X = ext as any, n14 = Object.fromEntries(r.s14 as [string, number][]);
+              const list = X.order.filter((c: string) => c in n14 && n14[c] < X[c].max);
+              return list.length > 0 && (
+                <details class="more-days">
+                  <summary><Fragment set:html={iconSvg('i_cal', 16)} /><span>{t(lang, 'routes.moreDays')}</span><i class="chev" aria-hidden="true"></i></summary>
+                  <p class="small muted">{t(lang, 'routes.moreDaysSub')}</p>
+                  <ul>{list.map((c: string) => (
+                    <li><b class="md-d">{X[c].days[lang] || X[c].days.he}</b> <span><b>{nm(c)}:</b> {X[c].t[lang] || X[c].t.he}{X[c].link && <> · <a href={`/${lang}/trip/${c}/#${X[c].link}`}>{t(lang, 'routes.seeDay')}</a></>}</span></li>
+                  ))}</ul>
+                </details>
+              );
+            })()}
           </div>
         </div>
       </section>
@@ -506,6 +520,14 @@ const hardest = (r: R) => {
   .cityf button { border: 0; background: none; color: var(--forest); font: 700 14px var(--f-body); cursor: pointer; text-decoration: underline; }
   .rtop .rl { width: 24px; height: 24px; font-size: 13px; border-radius: 7px; }
   .rmeta { font-size: 13px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .more-days { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px; background: var(--sage-l); }
+  .more-days summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-weight: 700; color: var(--forest); min-height: 32px; }
+  .more-days summary::-webkit-details-marker { display: none; }
+  .more-days summary .chev { margin-inline-start: auto; }
+  .more-days ul { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 8px; }
+  .more-days li { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.5; }
+  .more-days .md-d { flex: none; min-width: 64px; color: var(--terra-ink); }
+  .more-days a { color: var(--forest); font-weight: 700; }
   .rgg2 { display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
   .rgg2 > span { display: flex; gap: 6px; }
   .rgg2 b { flex: none; width: 10px; font-weight: 800; }

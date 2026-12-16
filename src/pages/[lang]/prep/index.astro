@@ -1,4 +1,5 @@
 ---
+import { py } from '../../../lib/py';
 // Prepare: forms before entry, apps to install, a checklist, season notes and a link to the booking deadlines.
 // Mirrors the dashboard's Prepare view. Content: src/data/prep.json. Ticks are kept in this browser ("dc-prep").
 import Base from '../../../layouts/Base.astro';
@@ -55,7 +56,7 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
               ? <a class="appimg" href={a.ios || a.android} target="_blank" rel="noopener"><img src={a.img} alt={a.name} width="52" height="52" loading="lazy" /></a>
               : <span class="ibadge" style={`--ib:${a.bg}`}><Icon name={a.icon} size={26} /></span>}
             <div>
-              <h3><bdi lang="en">{a.name}</bdi>{a.zh && <> <span class="zh" lang="zh">{a.zh}</span></>}</h3>
+              <h3><bdi lang="en">{a.name}</bdi>{a.zh && <> <span class="zh" lang="zh">{a.zh}</span> <small class="py" lang="zh-Latn" dir="ltr">{py(a.zh)}</small></>}</h3>
               <T v={a.role} lang={lang} as="p" class="when small" />
             </div>
           </div>
@@ -86,7 +87,7 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
               ? <a class="qr" href={f.url} target="_blank" rel="noopener" title={t(lang, 'prep.qr')}><img src="/prep/arrival-qr.svg" alt={t(lang, 'prep.qrAlt')} width="92" height="92" /></a>
               : <span class="ibadge" style="--ib: var(--forest)"><Icon name="home" size={26} /></span>}
             <div>
-              <h3><T v={f.title} lang={lang} />{f.name && <> <bdi lang="en" class="en">{f.name}</bdi></>} <span class="zh" lang="zh">{f.zh}</span></h3>
+              <h3><T v={f.title} lang={lang} />{f.name && <> <bdi lang="en" class="en">{f.name}</bdi></>} <span class="zh" lang="zh">{f.zh}</span> <small class="py" lang="zh-Latn" dir="ltr">{py(f.zh)}</small></h3>
               <T v={f.when} lang={lang} as="p" class="when small" />
               <a class="go small" href={f.url} target="_blank" rel="noopener"><T v={f.go} lang={lang} /> {fwd}</a>
             </div>

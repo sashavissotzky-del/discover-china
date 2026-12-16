@@ -1,4 +1,5 @@
 ---
+import { py } from '../../../../lib/py';
 // City page inside "My trip": day by day, where to stay, and moving on along the route.
 // Built for every city; the browser marks which days belong to the visitor's route and fills in dates.
 import navPoints from '../../../../data/nav-points.json';
@@ -300,7 +301,7 @@ import { routeName } from '../../../../lib/routes';
                   <span class="sn">{k + 1}</span>
                   <span class="sp">{pic ? <img src={img(pic, true)} alt="" loading="lazy" width="320" height="213" /> : <i class="noimg" aria-hidden="true"><Icon name={iconFor(s) as any} size={26} /></i>}</span>
                   <span class="st">
-                    <b>{s.hotel ? <span class="hname">{t(lang, 'tc.hotel')}</span> : typeof s.n === 'string' ? <bdi lang="en">{s.n}</bdi> : <T v={s.n} lang={lang} strip />}</b>{s.z && <span class="zh" lang="zh"> {s.z}</span>}
+                    <b>{s.hotel ? <span class="hname">{t(lang, 'tc.hotel')}</span> : typeof s.n === 'string' ? <bdi lang="en">{s.n}</bdi> : <T v={s.n} lang={lang} strip />}</b>{s.z && <span class="zh" lang="zh"> {s.z}{py(s.z) && <small class="py" lang="zh-Latn" dir="ltr">{py(s.z)}</small>}</span>}
                     <span class="sm small muted"><T v={s.cat} lang={lang} strip />{s.dur && <> · <T v={s.dur} lang={lang} strip /></>}</span>
                     <T v={s.slot} lang={lang} class="sslot small" strip />
                     <span class="fromh small" hidden></span>
@@ -315,14 +316,14 @@ import { routeName } from '../../../../lib/routes';
                   {!s.hotel && typeof s.n === 'string' && NAV[s.n] && (
                     <div class="nav">
                       <span class="nl small">{t(lang, 'tc.navTo')}</span>
-                      <span class="nz" lang="zh">{NAV[s.n].z}</span>
+                      <span class="nz" lang="zh">{NAV[s.n].z}</span> <small class="py" lang="zh-Latn" dir="ltr">{py(NAV[s.n].z)}</small>
                       <button type="button" class="ncp" data-cp={NAV[s.n].z} data-ok={t(lang, 'tc.copied')}>{t(lang, 'tc.copyZh')}</button>
                       <span class="nd small">{NAV[s.n][lang]} <SrcInfo lang={lang} src={NAV[s.n].src} checked={NAV[s.n].checked} /></span>
                     </div>
                   )}
                   {s.hl && (
                     <div class="hl"><b>{s.hlT ? <T v={s.hlT} lang={lang} strip /> : t(lang, 'tc.highlights')}</b>
-                      <ul>{s.hl.map(([n, z, txt]) => <li><b>{typeof n === 'string' ? <bdi lang="en">{n}</bdi> : <T v={n} lang={lang} strip />}</b>{z && <span class="zh" lang="zh"> {z}</span>} · <T v={txt} lang={lang} strip /></li>)}</ul>
+                      <ul>{s.hl.map(([n, z, txt]) => <li><b>{typeof n === 'string' ? <bdi lang="en">{n}</bdi> : <T v={n} lang={lang} strip />}</b>{z && <><span class="zh" lang="zh"> {z}</span> <small class="py" lang="zh-Latn" dir="ltr">{py(z)}</small></>} · <T v={txt} lang={lang} strip /></li>)}</ul>
                     </div>
                   )}
                   {s.tip && (tx(s.tip, 'he').includes('\n') ? (
@@ -358,7 +359,7 @@ import { routeName } from '../../../../lib/routes';
   <section class="card sleep">
     {pickArea ? (
       <div class="aline">
-        <p><span class="muted">{t(lang, 'stay.area')}:</span> <b><bdi lang="en">{pickArea.name}</bdi></b> <span class="zh small" lang="zh">{pickArea.zh}</span> · <T v={pickArea.best} lang={lang} as="span" /></p>
+        <p><span class="muted">{t(lang, 'stay.area')}:</span> <b><bdi lang="en">{pickArea.name}</bdi></b> <span class="zh small" lang="zh">{pickArea.zh}</span> <bdi dir="ltr" class="py small">{py(pickArea.zh)}</bdi> · <T v={pickArea.best} lang={lang} as="span" /></p>
         <details class="amore">
           <summary class="small">{t(lang, 'stay.compare').replace('{n}', String(areas.length))}</summary>
           <div class="areas">
@@ -804,6 +805,9 @@ import { routeName } from '../../../../lib/routes';
   .dsum { display: grid; gap: 2px; margin-bottom: 12px; }
   .dsum :global(p) { margin: 0; }
   .dsum .dtitle { margin: 0; }
+  .zh .py { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
+  :global([dir='rtl']) .zh .py { text-align: right; }
+  .py { white-space: nowrap; }
   .halert { color: var(--terra-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   .dfacts { display: grid; gap: 6px; margin: 4px 0 8px; padding: 10px 12px; background: var(--sage-l); border-radius: 12px; max-width: 62ch; }
   .dwalk { justify-self: start; color: var(--terra-ink); font-weight: 700; text-decoration: none; margin: 0 0 4px; }

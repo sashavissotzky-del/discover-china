@@ -1,0 +1,96 @@
+{
+  "_about": "'Have more days?' add-ons per city, in priority order (research 16.12.2026, project doc 'כמה ימים בכל יעד'). max = nights in that city once the add-on is taken; the add-on is shown only on a route that has fewer nights there (14-night version). link = day in the city's plan.",
+  "order": [
+    "zjj",
+    "sh",
+    "bj",
+    "gl",
+    "ckg",
+    "ys",
+    "gz"
+  ],
+  "zjj": {
+    "days": {
+      "he": "+1 יום",
+      "en": "+1 day"
+    },
+    "max": 4,
+    "link": "x2",
+    "t": {
+      "he": "גשר הזכוכית והקניון, או יום גיבוי לערפל שמסתיר לפעמים את הפסגות",
+      "en": "The Glass Bridge and canyon, or a spare day for the fog that sometimes hides the peaks"
+    }
+  },
+  "sh": {
+    "days": {
+      "he": "+1–2 ימים",
+      "en": "+1–2 days"
+    },
+    "max": 4,
+    "link": "x1",
+    "t": {
+      "he": "עיירת המים Zhujiajiao או Disneyland, ויותר זמן למסלולי ההליכה בעיר",
+      "en": "Zhujiajiao water town or Disneyland, and more time for the city walks"
+    }
+  },
+  "bj": {
+    "days": {
+      "he": "+1 יום",
+      "en": "+1 day"
+    },
+    "max": 5,
+    "link": "x1",
+    "t": {
+      "he": "Universal Studios, או קצב רגוע יותר בין הארמונות לחומה",
+      "en": "Universal Studios, or a slower pace between the palaces and the Wall"
+    }
+  },
+  "gl": {
+    "days": {
+      "he": "+2 ימים",
+      "en": "+2 days"
+    },
+    "max": 3,
+    "link": "x1",
+    "t": {
+      "he": "טרסות האורז של Longji, עם לילה בכפר בטרסות. רוב המטיילים הסינים ממליצים לישון שם ולא לחזור באותו יום",
+      "en": "The Longji rice terraces, with a night in a terrace village. Most Chinese travellers advise staying over rather than a same-day return"
+    }
+  },
+  "ckg": {
+    "days": {
+      "he": "+1–2 ימים",
+      "en": "+1–2 days"
+    },
+    "max": 4,
+    "link": "x1",
+    "t": {
+      "he": "Wulong: הגשרים הטבעיים והקניון. אפשר ביום אחד, נוח יותר ביומיים",
+      "en": "Wulong: the natural bridges and the gorge. Possible in a day, easier in two"
+    }
+  },
+  "ys": {
+    "days": {
+      "he": "+1 יום",
+      "en": "+1 day"
+    },
+    "max": 4,
+    "link": "",
+    "t": {
+      "he": "עוד יום בכפרים: הר Xianggong או Xingping, יום לכל כיוון",
+      "en": "Another day in the villages: Xianggong Hill or Xingping, one direction a day"
+    }
+  },
+  "gz": {
+    "days": {
+      "he": "+1 יום",
+      "en": "+1 day"
+    },
+    "max": 2,
+    "link": "",
+    "t": {
+      "he": "ארוחת בוקר של דים סאם, Shamian ו־Canton Tower בלי למהר",
+      "en": "A dim sum breakfast, Shamian and Canton Tower without rushing"
+    }
+  }
+}
