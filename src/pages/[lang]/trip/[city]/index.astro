@@ -99,8 +99,13 @@ const more = MORE[id];
 // Where to stay, by neighbourhood (stay-areas.json), with distances worked out from coordinates
 const mustList: string[] = (C[id] as any).mustSee || [];
 const areas = ((stayAreas as any)[id] || []).map((a: any) => ({ ...a, facts: locationFacts(id, a.ll as LL, mustList, 2) }));
+// A distance point whose place has an official update (e.g. a closed cableway) is named for what was measured and flagged, with a link to the update (rules 16.12).
+const SIGHT_AS: Record<string, { he: string; en: string }> = { 'Tianmen Mountain': { he: 'רכבל Tianmen בעיר', en: 'Tianmen city cableway' } };
+const TODAY = new Date().toISOString().slice(0, 10);
+const liveAlert = (n: string) => alertsFor(id, n).find((a) => !a.to || a.to >= TODAY);
+const sName = (n: string) => (liveAlert(n) && SIGHT_AS[n] ? pick(SIGHT_AS[n], lang) : n) + (liveAlert(n) ? ` (${t(lang, 'alert.closedNow')})` : '');
 const locLine = (f: ReturnType<typeof locationFacts>) => [
-  ...f.sights.map((s) => (s.walk ? t(lang, 'loc.both').replace('{w}', String(s.walk)) : t(lang, 'loc.taxi')).replace('{p}', `\u2068${s.name}\u2069`).replace('{m}', String(s.taxi))),
+  ...f.sights.map((s) => (s.walk ? t(lang, 'loc.both').replace('{w}', String(s.walk)) : t(lang, 'loc.taxi')).replace('{p}', `\u2068${sName(s.name)}\u2069`).replace('{m}', String(s.taxi))),
   f.airport && t(lang, 'loc.airport').replace('{a}', `\u2068${f.airport.name}\u2069`).replace('{m}', String(f.airport.min)),
 ].filter(Boolean) as string[];
 const pickArea = areas.find((a: any) => a.pick) || areas[0];
@@ -123,7 +128,8 @@ function hotelCard(h: any) {
   const yen = low ? '¥' + low.v.toLocaleString('en') : '';
   return {
     score: sc?.[1], word: sc ? scoreWord(Number(sc[1])) : '', meta: parts,
-    loc: s0 && !states ? (s0.walk ? t(lang, 'hs.locWalk').replace('{w}', String(s0.walk)) : t(lang, 'hs.locTaxi').replace('{m}', String(s0.taxi))).replace('{p}', `\u2068${s0.name}\u2069`) : '',
+    loc: s0 && !states ? (s0.walk ? t(lang, 'hs.locWalk').replace('{w}', String(s0.walk)) : t(lang, 'hs.locTaxi').replace('{m}', String(s0.taxi))).replace('{p}', `\u2068${s0 && liveAlert(s0.name) && SIGHT_AS[s0.name] ? pick(SIGHT_AS[s0.name], lang) : s0.name}\u2069`) : '',
+    alert: s0 && !states ? liveAlert(s0.name) : undefined,
     sample: low?.d ? t(lang, 'hs.sample').replace('{d}', low.d) : '',
     from: low ? t(lang, 'hs.from').replace('{p}', yen) : '',
     per: t(lang, 'hs.night'), chk: checked ? `${t(lang, 'hs.checked')} ${checked}` : '', full: price,
@@ -387,7 +393,7 @@ import { routeName } from '../../../../lib/routes';
             </div>
             <h3><bdi lang="en">{h.name}</bdi></h3>
             {c2.meta.length > 0 && <p class="small muted">{c2.meta.map((m: string, i: number) => <>{i > 0 && ' · '}<bdi>{m}</bdi></>)}</p>}
-            {c2.loc && <p class="hloc small"><Icon name="nav" size={14} /> {c2.loc}</p>}
+            {c2.loc && <p class="hloc small"><Icon name="nav" size={14} /> {c2.loc}{c2.alert && <a class="halert" href={`/${lang}/destinations/${id}/#alert-${c2.alert.id}`} {...attrs(c2.alert)}> ({t(lang, 'alert.closedNow')} · {t(lang, 'alert.instead')})</a>}</p>}
             <p class="hprice" title={c2.full}>{c2.from ? <>{c2.sample && <span class="small muted">{c2.sample} </span>}<b>{c2.from}</b> <span class="small muted">{c2.per}</span>{c2.chk && <span class="hchk small muted">{c2.chk}</span>}</> : <span class="small muted">{c2.full}</span>}</p>
             <details class="hmore">
               <summary class="small">{t(lang, 'hs.more')}</summary>
@@ -798,6 +804,7 @@ import { routeName } from '../../../../lib/routes';
   .dsum { display: grid; gap: 2px; margin-bottom: 12px; }
   .dsum :global(p) { margin: 0; }
   .dsum .dtitle { margin: 0; }
+  .halert { color: var(--terra-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   .dfacts { display: grid; gap: 6px; margin: 4px 0 8px; padding: 10px 12px; background: var(--sage-l); border-radius: 12px; max-width: 62ch; }
   .dwalk { justify-self: start; color: var(--terra-ink); font-weight: 700; text-decoration: none; margin: 0 0 4px; }
   .dwalk:hover { text-decoration: underline; }
