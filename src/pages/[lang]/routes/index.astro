@@ -254,6 +254,36 @@ const hardest = (r: R) => {
   })}
 
   <section class="rpanel" data-r="cmp" hidden aria-label={t(lang, 'routes.compareTab')}>
+    <!-- Compare (review 16.12, approved by Alex): first what you gain and what you give up, short; the five small maps stay below, folded -->
+    <h3 class="cmpt">{t(lang, 'routes.compare')}</h3>
+    <div class="cmpwrap card">
+      <table class="cmp">
+        <thead><tr>
+          <th>{t(lang, 'routes.route')}</th><th>{t(lang, 'routes.why')}</th><th>{t(lang, 'routes.netTravel')}</th><th>{t(lang, 'routes.give')}</th>
+        </tr></thead>
+        <tbody>
+          {R.map((r) => {
+            const { dom, flights } = info(r);
+            const tot = (st: [string, number][]) => st.reduce((a, [, n]) => a + n, 0);
+            const hours = Math.round(dom.reduce((a, l) => a + legH(l), 0));
+            const P = (pitch as any)[r.id];
+            return (
+              <tr>
+                <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</a>
+                  <span class="cnames">{r.s14.map(([c]: any) => nm(c)).join(' · ')}</span>
+                  <span class="cmeta">{r.s14.length} {t(lang, 'routes.cities')} · <span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span> {t(lang, 'routes.nights')} · {flights ? countTxt(flights, 'flight') : (lang === 'he' ? 'בלי טיסות' : 'no flights')}</span></th>
+                <td class="cwhy"><span class="clbl">{t(lang, 'routes.why')}</span><T v={P.gain} lang={lang} /></td>
+                <td class="chrs"><span class="clbl">{t(lang, 'routes.netTravel')}</span>{t(lang, 'routes.about')}{hours} {t(lang, 'routes.hours')}</td>
+                <td class="cgive"><span class="clbl">{t(lang, 'routes.give')}</span><T v={P.give} lang={lang} /></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <details class="mapsfold">
+      <summary>{t(lang, 'routes.mapsFold')}</summary>
     <div class="mgrid">
       {R.map((r) => {
         const { dom, rec, flights } = info(r);
@@ -287,33 +317,7 @@ const hardest = (r: R) => {
         );
       })}
     </div>
-
-    <h3 class="cmpt">{t(lang, 'routes.compare')}</h3>
-    <div class="cmpwrap card">
-      <table class="cmp">
-        <thead><tr>
-          <th>{t(lang, 'routes.route')}</th><th>{t(lang, 'routes.cities')}</th><th>{t(lang, 'routes.nights')}</th>
-          <th>{t(lang, 'routes.transfers')}</th><th>{t(lang, 'routes.flights')}</th><th>{t(lang, 'routes.netTravel')}</th><th>{t(lang, 'routes.ideal')}</th>
-        </tr></thead>
-        <tbody>
-          {R.map((r) => {
-            const { dom, rec, flights } = info(r);
-            const tot = (st: [string, number][]) => st.reduce((a, [, n]) => a + n, 0);
-            const hours = Math.round(dom.reduce((a, l) => a + legH(l), 0));
-            return (
-              <tr>
-                <th><a class="cmpbtn" href={`#${r.id}`} data-go={r.id}><span class="rl" style={`--rc:${r.col}`}>{r.id}</span> {routeName(r.id, lang)}</a><T v={r.best} lang={lang} as="span" class="cbest" /></th>
-                <td>{r.s14.length}<span class="cnames">{r.s14.map(([c]: any) => nm(c)).join(' · ')}</span></td>
-                <td><span class="bylen" data-len="12" hidden>{tot(r.s12)}</span><span class="bylen" data-len="14">{tot(r.s14)}</span></td>
-                <td>{dom.length}</td><td>{flights}</td>
-                <td>{t(lang, 'routes.about')}{hours} {t(lang, 'routes.hours')}</td>
-                <td>{r.ideal} {t(lang, 'routes.nights')}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+    </details>
   </section>
   <AskAlex lang={lang} />
 </Base>
@@ -643,6 +647,27 @@ const hardest = (r: R) => {
   .mtiles div { background: var(--bg); border-radius: 12px; padding: 8px 10px; display: grid; gap: 2px; }
   .mtiles b { font: 700 15px var(--f-head); color: var(--forest); }
   .mtiles span { font-size: 12px; color: var(--muted); }
+  .cmp td { white-space: normal; min-width: 150px; line-height: 1.45; }
+  .cmp td.chrs { white-space: nowrap; min-width: 0; font-weight: 700; color: var(--forest); }
+  .cmeta { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .clbl { display: none; }
+  .mapsfold { margin-top: 22px; }
+  .mapsfold > summary { cursor: pointer; font: 700 17px var(--f-head); color: var(--forest); padding: 10px 0; }
+  .mapsfold[open] > summary { margin-bottom: 10px; }
+  @media (max-width: 599px) {
+    .cmpwrap { overflow: visible; padding: 4px 12px; }
+    .cmp thead { display: none; }
+    .cmp, .cmp tbody, .cmp tr, .cmp th, .cmp td { display: block; width: auto; }
+    .cmp tr { padding: 20px 0; border-bottom: 1px solid var(--sage-l); }
+    .cmp tbody tr:last-child { border-bottom: 0; }
+    .cmp th, .cmp td { border: 0; padding: 7px 0; min-width: 0; }
+    .cmp th { padding-bottom: 12px; }
+    .cmp :global(.cnames), .cmeta { margin-top: 5px; line-height: 1.55; }
+    .cmp :global(.cnames) { max-width: none; }
+    .cmp td { white-space: normal; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.55; }
+    .cmp td.chrs { white-space: normal; }
+    .clbl { display: block; line-height: 1.5; padding-top: 1px; font-size: 12px; font-weight: 400; color: var(--muted); }
+  }
 
   @media (max-width: 899px) {
     .rtabs { grid-template-columns: repeat(5, 62vw); }
