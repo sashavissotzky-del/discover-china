@@ -19,7 +19,7 @@ export interface Env {
 }
 
 // The browser keys that follow the user between devices (see src/scripts/sync.ts)
-const SYNC_KEYS = new Set(['dc-trip', 'dc-len', 'dc-book', 'dc-cost', 'dc-prep', 'dc-bk-order']);
+const SYNC_KEYS = new Set(['dc-trip', 'dc-len', 'dc-book', 'dc-cost', 'dc-prep', 'dc-bk-order', 'dc-ext', 'dc-hol-home']);
 const MAX_VALUE = 100_000; // characters per key
 const SESSION_DAYS = 180;
 const COOKIE = 'dc_sid';

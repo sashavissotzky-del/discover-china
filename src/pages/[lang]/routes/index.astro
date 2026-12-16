@@ -243,6 +243,7 @@ const hardest = (r: R) => {
                   <ul>{list.map((c: string) => (
                     <li><b class="md-d">{X[c].days[lang] || X[c].days.he}</b> <span><b>{nm(c)}:</b> {X[c].t[lang] || X[c].t.he}{X[c].link && <> · <a href={`/${lang}/trip/${c}/#${X[c].link}`}>{t(lang, 'routes.seeDay')}</a></>}</span></li>
                   ))}</ul>
+                  <p class="small md-go"><a href={`/${lang}/trip/`}>{t(lang, 'routes.moreDaysGo')}</a></p>
                 </details>
               );
             })()}
@@ -528,6 +529,7 @@ const hardest = (r: R) => {
   .more-days li { display: flex; gap: 10px; align-items: baseline; font-size: 14px; line-height: 1.5; }
   .more-days .md-d { flex: none; min-width: 64px; color: var(--terra-ink); }
   .more-days a { color: var(--forest); font-weight: 700; }
+  .md-go { margin: 4px 0 2px; }
   .rgg2 { display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.45; margin: 0 0 10px; }
   .rgg2 > span { display: flex; gap: 6px; }
   .rgg2 b { flex: none; width: 10px; font-weight: 800; }

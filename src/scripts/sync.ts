@@ -7,7 +7,7 @@
 //   copy wins. If the account had newer data, the page reloads once to show it.
 // - Offline writes wait in dc-sync-pending and are sent on the next chance.
 
-export const SYNC_KEYS = ['dc-trip', 'dc-len', 'dc-book', 'dc-cost', 'dc-prep', 'dc-bk-order'] as const;
+export const SYNC_KEYS = ['dc-trip', 'dc-len', 'dc-book', 'dc-cost', 'dc-prep', 'dc-bk-order', 'dc-ext', 'dc-hol-home'] as const;
 type Entry = { v: string | null; t: number };
 export type User = { name: string; email: string; picture: string };
 export type SyncStatus = 'off' | 'syncing' | 'synced' | 'offline';

@@ -170,7 +170,7 @@ const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (wal
 
 <script>
   // Returning visitor: the trip card. Everything is worked out here, from what this browser keeps (no account needed).
-  import { getTrip, getLen } from '../../scripts/trip-store';
+  import { getTrip, getLen, routeStops } from '../../scripts/trip-store';
   import { bookItems, getBook, itemWhen } from '../../scripts/bookings';
   import { iconSvg } from '../../lib/icons';
   const H = JSON.parse(document.getElementById('hd')!.textContent!);
@@ -185,7 +185,7 @@ const HOME_TRIPS = ['sh-xijiang', 'sh-yuandang', 'sh-wukang'].filter((k) => (wal
   const dm = (t: number) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`; };
   if (R) {
     const lang = H.lang;
-    const stops: [string, number][] = getLen() === '12' ? R.s12 : R.s14;
+    const stops: [string, number][] = routeStops({ id: trip.route as string, ...R });
     const li: string[] = [];
     document.getElementById('mtK')!.textContent = T['mt.k'].replace('{r}', R.name);
     const head = document.getElementById('mtHead')!;

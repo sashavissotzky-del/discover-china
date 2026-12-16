@@ -6,7 +6,7 @@
 import climate from '../data/climate.json';
 import routes from '../data/routes.json';
 import cities from '../data/cities.json';
-import { getTrip, getLen } from './trip-store';
+import { getTrip, getLen, routeStops } from './trip-store';
 
 type Lang = 'he' | 'en';
 const DAY = 86400000;
@@ -38,7 +38,7 @@ export function cityDates(city: string): { from: number; to: number; off?: boole
   if (!tr.start) return null;
   const start = parse(tr.start);
   const r = (routes as any[]).find((x) => x.id === tr.route);
-  const st: [string, number][] = r ? (getLen() === '12' ? r.s12 : r.s14) : [];
+  const st: [string, number][] = r ? routeStops(r) : [];
   let off = 0;
   for (const [c, n] of st) { if (c === city) return { from: start + off * DAY, to: start + (off + n) * DAY }; off += n; }
   const total = st.reduce((a, [, n]) => a + n, 0) || 14;

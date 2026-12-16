@@ -456,7 +456,7 @@ import { routeName } from '../../../../lib/routes';
 </Base>
 
 <script>
-  import { getTrip, getLen } from '../../../../scripts/trip-store';
+  import { getTrip, getLen, routeStops } from '../../../../scripts/trip-store';
   import { fillWeather } from '../../../../scripts/weather';
   fillWeather(document.documentElement.lang === 'he' ? 'he' : 'en');
   import { getBook, setBook, hotelBookId } from '../../../../scripts/bookings';
@@ -528,7 +528,7 @@ import { routeName } from '../../../../lib/routes';
   const trip = viewing ? { route: qv, start: null } : saved;
   const len = viewing ? viaLen || getLen() : getLen();
   const r = D.routes.find((x: any) => x.id === trip.route);
-  const stops: [string, number][] = r ? (len === '12' ? r.s12 : r.s14) : [];
+  const stops: [string, number][] = r ? (viewing ? (len === '12' ? r.s12 : r.s14) : routeStops(r, len)) : [];
   const viaQ = viewing ? `?via=${qv}&len=${len}` : '';
   const idx = stops.findIndex(([c]) => c === D.id);
   const regular = tabs.filter((b) => !b.dataset.x && !b.dataset.free);
