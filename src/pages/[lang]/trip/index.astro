@@ -76,7 +76,7 @@ const data = {
   dayTabs: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text }[] }>).map(([c, v]) => [c, Object.fromEntries(v.days.map((d) => [d.id, tx(d.tab, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')]))])),
   txt: {
     nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'), cities: t(lang, 'routes.cities'),
-    landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), plus1: t(lang, 'trip.plus1'), plusN: t(lang, 'trip.plusN'), holIn: t(lang, 'trip.holIn'), holNoteCn: t(lang, 'trip.holNoteCn'), holNoteIl: t(lang, 'trip.holNoteIl'), holNoteW: t(lang, 'trip.holNoteW'), cnMissing: t(lang, 'trip.cnMissing'),
+    landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), plus1: t(lang, 'trip.plus1'), extIncl: t(lang, 'trip.extIncl'), extSaved: t(lang, 'trip.extSaved'), plusN: t(lang, 'trip.plusN'), holIn: t(lang, 'trip.holIn'), holNoteCn: t(lang, 'trip.holNoteCn'), holNoteIl: t(lang, 'trip.holNoteIl'), holNoteW: t(lang, 'trip.holNoteW'), cnMissing: t(lang, 'trip.cnMissing'),
     citiesIn: t(lang, 'trip.citiesIn'), landShort: t(lang, 'trip.landShort'), backShort: t(lang, 'trip.backShort'),
     wTitle: t(lang, 'warn.title'), wClosed: t(lang, 'warn.closed'), wDay: t(lang, 'warn.day'), wHint: t(lang, 'warn.hint'),
   },
@@ -136,6 +136,7 @@ import { routeName } from '../../../lib/routes';
       <div class="set" id="extSet" hidden>
         <span class="lbl">{t(lang, 'routes.moreDays')}</span>
         <div class="extl" id="extList"></div>
+        <p class="extsum" id="extSum" role="status" aria-live="polite"></p>
       </div>
       <div class="set">
         <label class="lbl" for="startIn">{t(lang, 'trip.landing')}</label>
@@ -146,6 +147,7 @@ import { routeName } from '../../../lib/routes';
         </div>
       </div>
       <p class="nodate" id="noDate" hidden><b>{t(lang, 'trip.noDate')}</b> · {t(lang, 'trip.noDateHint')}</p>
+      <div class="setdone" id="setDoneRow" hidden><button type="button" class="setdn" id="setDone">{t(lang, 'trip.setDone')}</button></div>
     </div>
 
     <section class="card warnbox" id="warnBox" hidden></section>
@@ -283,6 +285,8 @@ import { routeName } from '../../../lib/routes';
     { const ok = extFor(r), on = getExt(), X = D.ext;
       $('extSet').hidden = !ok.length;
       $('extList').innerHTML = ok.map((c) => `<label class="extc"><input type="checkbox" data-ext="${c}"${on.includes(c) ? ' checked' : ''} /><span><b>${esc(D.cities[c].local)} ${X[c].add === 1 ? D.txt.plus1 : D.txt.plusN.replace('{n}', String(X[c].add))}</b> <small class="muted">${esc(X[c].t[D.lang] || X[c].t.he)}</small></span></label>`).join('');
+      { const ex = total - (len === '12' ? r.s12 : r.s14).reduce((a, [, n]) => a + n, 0);
+        $('extSum').innerHTML = ex > 0 ? `✓ ${D.txt.extSaved.replace('{n}', String(ex)).replace('{t}', String(total))}${trip.start ? ` · ${D.txt.backShort} <bdi dir="ltr">${short(addDays(parse(trip.start), total))}</bdi>` : ''}` : ''; }
       $('extList').querySelectorAll<HTMLInputElement>('input[data-ext]').forEach((i) => i.addEventListener('change', () => {
         const cur = getExt().filter((x) => x !== i.dataset.ext); if (i.checked) cur.push(i.dataset.ext!); setExt(cur); render(); renderBook();
       })); }
@@ -306,7 +310,10 @@ import { routeName } from '../../../lib/routes';
     // compact line when the date is set (unless the visitor opened the settings)
     const compact = !!trip.start && !setOpen;
     $('setLine').hidden = !compact; $('setBox').hidden = compact;
-    if (trip.start) { const st0 = parse(trip.start); $('setTxt').innerHTML = `<b>${total} ${D.txt.nights}</b> · ${D.txt.landShort} ${WD[new Date(st0).getUTCDay()]} <bdi dir="ltr">${short(st0)}</bdi> · ${D.txt.backShort} <bdi dir="ltr">${short(addDays(st0, total))}</bdi>`; }
+    const extraN = total - (len === '12' ? r.s12 : r.s14).reduce((a, [, n]) => a + n, 0);
+    const extraTxt = extraN > 0 ? ` <span class="muted">(${D.txt.extIncl.replace('{n}', String(extraN))})</span>` : '';
+    $('setDoneRow').hidden = !trip.start;
+    if (trip.start) { const st0 = parse(trip.start); $('setTxt').innerHTML = `<b>${total} ${D.txt.nights}</b>${extraTxt} · ${D.txt.landShort} ${WD[new Date(st0).getUTCDay()]} <bdi dir="ltr">${short(st0)}</bdi> · ${D.txt.backShort} <bdi dir="ltr">${short(addDays(st0, total))}</bdi>`; }
 
     // Timeline with dates
     const start = trip.start ? parse(trip.start) : null;
@@ -694,6 +701,7 @@ import { routeName } from '../../../lib/routes';
   });
 
 
+  $('setDone').addEventListener('click', () => { setOpen = false; render(); $('setLine').scrollIntoView({ block: 'nearest' }); });
   $('setCh').addEventListener('click', () => { setOpen = true; render(); ($('startIn') as HTMLInputElement).focus(); });
 
   // ---------- Day by day ----------
@@ -1054,6 +1062,12 @@ import { routeName } from '../../../lib/routes';
   .extl { display: grid; gap: 8px; }
   .extl :global(.extc) { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; line-height: 1.45; }
   .extl :global(.extc input) { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--forest); flex: none; }
+  .extl :global(.extc:has(input:checked)) { background: var(--sage-l); }
+  .extl :global(.extc) { padding: 8px 10px; border-radius: 12px; }
+  .extsum { margin: 8px 0 0; color: var(--forest); font-weight: 700; font-size: 14px; min-height: 1em; }
+  .extsum:empty { display: none; }
+  .setdone { display: flex; justify-content: flex-end; margin-top: 6px; }
+  .setdn { min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--forest); color: #fff; font: 700 15px var(--f-body); cursor: pointer; }
   .extl :global(.extc small) { display: block; font-size: 13px; }
   .holsel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 2px; }
   .holsel select { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); min-height: 40px; }
