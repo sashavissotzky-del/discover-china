@@ -39,21 +39,39 @@ const box = (pts: { x: number; y: number }[], pad: number, min: number) => {
   return [clamp(cx - s / 2), clamp(cy - s / 2), s, s].map(Math.round).join(' ');
 };
 
-const lines = legs
+// A leg that leaves Yangshuo is shown as two steps: the taxi back to Guilin, then the flight or train from Guilin (Alex, 16.12)
+const VIA_CAR: Record<string, { t: Text; short: Text }> = {
+  ys_sh: { t: { he: 'כשעה ורבע במונית לשדה התעופה של גווילין', en: 'About 1¼ hours by taxi to Guilin airport' }, short: { he: 'מונית לגווילין · שעה ורבע', en: 'Taxi to Guilin · 1¼ h' } },
+  ys_ckg: { t: { he: 'כשעה ורבע במונית לתחנת Guilin West', en: 'About 1¼ hours by taxi to Guilin West station' }, short: { he: 'מונית לגווילין · שעה ורבע', en: 'Taxi to Guilin · 1¼ h' } },
+};
+const VIA_SHORT: Record<string, Text> = { ys_sh: { he: 'שעתיים ורבע טיסה', en: '2¼ h flight' }, ys_ckg: { he: 'כ־4 ש׳ רכבת', en: 'About 4 h train' } };
+const VIA_TIME: Record<string, Text> = { ys_sh: { he: 'כשעתיים ורבע טיסה מגווילין', en: 'About 2¼ hours flying from Guilin' }, ys_ckg: { he: 'כ־4 שעות ברכבת מ־Guilin West', en: 'About 4 hours by train from Guilin West' } };
+type Line = { i: number; m: string; d: string; box: string; cx: number; cy: number; from: string; to: string; time: string; flag: string; mode: string; ic: string; short: string };
+const lines: Line[] = [];
+let legCount = 0;
+legs
   .map((k) => ({ ...L[k], key: k }))
   .filter((l) => l.modes && !l.intl && C[l.from] && C[l.to])
-  .map((l, i) => {
+  .forEach((l) => {
+    legCount++;
     const m = l.modes.find((x) => x.rec) || l.modes[0];
-    const a0 = C[l.from].map, v = VIA[l.key] ? C[VIA[l.key]].map : null, a = v || a0, b = C[l.to].map;
+    const viaId = VIA[l.key], a0 = C[l.from].map, b = C[l.to].map;
+    if (viaId) {
+      const v = C[viaId].map, vc = VIA_CAR[l.key];
+      lines.push({ i: lines.length, m: 'car', d: `M${a0.x},${a0.y} L${v.x},${v.y}`, box: box([a0, v], 70, 170),
+        cx: Math.round((a0.x + v.x) / 2), cy: Math.round((a0.y + v.y) / 2), from: C[l.from].name, to: C[viaId].name,
+        time: tx(vc.t, lang), flag: '', mode: t(lang, 'mode.car' as UIKey), ic: IC.car, short: tx(vc.short, lang) });
+    }
+    const a = viaId ? C[viaId].map : a0;
     // a gentle curve, so lines don't overlap with straight edges
     const mx = (a.x + b.x) / 2 - (b.y - a.y) * 0.12, my = (a.y + b.y) / 2 + (b.x - a.x) * 0.12;
-    return {
-      i, m: m.m, d: `M${a0.x},${a0.y}${v ? ` L${v.x},${v.y}` : ''} Q${mx},${my} ${b.x},${b.y}`, box: box([a0, a, b], 70, 170),
+    lines.push({
+      i: lines.length, m: m.m, d: `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`, box: box([a, b], 70, 170),
       // the middle of the curve, where the transfer's emoji sits
       cx: Math.round((a.x + 2 * mx + b.x) / 4), cy: Math.round((a.y + 2 * my + b.y) / 4),
-      from: C[l.from].name, to: C[l.to].name, time: tx(m.t, lang), flag: tx(m.flag, lang),
-      mode: t(lang, `mode.${m.m}` as UIKey), ic: IC[m.m], short: tx(SHORT[l.key], lang) || tx(m.t, lang),
-    };
+      from: viaId ? C[viaId].name : C[l.from].name, to: C[l.to].name, time: viaId ? tx(VIA_TIME[l.key], lang) : tx(m.t, lang), flag: tx(m.flag, lang),
+      mode: t(lang, `mode.${m.m}` as UIKey), ic: IC[m.m], short: viaId ? tx(VIA_SHORT[l.key], lang) : (tx(SHORT[l.key], lang) || tx(m.t, lang)),
+    });
   });
 const all = box(stops.map((s) => C[s].map), 90, 260);
 const uid = `rm${id}`;
@@ -100,7 +118,7 @@ const uid = `rm${id}`;
   </div>
   <div class="gbar">
     <div class="gcap" aria-live="polite">
-      <p class="cap on" data-step="-1"><b>{t(lang, 'routes.whole')}</b> <span class="tm">· {lines.length} {t(lang, 'routes.transfers')}</span></p>
+      <p class="cap on" data-step="-1"><b>{t(lang, 'routes.whole')}</b> <span class="tm">· {legCount} {t(lang, 'routes.transfers')}</span></p>
       {lines.map((l) => (
         <p class="cap" data-step={l.i}>
           <span class="sn">{l.i + 1}/{lines.length}</span>
@@ -153,7 +171,8 @@ const uid = `rm${id}`;
     };
     // Pills (emoji + time) fit their text
     const pills = [...root.querySelectorAll<SVGGElement>('.pill')];
-    pills.forEach((g) => { const t = g.querySelector('text')!, r = g.querySelector('rect')!; const w = t.getBBox().width + 16; if (w > 16) { r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (-w / 2).toFixed(1)); } });
+    const sizePills = () => pills.forEach((g) => { const t = g.querySelector('text')!, r = g.querySelector('rect')!; const w = t.getBBox().width + 16; if (w > 16) { r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (-w / 2).toFixed(1)); } });
+    sizePills();
     // The vehicle rides at the tip of the line while it is drawn, as in the original dashboard
     const vehs = [...root.querySelectorAll<SVGGElement>('.veh')];
     const ride = (g: SVGGElement, q: number) => {
@@ -162,6 +181,7 @@ const uid = `rm${id}`;
     };
     const prevB = root.querySelector<HTMLButtonElement>('.prev')!, nextB = root.querySelector<HTMLButtonElement>('.next')!;
     const show = (i: number) => {
+      sizePills();
       step = i;
       // no "back" before the first step, no "next" after the last
       prevB.disabled = i < 0; nextB.disabled = i >= legs.length - 1;

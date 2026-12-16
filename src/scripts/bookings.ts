@@ -89,10 +89,13 @@ export function bookItems(I: BookInput): Item[] {
     return k >= 0 ? add(arr[c], k) : null;
   };
   const first = I.stops[0][0], last = I.stops[I.stops.length - 1][0];
+  // Flights search for the landing city and date; Google fills in where you fly from
+  const AIR: Record<string, string> = { bj: 'PEK', sh: 'PVG', gz: 'CAN', gl: 'KWL', ckg: 'CKG', zjj: 'DYG', ys: 'KWL' };
+  const gflights = (c: string, t: number) => `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${AIR[c] || c} on ${new Date(t).toISOString().slice(0, 10)}`)}`;
 
   push({ id: 'fl_intl', cat: 'fl', t: L(`טיסות בינלאומיות: נחיתה ב־${N[first]} (${fd(I.start)}), חזרה מ־${N[last]} (${fd(end)})`, `International flights: into ${N[first]} (${fd(I.start)}), home from ${N[last]} (${fd(end)})`),
-    due: add(I.start, -150), dn: L('מומלץ כ־5 חודשים לפני. כרטיס multi-city (נוחתים בעיר אחת וטסים מאחרת)', 'Best about 5 months ahead. A multi-city ticket (in to one city, home from another)'), on: I.start });
-  push({ id: 'visa', cat: 'pr', t: L('ויזה לסין לכל הנוסעים (ישראלים צריכים ויזת תייר), ודרכון בתוקף 6 חודשים לפחות', 'China visa for every traveller (check what your passport needs), and a passport valid for at least 6 months'),
+    due: add(I.start, -150), dn: L('מומלץ כ־5 חודשים לפני. כרטיס multi-city (נוחתים בעיר אחת וטסים מאחרת)', 'Best about 5 months ahead. A multi-city ticket (in to one city, home from another)'), on: I.start, u: gflights(first, I.start) });
+  push({ id: 'visa', cat: 'pr', t: L('ויזה לסין לכל הנוסעים לפי הדרכון של כל אחד, ודרכון בתוקף 6 חודשים לפחות', 'China visa for every traveller (check what your passport needs), and a passport valid for at least 6 months'),
     due: add(I.start, -75), dn: L('כ־2–3 חודשים לפני', 'About 2–3 months ahead') });
 
   I.stops.forEach(([c, n], j) => {

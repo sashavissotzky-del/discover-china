@@ -1,4 +1,5 @@
 ---
+import { py } from '../../../lib/py';
 // My trip: the chosen route, trip length, landing date and calendar (with holidays).
 // Everything personal is kept in this browser (see src/scripts/trip-store.ts); the page is drawn in the browser.
 import { HE_CITY } from '../../../lib/cities';
@@ -56,6 +57,8 @@ const data = {
   holidays: Object.fromEntries(Object.entries(holidays as Record<string, any>).filter(([d]) => !d.startsWith('_'))
     .map(([d, list]) => [d, (list as { c: string; w?: number; he: string; en: string }[]).map((h) => ({ t: lang === 'en' ? h.en : h.he, c: h.c, w: h.w || 0 }))])),
   cnYears: (holidays as any)._about.cnYears as number[],
+  // pinyin for every Chinese stop name in the day plans (the day-by-day view is drawn in the browser)
+  py: Object.fromEntries([...new Set(Object.values(dayplans as any).flatMap((v: any) => v.days.flatMap((d: any) => d.stops.map((x: any) => x.z)).filter(Boolean)))].map((z) => [z, py(z as string)])),
   // Holidays of the traveller's own country (chosen in the calendar): Israel from the Hebrew calendar, the rest from holidays-world.json
   world: (world as any).days as Record<string, Record<string, string[]>>,
   homes: ['il', 'us', 'gb', 'ca', 'au', 'de', 'fr'].map((k) => [k, t(lang, `home.c.${k}` as any)]),
@@ -233,7 +236,7 @@ import { routeName } from '../../../lib/routes';
   type Route = { id: string; name: string; tag: string; col: string; s12: [string, number][]; s14: [string, number][]; legs: { from: string; to: string; m: string; pp: number; car: number }[]; intl: number };
   const D = JSON.parse(document.getElementById('tripData')!.textContent!) as {
     lang: string; routes: Route[]; cities: Record<string, City>;
-    holidays: Record<string, { t: string; c: string; w: number }[]>; cnYears: number[]; world: Record<string, Record<string, string[]>>; homes: [string, string][]; txt: Record<string, string>;
+    holidays: Record<string, { t: string; c: string; w: number }[]>; cnYears: number[]; py: Record<string, string>; world: Record<string, Record<string, string[]>>; homes: [string, string][]; txt: Record<string, string>;
     days: Record<string, { id: string; closedMon: string[] }[]>; cnHol: string[]; dayTabs: Record<string, Record<string, string>>;
     dayStops: Record<string, string[][]>; bk: Record<string, string>;
     hotelBase: Record<string, number>; cal: Record<string, string>; daySum: Record<string, [string, string, number][]>; planTxt: Record<string, string[]>; fx: { usd: number; cny: number; cnyD: string; cnySrc: string }; cost: Record<string, string>;
@@ -567,7 +570,7 @@ import { routeName } from '../../../lib/routes';
       return `<details class="br${c ? ' bchg' : ''}" data-id="${x.id}"${c ? ' open' : ''}>
         <summary><button type="button" class="brc s${s}" data-cyc="${x.id}" aria-label="${B.status}: ${[B.s0, B.s1, B.s2][s]}">${['', '◐', '✓'][s]}</button>
           <span class="brt">${esc(x.t)}${st[x.id]?.h && s === 2 ? `<small class="bhn">✓ <bdi lang="en">${esc(st[x.id].h!)}</bdi></small>` : ''}${s === 2 && st[x.id]?.conf ? `<small class="bhn">${B.confS} <bdi dir="ltr">${esc(st[x.id].conf!)}</bdi></small>` : ''}</span>${flag(x)}<span class="brd">${s === 2 ? (st[x.id]?.fc ? `${B.fcS} <bdi dir="ltr">${dueTxt(utcOf(st[x.id].fc!))}</bdi>` : B.s2) : `${kl(x)}<bdi dir="ltr">${dueTxt(x.due)}</bdi>`}</span><i class="chev"></i></summary>
-        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : B.goOff}</a>` : ''}${hotelLinks(x, 'hlinks')}
+        <div class="brx">${c ? `<p class="chgp">${esc(B.chgTxt.replace('{a}', whenTxt(st[x.id].w!)).replace('{b}', whenTxt(itemWhen(x))))}</p><button type="button" class="chgok" data-ok="${x.id}">${B.chgOk}</button>` : ''}${x.dn ? `<p>${esc(x.dn)}</p>` : ''}${alertFor(x).map((a: any) => `<p class="balert"><b>${B.alertT}</b> ${esc(a.text)} <a href="${esc(a.source)}" target="_blank" rel="noopener">${B.alertSrc}</a>${a.checked ? ` · ${B.alertChk} <bdi dir="ltr">${a.checked.split('-').reverse().map(Number).join('.')}</bdi>` : ''}</p>`).join('')}${x.u ? `<a class="bgo" href="${esc(x.u)}" target="_blank" rel="noopener">${/trip\.com/.test(x.u) ? B.goTrip : /google\.com\/travel/.test(x.u) ? B.goGF : B.goOff}</a>` : ''}${hotelLinks(x, 'hlinks')}
           <div class="sts">${[B.s0, B.s1, B.s2].map((l, k) => `<button type="button" data-set="${x.id}" data-s="${k}" class="${k === s ? 'on' : ''}">${l}</button>`).join('')}</div>
           ${s ? `<div class="bdet"><label class="small">${B.conf}<input type="text" data-conf="${x.id}" value="${esc(st[x.id]?.conf || '')}" autocomplete="off" dir="ltr" /></label><label class="small">${B.fc}<input type="date" data-fc="${x.id}" value="${esc(st[x.id]?.fc || '')}" /></label></div>` : ''}
           <label class="small">${B.note}<textarea data-note="${x.id}" rows="2">${esc(st[x.id]?.note || '')}</textarea></label></div></details>`;
@@ -711,7 +714,7 @@ import { routeName } from '../../../lib/routes';
       // not booked yet: a small quiet tag that leads to Bookings (accented only when it's due within two weeks)
       const when = daysTo(x.due) < 0 && !x.opt ? T.now : `${esc(kl(x))}${dueTxt(x.due)}`;
       const soon = !x.opt && daysTo(x.due) <= 14;
-      return `<a href="#book" class="bchip bxa${soon ? ' soon' : ''}${s === 1 ? ' mid' : ''}">${s === 1 ? `${T.inProg} · ` : ''}${when}</a>`;
+      return `<a href="${x.u ? esc(x.u) : '#book'}"${x.u ? ' target="_blank" rel="noopener"' : ''} class="bchip bxa${soon ? ' soon' : ''}${s === 1 ? ' mid' : ''}">${s === 1 ? `${T.inProg} · ` : ''}${when}</a>`;
     };
     // pills
     $('dbdPills').innerHTML = days.map((d, i) => {
@@ -742,7 +745,7 @@ import { routeName } from '../../../lib/routes';
         const ti = t == null ? -1 : enItems.findIndex((y) => y.cat === 'tk' && y.on === t && w.some((p: string) => y.t.includes(p)));
         const tk = ti >= 0 ? items.find((y) => y.id === enItems[ti].id) : undefined;
         const htl = x.hotel ? st['ht_' + c]?.h || T.hotelStop : '';
-        row(x.slot, x.ic, htl || x.n, x.hotel ? '' : x.d, (x.z ? `<span class="zh">${esc(x.z)}</span>` : '') + bx(tk), '', x.hotel ? '' : x.g);
+        row(x.slot, x.ic, htl || x.n, x.hotel ? '' : x.d, (x.z ? `<span class="zh">${esc(x.z)}${D.py[x.z] ? `<small class="py" lang="zh-Latn" dir="ltr">${esc(D.py[x.z])}</small>` : ''}</span>` : '') + bx(tk), '', x.hotel ? '' : x.g);
       });
       tip = plan.tip;
       if (plan.vars) tip = (fits ? plan.vars[0][1] : plan.vars[1][1]) + (tip ? ' · ' + tip : '');
@@ -1030,6 +1033,8 @@ import { routeName } from '../../../lib/routes';
   .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--bg); border-radius: 999px; padding: 4px; width: fit-content; }
   .stepper button { width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--card); color: var(--forest); font: 700 18px var(--f-body); cursor: pointer; }
   .stepper b { min-width: 28px; text-align: center; font-size: 16px; }
+  .dday :global(.zh .py) { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }
+  :global([dir='rtl']) .dday :global(.zh .py) { text-align: right; }
   .holsel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 2px; }
   .holsel select { font: inherit; font-size: 15px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); min-height: 40px; }
   .intlchk[hidden] { display: none; }
