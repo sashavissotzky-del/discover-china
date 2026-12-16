@@ -1,6 +1,7 @@
 ---
 // City page in "Destinations": banner, filters and all places (viewing only, no plan or hotels).
 import hooks from '../../../../data/city-hooks.json';
+import openers from '../../../../data/city-openers.json';
 import { HE_CITY, LIVED } from '../../../../lib/cities';
 import Base from '../../../../layouts/Base.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
@@ -66,6 +67,7 @@ const PAGE = 24;
   </section>
 
   {lang === 'en' && translationPending && <p class="tr-note">{t(lang, 'common.translating')}</p>}
+  {(openers as any)[id] && <p class="opener">{(openers as any)[id][lang] || (openers as any)[id].he}</p>}
   <p class="srcnote"><Icon name={LIVED.has(id) ? 'home' : 'route'} size={18} /><span>{t(lang, LIVED.has(id) ? 'dest.livedNote' : 'dest.plannedNote')}</span></p>
   <Alerts lang={lang} city={id} />
 
@@ -276,6 +278,7 @@ const PAGE = 24;
     .dd { position: static; }
     .menu { inset-inline: 0; width: auto; }
   }
+  .opener { margin: 18px 0 0; font-size: 1.08rem; line-height: 1.7; max-width: 68ch; }
   .srcnote { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
   .srcnote :global(svg) { color: var(--terra-ink); flex: none; margin-top: 2px; }
 </style>
