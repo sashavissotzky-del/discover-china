@@ -12,3 +12,4 @@ tools/i18n/batches/
 .dev.vars
 .wrangler/
 .wrangler/
+tools/images/_incoming/

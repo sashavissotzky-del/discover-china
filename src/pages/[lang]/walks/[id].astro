@@ -3,6 +3,7 @@
 // then numbered stops with food stops in between (each one points at its place card data), a map, and a way back to the day plan.
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
+import Alerts from '../../../components/Alerts.astro';
 import { languages, t, type Lang } from '../../../i18n/ui';
 import { img, imgSet, credit, tx, type Text } from '../../../lib/content';
 import { HE_CITY } from '../../../lib/cities';
@@ -22,7 +23,7 @@ export function getStaticPaths() {
   return Object.keys(languages).flatMap((lang) => Object.keys(walks).filter((k) => !k.startsWith('_')).map((id) => ({ params: { lang, id } })));
 }
 const lang = Astro.params.lang as Lang;
-const EMO: Record<string, string> = { '🚶': 't_walk', '🚕': 't_taxi', '🚗': 't_car', '🚲': 't_bike', '🚇': 't_metro', '🚌': 't_bus', '🚄': 't_train', '⛴️': 's_boat' };
+const EMO: Record<string, string> = { '🚡': 't_train', '🚶': 't_walk', '🚕': 't_taxi', '🚗': 't_car', '🚲': 't_bike', '🚇': 't_metro', '🚌': 't_bus', '🚄': 't_train', '⛴️': 's_boat' };
 const id = Astro.params.id!;
 const w = W[id];
 const C = (cities as any)[w.city];
@@ -74,6 +75,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
         <p><Icon name="route" size={16} /><span>{tx(w.facts.dist, lang)}</span></p>
         <p><Icon name="clock" size={16} /><span>{tx(w.facts.time, lang)}</span></p>
       </div>
+
+      {/* Official updates for a trip outside the cities (e.g. Huangshan cableways: alerts.json city "hs"); shown only when there is one */}
+      {(w as any).alerts && <Alerts lang={lang} city={(w as any).alerts} />}
 
       {w.area && <figure class="warea">
         <img src={img(w.area.img).replace('.webp', '_m.webp')} srcset={`${img(w.area.img).replace('.webp', '_m.webp')} 800w, ${img(w.area.img)} 1189w`} sizes="(max-width: 899px) 90vw, 760px" alt={tx(w.area.cap, lang)} loading="lazy" width="800" height="770" />

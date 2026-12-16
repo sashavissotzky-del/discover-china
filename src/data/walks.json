@@ -873,5 +873,261 @@
         "If you'd like to get to know the local culture a little more, include the traditional Miao evening show."
       ]
     }
+  },
+  "sh-huangshan": {
+    "city": "sh",
+    "kind": "trip",
+    "hub": true,
+    "img": "sh_hs_banner",
+    "title": {
+      "he": "לילה על ההר הצהוב",
+      "en": "A night on the Yellow Mountain"
+    },
+    "sub": {
+      "he": "⁨黄山⁩ · מחוז ⁨Anhui⁩",
+      "en": "黄山 · Anhui province"
+    },
+    "region": {
+      "he": "⁨Anhui⁩",
+      "en": "Anhui"
+    },
+    "hook": {
+      "he": "עלינו ברכבל להר הצהוב והלכנו חצי שעה בנוף עוצר נשימה עד המלון. כשהגענו להר כבר היה מאוחר מאוד, והרכבל הקרוב למלון היה סגור, אז הגענו לרכבל ממש ברגע האחרון לפני שנסגר והספקנו לעלות לקראת השקיעה. בגלל רגעים כאלה הוספנו לאתר עדכונים ממקורות רשמיים. למחרת ירדנו לישון בעיר, ובדרך לרכבת ביקרנו בכפר חמוד שנשארו בו מבנים של סין של פעם.",
+      "en": "We rode the cable car up the Yellow Mountain and walked half an hour to the hotel through breathtaking views. We reached the mountain very late, and the cable car closest to the hotel was closed, so we got to the one we used at the very last minute before it closed, and made it up just in time for sunset. Moments like this are why we added updates from official sources to this site. The next day we came down to sleep in town, and on the way to the train we visited a lovely village where old Chinese buildings still stand."
+    },
+    "facts": {
+      "start": {
+        "he": "שנגחאי · רכבת מהירה, כ־3 שעות",
+        "en": "Shanghai · high-speed train, about 3 hours"
+      },
+      "end": {
+        "he": "⁨黄山北站⁩, וחזרה ברכבת",
+        "en": "黄山北站, then back by train"
+      },
+      "dist": {
+        "he": "לילה על ההר ולילה בעיר",
+        "en": "One night on the mountain, one in town"
+      },
+      "time": {
+        "he": "ביקרנו בדצמבר 2025 · עדיף באמצע השבוע",
+        "en": "We went in December 2025 · best on a weekday"
+      }
+    },
+    "card": {
+      "he": "הגענו לרכבל ממש ברגע האחרון לפני שנסגר, והספקנו לעלות לקראת השקיעה.",
+      "en": "We reached the cable car at the very last minute before it closed, and made it up for sunset."
+    },
+    "desc": {
+      "he": "לילה על ההר הצהוב עם ילדים: איך מגיעים ברכבת משנגחאי, הרכבל, המלון על ההר, השקיעה, לילה ברחוב העתיק של Tunxi והכפר 呈坎.",
+      "en": "A night on the Yellow Mountain with kids: the train from Shanghai, the cable car, the hotel on the mountain, the sunset, a night on Tunxi Old Street and Chengkan village."
+    },
+    "stops": [
+      {
+        "dh": {
+          "he": "יום 1: לעלות להר",
+          "en": "Day 1: up the mountain"
+        },
+        "n": "Huangshan North Station",
+        "z": "黄山北站",
+        "ic": "t_train",
+        "amap": "https://surl.amap.com/2e0deLmG1o12d",
+        "nh": {
+          "he": "ברכבת המהירה משנגחאי",
+          "en": "High-speed train from Shanghai"
+        },
+        "text": {
+          "he": "מ־Shanghai Hongqiao יש רכבות ישירות, כ־2 שעות ו־40 דקות עד 3 שעות. לפי Amap, כרטיס במחלקה השנייה מ־¥182.5 (דצמבר 2026).",
+          "en": "Direct trains run from Shanghai Hongqiao, about 2 h 40 min to 3 hours. According to Amap, a second-class ticket starts at ¥182.5 (December 2026)."
+        }
+      },
+      {
+        "n": "Tangkou transfer center",
+        "z": "黄山风景区南大门换乘中心",
+        "img": "sh_hs_bus",
+        "q": "黄山风景区南大门换乘中心",
+        "qc": "黄山",
+        "mv": {
+          "he": "🚕 מונית, כ־50 דקות",
+          "en": "🚕 taxi, about 50 minutes"
+        },
+        "text": {
+          "he": "מהתחנה נסענו במונית לעיירה ⁨Tangkou⁩, שלמרגלות ההר. משם עולים לאוטובוס של הפארק, שמביא עד הרכבל.",
+          "en": "From the station we took a taxi to Tangkou, at the foot of the mountain. From there the park bus takes you to the cable car."
+        }
+      },
+      {
+        "n": "Yungu Cableway, lower station",
+        "z": "云谷寺索道(下站)",
+        "img": "sh_hs_yungu",
+        "amap": "https://surl.amap.com/2cpu1YBY33Fy",
+        "mv": {
+          "he": "🚌 אוטובוס הפארק",
+          "en": "🚌 park bus"
+        },
+        "text": {
+          "he": "כשהגענו להר כבר היה מאוחר מאוד. לא ידענו שהרכבל הקרוב ביותר למלון סגור, ובזבזנו שעה וחצי כדי לחזור לרכבל ⁨Yungu⁩, שבו עלינו בסוף. הגענו אליו ממש ברגע האחרון לפני שנסגר. לפי Amap, בדצמבר הרכבל פועל עד 16:40 (השעות משתנות לפי עונה). את הכרטיסים לפארק ולרכבל מזמינים מראש במיני־אפליקציה הרשמית ב־WeChat.",
+          "en": "By the time we reached the mountain it was very late. We didn't know the cable car closest to our hotel was closed, and lost an hour and a half getting back to the Yungu cable car, which we finally took up. We reached it at the very last minute before it closed. According to Amap, in December it runs until 16:40 (hours change by season). Park and cable-car tickets are booked ahead in the official WeChat mini-program."
+        }
+      },
+      {
+        "n": "Yungu Cableway, top station",
+        "z": "黄山-云谷索道站",
+        "img": "sh_hs_path",
+        "amap": "https://surl.amap.com/2cr2t8cWX86Z",
+        "mv": {
+          "he": "🚡 רכבל",
+          "en": "🚡 cable car"
+        },
+        "text": {
+          "he": "מהתחנה העליונה הלכנו כחצי שעה עד המלון, בנוף עוצר נשימה.",
+          "en": "From the top station we walked about half an hour to the hotel, through breathtaking views."
+        }
+      },
+      {
+        "n": "Huangshan Xihai Hotel",
+        "z": "黄山西海饭店",
+        "img": "sh_hs_hotel",
+        "amap": "https://surl.amap.com/2d52Ep98138tQ",
+        "mv": {
+          "he": "🚶 כחצי שעה ברגל",
+          "en": "🚶 about half an hour on foot"
+        },
+        "text": {
+          "he": "המלון היה פינוק אמיתי אחרי הליכה כל כך ארוכה ויום מלא בנסיעות. הוא בגובה 1,600 מטר, כמו שחקוק על האבן ליד הכניסה.",
+          "en": "The hotel was a real treat after such a long walk and a whole day of travel. It sits at 1,600 metres, as the stone by the entrance says."
+        }
+      },
+      {
+        "n": "Tuanjie Pine",
+        "z": "黄山-团结松",
+        "img": "sh_hs_sunset",
+        "amap": "https://surl.amap.com/2d2ot9ISF56y",
+        "mv": {
+          "he": "🚶 ממש ליד המלון",
+          "en": "🚶 right by the hotel"
+        },
+        "nh": {
+          "he": "התצפית לשקיעה",
+          "en": "The sunset viewpoint"
+        },
+        "text": {
+          "he": "ממש ליד המלון יש נקודת תצפית מדהימה, וממנה ראינו שקיעה עוצרת נשימה.",
+          "en": "Right by the hotel there's an amazing viewpoint, and from there we watched a breathtaking sunset."
+        }
+      },
+      {
+        "dh": {
+          "he": "יום 2: ירידה ולילה בעיר",
+          "en": "Day 2: down, and a night in town"
+        },
+        "n": "Down the Yungu Cableway",
+        "z": "云谷寺索道",
+        "img": "sh_hs_queue",
+        "q": "云谷寺索道",
+        "qc": "黄山",
+        "nh": {
+          "he": "ירידה ברכבל ⁨Yungu⁩",
+          "en": "Down the Yungu cable car"
+        },
+        "text": {
+          "he": "ירדנו באותו רכבל. עלינו ביום שישי, ובשבת, בדרך חזרה, כבר היה מלא באנשים, גם בתור לרכבל וגם בנקודות התצפית.",
+          "en": "We came down on the same cable car. We went up on Friday, and on Saturday, on the way back, it was already packed, both in the cable-car queue and at the viewpoints."
+        }
+      },
+      {
+        "n": "Yujian No. 8 Courtyard",
+        "z": "昱见·8号院设计师收藏度假民宿",
+        "img": "sh_hs_txhotel",
+        "amap": "https://surl.amap.com/2dXbiKO61s8p8",
+        "mv": {
+          "he": "🚕 לעיר",
+          "en": "🚕 into town"
+        },
+        "text": {
+          "he": "בחרנו לישון לילה בעיר בגלל הנסיעות הארוכות. לא רצינו לחזור הביתה גמורים באותו יום. ישנו ממש ברחוב מרכזי בתוך הרחוב העתיק. המלון מעוצב מאוד יפה בסגנון סיני, ולבנות הייתה מיטה למעלה, כמו בחדר סטודיו. גם האווירה וגם העיצוב היו מדהימים.",
+          "en": "We chose to spend a night in town because of the long journeys: we didn't want to get home exhausted the same day. We stayed right on a main lane of the old street. The hotel is beautifully designed in Chinese style, and the girls had a bed upstairs, like a studio loft. Both the atmosphere and the design were wonderful."
+        }
+      },
+      {
+        "n": "Tunxi Old Street",
+        "z": "屯溪老街",
+        "img": "sh_hs_txstreet",
+        "q": "屯溪老街",
+        "qc": "黄山",
+        "mv": {
+          "he": "🚶 ממש מחוץ למלון",
+          "en": "🚶 right outside the hotel"
+        },
+        "text": {
+          "he": "⁨Tunxi⁩ עצמה היא עיר קטנה, בלי הרבה אטרקציות. ובכל זאת נהנינו ממנה מאוד: האווירה מרגישה אותנטית, והאנשים היו חמים ונחמדים במיוחד. בשבילנו היא הייתה עצירה נעימה לילה אחד, בין ההר לכפר.",
+          "en": "Tunxi itself is a small town without many sights. Still, we really enjoyed it: the atmosphere feels authentic, and the people were especially warm and kind. For us it was a pleasant one-night stop between the mountain and the village."
+        }
+      },
+      {
+        "dh": {
+          "he": "יום 3: הכפר ⁨呈坎⁩ והרכבת הביתה",
+          "en": "Day 3: Chengkan village and the train home"
+        },
+        "n": "Chengkan Village",
+        "z": "呈坎村",
+        "img": "sh_hs_chengkan",
+        "amap": "https://surl.amap.com/2ejTzcims17L",
+        "text": {
+          "he": "כפר חמוד, ומעניין מאוד, שנשארו בו מבנים של סין של פעם. הוא כ־20 דקות נסיעה מתחנת הרכבת, אז הוא השתלב מושלם בדרך חזרה. ביקשנו מנהג המונית לחכות באזור עד שנסיים, וכך היה.",
+          "en": "A lovely and very interesting village where old Chinese buildings still stand. It's about 20 minutes' drive from the station, so it fit perfectly on the way back. We asked the taxi driver to wait nearby until we were done, and he did."
+        }
+      },
+      {
+        "n": "Huangshan North Station",
+        "z": "黄山北站",
+        "ic": "t_train",
+        "amap": "https://surl.amap.com/2e0deLmG1o12d",
+        "mv": {
+          "he": "🚕 כ־20 דקות",
+          "en": "🚕 about 20 minutes"
+        },
+        "nh": {
+          "he": "חזרה לשנגחאי",
+          "en": "Back to Shanghai"
+        },
+        "text": {
+          "he": "ברכבת המהירה חזרה לשנגחאי.",
+          "en": "The high-speed train back to Shanghai."
+        }
+      }
+    ],
+    "photos": [
+      "sh_hs_g1",
+      "sh_hs_g2",
+      "sh_hs_g3",
+      "sh_hs_g4",
+      "sh_hs_g5",
+      "sh_hs_g6",
+      "sh_hs_g7",
+      "sh_hs_g8",
+      "sh_hs_g9",
+      "sh_hs_g10",
+      "sh_hs_g11",
+      "sh_hs_g12",
+      "sh_hs_g13",
+      "sh_hs_g14"
+    ],
+    "tips": {
+      "he": [
+        "לפני שיוצאים, בדקו שהרכבלים לא סגורים לתחזוקה. זו בדיוק הסיבה שהוספנו לאתר עדכונים ממקורות רשמיים: הם חוסכים הרבה זמן ומקלים על התכנון.",
+        "עם ילדים לא תכננו את המסלול העוקף של שלוש שעות, והסתפקנו בהליכה למלון.",
+        "עלינו להר ביום שישי. בשבת, בדרך חזרה, כבר היה מלא באנשים, גם בתור לרכבל וגם בנקודות התצפית. לכן לא כדאי לטייל בהר בשבת ובראשון.",
+        "אחרי הירידה ברכבל, האוטובוס והמונית, החלטנו לא לחזור הביתה באותו יום. לילה אחד בעיר חסך לנו יום נסיעות מתיש, ונתן לנו בוקר רגוע לפני הכפר והרכבת.",
+        "הכפר ⁨呈坎⁩ נמצא כ־20 דקות נסיעה מתחנת הרכבת. אם נוסעים במונית, בקשו מהנהג לחכות באזור עד שתסיימו. קשה מאוד לתפוס שם מונית ב־DiDi."
+      ],
+      "en": [
+        "Before you go, check the cable cars aren't closed for maintenance. That's exactly why we added updates from official sources to this site: they save a lot of time and make planning easier.",
+        "With kids we didn't plan the three-hour loop, and just did the walk to the hotel.",
+        "We went up on Friday. On Saturday, on the way back, it was already packed, both in the cable-car queue and at the viewpoints. So it's best not to visit the mountain on Saturday and Sunday.",
+        "After the cable car down, the bus and the taxi, we decided not to go home the same day. One night in town saved us an exhausting day of travel and gave us a calm morning before the village and the train.",
+        "Chengkan village is about 20 minutes' drive from the station. If you go by taxi, ask the driver to wait nearby until you're done. It's very hard to get a DiDi there."
+      ]
+    },
+    "alerts": "hs"
   }
 }

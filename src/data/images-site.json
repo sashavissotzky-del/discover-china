@@ -474,5 +474,101 @@
   "rt_E": {
     "file": "img/site/rt_E.webp",
     "credit": "קולאז׳ מתמונות היעדים באתר"
+  },
+  "sh_hs_banner": {
+    "file": "img/site/sh_hs_banner.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_bus": {
+    "file": "img/site/sh_hs_bus.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_yungu": {
+    "file": "img/site/sh_hs_yungu.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_queue": {
+    "file": "img/site/sh_hs_queue.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_path": {
+    "file": "img/site/sh_hs_path.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_hotel": {
+    "file": "img/site/sh_hs_hotel.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_sunset": {
+    "file": "img/site/sh_hs_sunset.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_txhotel": {
+    "file": "img/site/sh_hs_txhotel.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_txstreet": {
+    "file": "img/site/sh_hs_txstreet.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_chengkan": {
+    "file": "img/site/sh_hs_chengkan.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g1": {
+    "file": "img/site/sh_hs_g1.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g2": {
+    "file": "img/site/sh_hs_g2.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g3": {
+    "file": "img/site/sh_hs_g3.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g4": {
+    "file": "img/site/sh_hs_g4.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g5": {
+    "file": "img/site/sh_hs_g5.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g6": {
+    "file": "img/site/sh_hs_g6.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g7": {
+    "file": "img/site/sh_hs_g7.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g8": {
+    "file": "img/site/sh_hs_g8.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g9": {
+    "file": "img/site/sh_hs_g9.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g10": {
+    "file": "img/site/sh_hs_g10.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g11": {
+    "file": "img/site/sh_hs_g11.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g12": {
+    "file": "img/site/sh_hs_g12.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g13": {
+    "file": "img/site/sh_hs_g13.webp",
+    "credit": "@|אלכס, 12.2025"
+  },
+  "sh_hs_g14": {
+    "file": "img/site/sh_hs_g14.webp",
+    "credit": "@|אלכס, 12.2025"
   }
 }
