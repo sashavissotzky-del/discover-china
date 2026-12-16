@@ -1,12 +1,5 @@
 {
  "_about": "Unusual weather in the next 7 days (Open-Meteo), written every morning by tools/live/watch.mjs and published without approval. Shown on city pages, in My trip and on the home page.",
- "updated": "2026-12-15",
- "items": [
-  {
-   "city": "zjj",
-   "date": "2026-12-16",
-   "kind": "snow",
-   "v": 7
-  }
- ]
+ "updated": "2026-12-16",
+ "items": []
 }
