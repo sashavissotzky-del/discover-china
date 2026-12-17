@@ -2746,22 +2746,23 @@
    "zh": "肉肉大米",
    "cat": "eat",
    "desc": {
-    "he": "המבורגר־סטייק יפני על פלטה לוהטת עם אורז, ביצה רכה (温泉蛋) ומרק מיסו. מנה עיקרית ¥68, תוספת גבינה ¥10–40, ביצה ¥5. מהיר, טוב גם לארוחה קצרה.",
-    "en": null
+    "he": "המבורגר־סטייק יפני על פלטה לוהטת עם אורז, ביצה רכה (温泉蛋) ומרק מיסו. מול כל סועד יש פלטה קטנה, ואפשר לצלות עליה את ההמבורגר עד מידת העשייה הרצויה. מנה עיקרית ¥68, תוספת גבינה ¥10–40, ביצה ¥5. מהיר, טוב גם לארוחה קצרה.",
+    "en": "Japanese hamburg steak on a hot plate with rice, a soft egg (温泉蛋) and miso soup. Each seat has its own small griddle, so you can cook the patty to the doneness you like. Main ¥68, cheese ¥10–40, egg ¥5. Quick, good for a short meal."
    },
    "time": {
-    "he": "2 סניפים · כ־¥79–86 לאדם",
-    "en": null
+    "he": "כמה סניפים בעיר · כ־¥79–86 לאדם",
+    "en": "Several branches in the city · about ¥79–86 per person"
    },
    "tips": {
-    "he": "סניפים: 静安久光店, 静安区南京西路1618号 久光百货 B1, ליד מטרו Jing'an Temple (4.5, 10:30–21:30, ¥86) · 人广来福士店, 黄浦区西藏中路268号 来福士 קומה 6, ליד People's Square (4.5, 11:00–21:30, ¥79). Amap 11.2026.",
-    "en": null
+    "he": "יש לו כמה סניפים בשנגחאי, רובם בקניונים מרכזיים. הנוחים למטיילים: 人广来福士店, 黄浦区西藏中路268号 来福士 קומה 6, ליד People's Square (11:00–21:30, ¥79) · 静安久光店, 静安区南京西路1618号 久光百货 B1, ליד מטרו Jing'an Temple (10:30–21:30, ¥86) · 美罗城店, 徐汇区肇嘉浜路1111号 美罗城 B1, ליד מטרו Xujiahui, הסניף הראשון והעמוס ביותר. את הסניף הקרוב אליכם מוצאים ב־Amap לפי השם 肉肉大米. Amap 11.2026.",
+    "en": "It has several branches in Shanghai, mostly in central malls. Handy for visitors: 人广来福士店, 黄浦区西藏中路268号 Raffles City floor 6, by People's Square (11:00–21:30, ¥79) · 静安久光店, 静安区南京西路1618号 Jiuguang B1, by Jing'an Temple metro (10:30–21:30, ¥86) · 美罗城店, 徐汇区肇嘉浜路1111号 Metro City B1, by Xujiahui metro, the first and busiest branch. Find the one nearest you on Amap by the name 肉肉大米. Amap 11.2026."
    },
-   "img": "",
+   "img": "sh_rourou",
    "mapQuery": "",
    "area": [
     "ja",
-    "hp"
+    "hp",
+    "xh"
    ]
   },
   {

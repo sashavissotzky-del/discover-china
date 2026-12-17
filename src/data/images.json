@@ -269,39 +269,39 @@
  },
  "sh_qcpm": {
   "file": "img/sh_qcpm.webp",
-  "credit": "@|אלכס, 11.2026"
+  "credit": "@|Discover China, 11.2026"
  },
  "sh_duli": {
   "file": "img/sh_duli.webp",
-  "credit": "@|אלכס, 11.2026"
+  "credit": "@|Discover China, 11.2026"
  },
  "sh_ktv": {
   "file": "img/sh_ktv.webp",
-  "credit": "@|אלכס, 11.2026"
+  "credit": "@|Discover China, 11.2026"
  },
  "sh_gport": {
   "file": "img/sh_gport.webp",
-  "credit": "@|אלכס"
+  "credit": "@|Discover China"
  },
  "sh_gh": {
   "file": "img/sh_gh.webp",
-  "credit": "@|אלכס"
+  "credit": "@|Discover China"
  },
  "sh_gh2": {
   "file": "img/sh_gh2.webp",
-  "credit": "@|אלכס"
+  "credit": "@|Discover China"
  },
  "sh_wxz": {
   "file": "img/sh_wxz_b.webp",
-  "credit": "@|אלכס, 11.2026"
+  "credit": "@|Discover China, 11.2026"
  },
  "sh_wxz2": {
   "file": "img/sh_wxz2_b.webp",
-  "credit": "@|אלכס, 11.2026"
+  "credit": "@|Discover China, 11.2026"
  },
  "sh_ktv2": {
   "file": "img/sh_ktv2.webp",
-  "credit": "@|אלכס, 11.2026"
+  "credit": "@|Discover China, 11.2026"
  },
  "park_universal": {
   "file": "img/park_universal.webp",
@@ -373,6 +373,10 @@
  },
  "sh_njr_alex": {
   "file": "img/sh_njr_alex.webp",
-  "credit": "@|אלכס, 12.2026"
+  "credit": "@|Discover China, 12.2026"
+ },
+ "sh_rourou": {
+  "file": "img/sh_rourou.webp",
+  "credit": "@|Discover China, 12.2026"
  }
 }
