@@ -1,5 +1,5 @@
 {
-  "_about": "Short 'good to know' notes at the top of a city page (Alex, 17.12): a comparison table (cols + rows) and/or a paragraph (d). Texts in Alex's words, approved by her. Chongqing floors checked 17.12 against 重庆发布 (via cbgc.scol.com.cn/news/7487628): 11F on 沧白路, 1F on 嘉滨路.",
+  "_about": "Short 'good to know' notes at the top of a city page (Alex, 17.12): a comparison table (cols + rows) and/or a paragraph (d). Texts in Alex's words, approved by her. Chongqing floors checked 17.12 against 重庆发布 (via cbgc.scol.com.cn/news/7487628): 11F on 沧白路, 1F on 嘉滨路. Tianmen checked 17.12 against the scenic area's notice of 10.10.2026 (news.qq.com/rain/a/20261010A05GA400): city cableway closed from 13.10.2026; only Route C.",
   "ys": [
     {
       "t": {
@@ -206,12 +206,12 @@
           },
           "v": [
             {
-              "he": "שער השמיים, הפתח הטבעי בסלע, ו־999 המדרגות. כאן גם הרכבל שיוצא מהעיר ושבילי הזכוכית לאורך המצוק.",
-              "en": "Heaven's Gate, the natural arch in the rock, and the 999 steps. Here too: the cable car from town and the glass walkways along the cliff."
+              "he": "שער השמיים, הפתח הטבעי בסלע, ו־999 המדרגות, ושבילי הזכוכית לאורך המצוק. הרכבל הארוך מהעיר סגור לשיפוץ מאוקטובר 2026 ועד הודעה חדשה: מגיעים בשאטל משער ההר ועולים ברכבל הקצר לשער השמיים (מסלול C).",
+              "en": "Heaven's Gate, the natural arch in the rock, the 999 steps and the glass walkways along the cliff. The long cableway from the city is closed for an upgrade from October 2026 until further notice: take the shuttle to the mountain gate and the short cableway up to Heaven's Gate (Route C)."
             },
             {
-              "he": "כדאי לשמור לו יום משלו. אם 999 המדרגות הן שיקול, בדקו בהזמנה את חלופת הדרגנוע לשער השמיים ומה כלול בכרטיס. גם בלי המדרגות יש הליכה במתחם.",
-              "en": "Give it a day of its own. If the 999 steps are a concern, check the escalator option to Heaven's Gate and what the ticket includes. Even without the steps there is walking."
+              "he": "כדאי לשמור לו יום משלו. אם 999 המדרגות הן שיקול, דעו שבכרטיס של מסלול C כלולים הרכבל הקצר והדרגנוע שבתוך ההר, אבל לא הדרגנוע התחתון אל שער השמיים. שבילי הזכוכית עלולים להיסגר בגלל מזג אוויר או תחזוקה, ולכן בודקים את ההודעות ביום הביקור.",
+              "en": "Give it a day of its own. If the 999 steps are a concern: the Route C ticket includes the short cableway and the escalator inside the mountain, but not the lower escalator up to Heaven's Gate. The glass walkways may close for weather or maintenance, so check the notices on the day."
             }
           ]
         },
@@ -233,8 +233,8 @@
         }
       ],
       "d": {
-        "he": "את עמודי הסלע של הרי אווטאר תראו בפארק היער הלאומי, באזור וולינגיואן. את שער השמיים ו־999 המדרגות תמצאו בהר טיאנמן, שאליו יוצאים מהעיר ג׳אנגג׳יאג׳יה. גשר הזכוכית הגדול נמצא במתחם שלישי, בגרנד קניון. גם בטיאנמן יש שבילי זכוכית על המצוק, אז אם הגשר הגדול חשוב לכם, חפשו בהזמנה Zhangjiajie Grand Canyon Glass Bridge. בטיול עם ילדים כדאי להחליט מראש אם להקדיש את היום הנוסף לגשר ולקניון או לעוד יום בפארק היער.",
-        "en": "You'll see the 'Avatar' rock pillars in the National Forest Park, in the Wulingyuan area. Heaven's Gate and the 999 steps are on Tianmen Mountain, reached from Zhangjiajie city. The big glass bridge is in a third area, the Grand Canyon. Tianmen also has glass walkways on the cliff, so if the big bridge matters to you, search for Zhangjiajie Grand Canyon Glass Bridge when booking. With children, decide in advance whether the extra day goes to the bridge and canyon or to another day in the Forest Park."
+        "he": "את עמודי הסלע של הרי אווטאר תראו בפארק היער הלאומי, באזור וולינגיואן. את שער השמיים ו־999 המדרגות תמצאו בהר טיאנמן, ליד העיר ג׳אנגג׳יאג׳יה. גשר הזכוכית הגדול נמצא במתחם שלישי, בגרנד קניון. גם בטיאנמן יש שבילי זכוכית על המצוק, אז אם הגשר הגדול חשוב לכם, חפשו בהזמנה Zhangjiajie Grand Canyon Glass Bridge. בטיול עם ילדים כדאי להחליט מראש אם להקדיש את היום הנוסף לגשר ולקניון או לעוד יום בפארק היער.",
+        "en": "You'll see the 'Avatar' rock pillars in the National Forest Park, in the Wulingyuan area. Heaven's Gate and the 999 steps are on Tianmen Mountain, by Zhangjiajie city. The big glass bridge is in a third area, the Grand Canyon. Tianmen also has glass walkways on the cliff, so if the big bridge matters to you, search for Zhangjiajie Grand Canyon Glass Bridge when booking. With children, decide in advance whether the extra day goes to the bridge and canyon or to another day in the Forest Park."
       }
     }
   ]
