@@ -271,6 +271,78 @@
       ],
       "news": "黄山风景区",
       "must": "(黄山风景区|黄山景区).*(暴雨|冰冻|大雪|封山|预警|关闭|闭园|停运|限流)"
+    },
+    {
+      "id": "n-lama",
+      "city": "bj",
+      "places": [
+        "Lama Temple"
+      ],
+      "news": "雍和宫"
+    },
+    {
+      "id": "n-nmc",
+      "city": "bj",
+      "places": [
+        "National Museum of China"
+      ],
+      "news": "国家博物馆 闭馆"
+    },
+    {
+      "id": "n-beihai",
+      "city": "bj",
+      "places": [
+        "Beihai Park"
+      ],
+      "news": "北海公园"
+    },
+    {
+      "id": "n-bailong",
+      "city": "zjj",
+      "places": [
+        "Bailong Elevator"
+      ],
+      "news": "百龙天梯"
+    },
+    {
+      "id": "n-yulong",
+      "city": "ys",
+      "places": [
+        "Yulong River rafting"
+      ],
+      "news": "遇龙河 竹筏"
+    },
+    {
+      "id": "n-longji",
+      "city": "gl",
+      "places": [
+        "Longji Rice Terraces"
+      ],
+      "news": "龙脊梯田"
+    },
+    {
+      "id": "n-yuyuan",
+      "city": "sh",
+      "places": [
+        "Yu Garden"
+      ],
+      "news": "豫园"
+    },
+    {
+      "id": "n-nanjinglu",
+      "city": "sh",
+      "places": [
+        "Nanjing Road"
+      ],
+      "news": "南京路步行街 封闭"
+    },
+    {
+      "id": "n-canton",
+      "city": "gz",
+      "places": [
+        "Canton Tower"
+      ],
+      "news": "广州塔"
     }
   ]
 }
