@@ -9,8 +9,8 @@
       "en": "From People's Square to the Bund"
     },
     "hook": {
-      "he": "Nanjing Road הוא אחד הרחובות המוארים והאיקוניים ביותר בשנגחאי. אני ממליצה להתחיל באזור People's Square ולהמשיך לאורך הטיילת לכיוון הבונד. בדרך אוכלים משהו, נהנים מחנויות דגל מיוחדות של מותגים מוכרים, ומגיעים לנהר המפורסם בדיוק כשהאורות נדלקים.",
-      "en": "Nanjing Road is one of the brightest and most iconic streets in Shanghai. I recommend starting around People's Square and carrying on along the promenade towards the Bund. On the way you eat something, enjoy special flagship stores of well-known brands, and reach the famous river just as the lights come on."
+      "he": "Nanjing Road הוא אחד הרחובות המוארים והאיקוניים ביותר בשנגחאי. אני ממליצה להתחיל באזור People's Square ולהמשיך לאורך המדרחוב לכיוון הבונד. בדרך אוכלים משהו, נהנים מחנויות דגל מיוחדות של מותגים מוכרים, ומגיעים לנהר המפורסם בדיוק כשהאורות נדלקים.",
+      "en": "Nanjing Road is one of the brightest and most iconic streets in Shanghai. I recommend starting around People's Square and carrying on along the pedestrian street towards the Bund. On the way you eat something, enjoy special flagship stores of well-known brands, and reach the famous river just as the lights come on."
     },
     "facts": {
       "start": {
@@ -39,8 +39,8 @@
           121.469729
         ],
         "text": {
-          "he": "אני אוהבת להתחיל כאן, מהצהריים, עם טיול בפארק People's Park 人民公园 שליד היציאה מהמטרו. משם עוברים לקצה המערבי של הטיילת, והולכים ישר מזרחה, בלי למהר, עד הנהר.",
-          "en": "I like to start here around midday, with a stroll in People's Park 人民公园 by the metro exit. From there, cross to the western end of the promenade and walk straight east, no rush, all the way to the river."
+          "he": "אני אוהבת להתחיל כאן, מהצהריים, עם טיול בפארק People's Park 人民公园 שליד היציאה מהמטרו. משם עוברים לקצה המערבי של המדרחוב, והולכים ישר מזרחה, בלי למהר, עד הנהר.",
+          "en": "I like to start here around midday, with a stroll in People's Park 人民公园 by the metro exit. From there, cross to the western end of the pedestrian street and walk straight east, no rush, all the way to the river."
         },
         "food": [
           {
@@ -67,7 +67,8 @@
               "en": "At the end of the pedestrian street, if you've arrived hungry and want to try something new: Korean cold noodles pressed to order"
             }
           }
-        ]
+        ],
+        "img": "sh_njr_alex"
       },
       {
         "n": "The Bund",
