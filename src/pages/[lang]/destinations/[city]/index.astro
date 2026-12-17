@@ -55,6 +55,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'TouristDestination', n
   { '@context': 'https://schema.org', '@type': 'ItemList', name: seoTitle, numberOfItems: list.length,
     itemListElement: sorted.map((p, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': ['sight','nature','fun'].includes(p.cat) ? 'TouristAttraction' : p.cat === 'eat' || p.cat === 'cafe' ? 'FoodEstablishment' : 'Place', name: p.name, alternateName: p.zh || undefined } })) }];
 const PAGE = 24;
+import CitySwitch from '../../../../components/CitySwitch.astro';
 ---
 <Base lang={lang} title={lang === 'he' ? HE_CITY[id] : c.name} seoTitle={seoTitle} ld={ld} path={`destinations/${id}/`} section="destinations" image={banner} description={(hooks as any)[id]?.[lang]}>
   <CityTabs lang={lang} active={id} />
@@ -70,6 +71,7 @@ const PAGE = 24;
       ? <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>
       : <span class="cbcr">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></span>)}
   </section>
+  <CitySwitch lang={lang} id={id} active="guide" />
 
   {lang === 'en' && translationPending && <p class="tr-note">{t(lang, 'common.translating')}</p>}
   {(openers as any)[id] && <p class="opener">{(openers as any)[id][lang] || (openers as any)[id].he}</p>}
@@ -106,7 +108,6 @@ const PAGE = 24;
   )}
 
   <h2 class="see">{lang === 'he' ? `מה רואים ב${HE_CITY[id]}` : <>{t(lang, 'dest.see')}<bdi lang="en">{c.name}</bdi></>}</h2>
-  <p class="seeh muted">{t(lang, 'dest.allHere')}{lang === 'en' ? ' ' : ''}<a href={`/${lang}/trip/${id}/`}>{t(lang, 'dest.planLink')}</a>{lang === 'en' ? '.' : '.'}</p>
   <div class="filters" role="group">
     <div class="dd">
       <button type="button" class="f ddb" id="typeBtn" aria-haspopup="true" aria-expanded="false" data-label={t(lang, 'dest.type')}>

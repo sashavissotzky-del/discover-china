@@ -1,0 +1,26 @@
+---
+// Two clear doors for every city, on both its pages (Alex, 17.12):
+// "What to see" (the city guide, /destinations/<id>/) and "Day by day" (the day plan, /trip/<id>/).
+import Icon from './Icon.astro';
+import { t } from '../i18n/ui';
+interface Props { lang: string; id: string; active: 'guide' | 'plan' }
+const { lang, id, active } = Astro.props;
+const items = [
+  { k: 'guide', href: `/${lang}/destinations/${id}/`, ic: 'pin', label: t(lang as any, 'cs.guide') },
+  { k: 'plan', href: `/${lang}/trip/${id}/`, ic: 'i_cal', label: t(lang as any, 'cs.plan') },
+] as const;
+---
+<nav class="cswitch" aria-label={t(lang as any, 'cs.aria')}>
+  {items.map((x) => (
+    <a href={x.href} class:list={[{ on: x.k === active }]} aria-current={x.k === active ? 'page' : undefined}>
+      <Icon name={x.ic} size={18} /> {x.label}
+    </a>
+  ))}
+</nav>
+<style>
+  .cswitch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 14px 0 6px; padding: 4px; border-radius: 999px; background: var(--sage-l); }
+  .cswitch a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 12px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; color: var(--forest); text-decoration: none; text-align: center; line-height: 1.25; }
+  .cswitch a:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }
+  .cswitch a.on { background: var(--forest); color: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.12); }
+</style>

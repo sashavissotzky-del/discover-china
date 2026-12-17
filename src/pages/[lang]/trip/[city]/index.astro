@@ -180,6 +180,7 @@ import Alerts from '../../../../components/Alerts.astro';
 import bookLinks from '../../../../data/book-links.json';
 import { alertsFor, attrs, pick } from '../../../../lib/alerts';
 import { routeName } from '../../../../lib/routes';
+import CitySwitch from '../../../../components/CitySwitch.astro';
 ---
 <Base lang={lang} title={`${lang === 'he' ? HE_CITY[id] : c.name}: ${t(lang, 'trip.dayPlan')}`} path={`trip/${id}/`} section="trip" image={SHARE_IMG[id] || banner} description={(hooks as any)[id]?.[lang]}>
   <nav class="crumbs small">
@@ -199,6 +200,7 @@ import { routeName } from '../../../../lib/routes';
       ? <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>
       : <span class="cbcr">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></span>)}
   </section>
+  <CitySwitch lang={lang} id={id} active="plan" />
 
   <p class="notmine card" id="notMine" hidden>
     {t(lang, 'tc.notMine').replace('{x}', lang === 'he' ? HE_CITY[id] : c.name)} <a href={`/${lang}/routes/?city=${id}`}>{t(lang, 'tc.routesWith')}<bdi>{lang === 'he' ? HE_CITY[id] : c.name}</bdi> {t(lang, 'arrow.fwd')}</a>
