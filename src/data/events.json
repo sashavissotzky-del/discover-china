@@ -1,0 +1,71 @@
+{
+  "_about": "Seasonal events per city, shown on the city page (Alex, 17.12: the site is for every season). 'months' are 1–12; 'when' says when it happens in words; dates of a past year are marked as such. Facts from official or official-relayed sources, with the date checked.",
+  "bj": [
+    {
+      "name": "Spring Festival temple fairs",
+      "zh": "地坛庙会 · 龙潭庙会",
+      "months": [
+        1,
+        2
+      ],
+      "when": {
+        "he": "שבעת הימים הראשונים של השנה הסינית החדשה, בסוף ינואר או בפברואר. ב־2026 התקיימו בין 17 ל־23 בפברואר, כל יום בין 8:30 ל־17:00.",
+        "en": "The first seven days of Chinese New Year, late January or February. In 2026 they ran from 17 to 23 February, daily from 8:30 to 17:00."
+      },
+      "d": {
+        "he": "ירידי החג המסורתיים בפארקים Ditan ו־Longtan: תהלוכות ותלבושות, מופעי מסורת, דוכני מלאכת יד ואוכל רחוב. הדרך הכי חגיגית לחוות את השנה החדשה בבייג׳ינג.",
+        "en": "The traditional New Year fairs in Ditan and Longtan parks: parades and costumes, folk shows, craft stalls and street food. The most festive way to see in the New Year in Beijing."
+      },
+      "tip": {
+        "he": "כרטיסים מראש בערוץ המקוון הרשמי בלבד. הכי עמוס בין 10:00 ל־15:00, ולכן כדאי להגיע עם הפתיחה.",
+        "en": "Tickets in advance through the official online channel only. Busiest between 10:00 and 15:00, so arrive at opening."
+      },
+      "src": "https://www.stdaily.com/web/gdxw/2026-02/17/content_474990.html",
+      "checked": "2026-12-17"
+    },
+    {
+      "name": "Skating on the frozen lakes",
+      "zh": "北海冰场 · 什刹海冰场",
+      "months": [
+        1,
+        2
+      ],
+      "when": {
+        "he": "בעיצומו של החורף, כשהאגמים קופאים. ב־2026 המגרש ב־Beihai היה פתוח בין 24 בינואר ל־4 בפברואר, כל יום בין 8:30 ל־17:30.",
+        "en": "In deep winter, once the lakes freeze. In 2026 the Beihai rink was open from 24 January to 4 February, daily from 8:30 to 17:30."
+      },
+      "d": {
+        "he": "האגמים של Beihai ו־Shichahai הופכים למגרשי החלקה. אפשר להחליק, לשבת על מזחלת קרח מסורתית שדוחפים עם מקלות, או לרכוב על אופני קרח. חוויה מיוחדת עם ילדים.",
+        "en": "The Beihai and Shichahai lakes become ice rinks: skate, sit on a traditional ice sled you push with poles, or ride an ice bike. A special outing with children."
+      },
+      "tip": {
+        "he": "הפתיחה תלויה בעובי הקרח ומשתנה משנה לשנה. בודקים בהודעות של הפארק לפני שיוצאים.",
+        "en": "Opening depends on the ice and changes every year. Check the park's notices before you go."
+      },
+      "src": "https://www.visitbeijing.com.cn/article/4Q7Fjzu28hS",
+      "checked": "2026-12-17"
+    },
+    {
+      "name": "Red leaves at Fragrant Hills",
+      "zh": "香山红叶节",
+      "months": [
+        10,
+        11
+      ],
+      "when": {
+        "he": "מאמצע אוקטובר עד אמצע נובמבר, ושיא הצבעים בסוף אוקטובר. פסטיבל העלים האדומים של 2026 נפתח ב־16 באוקטובר.",
+        "en": "Mid-October to mid-November, with the peak colour in late October. The 2026 Red Leaf Festival opened on 16 October."
+      },
+      "d": {
+        "he": "הגבעות של Xiangshan, בצפון־מערב העיר, נצבעות באדום, כתום וצהוב. יש מסלולי הליכה ברמות שונות, כולל מסלול נוח בלי עליות תלולות.",
+        "en": "The Xiangshan hills in the city's northwest turn red, orange and yellow. Walking trails at every level, including an easy one with no steep climbs."
+      },
+      "tip": {
+        "he": "כרטיס כניסה ¥10, כרטיס משולב ¥15. בסופי שבוע בעונה יש הגבלות תנועה בכבישים לפארק, והכי נוח להגיע במטרו ובאוטובוס.",
+        "en": "Entry ¥10, combined ticket ¥15. On season weekends the roads to the park have traffic limits, so the metro and bus are easiest."
+      },
+      "src": "https://i.ifeng.com/c/8xHBbwCf7u7",
+      "checked": "2026-12-17"
+    }
+  ]
+}

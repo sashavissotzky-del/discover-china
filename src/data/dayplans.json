@@ -526,18 +526,26 @@
      "en": null
     },
     "title": {
-     "he": "Temple of Heaven בבוקר, הפארק האולימפי ו־Sanlitun",
+     "he": "Temple of Heaven ו־Lama Temple, ובערב הפארק האולימפי ו־Sanlitun",
      "en": null
     },
     "anchors": [
      {
       "he": "Temple of Heaven: הכי נעים עד 9:00 · המבנים סגורים בימי שני",
       "en": null
+     },
+     {
+      "he": "Lama Temple: 9:00–16:30 (בקיץ עד 17:00)",
+      "en": null
      }
     ],
     "book": [
      {
       "he": "Temple of Heaven (1–7 ימים מראש, באתר הרשמי או ב־WeChat)",
+      "en": null
+     },
+     {
+      "he": "Lama Temple: ¥25, בחשבון ה־WeChat הרשמי בלבד",
       "en": null
      }
     ],
@@ -614,8 +622,38 @@
        ]
       ],
       "tr": {
-       "he": "🚕 כ־35 דק׳ במונית לפארק האולימפי (אומדן)",
-       "en": null
+       "he": "🚇 מטרו קו 5 מ־Tiantandongmen 天坛东门 ישר ל־Yonghegong 雍和宫, בלי החלפות: כ־20 דק׳.",
+       "en": "🚇 Metro line 5 from Tiantandongmen 天坛东门 straight to Yonghegong 雍和宫, no changes: about 20 min."
+      }
+     },
+     {
+      "ic": "☸",
+      "cat": {
+       "he": "מקדש",
+       "en": "Temple"
+      },
+      "slot": {
+       "he": "צהריים",
+       "en": "Midday"
+      },
+      "n": "Lama Temple",
+      "z": "雍和宫",
+      "g": "Lama Temple, Beijing",
+      "dur": {
+       "he": "1–1.5 שעות",
+       "en": "1–1.5 hours"
+      },
+      "d": {
+       "he": "המקדש הבודהיסטי הטיבטי החשוב בבייג׳ינג: חצרות, קטורת ונזירים. באולם האחרון עומד פסל בודהה בגובה 18 מטר, מגולף מעץ סנדל לבן.",
+       "en": "Beijing's most important Tibetan Buddhist temple: courtyards, incense and monks. In the last hall stands an 18-metre Buddha carved from white sandalwood."
+      },
+      "tip": {
+       "he": "כרטיס ¥25, רק בחשבון ה־WeChat הרשמי 雍和宫游客信众服务. פתוח 9:00–16:30, בקיץ עד 17:00. אין שמירת מזוודות.",
+       "en": "Tickets ¥25, only through the official WeChat account 雍和宫游客信众服务. Open 9:00–16:30, until 17:00 in summer. No luggage storage."
+      },
+      "tr": {
+       "he": "🚕 כ־25 דק׳ במונית לפארק האולימפי (אומדן)",
+       "en": "🚕 About 25 min by taxi to the Olympic Park (estimate)"
       }
      },
      {
@@ -763,6 +801,88 @@
         }
        ]
       ]
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "tab": "🏛 מוזיאון ואגם",
+    "title": {
+     "he": "יום רגוע: המוזיאון הלאומי ו־Beihai Park",
+     "en": null
+    },
+    "extra": {
+     "he": "יום קליל במרכז העיר, טוב ליום גשום או חם, או למי שרוצה קצב איטי יותר.",
+     "en": null
+    },
+    "anchors": [
+     {
+      "he": "המוזיאון: 9:00–17:00, כניסה אחרונה 16:00 · סגור בימי שני",
+      "en": null
+     }
+    ],
+    "book": [
+     {
+      "he": "המוזיאון הלאומי (חינם, עד 7 ימים מראש, ההזמנות נפתחות ב־17:00)",
+      "en": null
+     }
+    ],
+    "stops": [
+     {
+      "ic": "🏛",
+      "cat": {
+       "he": "מוזיאון",
+       "en": "Museum"
+      },
+      "slot": {
+       "he": "בוקר",
+       "en": "Morning"
+      },
+      "n": "National Museum of China",
+      "z": "中国国家博物馆",
+      "g": "National Museum of China, Beijing",
+      "dur": {
+       "he": "2–3 שעות",
+       "en": "2–3 hours"
+      },
+      "d": {
+       "he": "אחד המוזיאונים הגדולים בעולם, בצד המזרחי של כיכר Tiananmen. כלי ברונזה עתיקים, ירקן, פסלים ותלבושות מכל תקופות ההיסטוריה של סין.",
+       "en": "One of the world's largest museums, on the east side of Tiananmen Square: ancient bronzes, jade, sculpture and costume from every period of Chinese history."
+      },
+      "tip": {
+       "he": "כניסה חינם בהזמנה מראש באתר הרשמי או במיני־אפליקציה ב־WeChat. ילדים עד גיל 14 נכנסים עם מבוגר שמזמין עבורם. מטרו קו 1, Tiananmen East, יציאה C.",
+       "en": "Free entry, booked ahead on the official site or WeChat mini-program. Children under 14 enter with an adult who books for them. Metro line 1, Tiananmen East, exit C."
+      },
+      "tr": {
+       "he": "🚕 כ־15 דק׳ במונית לשער הדרומי של Beihai (אומדן)",
+       "en": "🚕 About 15 min by taxi to Beihai's South Gate (estimate)"
+      }
+     },
+     {
+      "ic": "🛶",
+      "cat": {
+       "he": "גן ואגם",
+       "en": "Garden and lake"
+      },
+      "slot": {
+       "he": "אחר הצהריים",
+       "en": "Afternoon"
+      },
+      "n": "Beihai Park",
+      "z": "北海公园",
+      "g": "Beihai Park, Beijing",
+      "dur": {
+       "he": "1.5–2 שעות",
+       "en": "1.5–2 hours"
+      },
+      "d": {
+       "he": "גן קיסרי סביב אגם: עולים לפגודה הלבנה שעל האי, ושטים בסירה עד הגדה הצפונית ולקיר תשעת הדרקונים.",
+       "en": "An imperial garden around a lake: climb to the White Pagoda on the island, and take a boat to the north shore and the Nine-Dragon Wall."
+      },
+      "tip": {
+       "he": "סירה לארבעה: ¥120 לשעה בסירת פדלים, ¥180 בסירה חשמלית (2025). הגנים הפנימיים סגורים בימי שני. יוצאים מהשער הצפוני: מטרו קו 6, Beihai North.",
+       "en": "A four-seat boat: ¥120 an hour by pedal, ¥180 electric (2025). The inner gardens close on Mondays. Leave by the North Gate: metro line 6, Beihai North."
+      }
      }
     ]
    }

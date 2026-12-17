@@ -180,6 +180,17 @@
         {
           "stop": 2,
           "ll": [
+            39.9474,
+            116.4174
+          ],
+          "label": {
+            "he": "Lama Temple 雍和宫",
+            "en": "Lama Temple 雍和宫"
+          }
+        },
+        {
+          "stop": 3,
+          "ll": [
             39.992696,
             116.388931
           ],
@@ -189,7 +200,7 @@
           }
         },
         {
-          "stop": 3,
+          "stop": 4,
           "ll": [
             39.93418,
             116.448794
@@ -212,6 +223,32 @@
           "label": {
             "he": "Universal Studios Beijing 北京环球度假区",
             "en": "Universal Studios Beijing 北京环球度假区"
+          }
+        }
+      ]
+    },
+    "x2": {
+      "points": [
+        {
+          "stop": 1,
+          "ll": [
+            39.9054,
+            116.4014
+          ],
+          "label": {
+            "he": "National Museum 中国国家博物馆",
+            "en": "National Museum 中国国家博物馆"
+          }
+        },
+        {
+          "stop": 2,
+          "ll": [
+            39.925,
+            116.3833
+          ],
+          "label": {
+            "he": "Beihai Park 北海公园",
+            "en": "Beihai Park 北海公园"
           }
         }
       ]

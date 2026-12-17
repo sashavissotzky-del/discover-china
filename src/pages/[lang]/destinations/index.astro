@@ -7,7 +7,7 @@ import { img, imgSet } from '../../../lib/content';
 import cities from '../../../data/cities.json';
 import places from '../../../data/places.json';
 import hooks from '../../../data/city-hooks.json';
-import { HE_CITY, LIVED } from '../../../lib/cities';
+import { HE_CITY, LIVED, monthWx } from '../../../lib/cities';
 import Icon from '../../../components/Icon.astro';
 
 export function getStaticPaths() {
@@ -30,7 +30,7 @@ const list = Object.entries(cities).sort(([a], [b]) => Number(b === 'sh') - Numb
             ? <><h2>{HE_CITY[id]}</h2><p class="names"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p></>
             : <h2><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></h2>}
           {(hooks as any)[id] && <p class="hook">{(hooks as any)[id][lang]}</p>}
-          <p class="muted meta">{(places as Record<string, unknown[]>)[id].length} {t(lang, 'dest.inGuide')} · <span data-wx={id} data-wx-form="short"><bdi dir="ltr">{c.weather.temp}</bdi> {t(lang, 'dest.season')}</span></p>
+          <p class="muted meta">{(places as Record<string, unknown[]>)[id].length} {t(lang, 'dest.inGuide')} · <span data-wx={id} data-wx-form="short"><bdi dir="ltr">{monthWx(id, lang)?.temp ?? c.weather.temp}</bdi> {monthWx(id, lang)?.month ?? ''}</span></p>
         </div>
       </a>
     ))}

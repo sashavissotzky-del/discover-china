@@ -2,7 +2,7 @@
 // City page in "Destinations": banner, filters and all places (viewing only, no plan or hotels).
 import hooks from '../../../../data/city-hooks.json';
 import openers from '../../../../data/city-openers.json';
-import { HE_CITY, LIVED } from '../../../../lib/cities';
+import { HE_CITY, LIVED, monthWx } from '../../../../lib/cities';
 import Base from '../../../../layouts/Base.astro';
 import CityTabs from '../../../../components/CityTabs.astro';
 import PlaceCard from '../../../../components/PlaceCard.astro';
@@ -37,8 +37,12 @@ const cr = credit(banner, lang);
 const sorted = [...list.filter((p) => must.has(p.name)), ...list.filter((p) => !must.has(p.name))];
 import Alerts from '../../../../components/Alerts.astro';
 import walks from '../../../../data/walks.json';
+import events from '../../../../data/events.json';
 // Alex's own walks in this city: shown above the places, because they carry experience, not only data
 const allMine = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id && !w.hub);
+// Seasonal events (Alex, 17.12: the site is for every season)
+const EV = ((events as any)[id] || []) as any[];
+const MON = lang === 'he' ? ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const myWalks = allMine.filter(([, w]) => w.kind !== 'trip');
 // Trips from this city: its own (e.g. Yuandang) and the ones further away that we set out on from here (Huangshan, the Miao village; Alex, 16.12)
 const myTrips = Object.entries(walks as Record<string, any>).filter(([k, w]) => !k.startsWith('_') && w.city === id && w.kind === 'trip');
@@ -60,7 +64,7 @@ const PAGE = 24;
     <div class="cb-text">
       <h1>{lang === 'he' ? HE_CITY[id] : <><bdi lang="en">{c.name}</bdi> <span class="zh" lang="zh">{c.zh}</span></>}</h1>
       {lang === 'he' && <p class="cbnames"><bdi lang="en">{c.name}</bdi> · <span lang="zh">{c.zh}</span></p>}
-      <p class="cbwx"><span data-wx={id}>{t(lang, 'dest.weather')} · <bdi dir="ltr">{c.weather.temp}</bdi> · <T v={c.weather.desc} lang={lang} /></span></p>
+      <p class="cbwx"><span data-wx={id}>{monthWx(id, lang)?.month ?? ''} · <bdi dir="ltr">{monthWx(id, lang)?.temp ?? c.weather.temp}</bdi></span></p>
     </div>
     {cr && (cr.href
       ? <a class="cbcr" href={cr.href} target="_blank" rel="noopener">{t(lang, 'common.photo')}: <bdi>{cr.text}</bdi></a>
@@ -136,7 +140,39 @@ const PAGE = 24;
   </div>
   <p class="more-w"><button type="button" class="f more" id="moreBtn" hidden data-tpl={t(lang, 'dest.more')}></button></p>
   <p class="empty muted" hidden>{t(lang, 'dest.empty')}</p>
+
+  {EV.length > 0 && (
+    <section class="events" id="events">
+      <h2>{t(lang, 'ev.t')}</h2>
+      <p class="muted">{t(lang, 'ev.d')}</p>
+      <ul class="evl">
+        {EV.map((e) => (
+          <li class="card" data-months={e.months.join(',')}>
+            <p class="evm small"><b>{e.months.map((m: number) => MON[m - 1]).join('–')}</b><span class="evin" hidden>{t(lang, 'ev.inTrip')}</span></p>
+            <h3><bdi lang="en">{e.name}</bdi> <span class="zh" lang="zh">{e.zh}</span></h3>
+            <p class="evw small muted">{tx(e.when, lang)}</p>
+            <p>{tx(e.d, lang)}</p>
+            <p class="small">{tx(e.tip, lang)}</p>
+            <p class="small muted">{t(lang, 'bk.alertChk')} {e.checked.split('-').reverse().join('.')} · <a href={e.src} target="_blank" rel="noopener">{t(lang, 'ev.src')}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
+
+<script>
+  // Seasonal events: mark the ones that fall in the saved trip's month (or the month after: trips run about two weeks)
+  import { getTrip } from '../../../../scripts/trip-store';
+  (() => {
+    const s = getTrip().start; if (!s) return;
+    const m = Number(s.slice(5, 7)), m2 = (m % 12) + 1;
+    document.querySelectorAll<HTMLElement>('.evl li').forEach((li) => {
+      const ms = (li.dataset.months || '').split(',').map(Number);
+      if (ms.includes(m) || ms.includes(m2)) { li.classList.add('on'); li.querySelector<HTMLElement>('.evin')!.hidden = false; }
+    });
+  })();
+</script>
 
 <script>
   import { fillWeather } from '../../../../scripts/weather';
@@ -282,4 +318,13 @@ const PAGE = 24;
   .opener { margin: 18px 0 0; font-size: 1.08rem; line-height: 1.7; max-width: 68ch; }
   .srcnote { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
   .srcnote :global(svg) { color: var(--terra-ink); flex: none; margin-top: 2px; }
+  .events { margin: 34px 0 10px; }
+  .events h2 { margin: 0 0 4px; }
+  .evl { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+  .evl li { padding: 16px 18px; display: grid; gap: 6px; align-content: start; border-inline-start: 4px solid var(--sage-l); }
+  .evl li.on { border-inline-start-color: var(--terra); }
+  .evl h3 { margin: 0; font-size: 18px; }
+  .evl p { margin: 0; line-height: 1.6; }
+  .evm { display: flex; gap: 8px; align-items: center; color: var(--terra-ink); }
+  .evin { background: var(--terra); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 700; }
 </style>

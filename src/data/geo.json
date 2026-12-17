@@ -70,6 +70,21 @@
     39.991404,
     116.390286,
     "Beijing National Stadium"
+   ],
+   "Lama Temple": [
+    39.9474,
+    116.4174,
+    "雍和宫 北京"
+   ],
+   "National Museum of China": [
+    39.9054,
+    116.4014,
+    "中国国家博物馆 北京"
+   ],
+   "Beihai Park": [
+    39.925,
+    116.3833,
+    "北海公园 北京"
    ]
   },
   "hotels": {

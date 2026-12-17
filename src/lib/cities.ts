@@ -22,3 +22,15 @@ export const heCities = (s: string) =>
 
 // Where Alex's family has been (15.12.2026, from her questionnaire): Shanghai is home, every place on its page is one they visited. The other cities are planned in depth for future trips.
 export const LIVED = new Set(['sh']);
+
+// Weather line before the page script fills in the trip's month (or today's): the build month's averages from climate.json,
+// not a fixed month (Alex, 17.12: the site is for every season, not only August). The site is rebuilt daily.
+import climate from '../data/climate.json';
+const MONTHS: Record<string, string[]> = {
+  he: ['בינואר', 'בפברואר', 'במרץ', 'באפריל', 'במאי', 'ביוני', 'ביולי', 'באוגוסט', 'בספטמבר', 'באוקטובר', 'בנובמבר', 'בדצמבר'],
+  en: ['in January', 'in February', 'in March', 'in April', 'in May', 'in June', 'in July', 'in August', 'in September', 'in October', 'in November', 'in December'],
+};
+export function monthWx(id: string, lang: string): { month: string; temp: string } | null {
+  const m = new Date().getMonth(), c = (climate as any)[id]?.[m];
+  return c ? { month: MONTHS[lang === 'he' ? 'he' : 'en'][m], temp: `${c[0]}–${c[1]}°` } : null;
+}
