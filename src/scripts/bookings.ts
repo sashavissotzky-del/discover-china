@@ -20,8 +20,8 @@ const kindOf = (x: Item): Kind => {
 // s: 0 not started, 1 in progress, 2 booked · note · h: booked hotel name
 // When an item is marked (s 1 or 2) we keep what it was marked for: w = its dates then, r = the route, t = its title.
 // If the plan later moves those dates or drops the item, the bookings list asks to check it instead of carrying the ✓ over.
-// conf: confirmation number · fc: free cancellation until (YYYY-MM-DD) — both typed by the visitor once it's booked
-export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string; w?: string; r?: string; t?: string; conf?: string; fc?: string }>;
+// conf: confirmation number · fc: free cancellation until (YYYY-MM-DD) · sup: where it was booked (supplier or hotel) · tm: time (HH:MM, e.g. the train's departure) — all typed by the visitor (sup/tm added 17.12)
+export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string; w?: string; r?: string; t?: string; conf?: string; fc?: string; sup?: string; tm?: string }>;
 /** The dates an item stands for (empty for items with no date, e.g. the visa) */
 export const itemWhen = (x: Item) => (x.on == null ? '' : `${x.on}-${x.end ?? ''}`);
 

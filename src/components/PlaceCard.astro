@@ -83,6 +83,7 @@ import { py } from '../lib/py';
     <div class="acts">
       {zhParts[0] && <a class="btn" href={am(zhParts[0], cityZh)} target="_blank" rel="noopener">Amap 高德</a>}
       <a class="btn" href={gm(q)} target="_blank" rel="noopener">Google Maps</a>
+      {city && <button type="button" class="btn atdb2" data-atd={p.name} data-atd-z={zhParts[0] || ''} data-atd-p={zhParts[0] ? py(zhParts[0]) : ''}>{t(lang, 'atd.btn')}</button>}
     </div>
   </div>
 </article>
@@ -131,6 +132,7 @@ import { py } from '../lib/py';
   .pin-b b { color: var(--forest); margin-inline-end: 4px; }
   .gnote { background: var(--terra-l); color: var(--ink); padding: 8px 10px; border-radius: 8px; }
   .src { color: var(--muted); font-size: 12px; }
+  .atdb2 { border: 1.5px solid var(--forest); background: none; color: var(--forest); font-weight: 700; cursor: pointer; }
   .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
   .btn { min-height: 36px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px;
     background: var(--sage-l); color: var(--forest); text-decoration: none; font-weight: 700; font-size: 14px; }

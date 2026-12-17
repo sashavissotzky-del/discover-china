@@ -365,6 +365,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
           );
         })}
       </ol>
+      <div class="minebox" data-mine={d.id}></div>
       {dayRouteUrl(i) && !d.id.startsWith('x') && <a class="dayroute small" data-from={dayPts(days.filter((x) => !x.id.startsWith('x')).indexOf(d))?.fromHotel ? '1' : undefined} href={dayRouteUrl(days.filter((x) => !x.id.startsWith('x')).indexOf(d))} target="_blank" rel="noopener">{dayRouteLabel(days.filter((x) => !x.id.startsWith('x')).indexOf(d))} {t(lang, 'arrow.fwd')}</a>}
     </section>
   ))}
@@ -465,7 +466,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   <script type="application/json" id="tcData" set:html={JSON.stringify({ id, lang, routes: routeData, cities: cityData,
     txt: { freeTab1: t(lang, 'tc.freeTab1'), xFree: t(lang, 'tc.xFree'), freeTabN: t(lang, 'tc.freeTabN'), cityOf: t(lang, 'tc.cityOf'), more: t(lang, 'tc.more'), more1: t(lang, 'tc.more1'), nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'),
       next: t(lang, 'tc.next'), prev: t(lang, 'tc.prev'), fwd: t(lang, 'arrow.fwd'), back: t(lang, 'arrow.back'),
-      closed: t(lang, 'warn.closed'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), bkFor: t(lang, 'hs.bkFor'), winterTag: t(lang, 'dest.winter'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday', via: t(lang, 'tc.via'), viaBack: t(lang, 'tc.viaBack') }, cnHol: cnHolidayDates(),
+      closed: t(lang, 'warn.closed'), mineT: t(lang, 'atd.mine'), mineRm: t(lang, 'atd.rm'), when: t(lang, 'tc.when'), sample: t(lang, 'tc.sample'), fromWalk: t(lang, 'tc.fromWalk'), fromBoth: t(lang, 'tc.fromBoth'), fromTaxi: t(lang, 'tc.fromTaxi'), fromNote: t(lang, 'tc.fromNote'), fromHint: t(lang, 'tc.fromHint'), bookedToast: t(lang, 'tc.bookedToast'), checkFor: t(lang, 'hs.checkFor'), bkFor: t(lang, 'hs.bkFor'), winterTag: t(lang, 'dest.winter'), unbookedToast: t(lang, 'tc.unbookedToast'), monday: lang === 'he' ? 'יום שני' : 'Monday', via: t(lang, 'tc.via'), viaBack: t(lang, 'tc.viaBack') }, cnHol: cnHolidayDates(),
     hotelLL: Object.fromEntries(Object.values((hotels as any)[id] || {}).flat().map((h: any) => [h.name, hotelLL(id, h.name)]).filter(([, ll]) => ll)) })} />
 </Base>
 
@@ -477,6 +478,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   import { km, walkMin, taxiMin, type LL } from '../../../../lib/distance';
   import { iconSvg } from '../../../../lib/icons';
   import { travellers, kidParams } from '../../../../lib/hotel-search';
+  import { mineHtml, toggleMine } from '../../../../scripts/add-to-day';
   const D = JSON.parse(document.getElementById('tcData')!.textContent!);
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -685,6 +687,15 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
     showDay(t.dataset.day!); t.scrollIntoView({ block: 'start' });
   });
 
+  // Places the traveller added to a day from the city guide ("+ Add to a day", 17.12): a separate list under our stops
+  const MINE = { t: (D.txt as any).mineT, rm: (D.txt as any).mineRm };
+  const drawMine = () => document.querySelectorAll<HTMLElement>('.minebox[data-mine]').forEach((b) => (b.innerHTML = mineHtml(D.id, b.dataset.mine!, MINE)));
+  drawMine();
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-mrm]');
+    if (!b) return;
+    const [c, d, ...n] = b.dataset.mrm!.split('|'); toggleMine(c, d, { n: n.join('|') }); drawMine();
+  });
   // "More hotels" search bar: opens Trip.com (main) or Booking.com for the whole city, with dates and guests
   document.querySelector<HTMLFormElement>('.hsearch')?.addEventListener('submit', (e) => {
     e.preventDefault();

@@ -77,3 +77,13 @@ img { max-width: 100%; display: block; }
 /* Pinyin under every run of Chinese characters, added to all pages after the build (tools/pinyin-dist.mjs; Alex, 17.12) */
 ruby.zr { ruby-position: under; ruby-align: center; white-space: nowrap; }
 ruby.zr rt { font-size: 0.62em; font-weight: 400; color: inherit; opacity: 0.75; letter-spacing: 0; }
+
+/* "You added to this day" (places added from a city guide, 17.12): day plan and My trip */
+.mine { margin-top: 12px; padding: 10px 14px; border-radius: 14px; border: 1.5px dashed var(--forest); background: var(--card); }
+.mine > b { display: block; color: var(--forest); font-size: 14px; margin-bottom: 4px; }
+.mine ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mine li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mine .zh { color: var(--muted); font-size: 14px; }
+.mine .py { color: var(--muted); font-size: 12px; }
+.minerm { flex: none; width: 36px; height: 36px; border-radius: 999px; border: 0; background: var(--sage-l); color: var(--forest); cursor: pointer; }
+@media print { .minerm { display: none; } }

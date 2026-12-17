@@ -1,0 +1,80 @@
+---
+// "Add to a day in the trip" (Alex, 17.12): one chooser per city page. Any button with data-atd (name), data-atd-z (Chinese)
+// and data-atd-p (pinyin) opens it; the traveller picks one of the city's planned days. Saved in this browser (dc-mine).
+import { t, type Lang } from '../i18n/ui';
+import { tx } from '../lib/content';
+import dayplans from '../data/dayplans.json';
+interface Props { lang: Lang; city: string; cityName: string }
+const { lang, city, cityName } = Astro.props;
+const days = ((dayplans as any)[city]?.days || []).filter((d: any) => !d.id.startsWith('x')).map((d: any, i: number) => ({ id: d.id, n: i + 1, title: tx(d.title, lang), has: d.stops.map((x: any) => (typeof x.n === 'string' ? x.n : tx(x.n, 'en'))).filter(Boolean).join('|') }));
+---
+{days.length > 0 && (
+  <div class="atdd" id="atdd" hidden role="dialog" aria-modal="true" aria-labelledby="atdT" data-city={city} data-go={`/${lang}/trip/${city}/`}
+    data-added={t(lang, 'atd.added')} data-in={t(lang, 'atd.in')} data-removed={t(lang, 'atd.removed')}>
+    <div class="atdb card">
+      <button type="button" class="atdx" id="atdX" aria-label={t(lang, 'sd.close')}>✕</button>
+      <h2 id="atdT">{t(lang, 'atd.t')}</h2>
+      <p class="small muted"><b id="atdN"></b> · {t(lang, 'atd.sub').replace('{c}', cityName)}</p>
+      <div class="atdl">
+        {days.map((d: any) => <button type="button" class="atdday" data-d={d.id} data-has={d.has}><span class="adn">{t(lang, 'dbd.day')} {d.n}</span> <span>{d.title}</span><i aria-hidden="true">＋</i></button>)}
+      </div>
+      <p class="small atdmsg" id="atdMsg" hidden></p>
+      <p class="small muted">{t(lang, 'atd.note')}</p>
+    </div>
+  </div>
+)}
+<script>
+  import { getMine, toggleMine } from '../scripts/add-to-day';
+  const box = document.getElementById('atdd');
+  if (box) {
+    const city = box.dataset.city!;
+    let cur: { n: string; z?: string; p?: string } | null = null;
+    const mark = () => box.querySelectorAll<HTMLButtonElement>('.atdday').forEach((b) => {
+      // already one of our stops that day: shown, not addable
+      const inPlan = !!cur && b.dataset.has!.split('|').includes(cur.n);
+      const on = !!cur && (getMine()[city]?.[b.dataset.d!] || []).some((x) => x.n === cur!.n);
+      b.disabled = inPlan; b.classList.toggle('inplan', inPlan);
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.querySelector('i')!.textContent = inPlan ? box.dataset.in! : on ? '✓' : '＋';
+    });
+    const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; };
+    document.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-atd]');
+      if (b) {
+        cur = { n: b.dataset.atd!, z: b.dataset.atdZ || undefined, p: b.dataset.atdP || undefined };
+        document.getElementById('atdN')!.textContent = cur.n;
+        (document.getElementById('atdMsg') as HTMLElement).hidden = true;
+        mark(); box.hidden = false; document.documentElement.style.overflow = 'hidden';
+        box.querySelector<HTMLButtonElement>('.atdday')?.focus();
+        return;
+      }
+      const d = (e.target as HTMLElement).closest<HTMLButtonElement>('.atdday');
+      if (d && cur) {
+        const added = toggleMine(city, d.dataset.d!, cur);
+        mark();
+        const m = document.getElementById('atdMsg')!, lbl = d.querySelector('.adn')!.textContent!;
+        m.innerHTML = added ? `${box.dataset.added!.replace('{d}', lbl)} <a href="${box.dataset.go}#${d.dataset.d}">${document.documentElement.lang === 'he' ? 'לתוכנית היום ←' : 'To the day →'}</a>` : box.dataset.removed!.replace('{d}', lbl);
+        m.hidden = false;
+        return;
+      }
+      if ((e.target as HTMLElement).closest('#atdX') || e.target === box) close();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+  }
+</script>
+<style>
+  .atdd { position: fixed; inset: 0; z-index: 900; background: rgb(0 0 0 / .45); display: grid; place-items: end center; padding: 12px; }
+  .atdd[hidden] { display: none; }
+  @media (min-width: 700px) { .atdd { place-items: center; } }
+  .atdb { position: relative; width: min(520px, 100%); max-height: 85vh; overflow: auto; padding: 20px 18px 16px; }
+  .atdb h2 { margin: 0 0 4px; font-size: 20px; padding-inline-end: 40px; }
+  .atdx { position: absolute; top: 10px; inset-inline-end: 10px; width: 40px; height: 40px; border-radius: 999px; border: 0; background: var(--sage-l); font-size: 18px; cursor: pointer; }
+  .atdl { display: grid; gap: 8px; margin: 12px 0; }
+  .atdday { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; text-align: start; min-height: 48px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--sage-l); background: var(--card); color: var(--ink); font: 15px var(--f-body); cursor: pointer; }
+  .atdday .adn { font-weight: 700; color: var(--forest); white-space: nowrap; }
+  .atdday i { font-style: normal; font-weight: 700; color: var(--forest); }
+  .atdday.inplan { opacity: .65; cursor: default; }
+  .atdday.inplan i { font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .atdday.on { background: var(--sage-l); border-color: var(--forest); }
+  .atdmsg { background: var(--sage-l); border-radius: 10px; padding: 8px 12px; }
+  .atdmsg :global(a) { color: var(--forest); font-weight: 700; }
+</style>

@@ -56,6 +56,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'TouristDestination', n
   { '@context': 'https://schema.org', '@type': 'ItemList', name: seoTitle, numberOfItems: list.length,
     itemListElement: sorted.map((p, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': ['sight','nature','fun'].includes(p.cat) ? 'TouristAttraction' : p.cat === 'eat' || p.cat === 'cafe' ? 'FoodEstablishment' : 'Place', name: p.name, alternateName: p.zh || undefined } })) }];
 const PAGE = 24;
+import AddToDay from '../../../../components/AddToDay.astro';
 import CityNote from '../../../../components/CityNote.astro';
 import CitySwitch from '../../../../components/CitySwitch.astro';
 ---
@@ -164,6 +165,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
       </ul>
     </section>
   )}
+  <AddToDay lang={lang} city={id} cityName={lang === 'he' ? HE_CITY[id] || c.name : c.name} />
 </Base>
 
 <script>
