@@ -56,6 +56,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'TouristDestination', n
   { '@context': 'https://schema.org', '@type': 'ItemList', name: seoTitle, numberOfItems: list.length,
     itemListElement: sorted.map((p, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': ['sight','nature','fun'].includes(p.cat) ? 'TouristAttraction' : p.cat === 'eat' || p.cat === 'cafe' ? 'FoodEstablishment' : 'Place', name: p.name, alternateName: p.zh || undefined } })) }];
 const PAGE = 24;
+import CityNote from '../../../../components/CityNote.astro';
 import CitySwitch from '../../../../components/CitySwitch.astro';
 ---
 <Base lang={lang} title={lang === 'he' ? HE_CITY[id] : c.name} seoTitle={seoTitle} ld={ld} path={`destinations/${id}/`} section="destinations" image={banner} description={(hooks as any)[id]?.[lang]}>
@@ -79,18 +80,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   <p class="srcnote"><Icon name={LIVED.has(id) ? 'home' : 'route'} size={18} /><span>{t(lang, LIVED.has(id) ? 'dest.livedNote' : 'dest.plannedNote')}</span></p>
   <Alerts lang={lang} city={id} />
 
-  {((notes as any)[id] || []).map((n: any) => (
-    <section class="cnote card">
-      <h2>{tx(n.t, lang)}</h2>
-      {n.rows && (
-        <div class="cntw"><table class="cnt">
-          <thead><tr><th></th>{n.cols.map((c: any) => <th>{tx(c, lang)}</th>)}</tr></thead>
-          <tbody>{n.rows.map((r: any) => <tr><th>{tx(r.k, lang)}</th>{r.v.map((v: any, i: number) => <td><span class="cnl">{tx(n.cols[i], lang)}</span>{tx(v, lang)}</td>)}</tr>)}</tbody>
-        </table></div>
-      )}
-      {n.d && <p>{tx(n.d, lang)}</p>}
-    </section>
-  ))}
+  {((notes as any)[id] || []).filter((n: any) => n.page !== 'plan').map((n: any) => <CityNote n={n} lang={lang} />)}
 
   {myWalks.length > 0 && (
     <section class="walks">
@@ -343,19 +333,4 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   .evm { display: flex; gap: 8px; align-items: center; color: var(--terra-ink); }
   .evin { background: var(--terra); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 12px; font-weight: 700; }
   /* Good-to-know notes at the top of a city (Alex, 17.12) */
-  .cnote { margin: 16px 0; padding: 16px 18px; border-inline-start: 4px solid var(--forest); }
-  .cnote h2 { margin: 0 0 10px; font-size: 20px; }
-  .cnote p { margin: 10px 0 0; line-height: 1.7; }
-  .cnt { width: 100%; border-collapse: collapse; font-size: 15px; }
-  .cnt th, .cnt td { text-align: start; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--sage-l); line-height: 1.55; }
-  .cnt thead th { color: var(--forest); font-size: 16px; }
-  .cnt tbody th { color: var(--muted); font-weight: 700; white-space: nowrap; width: 1%; }
-  .cnl { display: none; }
-  @media (max-width: 599px) {
-    .cnt thead { display: none; }
-    .cnt, .cnt tbody, .cnt tr, .cnt th, .cnt td { display: block; width: auto; }
-    .cnt tr { padding: 8px 0; border-bottom: 1px solid var(--sage-l); }
-    .cnt th, .cnt td { border: 0; padding: 3px 0; white-space: normal; }
-    .cnl { display: block; font-size: 12px; font-weight: 700; color: var(--forest); }
-  }
 </style>

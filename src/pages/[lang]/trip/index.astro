@@ -75,7 +75,7 @@ const data = {
   bk: Object.fromEntries(Object.keys(ui[lang]).filter((k) => k.startsWith('bk.')).map((k) => [k.slice(3), t(lang, k as any)])),
   dayTabs: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text }[] }>).map(([c, v]) => [c, Object.fromEntries(v.days.map((d) => [d.id, tx(d.tab, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')]))])),
   txt: {
-    nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'), cities: t(lang, 'routes.cities'),
+    nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'), cities: t(lang, 'routes.cities'), ageN: t(lang, 'cost.ageN'),
     landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), plus1: t(lang, 'trip.plus1'), extIncl: t(lang, 'trip.extIncl'), extSaved: t(lang, 'trip.extSaved'), plusN: t(lang, 'trip.plusN'), holIn: t(lang, 'trip.holIn'), holNoteCn: t(lang, 'trip.holNoteCn'), holNoteIl: t(lang, 'trip.holNoteIl'), holNoteW: t(lang, 'trip.holNoteW'), cnMissing: t(lang, 'trip.cnMissing'),
     citiesIn: t(lang, 'trip.citiesIn'), landShort: t(lang, 'trip.landShort'), backShort: t(lang, 'trip.backShort'),
     wTitle: t(lang, 'warn.title'), wClosed: t(lang, 'warn.closed'), wDay: t(lang, 'warn.day'), wHint: t(lang, 'warn.hint'),
@@ -187,6 +187,9 @@ import { routeName } from '../../../lib/routes';
       <div class="cset">
         <div class="set"><span class="lbl">{t(lang, 'cost.pax')}</span>
           <div class="stepper"><button type="button" data-pax="-1" aria-label="−">−</button><b id="paxN">4</b><button type="button" data-pax="1" aria-label="+">+</button></div></div>
+        <div class="set"><span class="lbl">{t(lang, 'cost.kids')}</span>
+          <div class="stepper"><button type="button" data-kids="-1" aria-label="−">−</button><b id="kidsN">0</b><button type="button" data-kids="1" aria-label="+">+</button></div></div>
+        <div class="set kages" id="kAges" hidden><span class="lbl">{t(lang, 'cost.ages')}</span><div class="kasel" id="kAgeSel"></div></div>
         <div class="set"><span class="lbl">{t(lang, 'cost.rooms')}</span>
           <div class="seg" id="roomSeg">{['1', '2', '3', 'f'].map((v) => <button type="button" data-room={v}>{v === 'f' ? t(lang, 'cost.family') : v}</button>)}</div></div>
         <div class="set"><span class="lbl">{t(lang, 'cost.cur')}</span>
@@ -232,8 +235,8 @@ import { routeName } from '../../../lib/routes';
   // Trip.com and Booking.com search for a hotel booking item: its city, its nights, your travellers
   const hotelLinks = (x: Item, cls: string) => {
     if (x.cat !== 'ht' || !x.city || x.on == null || x.end == null) return '';
-    const iso = (t: number) => new Date(t).toISOString().slice(0, 10), { ad, rm } = travellers();
-    const u = hotelSearch(x.city, D.cities[x.city].name, iso(x.on), iso(x.end), ad, rm, x.id === 'ht_zjjc' ? 'Zhangjiajie West Railway Station, Zhangjiajie' : undefined);
+    const iso = (t: number) => new Date(t).toISOString().slice(0, 10), { ad, rm, kids, ages } = travellers();
+    const u = hotelSearch(x.city, D.cities[x.city].name, iso(x.on), iso(x.end), ad, rm, x.id === 'ht_zjjc' ? 'Zhangjiajie West Railway Station, Zhangjiajie' : undefined, kids, ages);
     return `<span class="${cls}"><a href="${u.trip}" target="_blank" rel="noopener">${D.bk.bookTrip}</a><a href="${u.booking}" target="_blank" rel="noopener">Booking.com</a></span>`;
   };
   // International flights: the traveller picks the site (Trip.com or Google Flights), Alex 16.12
@@ -443,16 +446,17 @@ import { routeName } from '../../../lib/routes';
   const dueTxt = (t: number) => short(t) + (new Date(t).getUTCFullYear() !== new Date(today).getUTCFullYear() ? '.' + new Date(t).getUTCFullYear() : '');
 
   // Cost estimate (same method as the dashboard). Settings are kept in this browser (dc-cost).
-  type CostSet = { pax: number; room: string; cur: string; intl: boolean };
+  type CostSet = { pax: number; kids: number; ages: number[]; room: string; cur: string; intl: boolean };
   const getCost = (): CostSet => {
     let v: Partial<CostSet> = {}; try { v = JSON.parse(localStorage.getItem('dc-cost') || '{}'); } catch {}
-    return { pax: Math.min(8, Math.max(1, Number(v.pax) || 4)), room: ['1', '2', '3', 'f'].includes(v.room as string) ? v.room! : '2',
+    const kids = Math.min(6, Math.max(0, Number(v.kids) || 0));
+    return { pax: Math.min(8, Math.max(1, Number(v.pax) || 4)), kids, ages: Array.from({ length: kids }, (_, i) => { const x = Number((v.ages || [])[i]); return Number.isFinite(x) && x >= 0 && x <= 17 ? x : 8; }), room: ['1', '2', '3', 'f'].includes(v.room as string) ? v.room! : '2',
       cur: ['ILS', 'USD', 'CNY'].includes(v.cur as string) ? v.cur! : D.lang === 'he' ? 'ILS' : 'USD', intl: typeof v.intl === 'boolean' ? v.intl : D.lang === 'he' };
   };
   const setCost = (p: Partial<CostSet>) => { try { localStorage.setItem('dc-cost', JSON.stringify({ ...getCost(), ...p })); } catch {} renderCost(); };
   function renderCost() {
     const r = D.routes.find((x) => x.id === getTrip().route); if (!r) return;
-    const cs = getCost(), X = D.cost, fx = D.fx, p = cs.pax;
+    const cs = getCost(), X = D.cost, fx = D.fx, p = cs.pax + cs.kids; // everyone travels: adults and children (the estimate counts children at full price)
     const stops = routeStops(r);
     // All parts in ILS first, then shown in the chosen currency
     let fl = 0, tr = 0, cars = 0;
@@ -468,7 +472,10 @@ import { routeName } from '../../../lib/routes';
     const conv = (ils: number) => cs.cur === 'ILS' ? ils : cs.cur === 'USD' ? ils / fx.usd : ils / fx.cny;
     const sym = cs.cur === 'ILS' ? '₪' : cs.cur === 'USD' ? '$' : '¥';
     const f = (ils: number) => `<bdi dir="ltr">${sym}${(Math.round(conv(ils) / 10) * 10).toLocaleString('en-US')}</bdi>`; // rounded to 10: it is an estimate
-    $('paxN').textContent = String(p);
+    $('paxN').textContent = String(cs.pax); $('kidsN').textContent = String(cs.kids);
+    $('kAges').hidden = !cs.kids;
+    const ks = $('kAgeSel');
+    if (ks.childElementCount !== cs.kids) ks.innerHTML = cs.ages.map((a, i) => `<select data-age="${i}" aria-label="${esc(D.txt.ageN.replace('{n}', String(i + 1)))}">${Array.from({ length: 18 }, (_, y) => `<option value="${y}"${y === a ? ' selected' : ''}>${y}</option>`).join('')}</select>`).join('');
     document.querySelectorAll<HTMLButtonElement>('#roomSeg button').forEach((b) => { const on = b.dataset.room === cs.room; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     document.querySelectorAll<HTMLButtonElement>('#curSeg button').forEach((b) => { const on = b.dataset.cur === cs.cur; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     ($('intlChk') as HTMLInputElement).checked = cs.intl;
@@ -481,6 +488,8 @@ import { routeName } from '../../../lib/routes';
       X.howIntl.replace('{pp}', r.intl.toLocaleString('en-US')), X.howDom, X.howHotel, X.howGround].map((x) => `<p>${esc(x)}</p>`).join('');
   }
   document.querySelectorAll<HTMLButtonElement>('[data-pax]').forEach((b) => b.addEventListener('click', () => setCost({ pax: Math.min(8, Math.max(1, getCost().pax + Number(b.dataset.pax))) })));
+  document.querySelectorAll<HTMLButtonElement>('[data-kids]').forEach((b) => b.addEventListener('click', () => { const c = getCost(), k = Math.min(6, Math.max(0, c.kids + Number(b.dataset.kids))); setCost({ kids: k, ages: Array.from({ length: k }, (_, i) => c.ages[i] ?? 8) }); }));
+  $('kAgeSel').addEventListener('change', (e) => { const el = e.target as HTMLSelectElement; const ages = [...getCost().ages]; ages[Number(el.dataset.age)] = Number(el.value); setCost({ ages }); });
   document.querySelectorAll<HTMLButtonElement>('#roomSeg button').forEach((b) => b.addEventListener('click', () => setCost({ room: b.dataset.room })));
   document.querySelectorAll<HTMLButtonElement>('#curSeg button').forEach((b) => b.addEventListener('click', () => setCost({ cur: b.dataset.cur })));
   $('intlChk').addEventListener('change', (e) => setCost({ intl: (e.target as HTMLInputElement).checked }));
@@ -1154,6 +1163,8 @@ import { routeName } from '../../../lib/routes';
   .costcard h2 { font-size: 20px; }
   .cset { display: flex; flex-wrap: wrap; gap: 12px 24px; }
   .cset .set { display: grid; gap: 6px; }
+  .kasel { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kasel :global(select) { height: 44px; min-width: 64px; border-radius: 999px; border: 1px solid var(--sage-l); background: var(--card); padding: 0 12px; font: 600 15px var(--f-body); color: var(--forest); }
   .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--bg); border-radius: 999px; padding: 4px; width: fit-content; }
   .stepper button { width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--card); color: var(--forest); font: 700 18px var(--f-body); cursor: pointer; }
   .stepper b { min-width: 28px; text-align: center; font-size: 16px; }

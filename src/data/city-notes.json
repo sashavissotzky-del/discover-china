@@ -1,5 +1,5 @@
 {
-  "_about": "Short 'good to know' notes at the top of a city page (Alex, 17.12): a comparison table (cols + rows) and/or a paragraph (d). Texts in Alex's words, approved by her. Chongqing floors checked 17.12 against 重庆发布 (via cbgc.scol.com.cn/news/7487628): 11F on 沧白路, 1F on 嘉滨路. Tianmen checked 17.12 against the scenic area's notice of 10.10.2026 (news.qq.com/rain/a/20261010A05GA400): city cableway closed from 13.10.2026; only Route C.",
+  "_about": "Short 'good to know' notes at the top of a city page (Alex, 17.12): a comparison table (cols + rows) and/or a paragraph (d). Texts in Alex's words, approved by her. Chongqing floors checked 17.12 against 重庆发布 (via cbgc.scol.com.cn/news/7487628): 11F on 沧白路, 1F on 嘉滨路. Tianmen checked 17.12 against the scenic area's notice of 10.10.2026 (news.qq.com/rain/a/20261010A05GA400): city cableway closed from 13.10.2026; only Route C. Notes with \"page\": \"plan\" show in the city's day-by-day plan instead of the city guide (Li vs Yulong, Alex 17.12).",
   "ys": [
     {
       "t": {
@@ -69,7 +69,8 @@
       "d": {
         "he": "שני נהרות, שתי חוויות. ביום המעבר מגווילין ליאנגשואו שטים על נהר לי בספינה, בין פסגות הקארסט. ביום אחר, כשכבר לנים ביאנגשואו, אפשר לשוט ברפסודת במבוק על נהר יולונג ולשלב רכיבה בין הכפרים.",
         "en": "Two rivers, two experiences. On the day you move from Guilin to Yangshuo, you cruise the Li River between the karst peaks. On another day, once you're staying in Yangshuo, take a bamboo raft on the Yulong River and add a bike ride through the villages."
-      }
+      },
+      "page": "plan"
     }
   ],
   "gl": [
@@ -151,7 +152,8 @@
       "d": {
         "he": "שני נהרות, שתי חוויות. ביום המעבר מגווילין ליאנגשואו שטים על נהר לי בספינה, בין פסגות הקארסט. ביום אחר, כשכבר לנים ביאנגשואו, אפשר לשוט ברפסודת במבוק על נהר יולונג ולשלב רכיבה בין הכפרים.",
         "en": "Two rivers, two experiences. On the day you move from Guilin to Yangshuo, you cruise the Li River between the karst peaks. On another day, once you're staying in Yangshuo, take a bamboo raft on the Yulong River and add a bike ride through the villages."
-      }
+      },
+      "page": "plan"
     }
   ],
   "ckg": [
@@ -235,7 +237,8 @@
       "d": {
         "he": "את עמודי הסלע של הרי אווטאר תראו בפארק היער הלאומי, באזור וולינגיואן. את שער השמיים ו־999 המדרגות תמצאו בהר טיאנמן, ליד העיר ג׳אנגג׳יאג׳יה. גשר הזכוכית הגדול נמצא במתחם שלישי, בגרנד קניון. גם בטיאנמן יש שבילי זכוכית על המצוק, אז אם הגשר הגדול חשוב לכם, חפשו בהזמנה Zhangjiajie Grand Canyon Glass Bridge. בטיול עם ילדים כדאי להחליט מראש אם להקדיש את היום הנוסף לגשר ולקניון או לעוד יום בפארק היער.",
         "en": "You'll see the 'Avatar' rock pillars in the National Forest Park, in the Wulingyuan area. Heaven's Gate and the 999 steps are on Tianmen Mountain, by Zhangjiajie city. The big glass bridge is in a third area, the Grand Canyon. Tianmen also has glass walkways on the cliff, so if the big bridge matters to you, search for Zhangjiajie Grand Canyon Glass Bridge when booking. With children, decide in advance whether the extra day goes to the bridge and canyon or to another day in the Forest Park."
-      }
+      },
+      "page": "plan"
     }
   ]
 }

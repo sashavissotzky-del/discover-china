@@ -1,0 +1,46 @@
+---
+// "Show the driver" (Alex, 17.12): a full-screen card with the destination in big Chinese characters,
+// its pinyin and "please take me here", to hold up to a taxi driver. One overlay per page; any button
+// with data-sd="<Chinese>" opens it. Included once from Base.
+import { t } from '../i18n/ui';
+interface Props { lang: string }
+const { lang } = Astro.props;
+---
+<div class="sdrv" id="sdrv" hidden role="dialog" aria-modal="true" aria-label={t(lang as any, 'sd.t')}>
+  <button type="button" class="sdx" id="sdX" aria-label={t(lang as any, 'sd.close')}>✕</button>
+  <p class="sdh nopy" lang="zh">请带我去这里</p>
+  <p class="sdhp" lang="zh-Latn">Qǐng dài wǒ qù zhèlǐ · {t(lang as any, 'sd.please')}</p>
+  <p class="sdz nopy" id="sdZ" lang="zh"></p>
+  <p class="sdp" id="sdP" lang="zh-Latn"></p>
+  <p class="sdn" id="sdN"></p>
+  <p class="sdtip">{t(lang as any, 'sd.tip')}</p>
+</div>
+<script>
+  const box = document.getElementById('sdrv')!;
+  const open = (zh: string, py: string, name: string) => {
+    document.getElementById('sdZ')!.textContent = zh;
+    document.getElementById('sdP')!.textContent = py;
+    const n = document.getElementById('sdN')!; n.textContent = name; n.hidden = !name;
+    box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    try { (navigator as any).wakeLock?.request('screen').then((l: any) => ((box as any)._wl = l)).catch(() => {}); } catch {}
+    (document.getElementById('sdX') as HTMLButtonElement).focus();
+  };
+  const close = () => { box.hidden = true; document.documentElement.style.overflow = ''; try { (box as any)._wl?.release(); } catch {} };
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-sd]');
+    if (b) { e.preventDefault(); open(b.dataset.sd!, b.dataset.sdpy || '', b.dataset.sdn || ''); return; }
+    if ((e.target as HTMLElement).closest('#sdX') || e.target === box) close();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) close(); });
+</script>
+<style>
+  .sdrv { position: fixed; inset: 0; z-index: 1000; background: #fff; color: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; overflow: auto; }
+  .sdrv[hidden] { display: none; }
+  .sdx { position: absolute; top: 14px; inset-inline-end: 14px; width: 48px; height: 48px; border-radius: 999px; border: 0; background: #eee; font-size: 22px; cursor: pointer; }
+  .sdh { margin: 0; font-size: clamp(26px, 7vw, 40px); font-weight: 700; color: #b3261e; }
+  .sdhp { margin: 0 0 18px; font-size: 15px; color: #666; }
+  .sdz { margin: 0; font-size: clamp(44px, 14vw, 110px); font-weight: 800; line-height: 1.15; word-break: break-all; }
+  .sdp { margin: 0; font-size: clamp(18px, 4.5vw, 28px); color: #444; }
+  .sdn { margin: 6px 0 0; font-size: 17px; color: #666; }
+  .sdtip { margin: 22px 0 0; font-size: 14px; color: #888; max-width: 34ch; }
+</style>

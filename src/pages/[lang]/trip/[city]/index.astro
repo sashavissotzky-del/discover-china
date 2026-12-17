@@ -6,6 +6,8 @@ import navPoints from '../../../../data/nav-points.json';
 import hooks from '../../../../data/city-hooks.json';
 import { HOTEL_AREA } from '../../../../lib/hotel-search';
 import { HE_CITY } from '../../../../lib/cities';
+import CityNote from '../../../../components/CityNote.astro';
+import notes from '../../../../data/city-notes.json';
 import AskAlex from '../../../../components/AskAlex.astro';
 import Base from '../../../../layouts/Base.astro';
 import T from '../../../../components/T.astro';
@@ -209,6 +211,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   {lang === 'en' && translationPending && <p class="muted small">{t(lang, 'common.translating')}</p>}
 
   <Alerts lang={lang} city={id} />
+  {((notes as any)[id] || []).filter((n: any) => n.page === 'plan').map((n: any) => <CityNote n={n} lang={lang} fold />)}
   <h2 class="sec">{t(lang, 'tc.days')}</h2>
   <p class="fromnote small" hidden></p>
   <div class="dtabs" role="tablist">
@@ -328,6 +331,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
                       <span class="nl small">{t(lang, 'tc.navTo')}</span>
                       <span class="nz" lang="zh">{NAV[s.n].z}</span> <small class="py" lang="zh-Latn" dir="ltr">{py(NAV[s.n].z)}</small>
                       <button type="button" class="ncp" data-cp={NAV[s.n].z} data-ok={t(lang, 'tc.copied')}>{t(lang, 'tc.copyZh')}</button>
+                      <button type="button" class="ncp sdb2" data-sd={NAV[s.n].z} data-sdpy={py(NAV[s.n].z)} data-sdn={s.n}>{t(lang, 'sd.btn')}</button>
                       <span class="nd small">{NAV[s.n][lang]} <SrcInfo lang={lang} src={NAV[s.n].src} checked={NAV[s.n].checked} /></span>
                     </div>
                   )}
@@ -472,6 +476,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   import { getBook, setBook, hotelBookId } from '../../../../scripts/bookings';
   import { km, walkMin, taxiMin, type LL } from '../../../../lib/distance';
   import { iconSvg } from '../../../../lib/icons';
+  import { travellers, kidParams } from '../../../../lib/hotel-search';
   const D = JSON.parse(document.getElementById('tcData')!.textContent!);
   const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
@@ -622,7 +627,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
       const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
       (hs.elements.namedItem('ci') as HTMLInputElement).value = iso(start);
       (hs.elements.namedItem('co') as HTMLInputElement).value = iso(add(start, nights));
-      (hs.elements.namedItem('ad') as HTMLInputElement).value = String(Math.min(12, Math.max(1, Number(cs.pax) || 4)));
+      (hs.elements.namedItem('ad') as HTMLInputElement).value = String(travellers().ad);
       (hs.elements.namedItem('rm') as HTMLInputElement).value = String(cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2));
     }
     // Hotel cards: both booking links open the hotel with your nights in this city and your travellers
@@ -631,15 +636,14 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
       const dm = (t: number) => { const d = new Date(t); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`; };
       const a = start, b = add(start, nights);
       const range = new Date(a).getUTCMonth() === new Date(b).getUTCMonth() ? `${new Date(a).getUTCDate()}–${dm(b)}` : `${dm(a)}–${dm(b)}`;
-      let cs: any = {}; try { cs = JSON.parse(localStorage.getItem('dc-cost') || '{}'); } catch {}
-      const ad = Math.min(12, Math.max(1, Number(cs.pax) || 4)), rm = cs.room === 'f' ? 1 : Math.max(1, Number(cs.room) || 2);
+      const { ad, rm, kids, ages } = travellers();
       document.querySelectorAll<HTMLAnchorElement>('a.bko').forEach((x) => {
         const u = new URL(x.href);
-        if (x.dataset.p === 'trip') { u.searchParams.set('checkIn', iso(a)); u.searchParams.set('checkOut', iso(b)); u.searchParams.set('adult', String(ad)); u.searchParams.set('crn', String(rm)); u.searchParams.set('children', '0'); }
-        else { u.searchParams.set('checkin', iso(a)); u.searchParams.set('checkout', iso(b)); u.searchParams.set('group_adults', String(ad)); u.searchParams.set('no_rooms', String(rm)); u.searchParams.set('group_children', '0'); }
+        if (x.dataset.p === 'trip') { u.searchParams.set('checkIn', iso(a)); u.searchParams.set('checkOut', iso(b)); u.searchParams.set('adult', String(ad)); u.searchParams.set('crn', String(rm)); new URLSearchParams(kidParams('trip', kids, ages).slice(1)).forEach((v, k) => u.searchParams.set(k, v)); if (!kids) u.searchParams.delete('ages'); }
+        else { u.searchParams.set('checkin', iso(a)); u.searchParams.set('checkout', iso(b)); u.searchParams.set('group_adults', String(ad)); u.searchParams.set('no_rooms', String(rm)); u.searchParams.delete('age'); u.searchParams.set('group_children', String(kids)); ages.slice(0, kids).forEach((x) => u.searchParams.append('age', String(x))); for (let i = ages.length; i < kids; i++) u.searchParams.append('age', '8'); }
         x.href = u.toString();
       });
-      document.querySelectorAll<HTMLElement>('.bkd').forEach((p) => { p.textContent = D.txt.bkFor.replace('{r}', '\u2066' + range + '\u2069').replace('{n}', String(ad)); p.hidden = false; });
+      document.querySelectorAll<HTMLElement>('.bkd').forEach((p) => { p.textContent = D.txt.bkFor.replace('{r}', '\u2066' + range + '\u2069').replace('{n}', String(ad + kids)); p.hidden = false; });
     }
   } else {
     // No route chosen yet (e.g. a first visit from the home page): this is a sample plan, not "not in your route"
@@ -686,11 +690,11 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
     e.preventDefault();
     const f = e.currentTarget as HTMLFormElement, v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value;
     const site = ((e as SubmitEvent).submitter as HTMLButtonElement)?.value || 'trip';
-    const ci = v('ci'), co = v('co'), ad = v('ad') || '2', rm = v('rm') || '1';
+    const ci = v('ci'), co = v('co'), ad = v('ad') || '2', rm = v('rm') || '1', T = travellers();
     const dates = ci && co && co > ci;
     const url = site === 'booking'
-      ? `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(f.dataset.city!)}` + (dates ? `&checkin=${ci}&checkout=${co}` : '') + `&group_adults=${ad}&no_rooms=${rm}&group_children=0`
-      : `https://www.trip.com/hotels/list?city=${f.dataset.trip}` + (dates ? `&checkIn=${ci}&checkOut=${co}` : '') + `&adult=${ad}&children=0&crn=${rm}`;
+      ? `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(f.dataset.city!)}` + (dates ? `&checkin=${ci}&checkout=${co}` : '') + `&group_adults=${ad}&no_rooms=${rm}` + kidParams('booking', T.kids, T.ages)
+      : `https://www.trip.com/hotels/list?city=${f.dataset.trip}` + (dates ? `&checkIn=${ci}&checkOut=${co}` : '') + `&adult=${ad}&crn=${rm}` + kidParams('trip', T.kids, T.ages);
     window.open(url, '_blank', 'noopener');
   });
 
@@ -761,7 +765,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll<HTMLDetailsElement>('.bkm[open]').forEach((d) => (d.open = false)); });
   // "Navigate to": copy the Chinese name for Amap or a taxi app
   document.addEventListener('click', async (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.ncp');
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.ncp[data-cp]');
     if (!b) return;
     try { await navigator.clipboard.writeText(b.dataset.cp || ''); } catch {}
     const was = b.textContent; b.textContent = b.dataset.ok!;
@@ -973,6 +977,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   .nav .nl { grid-column: 1 / -1; font-weight: 700; color: var(--forest); }
   .nav .nz { font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.3; }
   .nav .ncp { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--forest); color: var(--on-forest); font: 600 13px var(--f-body); cursor: pointer; white-space: nowrap; }
+  .nav .sdb2 { background: none; color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest); }
   .nav .nd { grid-column: 1 / -1; color: var(--muted); line-height: 1.5; }
   .nav .nd a { color: inherit; }
 </style>

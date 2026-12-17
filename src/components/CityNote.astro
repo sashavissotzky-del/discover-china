@@ -1,0 +1,45 @@
+---
+// A 'good to know' note (src/data/city-notes.json): a comparison table and/or a paragraph.
+// Shown on the city guide, or in the day-by-day plan when the note has "page": "plan" (Alex, 17.12).
+import { tx } from '../lib/content';
+import { t } from '../i18n/ui';
+// fold: in the day plan the note starts closed, with a line saying the differences are inside (Alex, 17.12)
+interface Props { n: any; lang: 'he' | 'en'; fold?: boolean }
+const { n, lang, fold = false } = Astro.props;
+const Tag = fold ? 'details' : 'section';
+---
+<Tag class:list={['cnote card', { fold }]}>
+  {fold ? <summary><span class="cnh">{tx(n.t, lang)}</span><span class="cno">{t(lang, 'cn.open')}</span><span class="cnv" aria-hidden="true">▾</span></summary> : <h2>{tx(n.t, lang)}</h2>}
+  {n.rows && (
+    <div class="cntw"><table class="cnt">
+      <thead><tr><th></th>{n.cols.map((c: any) => <th>{tx(c, lang)}</th>)}</tr></thead>
+      <tbody>{n.rows.map((r: any) => <tr><th>{tx(r.k, lang)}</th>{r.v.map((v: any, i: number) => <td><span class="cnl">{tx(n.cols[i], lang)}</span>{tx(v, lang)}</td>)}</tr>)}</tbody>
+    </table></div>
+  )}
+  {n.d && <p>{tx(n.d, lang)}</p>}
+</Tag>
+<style>
+  .fold summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .cnh { font: 700 20px var(--f-head, inherit); color: var(--ink, inherit); }
+  .cno { grid-row: 2; font-size: 14px; color: var(--forest); font-weight: 600; }
+  .cnv { grid-row: 1 / span 2; grid-column: 2; font-size: 20px; color: var(--forest); transition: transform .2s; }
+  .fold[open] .cnv { transform: rotate(180deg); }
+  .fold[open] .cno { display: none; }
+  .fold[open] summary { margin-bottom: 10px; }
+  .cnote { margin: 16px 0; padding: 16px 18px; border-inline-start: 4px solid var(--forest); }
+  .cnote h2 { margin: 0 0 10px; font-size: 20px; }
+  .cnote p { margin: 10px 0 0; line-height: 1.7; }
+  .cnt { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .cnt th, .cnt td { text-align: start; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--sage-l); line-height: 1.55; }
+  .cnt thead th { color: var(--forest); font-size: 16px; }
+  .cnt tbody th { color: var(--muted); font-weight: 700; white-space: nowrap; width: 1%; }
+  .cnl { display: none; }
+  @media (max-width: 599px) {
+    .cnt thead { display: none; }
+    .cnt, .cnt tbody, .cnt tr, .cnt th, .cnt td { display: block; width: auto; }
+    .cnt tr { padding: 8px 0; border-bottom: 1px solid var(--sage-l); }
+    .cnt th, .cnt td { border: 0; padding: 3px 0; white-space: normal; }
+    .cnl { display: block; font-size: 12px; font-weight: 700; color: var(--forest); }
+  }
+</style>

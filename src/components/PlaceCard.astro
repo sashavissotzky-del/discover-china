@@ -56,7 +56,7 @@ import { py } from '../lib/py';
     {alerts.map((a) => <span class="atag" {...attrs(a)}>{t(lang, 'alert.title')}: {pick(a.short, lang)}</span>)}
     {zhParts.length > 0 && (
       <p class="zhl">{zhParts.map((z) => (
-        <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}<small class="py" lang="zh-Latn" dir="ltr">{py(z)}</small></span><button type="button" class="cp" data-cp={z} title={t(lang, 'common.copy')} aria-label={t(lang, 'common.copy')}>⧉</button></span>
+        <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}<small class="py" lang="zh-Latn" dir="ltr">{py(z)}</small></span><button type="button" class="cp" data-cp={z} title={t(lang, 'common.copy')} aria-label={t(lang, 'common.copy')}>⧉</button><button type="button" class="sdb" data-sd={z} data-sdpy={py(z)} data-sdn={p.name}>{t(lang, 'sd.btn')}</button></span>
       ))}</p>
     )}
     <p class="meta">{t(lang, `cat.${p.cat}` as UIKey)}{p.time && <> · <T v={p.time} lang={lang} /></>}</p>
@@ -67,7 +67,7 @@ import { py } from '../lib/py';
       <details class="pinfo">
         <summary><span class="pin-t">{t(lang, 'dest.practical')}</span> <span class="pin-s">{parts.join(' · ')}</span><i class="chev" aria-hidden="true"></i></summary>
         <div class="pin-b">
-          {loc && <div class="gnote">{t(lang, 'dest.locNote')} {loc.map((z) => <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}</span><button type="button" class="cp" data-cp={z} aria-label={t(lang, 'common.copy')}>⧉</button></span>)}</div>}
+          {loc && <div class="gnote">{t(lang, 'dest.locNote')} {loc.map((z) => <span class="zhi"><span class="zh" lang="zh" dir="ltr">{z}</span><button type="button" class="cp" data-cp={z} aria-label={t(lang, 'common.copy')}>⧉</button><button type="button" class="sdb" data-sd={z} data-sdpy={py(z)} data-sdn={p.name}>{t(lang, 'sd.btn')}</button></span>)}</div>}
           {pr?.hours && <div class="row"><b>{t(lang, 'dest.hours')}</b> <T v={pr.hours} lang={lang} /></div>}
           {pr?.booking && <div class="row"><b>{t(lang, 'dest.tickets')}</b> <T v={pr.booking} lang={lang} /></div>}
           {pr?.advice && <div class="row"><b>{t(lang, 'dest.tips')}</b> <T v={pr.advice} lang={lang} /></div>}
@@ -110,6 +110,8 @@ import { py } from '../lib/py';
   .zh .py { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); }
   .zhl { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); }
   .zhi { display: inline-flex; align-items: center; gap: 2px; }
+  .sdb { margin-inline-start: 6px; min-height: 30px; padding: 0 12px; border: 1px solid var(--forest); border-radius: 999px; background: none; color: var(--forest); font: 600 12px var(--f-body); cursor: pointer; white-space: nowrap; vertical-align: middle; }
+  @media (pointer: coarse) { .sdb { min-height: 40px; } }
   .cp { border: 0; background: none; color: var(--muted); cursor: pointer; min-width: 28px; min-height: 28px; border-radius: 8px; font-size: 14px; }
   @media (pointer: coarse) { .cp { min-width: 44px; min-height: 44px; margin-block: -8px; } }
   .cp:hover { background: var(--sage-l); color: var(--ink); }
