@@ -1,4 +1,5 @@
 ---
+import { zhRuby } from '../../lib/py';
 import TripCard from '../../components/TripCard.astro';
 import Icon from '../../components/Icon.astro';
 import walksData from '../../data/walks.json';
@@ -121,6 +122,14 @@ const HOME_TRIPS = ['sh-huangshan', 'sh-xijiang', 'sh-yuandang'].filter((k) => (
     <div class="ogrid">{HOME_TRIPS.map((k) => { const w = (walksData as any)[k]; return <TripCard id={k} w={w} lang={lang} cityName={lang === 'he' ? (HC as any)[w.city] : 'Shanghai'} />; })}</div>
   </section>
 
+  <section class="band">
+    <div>
+      <h2>{t(lang, 'home.routes.t')}</h2>
+      <p>{t(lang, 'home.routes.d')}</p>
+    </div>
+    <a class="b1" href={`/${lang}/routes/`}>{t(lang, 'home.routes.go')}</a>
+  </section>
+
   {NEWS.length > 0 && (
     <section class="news" id="news">
       <h2>{t(lang, 'home.news.t')}</h2>
@@ -131,7 +140,7 @@ const HOME_TRIPS = ['sh-huangshan', 'sh-xijiang', 'sh-yuandang'].filter((k) => (
             <span class="ni"><Icon name="i_warn" size={20} /></span>
             <span class="nb">
               <span class="nk small">{a.area ? tx(a.area, lang) : lang === 'he' ? HE_CITY[a.city] : (cities as any)[a.city].name} · <bdi>{a.places[0]}</bdi></span>
-              <span class="nt">{tx(a.text, lang)}</span>
+              <span class="nt" set:html={zhRuby(tx(a.text, lang))} />
               <span class="nm small muted">{t(lang, 'bk.alertChk')} {a.checked.split('-').reverse().join('.')} · <a href={a.source} target="_blank" rel="noopener">{t(lang, 'bk.alertSrc')}</a> · <a href={a.link ? `/${lang}/${a.link}#alert-${a.id}` : `/${lang}/destinations/${a.city}/#alert-${a.id}`}>{t(lang, a.link ? 'home.news.goTrip' : 'home.news.go')}</a></span>
             </span>
           </li>
@@ -139,14 +148,6 @@ const HOME_TRIPS = ['sh-huangshan', 'sh-xijiang', 'sh-yuandang'].filter((k) => (
       </ul>
     </section>
   )}
-
-  <section class="band">
-    <div>
-      <h2>{t(lang, 'home.routes.t')}</h2>
-      <p>{t(lang, 'home.routes.d')}</p>
-    </div>
-    <a class="b1" href={`/${lang}/routes/`}>{t(lang, 'home.routes.go')}</a>
-  </section>
 
   <section class="why">
     <h2>{t(lang, 'home.why.t')}</h2>
@@ -351,4 +352,7 @@ const HOME_TRIPS = ['sh-huangshan', 'sh-xijiang', 'sh-yuandang'].filter((k) => (
   .wlinks { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .more { margin: 32px 0 8px; color: var(--muted); }
   .more a { color: var(--forest); font-weight: 700; }
+  .news .nt:has(ruby) { line-height: 2.1; }
+  .news :global(ruby.zr) { ruby-position: under; ruby-align: center; white-space: nowrap; }
+  .news :global(ruby.zr rt) { font-size: 0.62em; color: var(--muted); }
 </style>
