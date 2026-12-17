@@ -1,7 +1,7 @@
 // Street map of one day (src/data/day-maps.json), loaded only when the visitor opens it:
 // MapLibre with OpenFreeMap tiles (free, no key), labels in English where OpenStreetMap has them.
 // Numbered pins match the stop numbers in the list; a click on a pin opens that stop.
-type Pt = { stop?: number; ll: [number, number]; label: string; via?: boolean };
+type Pt = { stop?: number; n?: number; ll: [number, number]; label: string; via?: boolean };
 
 export async function openDayMap(box: HTMLElement, pts: Pt[], onPin: (n: number) => void) {
   if (box.dataset.ready) return;
@@ -38,7 +38,7 @@ export async function openDayMap(box: HTMLElement, pts: Pt[], onPin: (n: number)
     const el = document.createElement('button');
     el.type = 'button';
     el.className = p.stop ? 'dm-pin' : 'dm-dot';
-    el.textContent = p.stop ? String(p.stop) : '';
+    el.textContent = p.stop ? String(p.n ?? p.stop) : '';
     el.title = p.label; el.setAttribute('aria-label', p.label);
     new maplibregl.Marker({ element: el }).setLngLat([p.ll[1], p.ll[0]])
       .setPopup(new maplibregl.Popup({ offset: 16, closeButton: false }).setText(p.label)).addTo(map);
@@ -69,7 +69,7 @@ function fallback(box: HTMLElement, pts: Pt[], retry: () => void) {
     const [la, lo] = p.ll;
     const amap = `https://uri.amap.com/marker?position=${lo},${la}&name=${encodeURIComponent(p.label)}&coordinate=wgs84&callnative=1`;
     const gm = `https://www.google.com/maps/search/?api=1&query=${la},${lo}`;
-    return `<li><span class="dmf-n${p.stop ? '' : ' dot'}">${p.stop ?? ''}</span><span class="dmf-b"><bdi class="dmf-l">${esc(p.label)}</bdi><span class="dmf-a"><a href="${amap}" target="_blank" rel="noopener">Amap</a> · <a href="${gm}" target="_blank" rel="noopener">Google Maps</a></span></span></li>`
+    return `<li><span class="dmf-n${p.stop ? '' : ' dot'}">${p.n ?? p.stop ?? ''}</span><span class="dmf-b"><bdi class="dmf-l">${esc(p.label)}</bdi><span class="dmf-a"><a href="${amap}" target="_blank" rel="noopener">Amap</a> · <a href="${gm}" target="_blank" rel="noopener">Google Maps</a></span></span></li>`
       + (i < stops.length - 1 ? `<li class="dmf-leg">${legTxt(p, stops[i + 1], he)}</li>` : '');
   }).join('');
   box.innerHTML = `<div class="dmf"><p>${he ? 'המפה לא נטענה כאן. אלה התחנות של היום, כל אחת עם קישור למפה:' : "The map didn't load here. These are the day's stops, each with a map link:"}</p><ol>${rows}</ol><button type="button" class="dmf-re">${he ? 'נסו לטעון שוב את המפה' : 'Try loading the map again'}</button></div>`;

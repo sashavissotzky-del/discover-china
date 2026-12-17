@@ -3,7 +3,7 @@
   "bj": {
     "Wangfujing Street": {
       "z": "王府井步行街",
-      "he": "רחוב ההולכים, בהליכה מהמלונות באזור",
+      "he": "המדרחוב, בהליכה מהמלונות באזור",
       "en": "The pedestrian street, a walk from the hotels in the area",
       "checked": "3.12.2026"
     },
@@ -95,7 +95,7 @@
   "sh": {
     "Nanjing Road": {
       "z": "人民广场",
-      "he": "תחנת המטרו People's Square (קווים 1, 2, 8). משם עולים לראש הטיילת והולכים מזרחה עד הבונד",
+      "he": "תחנת המטרו People's Square (קווים 1, 2, 8). משם עולים לראש המדרחוב והולכים מזרחה עד הבונד",
       "en": "People's Square metro station (Lines 1, 2, 8). From there head up to the start of the pedestrian street and walk east to the Bund",
       "checked": "3.12.2026"
     },

@@ -56,15 +56,15 @@
         "n": "Nanjing Road East",
         "z": "南京东路步行街",
         "text": {
-          "he": "הטיילת הכי חיה בשנגחאי: חנויות, שלטים מוארים והמון אנשים. אני נותנת לה לקחת אותי, ועוצרת איפה שבא לי.",
-          "en": "Shanghai's liveliest promenade: shops, lit signs and crowds. I let it carry me along, and stop wherever I feel like it."
+          "he": "המדרחוב הכי חי בשנגחאי: חנויות, שלטים מוארים והמון אנשים. אני נותנת לו לקחת אותי, ועוצרת איפה שבא לי.",
+          "en": "Shanghai's liveliest pedestrian street: shops, lit signs and crowds. I let it carry me along, and stop wherever I feel like it."
         },
         "food": [
           {
             "place": "Qiba Lengmian · Korean",
             "what": {
-              "he": "בסוף הטיילת, אם הגעתם רעבים ורוצים לנסות משהו חדש: אטריות קרות קוריאניות שנלחצות במקום",
-              "en": "At the end of the promenade, if you've arrived hungry and want to try something new: Korean cold noodles pressed to order"
+              "he": "בסוף המדרחוב, אם הגעתם רעבים ורוצים לנסות משהו חדש: אטריות קרות קוריאניות שנלחצות במקום",
+              "en": "At the end of the pedestrian street, if you've arrived hungry and want to try something new: Korean cold noodles pressed to order"
             }
           }
         ]
@@ -403,8 +403,8 @@
     "kind": "trip",
     "img": "sh_yd_banner",
     "title": {
-      "he": "סוף שבוע על אופניים",
-      "en": "A weekend on two wheels"
+      "he": "סוף שבוע על אופניים באגם Yuandang",
+      "en": "A weekend on two wheels at Yuandang Lake"
     },
     "hook": {
       "he": "חיפשנו סוף שבוע פעיל עם מסלול אופניים מעניין ליד שנגחאי, וכך הגענו לכאן. היה פשוט מדהים. הבנות נהנו מכל רגע, גאות בעצמן, ואנחנו נשארנו עם תחושה של עוד. כבר התחלנו לתכנן את טיול האופניים הבא.",

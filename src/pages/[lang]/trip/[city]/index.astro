@@ -261,11 +261,14 @@ import { routeName } from '../../../../lib/routes';
               <a class="dwalk" href={`/${lang}/walks/${k}/`}>{w.linkName ? tx(w.linkName, lang) : t(lang, 'walk.story')} {t(lang, 'arrow.fwd')}</a>
             ))}
             {(dayMaps as any)[id]?.[d.id] && (() => {
-              const pts = (dayMaps as any)[id][d.id].points.map((p: any) => ({ stop: p.stop, ll: p.ll, v: p.v, via: p.via, label: p.label ? tx(p.label, lang) : '' }));
+              // p.stop is the step's position in the list; the pin shows the place's number (places only are numbered)
+              const placeNo = (pos: number, v?: string) => { const vis = d.stops.filter((x) => !x.v || x.v === (v || d.variants?.[0][0])); const notP = (x: Stop) => x.hotel || /^(מעבר|מלון)$/.test(cat(x)) || (cat(x) === 'נסיעה' && typeof x.n !== 'string'); return vis[pos - 1] && !notP(vis[pos - 1]) ? vis.slice(0, pos).filter((x) => !notP(x)).length : 0; };
+              const pts = (dayMaps as any)[id][d.id].points.map((p: any) => ({ stop: p.stop && placeNo(p.stop, p.v) ? p.stop : undefined, n: p.stop ? placeNo(p.stop, p.v) || undefined : undefined, ll: p.ll, v: p.v, via: p.via, label: p.label ? tx(p.label, lang) : '' }));
               const v0 = d.variants?.[0][0];
               const cnt = (v?: string) => pts.filter((p: any) => p.stop && (!p.v || p.v === v)).length;
               const ttl = (dayMaps as any)[id][d.id].title || {};
-              const lbl = (n: number, v?: string) => `${(v && ttl[v]) || ttl['*'] ? tx((v && ttl[v]) || ttl['*'], lang) : t(lang, 'tc.dayMap')} · ${n === 1 ? t(lang, 'tc.stop1') : t(lang, 'tc.stops').replace('{n}', String(n))}`;
+              // No count on the map button: the map holds only points with a location, so its count differed from the day's stops (review 17.12)
+              const lbl = (n: number, v?: string) => `${(v && ttl[v]) || ttl['*'] ? tx((v && ttl[v]) || ttl['*'], lang) : t(lang, 'tc.dayMap')}`;
               const byV = d.variants ? Object.fromEntries(d.variants.map(([v]) => [v, lbl(cnt(v), v)])) : undefined;
               return <>
                 <button type="button" class="dmbtn" data-pts={JSON.stringify(pts)} data-lbl={byV ? JSON.stringify(byV) : undefined} aria-expanded="false"><span class="dml">{lbl(cnt(v0), v0)}</span><i class="chev" aria-hidden="true"></i></button>
@@ -291,6 +294,11 @@ import { routeName } from '../../../../lib/routes';
       )}
       <ol class="stops">
         {d.stops.map((s, k) => {
+          // Numbers only on places to visit, so they match "N stops" in the day summary (hotel and transfers get none; review 17.12)
+          const catHe = (x: Stop) => tx(x.cat as Text, 'he') || '';
+          const isPlace = (x: Stop) => !(x.hotel || /^(מעבר|מלון)$/.test(catHe(x)) || (catHe(x) === 'נסיעה' && typeof x.n !== 'string'));
+          const myV = s.v || d.variants?.[0][0];
+          const num = isPlace(s) ? d.stops.slice(0, k).filter((x) => isPlace(x) && (!x.v || x.v === myV)).length + 1 : 0;
           const pic = imgFor(s);
           const pr = PRm[s.n];
           const win = typeof s.n === 'string' && !s.hotel ? WIN(s.n) : null;
@@ -298,7 +306,7 @@ import { routeName } from '../../../../lib/routes';
             <li class="stop" data-v={s.v} data-ll={!s.hotel && !/^Check (in|out)$/.test(s.n) ? placeLL(id, s.n)?.join(',') : undefined} hidden={!!d.variants && !!s.v && s.v !== d.variants[0][0]}>
               <details>
                 <summary>
-                  <span class="sn">{k + 1}</span>
+                  {num > 0 && <span class="sn">{num}</span>}
                   <span class="sp">{pic ? <img src={img(pic, true)} alt="" loading="lazy" width="320" height="213" /> : <i class="noimg" aria-hidden="true"><Icon name={iconFor(s) as any} size={26} /></i>}</span>
                   <span class="st">
                     <b>{s.hotel ? <span class="hname">{t(lang, 'tc.hotel')}</span> : typeof s.n === 'string' ? <bdi lang="en">{s.n}</bdi> : <T v={s.n} lang={lang} strip />}</b>{s.z && <span class="zh" lang="zh"> {s.z}{py(s.z) && <small class="py" lang="zh-Latn" dir="ltr">{py(s.z)}</small>}</span>}

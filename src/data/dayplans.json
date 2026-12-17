@@ -782,8 +782,8 @@
     },
     "anchors": [
      {
-      "he": "כמה יוצאים תלוי בשעה שבה המזוודות כבר בחדר",
-      "en": "How much you go out depends on when the bags are in the room"
+      "he": "מה שתספיקו לראות תלוי בשעת ההגעה למלון",
+      "en": "How much you see depends on when you reach the hotel"
      },
      {
       "he": "השיט: מחליטים אחרי ההגעה. היציאות של 19:10 או 20:10 הכי יפות",
@@ -845,7 +845,7 @@
       },
       "rn": 1,
       "tr": {
-       "he": "🚶 מהקצה הדרומי של רחוב ההולכים ממשיכים לאורך Beijing Road עד מזח Tianzi 天字码头: כ־450 מ׳, 8 דק׳ ברגל. הדרך מוארת גם בערב.",
+       "he": "🚶 מהקצה הדרומי של המדרחוב ממשיכים לאורך Beijing Road עד מזח Tianzi 天字码头: כ־450 מ׳, 8 דק׳ ברגל. הדרך מוארת גם בערב.",
        "en": "🚶 From the south end of the pedestrian street, continue along Beijing Road to Tianzi Pier 天字码头: about 450 m, 8 min on foot. The street is lit in the evening too."
       },
       "hlT": {
@@ -2922,8 +2922,8 @@
        "en": "Start around midday with a stroll in People's Park 人民公园, by the metro exit."
       },
       "tr": {
-       "he": "🚶 ממשיכים לקצה המערבי של הטיילת",
-       "en": "🚶 On to the western end of the promenade"
+       "he": "🚶 ממשיכים לקצה המערבי של המדרחוב",
+       "en": "🚶 On to the western end of the pedestrian street"
       }
      },
      {
@@ -2944,12 +2944,12 @@
        "en": "1–2 hours"
       },
       "d": {
-       "he": "הולכים מזרחה לאורך הטיילת עד הבונד.",
-       "en": "Walk east along the promenade to the Bund."
+       "he": "הולכים מזרחה לאורך המדרחוב עד הבונד.",
+       "en": "Walk east along the pedestrian street to the Bund."
       },
       "tr": {
-       "he": "🚶 בסוף הטיילת מגיעים אל הנהר והבונד. הדרך מ־People's Square עד לבונד היא כ־1.8 ק״מ, כחצי שעה של הליכה נינוחה.",
-       "en": "🚶 At the end of the promenade you reach the river and the Bund. From People's Square to the Bund it's about 1.8 km, a relaxed half-hour walk."
+       "he": "🚶 בסוף המדרחוב מגיעים אל הנהר והבונד. הדרך מ־People's Square עד לבונד היא כ־1.8 ק״מ, כחצי שעה של הליכה נינוחה.",
+       "en": "🚶 At the end of the pedestrian street you reach the river and the Bund. From People's Square to the Bund it's about 1.8 km, a relaxed half-hour walk."
       },
       "hlT": {
        "he": "עצירות בדרך",
@@ -2960,16 +2960,16 @@
         "Beigel Tree",
         "贝果树",
         {
-         "he": "בייגלס בסגנון ניו יורק על הטיילת",
-         "en": "New York-style bagels on the promenade"
+         "he": "בייגלס בסגנון ניו יורק על המדרחוב",
+         "en": "New York-style bagels on the pedestrian street"
         }
        ],
        [
         "Qiba Lengmian",
         "七八冷面",
         {
-         "he": "בסוף הטיילת: אטריות קרות קוריאניות שנלחצות במקום",
-         "en": "At the end of the promenade: Korean cold noodles pressed to order"
+         "he": "בסוף המדרחוב: אטריות קרות קוריאניות שנלחצות במקום",
+         "en": "At the end of the pedestrian street: Korean cold noodles pressed to order"
         }
        ]
       ]
