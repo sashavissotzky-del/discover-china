@@ -17,7 +17,7 @@ import { km, walkMin, taxiMin } from '../../../lib/distance';
 type Food = { place: string; what: Text; q?: string }; // q: a branch-specific Amap search (e.g. one branch of a chain)
 type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
 type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; amap?: string; ic?: string; mv?: Text; q?: string; qc?: string; dh?: Text };
-type Walk = { city: string; day?: string; kind?: string; sub?: Text; area?: { img: string; cap: Text }; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
+type Walk = { city: string; day?: string; kind?: string; sub?: Text; area?: { img: string; cap: Text }; photos?: string[]; video?: { src: string; poster: string; cap: Text; t?: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
 const W = walks as unknown as Record<string, Walk>;
 
 export function getStaticPaths() {
@@ -158,7 +158,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
       {w.video && (
         <figure class="wvid">
           <video controls muted playsinline preload="none" poster={`/${w.video.poster}`} src={`/${w.video.src}`}></video>
-          <figcaption class="small muted">{tx(w.video.cap, lang)}</figcaption>
+          <figcaption class="small muted">{w.video.t && <b class="vt">{tx(w.video.t, lang)}</b>}{tx(w.video.cap, lang)}</figcaption>
         </figure>
       )}
       {w.photos && (
@@ -207,6 +207,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
   .mvl :global(.ico) { color: var(--forest); }
   .wroute { width: 100%; height: auto; border-radius: 10px; margin: 8px 0 2px; display: block; }
   .wvid { margin: 18px 0 8px; }
+  .wvid figcaption { margin-top: 8px; line-height: 1.6; }
+  .wvid .vt { display: block; color: var(--ink); font-size: 15px; }
   .wvid video { width: 100%; max-height: 70vh; border-radius: 14px; background: #000; display: block; }
   .wgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr)); gap: 8px; margin: 14px 0 6px; }
   /* 3 or 6 photos: three columns, so no photo is left alone on a row */
