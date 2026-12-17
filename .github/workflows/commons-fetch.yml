@@ -1,0 +1,35 @@
+# Download photos from Wikimedia Commons with author and licence, in three sizes, and open a pull request (Alex, 17.12).
+# Run by hand or by Claude: Actions → Commons photos → Run workflow, items "key=File_name.jpg; key2=Other.jpg".
+name: Commons photos
+on:
+  workflow_dispatch:
+    inputs:
+      items: { description: 'key=File_name.jpg; key2=Other.jpg', required: true }
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install --quiet pillow
+      - id: run
+        env: { ITEMS: '${{ inputs.items }}' }
+        run: node tools/images/commons-fetch.mjs | tee fetch.log
+      - if: steps.run.outputs.added != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ steps.run.outputs.summary }}
+        run: |
+          branch="photos-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "commons-photos bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add public/img src/data/images.json
+          git commit -m "Photos from Wikimedia Commons: $SUMMARY"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "תמונות מ-Wikimedia Commons: $SUMMARY" \
+            --body "$(printf 'תמונות חדשות עם צלם ורישיון.\n\n```\n%s\n```' "$(cat fetch.log)")"
