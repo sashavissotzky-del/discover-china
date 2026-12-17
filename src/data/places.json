@@ -205,7 +205,8 @@
    "tips": {
     "he": "כרטיס ¥25, רק בחשבון ה־WeChat הרשמי 雍和宫游客信众服务, כי המקדש לא מוכר כרטיסים דרך אתרים אחרים. פתוח 9:00–16:30, בקיץ עד 17:00. מטרו קווים 2 ו־5, תחנת Yonghegong.",
     "en": "Tickets ¥25, only through the official WeChat account 雍和宫游客信众服务; the temple sells through no other site. Open 9:00–16:30, until 17:00 in summer. Metro lines 2 and 5, Yonghegong station."
-   }
+   },
+   "img": "bj_lama"
   },
   {
    "name": "National Museum of China",
@@ -222,7 +223,8 @@
    "tips": {
     "he": "כניסה חינם בהזמנה מראש, עד 7 ימים לפני, באתר הרשמי או במיני־אפליקציה ב־WeChat. ההזמנות נפתחות כל יום ב־17:00. סגור בימי שני, חוץ מחגים. 9:00–17:00, כניסה אחרונה 16:00. ילדים עד גיל 14 נכנסים עם מבוגר שמזמין עבורם. מטרו קו 1, Tiananmen East, יציאה C. מתאים במיוחד ליום גשום או חם.",
     "en": "Free entry, booked up to 7 days ahead on the official site or WeChat mini-program; bookings open daily at 17:00. Closed on Mondays except holidays. 9:00–17:00, last entry 16:00. Children under 14 enter with an adult who books for them. Metro line 1, Tiananmen East, exit C. Good on a rainy or hot day."
-   }
+   },
+   "img": "bj_nm"
   },
   {
    "name": "Beihai Park",
@@ -239,7 +241,8 @@
    "tips": {
     "he": "סירה לארבעה: ¥120 לשעה בסירת פדלים, ¥180 בסירה חשמלית (2025). הגנים הפנימיים פתוחים 8:30–17:00 וסגורים בימי שני, והפארק עצמו פתוח מהבוקר המוקדם עד הערב. מטרו קו 6, Beihai North, יציאה D, כ־5 דקות הליכה לשער הצפוני.",
     "en": "A four-seat boat: ¥120 an hour by pedal, ¥180 electric (2025). The inner gardens open 8:30–17:00 and close on Mondays; the park itself is open from early morning to evening. Metro line 6, Beihai North, exit D, about 5 minutes' walk to the North Gate."
-   }
+   },
+   "img": "bj_bh"
   }
  ],
  "gz": [
