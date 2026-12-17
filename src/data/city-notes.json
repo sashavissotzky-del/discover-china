@@ -1,0 +1,241 @@
+{
+  "_about": "Short 'good to know' notes at the top of a city page (Alex, 17.12): a comparison table (cols + rows) and/or a paragraph (d). Texts in Alex's words, approved by her. Chongqing floors checked 17.12 against 重庆发布 (via cbgc.scol.com.cn/news/7487628): 11F on 沧白路, 1F on 嘉滨路.",
+  "ys": [
+    {
+      "t": {
+        "he": "נהר לי או נהר יולונג?",
+        "en": "The Li River or the Yulong River?"
+      },
+      "cols": [
+        {
+          "he": "נהר לי 漓江",
+          "en": "Li River 漓江"
+        },
+        {
+          "he": "נהר יולונג 遇龙河",
+          "en": "Yulong River 遇龙河"
+        }
+      ],
+      "rows": [
+        {
+          "k": {
+            "he": "מה עושים?",
+            "en": "What you do"
+          },
+          "v": [
+            {
+              "he": "שיט של כ־4 שעות בספינת נוסעים, ממזח באזור גווילין עד יאנגשואו",
+              "en": "A cruise of about 4 hours on a passenger boat, from a pier near Guilin to Yangshuo"
+            },
+            {
+              "he": "שיט קצר יותר על רפסודת במבוק קטנה, שאותה משיטים במוט",
+              "en": "A shorter ride on a small bamboo raft, punted with a pole"
+            }
+          ]
+        },
+        {
+          "k": {
+            "he": "מה רואים?",
+            "en": "What you see"
+          },
+          "v": [
+            {
+              "he": "נהר רחב ונוף פתוח של פסגות לאורך הדרך",
+              "en": "A wide river and open views of the peaks all the way"
+            },
+            {
+              "he": "נהר צר ושקט יותר, עם שדות, כפרים והרים קרובים",
+              "en": "A narrower, quieter river, with fields, villages and mountains close by"
+            }
+          ]
+        },
+        {
+          "k": {
+            "he": "איך משלבים?",
+            "en": "How to fit it in"
+          },
+          "v": [
+            {
+              "he": "ביום המעבר מגווילין ליאנגשואו",
+              "en": "On the day you move from Guilin to Yangshuo"
+            },
+            {
+              "he": "ביום נפרד ביאנגשואו, למשל עם רכיבה בין הכפרים",
+              "en": "On a separate day in Yangshuo, for example with a bike ride through the villages"
+            }
+          ]
+        }
+      ],
+      "d": {
+        "he": "שני נהרות, שתי חוויות. ביום המעבר מגווילין ליאנגשואו שטים על נהר לי בספינה, בין פסגות הקארסט. ביום אחר, כשכבר לנים ביאנגשואו, אפשר לשוט ברפסודת במבוק על נהר יולונג ולשלב רכיבה בין הכפרים.",
+        "en": "Two rivers, two experiences. On the day you move from Guilin to Yangshuo, you cruise the Li River between the karst peaks. On another day, once you're staying in Yangshuo, take a bamboo raft on the Yulong River and add a bike ride through the villages."
+      }
+    }
+  ],
+  "gl": [
+    {
+      "t": {
+        "he": "לישון בגווילין או ביאנגשואו?",
+        "en": "Sleep in Guilin or in Yangshuo?"
+      },
+      "d": {
+        "he": "בגווילין מספיק לילה אחד, לכל היותר שניים. את שאר הלילות, שניים או שלושה, עדיף לבלות ביאנגשואו וליהנות מהטבע. אם נשארים בגווילין יומיים, את היום השני כדאי להקדיש לטרסות האורז בלונגג׳י.",
+        "en": "One night in Guilin is enough, two at most. Spend the other nights, two or three, in Yangshuo and enjoy the countryside. If you stay two days in Guilin, give the second one to the Longji rice terraces."
+      }
+    },
+    {
+      "t": {
+        "he": "נהר לי או נהר יולונג?",
+        "en": "The Li River or the Yulong River?"
+      },
+      "cols": [
+        {
+          "he": "נהר לי 漓江",
+          "en": "Li River 漓江"
+        },
+        {
+          "he": "נהר יולונג 遇龙河",
+          "en": "Yulong River 遇龙河"
+        }
+      ],
+      "rows": [
+        {
+          "k": {
+            "he": "מה עושים?",
+            "en": "What you do"
+          },
+          "v": [
+            {
+              "he": "שיט של כ־4 שעות בספינת נוסעים, ממזח באזור גווילין עד יאנגשואו",
+              "en": "A cruise of about 4 hours on a passenger boat, from a pier near Guilin to Yangshuo"
+            },
+            {
+              "he": "שיט קצר יותר על רפסודת במבוק קטנה, שאותה משיטים במוט",
+              "en": "A shorter ride on a small bamboo raft, punted with a pole"
+            }
+          ]
+        },
+        {
+          "k": {
+            "he": "מה רואים?",
+            "en": "What you see"
+          },
+          "v": [
+            {
+              "he": "נהר רחב ונוף פתוח של פסגות לאורך הדרך",
+              "en": "A wide river and open views of the peaks all the way"
+            },
+            {
+              "he": "נהר צר ושקט יותר, עם שדות, כפרים והרים קרובים",
+              "en": "A narrower, quieter river, with fields, villages and mountains close by"
+            }
+          ]
+        },
+        {
+          "k": {
+            "he": "איך משלבים?",
+            "en": "How to fit it in"
+          },
+          "v": [
+            {
+              "he": "ביום המעבר מגווילין ליאנגשואו",
+              "en": "On the day you move from Guilin to Yangshuo"
+            },
+            {
+              "he": "ביום נפרד ביאנגשואו, למשל עם רכיבה בין הכפרים",
+              "en": "On a separate day in Yangshuo, for example with a bike ride through the villages"
+            }
+          ]
+        }
+      ],
+      "d": {
+        "he": "שני נהרות, שתי חוויות. ביום המעבר מגווילין ליאנגשואו שטים על נהר לי בספינה, בין פסגות הקארסט. ביום אחר, כשכבר לנים ביאנגשואו, אפשר לשוט ברפסודת במבוק על נהר יולונג ולשלב רכיבה בין הכפרים.",
+        "en": "Two rivers, two experiences. On the day you move from Guilin to Yangshuo, you cruise the Li River between the karst peaks. On another day, once you're staying in Yangshuo, take a bamboo raft on the Yulong River and add a bike ride through the villages."
+      }
+    }
+  ],
+  "ckg": [
+    {
+      "t": {
+        "he": "צ׳ונגצ׳ינג עם ילדים: קחו בחשבון את המדרגות",
+        "en": "Chongqing with children: plan for the stairs"
+      },
+      "d": {
+        "he": "בצ׳ונגצ׳ינג אפשר להיכנס לבניין ישר מהרחוב ולגלות שאתם בקומה ה־11. ככה זה בהונגיאדונג 洪崖洞: הכניסה מרחוב 沧白路, בצד של Jiefangbei, נמצאת בקומה 11, והכניסה מצד הנהר, ברחוב 嘉滨路, בקומה 1. זה גם מסביר למה הליכה שנראית קצרה במפה יכולה לכלול הרבה מדרגות. עם ילדים, כדאי לבחור קטע אחד של סמטאות ומדרגות ולשלב אחריו עצירה או הליכה נינוחה ליד הנהר. עם עגלה, בדקו מראש מאיזה רחוב נכנסים. אם כל מה שרוצים הוא לראות את הונגיאדונג מואר, אפשר להגיע ישר לצד הנהר ולראות אותו מלמטה.",
+        "en": "In Chongqing you can walk into a building straight from the street and find yourself on the 11th floor. That's Hongyadong 洪崖洞: the entrance from 沧白路, on the Jiefangbei side, is on floor 11, and the riverside entrance on 嘉滨路 is on floor 1. It also explains why a walk that looks short on the map can mean a lot of stairs. With children, pick one stretch of alleys and stairs and follow it with a break or an easy walk by the river. With a stroller, check in advance which street you enter from. If all you want is to see Hongyadong lit up, go straight to the riverside and look at it from below."
+      }
+    }
+  ],
+  "zjj": [
+    {
+      "t": {
+        "he": "ג׳אנגג׳יאג׳יה: שלושה מתחמים, שלוש חוויות",
+        "en": "Zhangjiajie: three areas, three experiences"
+      },
+      "cols": [
+        {
+          "he": "מה נמצא בו",
+          "en": "What's there"
+        },
+        {
+          "he": "מה זה אומר לתכנון",
+          "en": "What it means for planning"
+        }
+      ],
+      "rows": [
+        {
+          "k": {
+            "he": "פארק היער הלאומי 张家界国家森林公园",
+            "en": "National Forest Park 张家界国家森林公园"
+          },
+          "v": [
+            {
+              "he": "עמודי הסלע של הרי אווטאר ב־Yuanjiajie, מעלית Bailong, התצפיות של Tianzi Mountain ומסלולי עמק כמו Golden Whip Stream.",
+              "en": "The 'Avatar' pillars at Yuanjiajie, the Bailong Elevator, the Tianzi Mountain viewpoints and valley trails like Golden Whip Stream."
+            },
+            {
+              "he": "יום מלא לנקודות העיקריות, יומיים בקצב נוח יותר. עם ילדים כדאי להפריד בין יום תצפיות בגובה ליום רגוע יותר בעמק. גם עם שאטלים ומעלית יש הליכה, וזמני ההמתנה משפיעים על הקצב.",
+              "en": "A full day for the main sights, two at an easier pace. With children, split a day of high viewpoints from a calmer day in the valley. Even with shuttles and the elevator there is walking, and queues set the pace."
+            }
+          ]
+        },
+        {
+          "k": {
+            "he": "הר טיאנמן 天门山",
+            "en": "Tianmen Mountain 天门山"
+          },
+          "v": [
+            {
+              "he": "שער השמיים, הפתח הטבעי בסלע, ו־999 המדרגות. כאן גם הרכבל שיוצא מהעיר ושבילי הזכוכית לאורך המצוק.",
+              "en": "Heaven's Gate, the natural arch in the rock, and the 999 steps. Here too: the cable car from town and the glass walkways along the cliff."
+            },
+            {
+              "he": "כדאי לשמור לו יום משלו. אם 999 המדרגות הן שיקול, בדקו בהזמנה את חלופת הדרגנוע לשער השמיים ומה כלול בכרטיס. גם בלי המדרגות יש הליכה במתחם.",
+              "en": "Give it a day of its own. If the 999 steps are a concern, check the escalator option to Heaven's Gate and what the ticket includes. Even without the steps there is walking."
+            }
+          ]
+        },
+        {
+          "k": {
+            "he": "הגרנד קניון 张家界大峡谷",
+            "en": "Grand Canyon 张家界大峡谷"
+          },
+          "v": [
+            {
+              "he": "גשר הזכוכית המפורסם שחוצה את הקניון, ואפשר להוסיף הליכה בתוך הקניון.",
+              "en": "The famous glass bridge across the canyon, with an optional walk inside the canyon."
+            },
+            {
+              "he": "הזמן תלוי במה שבוחרים: ביקור ממוקד בגשר, או גם ההליכה בקניון. בדקו את המסלול המלא לפני שמוסיפים עוד אתר לאותו יום.",
+              "en": "Time depends on your choice: a short visit to the bridge, or the canyon walk too. Check the full route before adding another sight to the same day."
+            }
+          ]
+        }
+      ],
+      "d": {
+        "he": "את עמודי הסלע של הרי אווטאר תראו בפארק היער הלאומי, באזור וולינגיואן. את שער השמיים ו־999 המדרגות תמצאו בהר טיאנמן, שאליו יוצאים מהעיר ג׳אנגג׳יאג׳יה. גשר הזכוכית הגדול נמצא במתחם שלישי, בגרנד קניון. גם בטיאנמן יש שבילי זכוכית על המצוק, אז אם הגשר הגדול חשוב לכם, חפשו בהזמנה Zhangjiajie Grand Canyon Glass Bridge. בטיול עם ילדים כדאי להחליט מראש אם להקדיש את היום הנוסף לגשר ולקניון או לעוד יום בפארק היער.",
+        "en": "You'll see the 'Avatar' rock pillars in the National Forest Park, in the Wulingyuan area. Heaven's Gate and the 999 steps are on Tianmen Mountain, reached from Zhangjiajie city. The big glass bridge is in a third area, the Grand Canyon. Tianmen also has glass walkways on the cliff, so if the big bridge matters to you, search for Zhangjiajie Grand Canyon Glass Bridge when booking. With children, decide in advance whether the extra day goes to the bridge and canyon or to another day in the Forest Park."
+      }
+    }
+  ]
+}
