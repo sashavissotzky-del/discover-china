@@ -162,7 +162,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
         </figure>
       )}
       {w.photos && (
-        <div class="wgal">
+        <div class="wgal" style={w.photos.length % 5 && w.photos.length % 3 === 0 ? '--gc:3' : undefined}>
           {w.photos.map((k) => <img src={img(k, true).replace('_t.webp', '_m.webp')} alt="" loading="lazy" width="800" height="1000" />)}
         </div>
       )}
@@ -209,6 +209,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
   .wvid { margin: 18px 0 8px; }
   .wvid video { width: 100%; max-height: 70vh; border-radius: 14px; background: #000; display: block; }
   .wgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr)); gap: 8px; margin: 14px 0 6px; }
+  /* 3 or 6 photos: three columns, so no photo is left alone on a row */
+  @media (min-width: 600px) { .wgal[style*='--gc:3'] { grid-template-columns: repeat(3, 1fr); } }
   .wgal img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
   .wban { position: relative; }
   .wban img { width: 100%; height: clamp(180px, 36vw, 320px); object-fit: cover; display: block; }

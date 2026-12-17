@@ -570,5 +570,29 @@
   "sh_hs_g14": {
     "file": "img/site/sh_hs_g14.webp",
     "credit": "@|אלכס, 12.2024"
+  },
+  "sh_bund_g1": {
+    "file": "img/site/sh_bund_g1.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_bund_g2": {
+    "file": "img/site/sh_bund_g2.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_bund_g3": {
+    "file": "img/site/sh_bund_g3.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_bund_g4": {
+    "file": "img/site/sh_bund_g4.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_bund_g5": {
+    "file": "img/site/sh_bund_g5.webp",
+    "credit": "@|אלכס, 12.2026"
+  },
+  "sh_bund_g6": {
+    "file": "img/site/sh_bund_g6.webp",
+    "credit": "@|אלכס, 12.2026"
   }
 }
