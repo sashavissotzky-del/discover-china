@@ -58,7 +58,17 @@
               "en": "Arrived hungry? Pop up to floor 6 of Raffles City for a tasty Japanese hamburg steak and recharge before the walk. Good atmosphere and good food; it never disappoints."
             }
           }
-        ]
+        ],
+        "get": {
+          "t": {
+            "he": "רוצים להגיע ישר לרחוב? כך מגיעים במטרו",
+            "en": "Heading straight to the street? Here's how by metro"
+          },
+          "d": {
+            "he": "רדו בתחנת כיכר העם, ⁨People's Square⁩ ⁨人民广场⁩, וצאו דרך אחת מהיציאות 5, 6, 7 או 19. כולן מובילות ממש לתחילת המדרחוב של Nanjing Road.",
+            "en": "Get off at People's Square (人民广场) and leave by exit 5, 6, 7 or 19. They all bring you right to the start of the Nanjing Road pedestrian street."
+          }
+        }
       },
       {
         "n": "Nanjing Road East",

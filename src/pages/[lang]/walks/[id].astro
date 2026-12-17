@@ -16,7 +16,7 @@ import { km, walkMin, taxiMin } from '../../../lib/distance';
 
 type Food = { place: string; what: Text; q?: string }; // q: a branch-specific Amap search (e.g. one branch of a chain)
 type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
-type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; amap?: string; ic?: string; mv?: Text; q?: string; qc?: string; dh?: Text };
+type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; amap?: string; ic?: string; mv?: Text; q?: string; qc?: string; dh?: Text; get?: { t: Text; d: Text } };
 type Walk = { city: string; day?: string; kind?: string; sub?: Text; area?: { img: string; cap: Text }; photos?: string[]; video?: { src: string; poster: string; cap: Text; t?: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
 const W = walks as unknown as Record<string, Walk>;
 
@@ -101,6 +101,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
               </div>
             </div>
             <p class="wtx" set:html={zhRuby(tx(s.text, lang))} />
+            {s.get && (
+              <div class="wget"><Icon name="t_metro" size={18} /><div><b>{tx(s.get.t, lang)}</b><p set:html={zhRuby(tx(s.get.d, lang))} /></div></div>
+            )}
             {s.map && <img class="wroute" src={img(s.map).replace('.webp', '_m.webp')} srcset={`${img(s.map).replace('.webp', '_m.webp')} 800w, ${img(s.map)} 1438w`} sizes="(max-width: 899px) 90vw, 760px" alt="" loading="lazy" width="800" height="295" />}
             {(s.amap || s.q) && <p class="wam small"><a href={s.amap || am(s.q!, s.qc)} target="_blank" rel="noopener">Amap 高德</a></p>}
             {s.spots && (
@@ -251,6 +254,11 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
   .wspots img, .wspots .noimg { flex: none; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: var(--card); color: var(--forest); }
   .wspots .wf b { color: var(--ink); }
   .wspots .zh { font-weight: 400; font-size: 13px; }
+  /* How to get to the start (Alex, 17.12) */
+  .wget { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--sage-l); color: var(--forest); }
+  .wget > :global(svg) { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+  .wget b { display: block; margin-bottom: 2px; }
+  .wget p { margin: 0; line-height: 1.6; color: var(--ink); }
   .wfood { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
   .wfood li { display: flex; gap: 10px; align-items: center; background: var(--terra-l); border-radius: 12px; padding: 8px; }
   .wfood img, .wfood .noimg { flex: none; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; background: var(--card); color: var(--terra-ink); }
