@@ -14,7 +14,7 @@ import cities from '../../../data/cities.json';
 import settings from '../../../data/settings.json';
 import { km, walkMin, taxiMin } from '../../../lib/distance';
 
-type Food = { place: string; what: Text };
+type Food = { place: string; what: Text; q?: string }; // q: a branch-specific Amap search (e.g. one branch of a chain)
 type Spot = { n: string; z: string; place?: string; q?: string; img?: string; ic: string; what: Text };
 type Stop = { n: string; z: string; ll?: [number, number]; text: Text; food?: Food[]; spots?: Spot[]; img?: string; map?: string; amap?: string; ic?: string; mv?: Text; q?: string; qc?: string; dh?: Text };
 type Walk = { city: string; day?: string; kind?: string; sub?: Text; area?: { img: string; cap: Text }; photos?: string[]; video?: { src: string; poster: string; cap: Text }; img: string; title: Text; hook: Text; facts: Record<'start' | 'end' | 'dist' | 'time', Text>; stops: Stop[] };
@@ -123,9 +123,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
                   <li>
                     {p?.img ? <img src={img(p.img, true)} alt="" loading="lazy" width="320" height="213" /> : <span class="noimg" aria-hidden="true"><Icon name="c_cafe" size={20} /></span>}
                     <span class="wf">
-                      <b><bdi lang="en">{f.place.replace(/ · Korean$/, '').replace(/\s*\((Anfu Road|Bund|Guanxia)\)$/, '').replace(/ Anfu Road$/, '')}</bdi></b>
+                      <b><bdi lang="en">{f.place.replace(/ · Korean$/, '').replace(/\s*\((Anfu Road|Bund|Guanxia)\)$/, '').replace(/ Anfu Road$/, '').replace(/\s*\(hamburg steak\)$/, '')}</bdi></b>
                       <span>{nb(tx(f.what, lang))}</span>
-                      {p && <a class="small" href={am(p.mapQuery || `${p.zh} ${C.zh}`)} target="_blank" rel="noopener">Amap 高德</a>}
+                      {p && <a class="small" href={am(f.q || p.mapQuery || `${p.zh} ${C.zh}`)} target="_blank" rel="noopener">Amap 高德</a>}
                     </span>
                   </li>
                 ); })}
