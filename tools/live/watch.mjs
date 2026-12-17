@@ -77,9 +77,12 @@ for (const s of sources) {
   probe.push(`${s.id}: OK ${r.html.length}b, ${all.length} links, ${hits.length} notice-like` + (s.news && PROBE ? `\n    [head] ${r.html.slice(0, 220).replace(/\s+/g, ' ')}\n    [items] ${(r.html.match(/<item>/g) || []).length}` : '') + hits.slice(0, 12).map((h) => `\n    - ${h.t} → ${h.href}`).join(''));
   const prev = state[s.id];
   const seen = new Set(prev?.seen || []);
-  // First successful read of a source: remember what is there, report nothing (old notices are not news)
-  const fresh = prev ? hits.filter((h) => !seen.has(h.key)) : [];
-  if (fresh.length) rows.fresh.push(`**${s.id}** · ${s.places.join(', ')} (${s.city})` + fresh.slice(0, 8).map((h) => `\n  - [${h.t}](${h.href})`).join(''));
+  // First successful read of a source: a news search only returns the last NEWS_DAYS days, so report all of it, marked
+  // as a first check (17.12: the Taiping cable-car closure, announced 3.12, was swallowed when the source was added on 16.12).
+  // A page source has undated links, so its first read is only remembered.
+  const first = !prev;
+  const fresh = prev ? hits.filter((h) => !seen.has(h.key)) : (s.news ? hits : []);
+  if (fresh.length) rows.fresh.push(`**${s.id}** · ${s.places.join(', ')} (${s.city})${first ? ' · בדיקה ראשונה: הודעות מהשבועות האחרונים' : ''}` + fresh.slice(0, 8).map((h) => `\n  - [${h.t}](${h.href})`).join(''));
   else rows.quiet.push(s.id);
   state[s.id] = { seen: [...new Set([...hits.map((h) => h.key), ...seen])].slice(0, 400), ok: today };
 }

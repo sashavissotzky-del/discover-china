@@ -247,6 +247,14 @@
       "news": "太平索道"
     },
     {
+      "id": "n-hs-donghai",
+      "city": "hs",
+      "places": [
+        "Huangshan · Donghai Cableway 东海索道"
+      ],
+      "news": "东海索道"
+    },
+    {
       "id": "n-hs-cable",
       "city": "hs",
       "places": [
