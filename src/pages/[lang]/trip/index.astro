@@ -103,6 +103,7 @@ import { routeName } from '../../../lib/routes';
     <div class="mtabs" role="tablist">
       <button type="button" role="tab" data-tab="route" aria-selected="true">{t(lang, 'bk.tabRoute')}</button>
       <button type="button" role="tab" data-tab="book" aria-selected="false">{t(lang, 'bk.tabBook')} <span class="bkbadge" id="bkBadge" hidden></span></button>
+      <button type="button" class="tocal" id="toCal" hidden>{t(lang, 'cal.jump')}</button>
     </div>
     <div id="bookPanel" hidden>
       <p class="card bknodate" id="bkNoDate" hidden>
@@ -340,6 +341,7 @@ import { routeName } from '../../../lib/routes';
 
     // Calendar
     $('calCard').hidden = start == null;
+    $('toCal').hidden = start == null;
     if (start == null) return;
     const end = addDays(start, total);
     const dayCity = new Map<string, { c: string; i: number }>();
@@ -361,7 +363,8 @@ import { routeName } from '../../../lib/routes';
       const title = [dc ? D.cities[dc.c].local : '', ...hs.map((h) => h.t)].filter(Boolean).join(' · ');
       const showMonth = t === from || dd === 1;
       const inTrip = dc || key === iso(end);
-      cells += `<i class="${cls}"${style}${title ? ` title="${esc(title)}"` : ''}${inTrip ? ` data-k="${key}" role="button" tabindex="0"` : ''}>${showMonth ? `<small>${mShort(t)}</small>` : ''}${dd}</i>`;
+      const first = dc && spans[dc.i].a === t; // first day of each city: its name under the date, so the colours read without the legend (17.12)
+      cells += `<i class="${cls}${first ? ' cfirst' : ''}"${style}${title ? ` title="${esc(title)}"` : ''}${inTrip ? ` data-k="${key}" role="button" tabindex="0"` : ''}>${showMonth ? `<small>${mShort(t)}</small>` : ''}${dd}${first ? `<em>${esc(D.cities[dc.c].local)}</em>` : ''}</i>`;
     }
     $('cals').innerHTML = `<div class="cal"><div class="wd">${WD.map((w) => `<b>${w}</b>`).join('')}</div><div class="days">${cells}</div></div><div class="calday" id="calDay" hidden></div>`;
     // A day of the trip, at a click: where you are, what the day is about, where you sleep, and a link to that day
@@ -372,7 +375,8 @@ import { routeName } from '../../../lib/routes';
       if (!dc) { box.innerHTML = `<p>${head}</p><p>${esc(C2.dFly)}</p>`; box.hidden = false; return; }
       const s = spans[dc.i], n = Math.round((t - s.a!) / 86400000), list = D.daySum[dc.c] || [], day = list[n];
       const name = `<bdi>${esc(D.cities[dc.c].local)}</bdi>`;
-      box.innerHTML = `<p>${head} · ${C2.dIn.replace('{c}', name).replace('{n}', String(n + 1))}</p>
+      const tripDay = Math.round((t - start) / 86400000) + 1; // day of the whole trip next to the day in this city (17.12)
+      box.innerHTML = `<p>${head} · ${C2.dTrip.replace('{n}', String(tripDay))} · ${n === 0 ? C2.dArr.replace('{c}', name) : C2.dIn.replace('{c}', name).replace('{n}', String(n + 1))}</p>
         <p class="cdl">${day ? esc(day[1]) : esc(C2.dFree)}</p>
         <p class="small muted">${C2.dSleep.replace('{c}', name)}</p>
         <a class="btnp" href="/${D.lang}/trip/${dc.c}/${day ? '#' + day[0] : ''}">${day ? (day[2] ? C2.dGoMap : C2.dGo) : C2.dGoCity} ${D.txt.fwd}</a>`;
@@ -878,6 +882,8 @@ import { routeName } from '../../../lib/routes';
     history.replaceState(null, '', tab === 'book' ? '#book' : location.pathname);
   };
   document.querySelectorAll<HTMLElement>('.mtabs [data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab!)));
+  // "To the calendar": back to the route tab and down to the calendar
+  $('toCal').addEventListener('click', () => { showTab('route'); requestAnimationFrame(() => $('calCard').scrollIntoView({ behavior: 'smooth', block: 'start' })); });
   render();
   renderBook();
   if (location.hash === '#book') showTab('book');
@@ -1000,6 +1006,10 @@ import { routeName } from '../../../lib/routes';
   .mtabs { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; background: var(--bg); padding: 6px 0; margin-bottom: 8px; }
   .mtabs button { flex: 1; min-height: 44px; border: 0; border-radius: 12px; background: var(--card); box-shadow: var(--shadow); font: 700 15px var(--f-body); color: var(--muted); cursor: pointer; }
   .mtabs button[aria-selected='true'] { background: var(--forest); color: var(--on-forest); }
+  #calCard { scroll-margin-top: 72px; }
+  .mtabs .tocal { flex: none; padding: 0 14px; background: none; box-shadow: inset 0 0 0 1.5px var(--forest); color: var(--forest); font-size: 14px; }
+  .cals :global(.days i em) { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 10px var(--f-body); font-style: normal; padding: 0 2px; }
+  .cals :global(.days i) { min-width: 0; }
   .bkbadge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--terra-solid); color: #fff; font-size: 12px; margin-inline-start: 4px; }
   .bknodate { padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
   .bknodate input { font: inherit; padding: 6px 10px; border: 1px solid var(--sage); border-radius: 10px; background: var(--card); color: var(--ink); }
