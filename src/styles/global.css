@@ -73,3 +73,7 @@ img { max-width: 100%; display: block; }
 /* Pinyin under Chinese names (src/lib/py.ts): same font as the site, aligned with the Chinese above it */
 .zh .py, .py { font-family: var(--f-body); font-style: normal; font-weight: 400; letter-spacing: .01em; }
 [dir="rtl"] p.zh .py, [dir="rtl"] .zhl .py { text-align: right; }
+
+/* Pinyin under every run of Chinese characters, added to all pages after the build (tools/pinyin-dist.mjs; Alex, 17.12) */
+ruby.zr { ruby-position: under; ruby-align: center; white-space: nowrap; }
+ruby.zr rt { font-size: 0.62em; font-weight: 400; color: inherit; opacity: 0.75; letter-spacing: 0; }
