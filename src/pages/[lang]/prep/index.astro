@@ -103,6 +103,36 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
     </div>
   </section>
 
+  <!-- In China itself (18.12): landing, internet, taxis, paying, trains, power banks. Content: prep.json → ground -->
+  <section class="card blk" id="ground">
+    <h2><T v={P.ground.title} lang={lang} /></h2>
+    <T v={P.ground.sub} lang={lang} as="p" class="small muted" />
+    <div class="grid2">
+      {P.ground.items.map((g: any) => (
+        <article class="item" id={`g-${g.id}`}>
+          <div class="ihead">
+            <span class="ibadge" style={`--ib:${g.bg}`}><Icon name={g.icon} size={26} /></span>
+            <div>
+              <h3><T v={g.title} lang={lang} /></h3>
+              <T v={g.line} lang={lang} as="p" class="when small" />
+            </div>
+          </div>
+          <details class="more">
+            <summary>{t(lang, 'prep.explain')}<i class="chev" aria-hidden="true"></i></summary>
+            <ul class="glist">{g.body.map((b: Text) => <T v={b} lang={lang} as="li" />)}</ul>
+            <p class="small muted">{src(g.sources).map((x, i) => <>{i > 0 && ' · '}<a href={x.u} target="_blank" rel="noopener">{x.t}</a></>)} · {checked(P.ground.checked)}</p>
+          </details>
+          {g.done && <label class="tick"><input type="checkbox" data-k={`gnd_${g.id}`} /> <T v={g.done} lang={lang} /></label>}
+        </article>
+      ))}
+    </div>
+    <details class="gmore">
+      <summary><T v={P.ground.more.title} lang={lang} /><i class="chev" aria-hidden="true"></i></summary>
+      <ul class="slist">{P.ground.more.items.map((m: any) => <li><b><T v={m.k} lang={lang} />:</b> <T v={m.t} lang={lang} /></li>)}</ul>
+      <p class="small muted">{src(P.ground.more.sources).map((x, i) => <>{i > 0 && ' · '}<a href={x.u} target="_blank" rel="noopener">{x.t}</a></>)} · {checked(P.ground.checked)}</p>
+    </details>
+  </section>
+
   <details class="card blk season">
     <summary><span><h2><T v={P.season.title} lang={lang} /></h2><T v={P.season.sub} lang={lang} as="span" class="small muted" /></span><i class="chev" aria-hidden="true"></i></summary>
     <ul class="slist">
@@ -212,5 +242,11 @@ const src = (list: { t: Text; u: string }[]) => list.map((s) => ({ t: tx(s.t, la
   .slist { margin: 14px 0 0; padding-inline-start: 18px; display: grid; gap: 10px; }
   .btnp { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--forest); color: var(--on-forest); font-weight: 700; text-decoration: none; margin-top: 10px; }
   .local { margin-top: 8px; }
+  .glist { margin: 8px 0 0; padding-inline-start: 18px; display: grid; gap: 6px; font-size: 15px; }
+  .glist + p { margin-top: 10px; }
+  .gmore { margin-top: 14px; border-top: 1px solid var(--sage-l); padding-top: 12px; }
+  .gmore > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; min-height: 40px; }
+  .gmore > summary::-webkit-details-marker { display: none; }
+  .gmore p a { color: inherit; }
   .phase { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--terra-ink); }
 </style>

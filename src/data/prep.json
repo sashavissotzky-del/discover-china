@@ -329,5 +329,387 @@
         }
       }
     ]
+  },
+  "ground": {
+    "title": {
+      "he": "בסין עצמה: מהנחיתה ועד הרכבת",
+      "en": "In China: from landing to the train"
+    },
+    "sub": {
+      "he": "מה עושים מהרגע שנוחתים: אינטרנט, מוניות, תשלום ורכבות.",
+      "en": "What to do from the moment you land: internet, taxis, paying and trains."
+    },
+    "checked": "18.12.2026",
+    "items": [
+      {
+        "id": "land",
+        "icon": "t_plane",
+        "bg": "var(--forest)",
+        "title": {
+          "he": "נוחתים",
+          "en": "Landing"
+        },
+        "line": {
+          "he": "תשלום בטלפון, ומהשדה לעיר",
+          "en": "Paying by phone, and from the airport into town"
+        },
+        "body": [
+          {
+            "he": "אם Alipay מוכן בטלפון, תוכלו לצאת משדה התעופה גם בלי מזומן.",
+            "en": "If Alipay is set up on your phone, you can leave the airport without any cash."
+          },
+          {
+            "he": "בשנגחאי, משדה התעופה פודונג, הדרך הזולה לעיר היא מטרו קו 2. הנסיעה עד People's Square נמשכת כשעה ועולה כ־7 יואן.",
+            "en": "In Shanghai, from Pudong Airport, the cheapest way into town is Metro Line 2. The ride to People's Square takes about an hour and costs about ¥7."
+          },
+          {
+            "he": "הדרך המהירה היא רכבת ה־Maglev, שמגיעה ל־Longyang Road בתוך כ־8 דקות ועולה כ־50 יואן. משם ממשיכים בקו 2.",
+            "en": "The fastest way is the Maglev, which reaches Longyang Road in about 8 minutes for about ¥50. From there you continue on Line 2."
+          },
+          {
+            "he": "מונית כדאי לקחת רק מהתור הרשמי, והיא נוסעת לפי מונה. הנסיעה למרכז העיר עולה בדרך כלל בין 140 ל־200 יואן.",
+            "en": "Take a taxi only from the official queue; it runs on the meter. A ride to the city centre usually costs about ¥140–200."
+          },
+          {
+            "he": "אם אתם מגיעים עם ילדים או עם הרבה מזוודות, מונית או הסעה שהוזמנה מראש יהיו נוחות יותר.",
+            "en": "If you arrive with children or a lot of luggage, a taxi or a pre-booked transfer is easier."
+          }
+        ],
+        "sources": [
+          {
+            "t": {
+              "he": "עיריית שנגחאי: תחבורה משדות התעופה",
+              "en": "Shanghai government: airport transport"
+            },
+            "u": "https://english.shanghai.gov.cn/en-Transportation/20231214/649e06ea38f74aaeb573fa2debbe97d3.html"
+          },
+          {
+            "t": {
+              "he": "מחירי מונית מפודונג (chinafortravelers, 2026)",
+              "en": "Taxi fares from Pudong (chinafortravelers, 2026)"
+            },
+            "u": "https://chinafortravelers.com/guides/pvg-airport-guide/"
+          }
+        ]
+      },
+      {
+        "id": "net",
+        "icon": "globe",
+        "bg": "#3E6A8A",
+        "title": {
+          "he": "אינטרנט",
+          "en": "Internet"
+        },
+        "line": {
+          "he": "eSIM לטיולים: WhatsApp ו־Google בלי VPN",
+          "en": "A travel eSIM: WhatsApp and Google without a VPN"
+        },
+        "body": [
+          {
+            "he": "חשוב לדעת שבסין, כשמתחברים לרשת Wi-Fi מקומית או משתמשים בכרטיס SIM סיני, אפליקציות ושירותים כמו WhatsApp, Google, Instagram ו־YouTube חסומים.",
+            "en": "On Chinese networks, Wi‑Fi and Chinese SIM cards, Google, WhatsApp, Instagram and YouTube are blocked."
+          },
+          {
+            "he": "אם אתם מגיעים לסין לטיול קצר, הפתרון הפשוט והנוח ביותר הוא לרכוש eSIM לטיולים. אפשר לרכוש ולהתקין אותו עוד בארץ ולהפעיל אותו עם הנחיתה בסין. רוב חבילות ה־eSIM לטיולים מנתבות את הגלישה דרך מדינה אחרת, כך שתוכלו להמשיך להשתמש ב־WhatsApp וב־Google ללא צורך ב־VPN.",
+            "en": "Simplest for a short trip: a travel eSIM. Buy and install it at home and switch it on when you land. Most travel eSIMs route your data through another country, so WhatsApp and Google work without a VPN."
+          },
+          {
+            "he": "שימו לב, זה עובד רק כשאתם גולשים באמצעות חבילת הגלישה שלכם. ברגע שתתחברו לרשת ה־Wi-Fi של המלון, האפליקציות הללו שוב יהיו חסומות.",
+            "en": "This works only on the plan's mobile data. On hotel Wi‑Fi the apps are blocked again."
+          },
+          {
+            "he": "לא כל חבילות ה־eSIM עובדות באותה צורה, לכן לפני הרכישה חשוב לוודא שהספק מציין במפורש שניתן להשתמש ב־Google וב־WhatsApp בסין.",
+            "en": "Not every eSIM works this way. Check that the provider's page says Google and WhatsApp work in China."
+          },
+          {
+            "he": "גם חבילת גלישה לחו״ל דרך חברת הסלולר שלכם בארץ עובדת בדרך כלל באותה צורה. מומלץ לבדוק זאת מול חברת הסלולר לפני הטיסה.",
+            "en": "Roaming from home often works the same way. Ask your mobile provider before you fly."
+          },
+          {
+            "he": "לפני שאתם רוכשים eSIM, ודאו שהטלפון שלכם תומך בטכנולוגיה הזו ופתוח לשימוש בכל רשתות הסלולר.",
+            "en": "Your phone needs to support eSIM and be unlocked."
+          }
+        ],
+        "sources": [
+          {
+            "t": {
+              "he": "eSIM בסין (Trip.com, 2026)",
+              "en": "eSIM in China (Trip.com, 2026)"
+            },
+            "u": "https://www.trip.com/guide/info/does-esim-work-in-china.html"
+          }
+        ],
+        "done": {
+          "he": "eSIM מותקן",
+          "en": "eSIM installed"
+        }
+      },
+      {
+        "id": "taxi",
+        "icon": "t_taxi",
+        "bg": "#C9832B",
+        "title": {
+          "he": "מוניות ו־DiDi",
+          "en": "Taxis and DiDi"
+        },
+        "line": {
+          "he": "המחיר מוצג מראש, בלי לדבר סינית",
+          "en": "The price shows up front, no Chinese needed"
+        },
+        "body": [
+          {
+            "he": "DiDi הוא ה־Uber של סין. לאפליקציה יש גרסה באנגלית, אפשר להירשם עם מספר טלפון מחו״ל ולשלם בכרטיס אשראי.",
+            "en": "DiDi is China's Uber. The app works in English, you sign up with a foreign phone number and pay by credit card."
+          },
+          {
+            "he": "אם אינכם רוצים להוריד אפליקציה נוספת, תוכלו לחפש את DiDi בתוך Alipay ולהזמין נסיעה משם.",
+            "en": "Without another app: search for DiDi inside Alipay and book from there."
+          },
+          {
+            "he": "כדאי להכין את שתי הדרכים עוד לפני הטיסה, כך שתמיד תהיה לכם דרך גיבוי.",
+            "en": "Set up both before you fly, so you have a backup."
+          },
+          {
+            "he": "המחיר מוצג לפני שמאשרים את הנסיעה, והנהג רואה את היעד במפה, כך שאין צורך לדבר סינית.",
+            "en": "You see the price before you confirm, and the driver sees the destination on the map."
+          },
+          {
+            "he": "מונית שעוצרים ברחוב נוסעת לפי מונה. את היעד בסינית תוכלו להראות לנהג בכפתור ״להראות לנהג״ שבתוכנית היומית.",
+            "en": "A street taxi runs on the meter. Show the driver the destination in Chinese with the ‘Show the driver’ button in the day plan."
+          },
+          {
+            "he": "בשדות תעופה ובתחנות רכבת, כדאי לקחת מונית רק מהתור הרשמי.",
+            "en": "At airports and train stations, take a taxi only from the official queue."
+          }
+        ],
+        "sources": [
+          {
+            "t": {
+              "he": "DiDi לזרים (Trip.com, 2026)",
+              "en": "DiDi for foreigners (Trip.com, 2026)"
+            },
+            "u": "https://www.trip.com/guide/transport/how-to-use-didi-in-china.html"
+          }
+        ],
+        "done": {
+          "he": "DiDi מוכן",
+          "en": "DiDi set up"
+        }
+      },
+      {
+        "id": "pay",
+        "icon": "wallet",
+        "bg": "#2F7D5B",
+        "title": {
+          "he": "תשלום",
+          "en": "Paying"
+        },
+        "line": {
+          "he": "משלמים ב־Alipay, ומזומן כמעט לא צריך",
+          "en": "Pay with Alipay; you hardly need cash"
+        },
+        "body": [
+          {
+            "he": "הדרך הנוחה ביותר לשלם בסין היא באמצעות Alipay. כמעט בכל מקום, אפילו בדוכני רחוב קטנים, משלמים באמצעות סריקת קוד בטלפון.",
+            "en": "Alipay is the easiest way to pay. Almost everywhere in China you pay by scanning a code with your phone, even at a small stall."
+          },
+          {
+            "he": "אין צורך להסתובב עם הרבה מזומן, ולעיתים אפשר להסתדר גם בלעדיו.",
+            "en": "You don't need much cash, and sometimes none at all."
+          },
+          {
+            "he": "גם בתחבורה הציבורית אפשר לשלם דרך Alipay. בשנגחאי, למשל, נכנסים ל־Transport, בוחרים את העיר וסורקים את הקוד בשער הכניסה למטרו או בעלייה לאוטובוס.",
+            "en": "On the metro and buses too: in Shanghai, for example, open Transport in Alipay, choose the city and scan the code at the gate."
+          },
+          {
+            "he": "אם תרצו להחזיק מעט מזומן לגיבוי, תוכלו למשוך אותו בכספומט הנושא את הלוגו של כרטיס האשראי שלכם. בחלק מהכספומטים ניתן למשוך עד 3,000 יואן בכל משיכה, בכפוף למגבלות ולעמלות של הבנק שלכם.",
+            "en": "For a little backup cash, withdraw at an ATM showing your card's logo. Some ATMs allow up to ¥3,000 per withdrawal, subject to your own bank's limits and fees."
+          },
+          {
+            "he": "תשלום ישיר בכרטיס אשראי בינלאומי מתאפשר בדרך כלל במלונות ובאתרי התיירות הגדולים, אך בחנויות קטנות לרוב לא.",
+            "en": "Paying by card directly works at hotels and major sights, but usually not in small shops."
+          },
+          {
+            "he": "לפני הנסיעה, מומלץ לעדכן את הבנק שאתם נוסעים לסין, כדי להימנע מחסימת כרטיס האשראי, גם בעת ביצוע תשלומים דרך Alipay.",
+            "en": "Tell your bank you'll be in China so your card isn't blocked, including for payments through Alipay."
+          }
+        ],
+        "sources": [
+          {
+            "t": {
+              "he": "אמצעי תשלום לזרים (עיריית שנגחאי, לפי הבנק המרכזי, 2026)",
+              "en": "Payment methods for foreigners (Shanghai government, from the central bank, 2026)"
+            },
+            "u": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260805/3308054bcf00430b964929a991e0e9a4.html"
+          },
+          {
+            "t": {
+              "he": "מטרו בשנגחאי (עיריית שנגחאי)",
+              "en": "Shanghai metro (Shanghai government)"
+            },
+            "u": "https://english.shanghai.gov.cn/en-TravelYourWay/20251010/6f1beb560360472b8edaffd6187f4988.html"
+          }
+        ],
+        "done": {
+          "he": "הודעתי לבנק",
+          "en": "Bank told"
+        }
+      },
+      {
+        "id": "train",
+        "icon": "t_train",
+        "bg": "#7A4E8A",
+        "title": {
+          "he": "רכבות",
+          "en": "Trains"
+        },
+        "line": {
+          "he": "הדרכון הוא הכרטיס",
+          "en": "Your passport is your ticket"
+        },
+        "body": [
+          {
+            "he": "בסין אין כרטיס רכבת מנייר. מזמינים באתר או באפליקציה של 12306 באנגלית, או ב־Trip.com, ועוברים בשער עם הדרכון.",
+            "en": "There's no paper ticket. Book on the 12306 site or app in English, or on Trip.com, and go through the gate with your passport."
+          },
+          {
+            "he": "חשוב להזמין עם הדרכון שאיתו אתם טסים. לדרכון שחודש יש מספר חדש, וההזמנה הישנה לא תתאים בשער.",
+            "en": "Book with the passport you'll travel with. A renewed passport has a new number, and the old booking won't match at the gate."
+          },
+          {
+            "he": "כדאי לבדוק היטב את שם התחנה. בהרבה ערים יש כמה תחנות רחוקות זו מזו, למשל Shanghai ו־Shanghai Hongqiao.",
+            "en": "Check the station name. Many cities have several stations far apart, such as Shanghai and Shanghai Hongqiao."
+          },
+          {
+            "he": "מומלץ להגיע בין 45 ל־60 דקות לפני היציאה, ועם ילדים או מזוודות כשעה. בכניסה לתחנה יש בדיקת דרכון ובידוק ביטחוני.",
+            "en": "Arrive 45–60 minutes early, or an hour with children or luggage. There's a passport check and a security check at the entrance."
+          },
+          {
+            "he": "אם הקורא האוטומטי לא מזהה את הדרכון, אפשר לעבור בשער שבו עומד נציג.",
+            "en": "If the automatic reader doesn't read your passport, use the staffed gate."
+          },
+          {
+            "he": "השער נסגר כחמש דקות לפני היציאה, והרכבות יוצאות בזמן.",
+            "en": "The gate closes about five minutes before departure, and trains leave on time."
+          }
+        ],
+        "sources": [
+          {
+            "t": {
+              "he": "רכבות לזרים (ממשלת צ׳ונגצ׳ינג, 2026)",
+              "en": "Trains for foreigners (Chongqing government, 2026)"
+            },
+            "u": "https://english.cq.gov.cn/services/liveinchongqing/Transport/202606/t20260608_15737784.html"
+          },
+          {
+            "t": {
+              "he": "כרטיסי רכבת (ממשלת בייג׳ינג)",
+              "en": "Train tickets (Beijing government)"
+            },
+            "u": "https://english.beijing.gov.cn/livinginbeijing/transportation/railway/202512/t20251226_4364929.html"
+          }
+        ]
+      },
+      {
+        "id": "pbank",
+        "icon": "i_warn",
+        "bg": "#B3452E",
+        "title": {
+          "he": "סוללה ניידת בטיסות פנים",
+          "en": "Power banks on domestic flights"
+        },
+        "line": {
+          "he": "רק עם סימון 3C",
+          "en": "Only with a 3C mark"
+        },
+        "body": [
+          {
+            "he": "מאז 28 ביוני 2025, מותר לעלות לטיסת פנים בסין רק עם סוללה ניידת שיש עליה סימון 3C (CCC) ברור.",
+            "en": "Since 28 June 2025, power banks are allowed on domestic flights in China only with a clear 3C (CCC) mark."
+          },
+          {
+            "he": "לסוללות שנקנו מחוץ לסין בדרך כלל אין את הסימון, והן עלולות להילקח בבידוק הביטחוני.",
+            "en": "Power banks bought outside China usually lack the mark and may be taken at security."
+          },
+          {
+            "he": "אם בטיול שלכם יש טיסת פנים, כדאי לקנות סוללה ניידת בסין.",
+            "en": "If your trip includes a domestic flight, buy a power bank in China."
+          }
+        ],
+        "sources": [
+          {
+            "t": {
+              "he": "עיריית בייג׳ינג, 28.6.2025",
+              "en": "Beijing government, 28 June 2025"
+            },
+            "u": "https://english.beijing.gov.cn/latest/news/202506/t20250628_4131163.html"
+          }
+        ]
+      }
+    ],
+    "more": {
+      "title": {
+        "he": "עוד דברים שכדאי לדעת",
+        "en": "A few more things"
+      },
+      "items": [
+        {
+          "k": {
+            "he": "חירום",
+            "en": "Emergencies"
+          },
+          "t": {
+            "he": "משטרה 110, כיבוי אש 119 ואמבולנס 120. השיחות בחינם, ובשנגחאי מוקד 110 עונה גם באנגלית.",
+            "en": "Police 110, fire 119, ambulance 120, free to call. In Shanghai the 110 line also answers in English."
+          }
+        },
+        {
+          "k": {
+            "he": "חשמל",
+            "en": "Electricity"
+          },
+          "t": {
+            "he": "המתח בסין הוא 220 וולט, והשקעים מסוג A ו־I, ולעיתים גם C. רוב המטענים של טלפונים ומחשבים יעבדו, וצריך רק מתאם לשקע.",
+            "en": "220 volts. Sockets of type A and I, sometimes C. Most phone and laptop chargers work; you only need a plug adapter."
+          }
+        },
+        {
+          "k": {
+            "he": "מים",
+            "en": "Water"
+          },
+          "t": {
+            "he": "כדאי לשתות מים מבקבוק ולא מהברז.",
+            "en": "Drink bottled water, not tap water."
+          }
+        },
+        {
+          "k": {
+            "he": "טיפ",
+            "en": "Tipping"
+          },
+          "t": {
+            "he": "בסין לא נהוג לתת טיפ, לא במסעדות ולא במוניות.",
+            "en": "There's no tipping in China, in restaurants or taxis."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "t": {
+            "he": "מספרי חירום (עיריית שנגחאי)",
+            "en": "Emergency numbers (Shanghai government)"
+          },
+          "u": "https://english.shanghai.gov.cn/en-EmergencyNumbers/20241210/cbc5280b9f96440a93234bfc5e0c1023.html"
+        },
+        {
+          "t": {
+            "he": "CIA World Factbook: חשמל ומים",
+            "en": "CIA World Factbook: electricity and water"
+          },
+          "u": "https://www.cia.gov/the-world-factbook/about/archives/2024/static/b355129f158551f6182f5a4dc9896b29/CH-travel-facts.pdf"
+        }
+      ]
+    }
   }
 }
