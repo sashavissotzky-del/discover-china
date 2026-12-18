@@ -320,7 +320,7 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
                     <span class="fromh small" hidden></span>
                     {pr?.closedMonday && <span class="ctag">{t(lang, 'warn.tag')}</span>}
                     {win && <span class="ctag" data-wint hidden>{t(lang, 'dest.winter')}</span>}
-                    {!s.hotel && alertsFor(id, s.n).map((a) => <span class="ctag atag" {...attrs(a)}>{pick(a.short, lang)}</span>)}
+                    {!s.hotel && alertsFor(id, s.n).map((a) => <a class="ctag atag" href={`#alert-${a.id}`} {...attrs(a)}>{pick(a.short, lang)} · {t(lang, 'alert.instead')}</a>)}
                   </span>
                   <i class="chev" aria-hidden="true"></i>
                 </summary>
@@ -820,6 +820,8 @@ import CitySwitch from '../../../../components/CitySwitch.astro';
   .dtab.warn[aria-selected='true']::after { color: inherit; }
   .dwarn { margin: 0 0 12px; background: var(--terra-solid); color: #fff; padding: 10px 12px; border-radius: 10px; display: grid; gap: 2px; }
   .atag[hidden] { display: none; }
+  a.atag { text-decoration: none; }
+  a.atag:hover { text-decoration: underline; }
   .ctag { justify-self: start; font-size: 11px; font-weight: 700; color: var(--terra-ink); background: var(--terra-l); padding: 1px 8px; border-radius: 999px; }
   .notin { margin: 0 0 8px; background: var(--terra-l); color: var(--terra-ink); padding: 6px 10px; border-radius: 8px; font-weight: 700; }
   .dtitle { font-size: 20px; }
