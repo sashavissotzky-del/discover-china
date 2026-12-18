@@ -57,11 +57,11 @@
         "en": "West Sea Grand Canyon, Tiandu and Lotus peaks closed for winter"
       },
       "text": {
-        "he": "מ־1 בדצמבר 2026 הקניון המערבי (⁨西⁠海⁠大⁠峡⁠谷⁩) ופסגת ⁨天⁠都⁠峰⁩ סגורים לתחזוקת חורף, וגם האזור של השער המערבי והרכבל של הקניון. פסגת הלוטוס (⁨莲⁠花⁠峰⁩) ממשיכה להיות סגורה. הפתיחה תפורסם בהודעה חדשה. מה עושים במקום: ההר עצמו פתוח, והרכבלים ⁨Yungu⁩, ⁨Yuping⁩ ו־⁨Donghai⁩ (⁨东⁠海⁠索⁠道⁩, מהשער המזרחי) פועלים. רכבל ⁨Taiping⁩ סגור לתחזוקה עד 29 בדצמבר. אפשר ללכת לפסגת ⁨始⁠信⁠峰⁩, ל־⁨光⁠明⁠顶⁩ ולעץ ⁨迎⁠客⁠松⁩.",
-        "en": "From 1 December 2026 the West Sea Grand Canyon (西⁠海⁠大⁠峡⁠谷) and Tiandu Peak (天⁠都⁠峰) are closed for winter maintenance, along with the West Gate area and the canyon's sightseeing railway. Lotus Peak (莲⁠花⁠峰) stays closed. Reopening will be announced. What to do instead: the mountain itself is open and the Yungu, Yuping and Donghai (东⁠海⁠索⁠道, from the East Gate) cable cars run. The Taiping cable car is closed for maintenance until 29 December. You can walk to Shixin Peak (始⁠信⁠峰), Bright Summit (光⁠明⁠顶) and the Welcoming Pine (迎⁠客⁠松)."
+        "he": "מ־1 בדצמבר 2026 הקניון המערבי (⁨西⁠海⁠大⁠峡⁠谷⁩) ופסגת ⁨天⁠都⁠峰⁩ סגורים לתחזוקת חורף, וגם האזור של השער המערבי והרכבל של הקניון. פסגת הלוטוס (⁨莲⁠花⁠峰⁩) ממשיכה להיות סגורה. הפתיחה תפורסם בהודעה חדשה. מה עושים במקום: ההר עצמו פתוח, והרכבלים ⁨Yungu⁩, ⁨Yuping⁩ ו־⁨Donghai⁩ (⁨东⁠海⁠索⁠道⁩, מהשער המזרחי) פועלים כרגע. לכל רכבל יש תחזוקה שנתית בתאריכים משלו (בעדכונים הנפרדים). רכבל ⁨Taiping⁩ סגור לתחזוקה עד 29 בדצמבר. אפשר ללכת לפסגת ⁨始⁠信⁠峰⁩, ל־⁨光⁠明⁠顶⁩ ולעץ ⁨迎⁠客⁠松⁩.",
+        "en": "From 1 December 2026 the West Sea Grand Canyon (西⁠海⁠大⁠峡⁠谷) and Tiandu Peak (天⁠都⁠峰) are closed for winter maintenance, along with the West Gate area and the canyon's sightseeing railway. Lotus Peak (莲⁠花⁠峰) stays closed. Reopening will be announced. What to do instead: the mountain itself is open and the Yungu, Yuping and Donghai (东⁠海⁠索⁠道, from the East Gate) cable cars currently run; each has its own annual maintenance dates (see the separate updates). The Taiping cable car is closed for maintenance until 29 December. You can walk to Shixin Peak (始⁠信⁠峰), Bright Summit (光⁠明⁠顶) and the Welcoming Pine (迎⁠客⁠松)."
       },
       "source": "https://news.qq.com/rain/a/20261127A07NW400",
-      "checked": "2026-12-17"
+      "checked": "2026-12-18"
     },
     {
       "id": "hs-taiping-2026",
@@ -86,6 +86,78 @@
       },
       "source": "https://weibo.com/2/detail/5371998089778121",
       "checked": "2026-12-17"
+    },
+    {
+      "id": "hs-donghai-2027",
+      "city": "hs",
+      "area": {
+        "he": "ההר הצהוב",
+        "en": "Yellow Mountain"
+      },
+      "link": "walks/sh-huangshan/",
+      "places": [
+        "Huangshan"
+      ],
+      "from": "2027-01-04",
+      "to": "2027-01-23",
+      "short": {
+        "he": "רכבל Donghai סגור לתחזוקה מ־4 עד 23 בינואר 2027",
+        "en": "Donghai cable car closed for maintenance 4–23 Jan 2027"
+      },
+      "text": {
+        "he": "רכבל ⁨东⁠海⁠索⁠道⁩, שעולה מהשער המזרחי, סגור לתחזוקה שנתית מ־4 עד 23 בינואר 2027. עלו מהשער הדרומי ברכבל ⁨Yungu⁩ או ⁨Yuping⁩, או מהשער הצפוני ברכבל ⁨Taiping⁩.",
+        "en": "The Donghai cable car (东⁠海⁠索⁠道), from the East Gate, is closed for annual maintenance from 4 to 23 January 2027. Go up from the South Gate on the Yungu or Yuping cable car, or from the North Gate on the Taiping cable car."
+      },
+      "source": "https://www.sohu.com/a/1109700108_123007306",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "hs-yuping-2027",
+      "city": "hs",
+      "area": {
+        "he": "ההר הצהוב",
+        "en": "Yellow Mountain"
+      },
+      "link": "walks/sh-huangshan/",
+      "places": [
+        "Huangshan"
+      ],
+      "from": "2027-02-17",
+      "to": "2027-03-05",
+      "short": {
+        "he": "רכבל Yuping סגור לתחזוקה מ־17 בפברואר עד 5 במרץ 2027",
+        "en": "Yuping cable car closed for maintenance 17 Feb–5 Mar 2027"
+      },
+      "text": {
+        "he": "רכבל ⁨玉⁠屏⁠索⁠道⁩ סגור לתחזוקה שנתית מ־17 בפברואר עד 5 במרץ 2027. מהשער הדרומי עולים ברכבל ⁨Yungu⁩, ואפשר גם ברכבל ⁨Taiping⁩ (שער צפוני) או ⁨Donghai⁩ (שער מזרחי).",
+        "en": "The Yuping cable car (玉⁠屏⁠索⁠道) is closed for annual maintenance from 17 February to 5 March 2027. From the South Gate take the Yungu cable car instead, or use Taiping (North Gate) or Donghai (East Gate)."
+      },
+      "source": "https://www.sohu.com/a/1109700108_123007306",
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "hs-yungu-2027",
+      "city": "hs",
+      "area": {
+        "he": "ההר הצהוב",
+        "en": "Yellow Mountain"
+      },
+      "link": "walks/sh-huangshan/",
+      "places": [
+        "Huangshan"
+      ],
+      "from": "2027-06-07",
+      "to": "2027-06-29",
+      "short": {
+        "he": "רכבל Yungu סגור לתחזוקה מ־7 עד 29 ביוני 2027",
+        "en": "Yungu cable car closed for maintenance 7–29 Jun 2027"
+      },
+      "text": {
+        "he": "רכבל ⁨云⁠谷⁠索⁠道⁩ סגור לתחזוקה שנתית מ־7 עד 29 ביוני 2027. מהשער הדרומי עולים ברכבל ⁨Yuping⁩, או מהשער הצפוני ברכבל ⁨Taiping⁩.",
+        "en": "The Yungu cable car (云⁠谷⁠索⁠道) is closed for annual maintenance from 7 to 29 June 2027. From the South Gate take the Yuping cable car, or use Taiping from the North Gate."
+      },
+      "source": "https://www.sohu.com/a/1109700108_123007306",
+      "checked": "2026-12-18"
     }
   ]
 }
