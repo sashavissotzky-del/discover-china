@@ -237,7 +237,6 @@
   "Wulingyuan 武陵源 (ליד Xibu Street) + לילה בעיר ליד Tianmen": "Wulingyuan 武陵源 (near Xibu Street) + a night in town near Tianmen",
   "Xingping ונוף שטר ה־20 יואן": "Xingping and the 20-yuan note view",
   "Xingping 兴坪 (שטר 20 יואן)": "Xingping 兴坪 (the 20-yuan note)",
-  "Yangshuo→Chongqing גבולי (שעה ורבע לתחנה + כ־4 שעות רכבת)": "Yangshuo→Chongqing is borderline (1¼ hours to the station + about 4 hours by train)",
   "Yu Garden (אונליין)": "Yu Garden (online)",
   "Yu Garden בבוקר, גורדי השחקים של Lujiazui, ערב ב־Xintiandi": "Yu Garden in the morning, the Lujiazui skyscrapers, the evening in Xintiandi",
   "Yu Garden: כניסה אחרונה 16:00 · סגור בימי שני": "Yu Garden: last entry 16:00 · closed on Mondays",
@@ -373,7 +372,6 @@
   "בתוך הפארק, אותו כרטיס · כחצי יום": "Inside the park, same ticket · about half a day",
   "בתוך הפארק, אותו כרטיס · כחצי יום.": "Inside the park, same ticket · about half a day.",
   "בתי שיקומן (shikumen) משוחזרים עם חנויות ובתי קפה.": "Restored shikumen houses with shops and cafés.",
-  "גבולי": "Borderline",
   "גבעה מול היציאה הצפונית של העיר האסורה, עם התצפית הכי יפה על גגות הארמון.": "A hill opposite the Forbidden City's north exit, with the best view over the palace roofs.",
   "גבעה מול היציאה הצפונית, עם התצפית הכי יפה על גגות הארמון.": "A hill opposite the north exit, with the best view over the palace roofs.",
   "גבעה עם קשת סלע ענקית ותצפית.": "A hill with a huge stone arch and a viewpoint.",
@@ -804,7 +802,6 @@
   "מסעדת בראנץ' ומאפים בעבודת יד: פודינג פירות יער (¥68), טארטים וביצים בנדיקט.": "Brunch and handmade pastries: berry pudding (¥68), tarts and eggs Benedict.",
   "מעבר": "Transfer",
   "מעבר גדול": "A big transfer",
-  "מעט מדרגות והליכה בהרים": "Few stairs and little mountain walking",
   "מעלית": "Elevator",
   "מעלית Bailong": "Bailong Elevator",
   "מעלית Bailong, הרי ה״אווטאר״ ו־Tianzi": "The Bailong Elevator, the \"Avatar\" mountains and Tianzi",
@@ -1277,5 +1274,8 @@
   "מונית חזרה לגווילין + טיסה": "Taxi back to Guilin + flight",
   "שעה ורבע במונית לשדה התעופה של גווילין + שעתיים ורבע טיסה": "1¼ hours by taxi to Guilin airport + 2¼ hours flying",
   "הטיסות יוצאות מגווילין, לא מיאנגשואו: מונית של 79–84 ק״מ לשדה התעופה של גווילין (KWL).": "Flights leave from Guilin, not Yangshuo: a 79–84 km taxi ride to Guilin airport (KWL).",
-  "🚶 מהמזח 龙头山 ל־West Street כמה דקות ברגל. משם למלון, לפי המיקום שבחרתם.": "🚶 From the 龙头山 pier to West Street is a few minutes on foot. From there to your hotel depends on where you stay."
+  "🚶 מהמזח 龙头山 ל־West Street כמה דקות ברגל. משם למלון, לפי המיקום שבחרתם.": "🚶 From the 龙头山 pier to West Street is a few minutes on foot. From there to your hotel depends on where you stay.",
+  "Yangshuo→Chongqing: יום מעבר ארוך (שעה ורבע לתחנה + כ־4 שעות רכבת)": "Yangshuo→Chongqing: a long transfer day (1¼ hours to the station + about 4 hours by train)",
+  "יום מעבר ארוך": "Long transfer day",
+  "בלי ימי הליכה ארוכים בהרים": "No long hiking days in the mountains"
 }

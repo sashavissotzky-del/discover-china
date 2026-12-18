@@ -76,7 +76,7 @@ const data = {
   dayTabs: Object.fromEntries(Object.entries(dayplans as Record<string, { days: { id: string; tab: Text }[] }>).map(([c, v]) => [c, Object.fromEntries(v.days.map((d) => [d.id, tx(d.tab, lang).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u, '')]))])),
   txt: {
     nights: t(lang, 'routes.nights'), night: t(lang, 'routes.night'), cities: t(lang, 'routes.cities'), ageN: t(lang, 'cost.ageN'),
-    landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), plus1: t(lang, 'trip.plus1'), extIncl: t(lang, 'trip.extIncl'), extSaved: t(lang, 'trip.extSaved'), plusN: t(lang, 'trip.plusN'), holIn: t(lang, 'trip.holIn'), holNoteCn: t(lang, 'trip.holNoteCn'), holNoteIl: t(lang, 'trip.holNoteIl'), holNoteW: t(lang, 'trip.holNoteW'), cnMissing: t(lang, 'trip.cnMissing'),
+    landDay: t(lang, 'trip.landDay'), fwd: t(lang, 'arrow.fwd'), noHol: t(lang, 'trip.noHol'), plus1: t(lang, 'trip.plus1'), extIncl: t(lang, 'trip.extIncl'), extSaved: t(lang, 'trip.extSaved'), extSaved1: t(lang, 'trip.extSaved1'), extIncl1: t(lang, 'trip.extIncl1'), plusN: t(lang, 'trip.plusN'), holIn: t(lang, 'trip.holIn'), holNoteCn: t(lang, 'trip.holNoteCn'), holNoteIl: t(lang, 'trip.holNoteIl'), holNoteW: t(lang, 'trip.holNoteW'), cnMissing: t(lang, 'trip.cnMissing'),
     citiesIn: t(lang, 'trip.citiesIn'), landShort: t(lang, 'trip.landShort'), backShort: t(lang, 'trip.backShort'),
     wTitle: t(lang, 'warn.title'), wClosed: t(lang, 'warn.closed'), wDay: t(lang, 'warn.day'), wHint: t(lang, 'warn.hint'),
   },
@@ -142,9 +142,9 @@ import { routeName } from '../../../lib/routes';
       <div class="set">
         <label class="lbl" for="startIn">{t(lang, 'trip.landing')}</label>
         <div class="datebar">
-          <button type="button" class="wk" data-wk="-7">{t(lang, 'arrow.back')} {t(lang, 'trip.week')}</button>
+          <button type="button" class="wk" data-wk="-7">{t(lang, 'arrow.back')} {t(lang, 'trip.wkBack')}</button>
           <input type="date" id="startIn" min="2026-01-01" max="2030-12-31" />
-          <button type="button" class="wk" data-wk="7">{t(lang, 'trip.week')} {t(lang, 'arrow.fwd')}</button>
+          <button type="button" class="wk" data-wk="7">{t(lang, 'trip.wkFwd')} {t(lang, 'arrow.fwd')}</button>
         </div>
       </div>
       <p class="nodate" id="noDate" hidden><b>{t(lang, 'trip.noDate')}</b> · {t(lang, 'trip.noDateHint')}</p>
@@ -292,7 +292,7 @@ import { routeName } from '../../../lib/routes';
       $('extSet').hidden = !ok.length;
       $('extList').innerHTML = ok.map((c) => `<label class="extc"><input type="checkbox" data-ext="${c}"${on.includes(c) ? ' checked' : ''} /><span><b>${esc(D.cities[c].local)} ${X[c].add === 1 ? D.txt.plus1 : D.txt.plusN.replace('{n}', String(X[c].add))}</b> <small class="muted">${esc(X[c].t[D.lang] || X[c].t.he)}</small></span></label>`).join('');
       { const ex = total - (len === '12' ? r.s12 : r.s14).reduce((a, [, n]) => a + n, 0);
-        $('extSum').innerHTML = ex > 0 ? `✓ ${D.txt.extSaved.replace('{n}', String(ex)).replace('{t}', String(total))}${trip.start ? ` · ${D.txt.backShort} <bdi dir="ltr">${short(addDays(parse(trip.start), total))}</bdi>` : ''}` : ''; }
+        $('extSum').innerHTML = ex > 0 ? `✓ ${(ex === 1 ? D.txt.extSaved1 : D.txt.extSaved).replace('{n}', String(ex)).replace('{t}', String(total))}${trip.start ? ` · ${D.txt.backShort} <bdi dir="ltr">${short(addDays(parse(trip.start), total))}</bdi>` : ''}` : ''; }
       $('extList').querySelectorAll<HTMLInputElement>('input[data-ext]').forEach((i) => i.addEventListener('change', () => {
         const cur = getExt().filter((x) => x !== i.dataset.ext); if (i.checked) cur.push(i.dataset.ext!); setExt(cur); render(); renderBook();
       })); }
@@ -317,7 +317,7 @@ import { routeName } from '../../../lib/routes';
     const compact = !!trip.start && !setOpen;
     $('setLine').hidden = !compact; $('setBox').hidden = compact;
     const extraN = total - (len === '12' ? r.s12 : r.s14).reduce((a, [, n]) => a + n, 0);
-    const extraTxt = extraN > 0 ? ` <span class="muted">(${D.txt.extIncl.replace('{n}', String(extraN))})</span>` : '';
+    const extraTxt = extraN > 0 ? ` <span class="muted">(${(extraN === 1 ? D.txt.extIncl1 : D.txt.extIncl).replace('{n}', String(extraN))})</span>` : '';
     $('setDoneRow').hidden = !trip.start;
     if (trip.start) { const st0 = parse(trip.start); $('setTxt').innerHTML = `<b>${total} ${D.txt.nights}</b>${extraTxt} · ${D.txt.landShort} ${WD[new Date(st0).getUTCDay()]} <bdi dir="ltr">${short(st0)}</bdi> · ${D.txt.backShort} <bdi dir="ltr">${short(addDays(st0, total))}</bdi>`; }
 
@@ -370,6 +370,13 @@ import { routeName } from '../../../lib/routes';
     }
     $('cals').innerHTML = `<div class="cal"><div class="wd">${WD.map((w) => `<b>${w}</b>`).join('')}</div><div class="days">${cells}</div></div><div class="calday" id="calDay" hidden></div>`;
     // A day of the trip, at a click: where you are, what the day is about, where you sleep, and a link to that day
+    // Where you sleep tonight. Zhangjiajie is split as in the bookings (bookings.ts): by the park (Wulingyuan) until the Tianmen day, then in town (18.12)
+    const sleepLine = (c: string, n: number, nn: number, name: string) => {
+      const C2 = D.cal, k = c === 'zjj' ? (D.dayStops.zjj || []).slice(0, nn).findIndex((names) => names.some((x) => /Tianmen/.test(x))) : -1;
+      if (k < 0) return C2.dSleep.replace('{c}', name);
+      if (n < k) return C2.sPark.replace('{w}', '<bdi lang="en">Wulingyuan</bdi>');
+      return C2.sTown.replace('{c}', name) + (n === k && k > 0 ? ` · ${C2.sChg}` : '');
+    };
     const showCalDay = (key: string) => {
       const box = $('calDay'), t = parse(key), dc = dayCity.get(key), C2 = D.cal;
       $('cals').querySelectorAll('.days i').forEach((c) => c.classList.toggle('sel', (c as HTMLElement).dataset.k === key));
@@ -380,7 +387,7 @@ import { routeName } from '../../../lib/routes';
       const tripDay = Math.round((t - start) / 86400000) + 1; // day of the whole trip next to the day in this city (17.12)
       box.innerHTML = `<p>${head} · ${C2.dTrip.replace('{n}', String(tripDay))} · ${n === 0 ? C2.dArr.replace('{c}', name) : C2.dIn.replace('{c}', name).replace('{n}', String(n + 1))}</p>
         <p class="cdl">${day ? esc(day[1]) : esc(C2.dFree)}</p>
-        <p class="small muted">${C2.dSleep.replace('{c}', name)}</p>
+        <p class="small muted">${sleepLine(dc.c, n, Math.round((s.b! - s.a!) / 86400000), name)}</p>
         <a class="btnp" href="/${D.lang}/trip/${dc.c}/${day ? '#' + day[0] : ''}">${day ? (day[2] ? C2.dGoMap : C2.dGo) : C2.dGoCity} ${D.txt.fwd}</a>`;
       box.hidden = false;
     };
