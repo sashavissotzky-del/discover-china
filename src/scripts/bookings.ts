@@ -6,7 +6,7 @@ import { heJoin } from '../lib/cities';
 export type Cat = 'fl' | 'ht' | 'tr' | 'mv' | 'tk' | 'pr';
 // k = what the date means: rec = recommended to book by · open = sales open on · chk = check on · by = sort out by
 export type Kind = 'rec' | 'open' | 'chk' | 'by';
-export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number; k?: Kind; u?: string; opt?: boolean };
+export type Item = { id: string; cat: Cat; city?: string; t: string; due: number; dn: string; on?: number; end?: number; k?: Kind; u?: string; opt?: boolean; a?: string; b?: string };
 const kindOf = (x: Item): Kind => {
   if (x.opt) return 'rec';   // optional (e.g. the parade on a weekday): never 'late'
   if (x.id === 'tk_zfp' || x.id === 'tk_gdp') return 'chk';
@@ -21,6 +21,12 @@ const kindOf = (x: Item): Kind => {
 // When an item is marked (s 1 or 2) we keep what it was marked for: w = its dates then, r = the route, t = its title.
 // If the plan later moves those dates or drops the item, the bookings list asks to check it instead of carrying the ✓ over.
 // conf: confirmation number · fc: free cancellation until (YYYY-MM-DD) · sup: where it was booked (supplier or hotel) · tm: time (HH:MM, e.g. the train's departure) — all typed by the visitor (sup/tm added 17.12)
+// Trip.com flight pages, by city: [name in the address, city code]. Only the route page opens reliably, also in the Trip.com app
+// (the general /flights/ page and search links opened the app's hotel tab, Alex 18.12). Yangshuo flies from Guilin.
+export const TC_CITY: Record<string, [string, string]> = { bj: ['beijing', 'bjs'], sh: ['shanghai', 'sha'], gz: ['guangzhou', 'can'], gl: ['guilin', 'kwl'], ys: ['guilin', 'kwl'], ckg: ['chongqing', 'ckg'], zjj: ['zhangjiajie', 'dyg'] };
+// Home airports for the international flight (the holidays "home" choice); other homes get Google Flights only
+export const TC_HOME: Record<string, [string, string]> = { il: ['tel-aviv', 'tlv'] };
+export const tcFlight = (a?: [string, string], b?: [string, string]) => (a && b ? `https://www.trip.com/flights/${a[0]}-to-${b[0]}/airfares-${a[1]}-${b[1]}/` : undefined);
 export type BookState = Record<string, { s?: 0 | 1 | 2; note?: string; h?: string; w?: string; r?: string; t?: string; conf?: string; fc?: string; sup?: string; tm?: string }>;
 /** The dates an item stands for (empty for items with no date, e.g. the visa) */
 export const itemWhen = (x: Item) => (x.on == null ? '' : `${x.on}-${x.end ?? ''}`);
@@ -94,7 +100,7 @@ export function bookItems(I: BookInput): Item[] {
   const gflights = (c: string, t: number) => `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${AIR[c] || c} on ${new Date(t).toISOString().slice(0, 10)}`)}`;
 
   push({ id: 'fl_intl', cat: 'fl', t: L(`טיסות בינלאומיות: נחיתה ב־${N[first]} (${fd(I.start)}), חזרה מ־${N[last]} (${fd(end)})`, `International flights: into ${N[first]} (${fd(I.start)}), home from ${N[last]} (${fd(end)})`),
-    due: add(I.start, -150), dn: L('מומלץ כ־5 חודשים לפני. כרטיס multi-city (נוחתים בעיר אחת וטסים מאחרת)', 'Best about 5 months ahead. A multi-city ticket (in to one city, home from another)'), on: I.start, u: gflights(first, I.start) });
+    due: add(I.start, -150), dn: L('מומלץ כ־5 חודשים לפני. כרטיס multi-city (נוחתים בעיר אחת וטסים מאחרת)', 'Best about 5 months ahead. A multi-city ticket (in to one city, home from another)'), on: I.start, a: first, b: last, u: gflights(first, I.start) });
   push({ id: 'visa', cat: 'pr', t: L('ויזה לסין לכל הנוסעים לפי הדרכון של כל אחד, ודרכון בתוקף 6 חודשים לפחות', 'China visa for every traveller (check what your passport needs), and a passport valid for at least 6 months'),
     due: add(I.start, -75), dn: L('כ־2–3 חודשים לפני', 'About 2–3 months ahead') });
 
@@ -117,7 +123,7 @@ export function bookItems(I: BookInput): Item[] {
       const nm = he ? `${N[lg.from]} ← ${N[lg.to]}` : `${N[lg.from]} → ${N[lg.to]}`;
       const id = `lg_${lg.from}_${lg.to}`;
       if (lg.m === 'train') push({ id, cat: 'tr', city: c, t: L(`רכבת ${nm} · ${fd(a)}`, `Train ${nm} · ${fd(a)}`), due: add(a, -14), dn: L(`המכירה צפויה להיפתח ב־${fd(add(a, -14))} (חלון של 15 ימים כולל יום הנסיעה) ב־12306 או Trip.com`, `Sales expected to open ${fd(add(a, -14))} (a 15-day window including the travel day) on 12306 or Trip.com`), on: a });
-      else if (lg.m === 'flight') push({ id, cat: 'fl', city: c, t: L(`טיסת פנים ${nm} · ${fd(a)}`, `Domestic flight ${nm} · ${fd(a)}`), due: add(a, -60), dn: L('מומלץ חודשיים לפני', 'Best about two months ahead'), on: a });
+      else if (lg.m === 'flight') push({ id, cat: 'fl', city: c, t: L(`טיסת פנים ${nm} · ${fd(a)}`, `Domestic flight ${nm} · ${fd(a)}`), due: add(a, -60), dn: L('מומלץ חודשיים לפני', 'Best about two months ahead'), on: a, u: tcFlight(TC_CITY[lg.from], TC_CITY[lg.to]) });
       else if (lg.m === 'boat') push({ id, cat: 'mv', city: c, t: L(`שיט Li River ${nm} · ${fd(a)}`, `Li River cruise ${nm} · ${fd(a)}`), due: add(a, -14), dn: L('להזמין מראש. לבדוק תחזית 3 ימים לפני (עונת גשמים)', 'Book ahead. Check the forecast 3 days before (rainy season)'), on: a });
       else push({ id, cat: 'mv', city: c, t: L(`הסעה ${nm} · ${fd(a)}`, `Transfer ${nm} · ${fd(a)}`), due: add(a, -3), dn: L('נהג או מונית, כמה ימים לפני', 'Driver or taxi, a few days before'), on: a });
     }
@@ -168,7 +174,7 @@ export function bookItems(I: BookInput): Item[] {
   push({ id: 'ins', cat: 'pr', t: L('ביטוח נסיעות לכל הנוסעים', 'Travel insurance for every traveller'), due: add(I.start, -30), dn: '' });
   push({ id: 'esim', cat: 'pr', t: L('eSIM לסין (עם גישה ל־Google ו־WhatsApp)', 'eSIM for China (with access to Google and WhatsApp)'), due: add(I.start, -14), dn: '' });
   push({ id: 'apps', cat: 'pr', t: L('אפליקציות: Amap 高德, Trip.com, 12306, WeChat, Alipay', 'Apps: Amap 高德, Trip.com, 12306, WeChat, Alipay'), due: add(I.start, -14), dn: L('להתקין ולהירשם מראש', 'Install and register in advance') });
-  return it.map((x) => ({ ...x, k: kindOf(x), u: x.u || LINKS[x.id] || (x.cat === 'tr' ? 'https://www.trip.com/trains/china/' : x.cat === 'fl' && x.id.startsWith('lg_') ? 'https://www.trip.com/flights/' : x.id.startsWith('lg_') && x.cat === 'mv' && /Li River/.test(x.t) ? 'https://www.trip.com/travel-guide/attraction/yangshuo/guilin-li-river-scenic-area-75898' : undefined) })).sort((a, b) => a.due - b.due);
+  return it.map((x) => ({ ...x, k: kindOf(x), u: x.u || LINKS[x.id] || (x.cat === 'tr' ? 'https://www.trip.com/trains/china/' : x.cat === 'fl' && x.id.startsWith('lg_') ? gflights(x.city || '', x.on ?? I.start) : x.id.startsWith('lg_') && x.cat === 'mv' && /Li River/.test(x.t) ? 'https://www.trip.com/travel-guide/attraction/yangshuo/guilin-li-river-scenic-area-75898' : undefined) })).sort((a, b) => a.due - b.due);
 }
 
 const KEY = 'dc-book';

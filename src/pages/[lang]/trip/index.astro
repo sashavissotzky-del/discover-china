@@ -230,7 +230,7 @@ import { routeName } from '../../../lib/routes';
 
 <script>
   import { getTrip, setTrip, getLen, setLen, routeStops, getExt, setExt, extFor } from '../../../scripts/trip-store';
-  import { bookItems, getBook, setBook, itemWhen, type Item, type BookState } from '../../../scripts/bookings';
+  import { bookItems, getBook, setBook, itemWhen, TC_CITY, TC_HOME, tcFlight, type Item, type BookState } from '../../../scripts/bookings';
   import { onSync } from '../../../scripts/sync';
   import { iconSvg } from '../../../lib/icons';
   import { hotelSearch, travellers } from '../../../lib/hotel-search';
@@ -243,7 +243,10 @@ import { routeName } from '../../../lib/routes';
   };
   // International flights: the traveller picks the site (Trip.com or Google Flights), Alex 16.12
   const flightLinks = (x: Item | undefined, cls: string) => (!x || x.id !== 'fl_intl') ? '' :
-    `<span class="${cls}"><a href="https://www.trip.com/flights/" target="_blank" rel="noopener">${D.bk.bookTrip}</a>${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">Google Flights</a>` : ''}</span>`;
+    `<span class="${cls}">${tcIntl(x)}${x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">Google Flights</a>` : ''}</span>`;
+  // Trip.com: the route page there and back, from the home airport (18.12); without a known home airport, Google Flights only
+  const tcIntl = (x: Item) => { const h = TC_HOME[HOME], o = tcFlight(h, TC_CITY[x.a!]), r = tcFlight(TC_CITY[x.b!], h);
+    return o && r ? `<a href="${o}" target="_blank" rel="noopener">${D.bk.tcOut}</a><a href="${r}" target="_blank" rel="noopener">${D.bk.tcBack}</a>` : ''; };
   // One honest line about where the trip is saved: this browser (guest) or the account (signed in)
   { const n = document.getElementById('saveNote')!, guest = n.textContent;
     onSync((_, u) => { n.textContent = u ? n.dataset.user! : guest; }); }
