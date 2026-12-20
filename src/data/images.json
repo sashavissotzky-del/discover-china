@@ -386,5 +386,9 @@
  "sh_hausnowhere": {
   "file": "img/sh_hausnowhere.webp",
   "credit": "@|Discover China, 12.2026"
+ },
+ "sh_vs": {
+  "file": "img/sh_vs.webp",
+  "credit": "@|Discover China, 12.2026"
  }
 }
