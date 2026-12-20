@@ -296,9 +296,16 @@ async function api(req: Request, url: URL, env: Env): Promise<Response> {
   return json({ error: 'not found' }, 404);
 }
 
+const OLD_HOST = 'discover-china.sashavissotzky.workers.dev';
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
+    // The old public address forwards to the domain, so visits and Google see one site.
+    // Only this exact host: Cloudflare preview links (<version>-discover-china…workers.dev) still work.
+    if (url.hostname === OLD_HOST) {
+      return Response.redirect(`https://discoverchinatravel.com${url.pathname}${url.search}`, 301);
+    }
     if (url.pathname.startsWith('/api/')) {
       try { return await api(req, url, env); }
       catch (e) { console.error(e); return json({ error: 'server error' }, 500); }
