@@ -100,7 +100,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(
                 <p class="zh" lang="zh">{s.z}{py(s.z) && <small class="py" lang="zh-Latn" dir="ltr">{py(s.z)}</small>}</p>
               </div>
             </div>
-            <p class="wtx" set:html={zhRuby(tx(s.text, lang))} />
+            {tx(s.text, lang).split('\n\n').map((para: string) => <p class="wtx" set:html={zhRuby(para)} />)}
             {s.get && (
               <div class="wget"><Icon name="t_metro" size={18} /><div><b>{tx(s.get.t, lang)}</b><p set:html={zhRuby(tx(s.get.d, lang))} /></div></div>
             )}
