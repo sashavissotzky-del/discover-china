@@ -339,7 +339,7 @@
       "he": "מה עושים מהרגע שנוחתים: אינטרנט, מוניות, תשלום ורכבות.",
       "en": "What to do from the moment you land: internet, taxis, paying and trains."
     },
-    "checked": "18.12.2026",
+    "checked": "20.12.2026",
     "items": [
       {
         "id": "land",
@@ -530,6 +530,10 @@
             "en": "Paying by card directly works at hotels and major sights, but usually not in small shops."
           },
           {
+            "he": "שימו לב, כשמשלמים ב־Alipay באמצעות כרטיס אשראי בינלאומי, תשלום של עד 200 יואן פטור מעמלה. על תשלום גבוה מ־200 יואן נגבית עמלה של 3% מכל הסכום, בנוסף לעמלות של הבנק שלכם. לכן בתשלומים גדולים, למשל במלון, כדאי לבדוק אם אפשר לשלם ישירות בכרטיס.",
+            "en": "Note: when you pay in Alipay with an international card, payments up to ¥200 carry no fee. Above ¥200 a 3% fee is charged on the whole amount, on top of your own bank's fees. So for large payments, such as at a hotel, check whether you can pay with the card directly."
+          },
+          {
             "he": "לפני הנסיעה, מומלץ לעדכן את הבנק שאתם נוסעים לסין, כדי להימנע מחסימת כרטיס האשראי, גם בעת ביצוע תשלומים דרך Alipay.",
             "en": "Tell your bank you'll be in China so your card isn't blocked, including for payments through Alipay."
           }
@@ -548,6 +552,20 @@
               "en": "Shanghai metro (Shanghai government)"
             },
             "u": "https://english.shanghai.gov.cn/en-TravelYourWay/20251010/6f1beb560360472b8edaffd6187f4988.html"
+          },
+          {
+            "t": {
+              "he": "ממשל בייג'ינג: עמלה על כרטיס בינלאומי ב־Alipay ו־WeChat (2024)",
+              "en": "Beijing government: fee on international cards in Alipay and WeChat (2024)"
+            },
+            "u": "https://english.beijing.gov.cn/specials/aguidetoworkingandlivinginchinaasbusinessexpatriates2024/dailylifeservices/202404/t20240424_3635122.html"
+          },
+          {
+            "t": {
+              "he": "עיריית שנגחאי: איך משלמים כמו מקומיים",
+              "en": "Shanghai government: how to pay like a local"
+            },
+            "u": "https://english.shanghai.gov.cn/en-BankingServices/20231215/fe3a293d065f40e0a7f740aa88edb050.html"
           }
         ],
         "done": {
