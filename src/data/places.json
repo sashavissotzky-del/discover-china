@@ -2371,8 +2371,8 @@
    "zh": "HAUS NOWHERE",
    "cat": "mall",
    "desc": {
-    "he": "חנות־תערוכה של Gentle Monster: פסלים ענקיים ורובוטים עם פנים אנושיות, הקינוחים של Nudake ובשמי Tamburins. מרגיש יותר כמו גלריה.",
-    "en": null
+    "he": "ב־HAUS NOWHERE, החנות־גלריה של הקבוצה שמאחורי Gentle Monster, מסתובבים בין פסלים ענקיים ורובוטים עם פנים אנושיות. בין המיצגים תמצאו את המשקפיים של Gentle Monster, את הבשמים של Tamburins ואת הקינוחים של Nudake. גם התצוגה בחלונות הראווה משתנה מדי פעם, כך שבביקור הבא אולי תראו שם משהו אחר.",
+    "en": "At HAUS NOWHERE, the gallery-like store of the group behind Gentle Monster, you wander among giant sculptures and robots with human faces. Among the installations you'll find Gentle Monster eyewear, Tamburins fragrances and Nudake desserts. The window displays change from time to time, so next visit you may see something new."
    },
    "time": {
     "he": "שעה",
@@ -2382,7 +2382,7 @@
     "he": "10:00–22:00. 黄浦区淮海中路798-812号, ליד 茂名南路 (לפי האתר הרשמי של Gentle Monster).",
     "en": null
    },
-   "img": "",
+   "img": "sh_hausnowhere",
    "mapQuery": "",
    "area": [
     "hp"

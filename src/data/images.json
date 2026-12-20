@@ -382,5 +382,9 @@
  "sh_uniqlo": {
   "file": "img/sh_uniqlo.webp",
   "credit": "@|Discover China, 12.2026"
+ },
+ "sh_hausnowhere": {
+  "file": "img/sh_hausnowhere.webp",
+  "credit": "@|Discover China, 12.2026"
  }
 }
