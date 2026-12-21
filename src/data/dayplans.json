@@ -1112,7 +1112,21 @@
       "tr": {
        "he": "🚕 כ־7 דק׳ במונית (לפי פוסט)",
        "en": "🚕 About 7 min by taxi (according to a post)"
-      }
+      },
+      "hlT": {
+       "he": "עצירה בדרך",
+       "en": "A stop on the way"
+      },
+      "hl": [
+       [
+        "Shangxiajiu",
+        "上下九步行街",
+        {
+         "he": "מדרחוב הקניות הראשון בסין, משנת 1995: יותר מקילומטר של בתים עם קשתות, חנויות ואוכל קנטונזי. הוא ממשיך ממש מ־Yongqingfang, כך שאפשר להמשיך אליו ברגל.",
+         "en": "China's first shopping pedestrian street, opened in 1995: over a kilometre of arcaded buildings, shops and Cantonese food. It runs right on from Yongqingfang, so you can carry on on foot."
+        }
+       ]
+      ]
      },
      {
       "ic": "🌳",

@@ -331,6 +331,44 @@
    "tips": "",
    "img": "gz_chen",
    "mapQuery": "Chen Clan Ancestral Hall, Guangzhou"
+  },
+  {
+   "name": "Grandview Mall",
+   "zh": "正佳广场",
+   "cat": "mall",
+   "desc": {
+    "he": "קניון ענק ב־Tianhe Road, עם מותגים מסין ומהעולם, קוסמטיקה, אלקטרוניקה ומסעדות. בקומה הרביעית יש תערוכה חינמית של פוחלצים של חיות מאפריקה, ובבניין יש גם אקווריום ומוזיאון למדעי הטבע.",
+    "en": "A huge mall on Tianhe Road, with Chinese and international brands, cosmetics, electronics and restaurants. On the fourth floor there's a free exhibition of African animal specimens, and the building also has an aquarium and a natural science museum."
+   },
+   "time": {
+    "he": "2–3 שעות",
+    "en": "2–3 hours"
+   },
+   "tips": {
+    "he": "天河区天河路228号, ברובע טיאנחה. לפי אתר החדשות הרשמי של גואנגדונג (10.2025).",
+    "en": "天河区天河路228号, in Tianhe. According to Guangdong's official news site (10.2025)."
+   },
+   "img": "",
+   "mapQuery": "正佳广场 广州"
+  },
+  {
+   "name": "Parc Central",
+   "zh": "天环广场",
+   "cat": "mall",
+   "desc": {
+    "he": "קניון בלב רובע העסקים של טיאנחה, עם יותר מ־220 מותגים בינלאומיים, ובהם חנויות שנפתחו כאן לראשונה בדרום סין. הקניון בנוי סביב גינה עירונית פתוחה.",
+    "en": "A mall in the heart of Tianhe's business district, with more than 220 international brands, some of them the first in South China. It is built around an open urban park."
+   },
+   "time": {
+    "he": "1–2 שעות",
+    "en": "1–2 hours"
+   },
+   "tips": {
+    "he": "מחובר לתחנת המטרו Tiyu Xilu 体育西路 (קווים 1 ו־3). לפי אתר החברה המפעילה, SHKP.",
+    "en": "Connected to Tiyu Xilu 体育西路 metro station (Lines 1 and 3). According to the operator, SHKP."
+   },
+   "img": "",
+   "mapQuery": "天环广场 广州"
   }
  ],
  "gl": [
