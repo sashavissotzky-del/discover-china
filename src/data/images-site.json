@@ -594,5 +594,9 @@
   "sh_bund_g6": {
     "file": "img/site/sh_bund_g6.webp",
     "credit": "@|Discover China, 12.2026"
+  },
+  "sh_bco": {
+    "file": "img/site/sh_bco.webp",
+    "credit": "@|Discover China, 12.2026"
   }
 }
