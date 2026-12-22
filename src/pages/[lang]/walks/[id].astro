@@ -48,13 +48,15 @@ const nb = (s: string) => s.replace(/([\u4e00-\u9fff])(?=[\u4e00-\u9fff])/g, '$1
 const am = (q: string, c?: string) => `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent(c || C.zh)}`;
 const isTrip = w.kind === 'trip';
 import { zhRuby, py } from '../../../lib/py';
+// Search title for Google (optional `seo` in walks.json); {year} becomes the build year.
+const seoT = (x?: string) => x ? x.replace('{year}', String(new Date().getFullYear())) : undefined;
 // Search: schema.org trip with its stops; an optional short description (w.desc) for the search result
 const SITE = 'https://discoverchinatravel.com';
 const ld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: tx(w.title, lang).replace(/[\u2066-\u2069]/g, ''), url: `${SITE}/${lang}/walks/${id}/`, inLanguage: lang,
   author: { '@type': 'Person', name: 'Alex', url: `${SITE}/${lang}/about/` },
   itinerary: { '@type': 'ItemList', itemListElement: w.stops.map((s, k) => ({ '@type': 'ListItem', position: k + 1, item: { '@type': 'Place', name: s.n, alternateName: s.z || undefined } })) } };
 ---
-<Base lang={lang} title={tx(w.title, lang)} ld={ld} path={`walks/${id}/`} section="destinations" image={w.img} description={(w as any).desc ? tx((w as any).desc, lang) : tx(w.hook, lang)}>
+<Base lang={lang} title={tx(w.title, lang)} ld={ld} path={`walks/${id}/`} section="destinations" image={w.img} seoTitle={seoT((w as any).seo?.[lang])} description={(w as any).desc?.[lang] || tx(w.hook, lang)}>
   <p class="crumbs small">{(w as any).hub ? <a href={`/${lang}/trips/`}>{t(lang, 'trips.t')}</a> : <><a href={`/${lang}/destinations/${w.city}/`}>{cityName}</a> · <a href={`/${lang}/trips/`}>{t(lang, isTrip ? 'walk.trips' : 'walk.mine')}</a></>}</p>
 
   <article class="walk card">

@@ -50,6 +50,8 @@ const myTrips = Object.entries(walks as Record<string, any>).filter(([k, w]) => 
 // Search: a title that says what the page holds, and schema.org data (a destination and the list of its places)
 const SITE = 'https://discoverchinatravel.com';
 const cityN = lang === 'he' ? HE_CITY[id] : c.name;
+// Optional search title and description per city and language (src/data/seo.json); {year} becomes the build year.
+const seoOv = (seoData as any)[id]?.[lang] as { title?: string; desc?: string } | undefined;
 const seoTitle = lang === 'he' ? `${cityN}: מדריך מקומי, ${list.length} מקומות${myWalks.length ? ', מסלולי הליכה' : ''} וטיפים` : `${c.name} travel guide: ${list.length} places${myWalks.length ? ', walks' : ''} and tips`;
 const ld = [{ '@context': 'https://schema.org', '@type': 'TouristDestination', name: c.name, alternateName: [c.zh, HE_CITY[id]], url: `${SITE}/${lang}/destinations/${id}/`, inLanguage: lang,
   touristType: lang === 'he' ? 'משפחות וזוגות שמטיילים לבד' : 'Independent travellers and families' },
@@ -58,9 +60,10 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'TouristDestination', n
 const PAGE = 24;
 import AddToDay from '../../../../components/AddToDay.astro';
 import CityNote from '../../../../components/CityNote.astro';
+import seoData from '../../../../data/seo.json';
 import CitySwitch from '../../../../components/CitySwitch.astro';
 ---
-<Base lang={lang} title={lang === 'he' ? HE_CITY[id] : c.name} seoTitle={seoTitle} ld={ld} path={`destinations/${id}/`} section="destinations" image={banner} description={(hooks as any)[id]?.[lang]}>
+<Base lang={lang} title={lang === 'he' ? HE_CITY[id] : c.name} seoTitle={seoOv?.title ? seoOv.title.replace('{year}', String(new Date().getFullYear())) : seoTitle} ld={ld} path={`destinations/${id}/`} section="destinations" image={banner} description={seoOv?.desc || (hooks as any)[id]?.[lang]}>
   <CityTabs lang={lang} active={id} />
 
   <section class="cityban">

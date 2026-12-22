@@ -264,6 +264,12 @@
     "card": {
       "he": "אחד הבקרים האהובים עליי בשנגחאי: מתחילים במאפה טוב, עוצרים לגלידה ומאצ'ה, ומשוטטים ברחובות המוצלים של הרובע הצרפתי.",
       "en": "One of my favourite mornings in Shanghai: start with a good pastry, stop for ice cream and matcha, and wander the shady streets of the French Concession."
+    },
+    "seo": {
+      "en": "Wukang Road & Anfu Road, Shanghai: Local Walking Route + Map ({year})"
+    },
+    "desc": {
+      "en": "A self-guided walk on Shanghai's plane-tree streets, from Wukang Mansion to Anfu Road, with cafés, ice cream and shops on the way. Stops, map and walking times, by someone who lives here."
     }
   },
   "sh-huaihai": {
@@ -435,6 +441,14 @@
     "linkName": {
       "he": "מסלול ההליכה ב־⁦Huaihai Road⁩",
       "en": "My walk on Huaihai Road"
+    },
+    "seo": {
+      "en": "Huaihai Road Shopping Walk, Shanghai: Stores, Cafés + Map ({year})",
+      "he": "Huaihai Road בשנגחאי: מסלול קניות, חנויות ובתי קפה + מפה ({year})"
+    },
+    "desc": {
+      "en": "An afternoon on one of Shanghai's most stylish shopping streets: Chinese designers at HAI550, HAUS NOWHERE, the UNIQLO global flagship and iAPM, with coffee stops on the way. A route by a local.",
+      "he": "אחר צהריים באחד מרחובות הקניות המעוצבים של שנגחאי: מעצבים סינים ב־HAI550, ‏HAUS NOWHERE, חנות הדגל העולמית של UNIQLO ו־iAPM, עם עצירות לקפה בדרך. מסלול ומפה ממי שגרה בעיר."
     }
   },
   "sh-yuandang": {
