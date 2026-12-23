@@ -11,7 +11,7 @@ export const defaultLang: Lang = 'en';
 
 export const ui = {
   en: {
-    'site.title': 'Discover China — Smart China Travel Guide',
+    'site.title': 'Discover China: Independent China Travel Guide',
     'site.description': 'Free China travel guides, interactive maps, itineraries and live travel updates.',
     // What search results and share previews show under each page title
     'seo.dest': 'Meet some of China\'s most special cities and discover what\'s worth seeing in each one, where to stop for a meal and when it\'s nicest to visit.',
@@ -335,7 +335,7 @@ export const ui = {
     'cat.mall': 'Shopping',
   },
   he: {
-    'site.title': 'Discover China — מדריך חכם לטיול בסין',
+    'site.title': 'Discover China: מדריך לטיול עצמאי בסין',
     'site.description': 'מדריכי טיול לסין, מפות אינטראקטיביות, מסלולים ועדכונים חיים — בחינם.',
     'seo.dest': 'הכירו כמה מהערים הכי מיוחדות בסין וגלו מה שווה לראות בכל אחת, איפה כדאי לעצור לאכול ומתי הכי נעים להגיע.',
     'seo.routes': 'מסלולי טיול בסין צעד אחר צעד: איזה מסלול מתאים לכם, כמה זמן בדרכים, ואיך עוברים בנוחות בין הערים.',

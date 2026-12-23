@@ -136,6 +136,10 @@
         "he": "טיפ קטן ל־Nanjing Road",
         "en": "A small tip for Nanjing Road"
       }
+    },
+    "seo": {
+      "en": "People's Square to the Bund: Nanjing Road Walk, Shanghai + Map ({year})",
+      "he": "מכיכר העם לבונד: מסלול הליכה ב־Nanjing Road, שנגחאי + מפה ({year})"
     }
   },
   "sh-wukang": {
@@ -709,6 +713,10 @@
         "Check the water town entry prices on Amap ahead of time. Booking ahead is sometimes cheaper.",
         "Getting there on metro Line 17 was simple and comfortable."
       ]
+    },
+    "seo": {
+      "en": "Yuandang Lake Cycling Weekend from Shanghai: Route, Hotel & Zhouzhuang",
+      "he": "סוף שבוע על אופניים ליד שנגחאי: אגם Yuandang ו־Zhouzhuang"
     }
   },
   "sh-xijiang": {
@@ -925,6 +933,10 @@
         "The climb to the 村上书房 café is a bit of a challenge, but the view from the top is worth it. When we were there, entry was free.",
         "If you'd like to get to know the local culture a little more, include the traditional Miao evening show."
       ]
+    },
+    "seo": {
+      "en": "Xijiang Miao Village: 2 Nights from Shanghai by Train",
+      "he": "כפר המיאו Xijiang: שני לילות, ברכבת משנגחאי"
     }
   },
   "sh-huangshan": {
@@ -1266,6 +1278,10 @@
           "en": "Ctrip, 2026"
         }
       }
-    ]
+    ],
+    "seo": {
+      "en": "Huangshan (Yellow Mountain) with Kids: A Night on the Mountain",
+      "he": "ההר הצהוב (Huangshan) עם ילדים: לילה על ההר, ברכבת משנגחאי"
+    }
   }
 }

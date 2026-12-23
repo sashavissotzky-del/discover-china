@@ -1,9 +1,60 @@
 {
- "_about": "Search titles and descriptions for Google, per city and language. Only Google sees them. {year} = build year. Approved by Alex 22.12.2026.",
+ "_about": "Search titles and descriptions for Google, per city and language. Only Google sees them. {year} = build year. Approved by Alex 22–23.12.2026. Personal trip pages get no year (their facts are from the trip date).",
  "ys": {
   "en": {
    "title": "Yangshuo Travel Guide {year}: Bamboo Rafting, Cycling, Xingping & Tips",
    "desc": "Bamboo rafting on the Yulong River, cycling between villages and a day in Xingping among the karst peaks. What's worth it, how to get there from Guilin and tips for planning your days."
+  },
+  "he": {
+   "title": "יאנגשואו {year}: רפסודות במבוק, אופניים, Xingping וטיפים"
+  }
+ },
+ "sh": {
+  "en": {
+   "title": "Shanghai Travel Guide {year}: Things to Do, Walks & Local Tips"
+  },
+  "he": {
+   "title": "שנגחאי {year}: מדריך מקומי, מסלולי הליכה וטיפים"
+  }
+ },
+ "bj": {
+  "en": {
+   "title": "Beijing Travel Guide {year}: Forbidden City, Great Wall & Hutongs"
+  },
+  "he": {
+   "title": "בייג׳ינג {year}: העיר האסורה, החומה הסינית וההוטונגים"
+  }
+ },
+ "gz": {
+  "en": {
+   "title": "Guangzhou Travel Guide {year}: Shamian, Chen Clan Hall & Pearl River"
+  },
+  "he": {
+   "title": "גואנגג׳ואו {year}: Shamian, ‏Chen Clan Hall ונהר הפנינה"
+  }
+ },
+ "gl": {
+  "en": {
+   "title": "Guilin Travel Guide {year}: Li River Cruise, Elephant Trunk Hill & Tips"
+  },
+  "he": {
+   "title": "גווילין {year}: שיט על נהר הלי, גבעת החדק וטיפים"
+  }
+ },
+ "ckg": {
+  "en": {
+   "title": "Chongqing Travel Guide {year}: Hongyadong, Yangtze Cable Car & Tips"
+  },
+  "he": {
+   "title": "צ׳ונגצ׳ינג {year}: Hongyadong, הרכבל מעל היאנגצה וטיפים"
+  }
+ },
+ "zjj": {
+  "en": {
+   "title": "Zhangjiajie Travel Guide {year}: Avatar Mountains, Tianmen & Glass Bridge"
+  },
+  "he": {
+   "title": "ג׳אנגג׳יאג׳יה {year}: הרי אווטאר, Tianmen וגשר הזכוכית"
   }
  }
 }
