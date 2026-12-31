@@ -343,6 +343,15 @@
         "Canton Tower"
       ],
       "news": "广州塔"
+    },
+    {
+      "id": "n-ckg-panda",
+      "city": "ckg",
+      "places": [
+        "Liziba Station"
+      ],
+      "news": "熊猫单轨 2号线",
+      "must": "熊猫.*(单轨|列车|2号线)|(单轨|2号线).*熊猫"
     }
   ]
 }
