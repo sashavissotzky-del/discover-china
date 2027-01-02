@@ -243,7 +243,7 @@
  },
  "Grand Canyon Glass Bridge": {
   "hours": {
-   "he": "בערך 8:00–17:00, משתנה לפי עונה",
+   "he": "כרגע בין 8:30 ל־15:30. השעות משתנות לפי העונה",
    "en": null
   },
   "booking": {
@@ -251,18 +251,18 @@
    "en": null
   },
   "advice": {
-   "he": "החלון של 8:00 הכי פנוי. הגשר נסגר ברוח חזקה ובסופות",
+   "he": "החלון הראשון בבוקר הכי פנוי. הגשר נסגר ברוח חזקה ובסופות",
    "en": null
   },
   "source": "https://gs.ctrip.com/html5/you/sight/wufeng2712/1703661.html",
   "checked": {
-   "he": "Ctrip ומחירון האתר (Sohu, Sina 2026) · נבדק 9.12.2026",
-   "en": "Ctrip and the site's price list (Sohu, Sina 2026) · checked 9.12.2026"
+   "he": "Ctrip ומחירון האתר (Sohu, Sina 2026) · שעות נבדקו 2.1.2027",
+   "en": "Ctrip and the site's price list (Sohu, Sina 2026) · hours checked 2.1.2027"
   }
  },
  "Reed Flute Cave": {
   "hours": {
-   "he": "7:30–18:00, כל יום",
+   "he": "כרגע, בחורף: בין 8:00 ל־17:30, כל יום. בשאר השנה בדרך כלל בין 7:30 ל־18:00",
    "en": null
   },
   "booking": {
@@ -275,8 +275,8 @@
   },
   "source": "https://gs.ctrip.com/html5/you/sight/28/2880.html",
   "checked": {
-   "he": "Ctrip · נבדק 9.12.2026",
-   "en": "Ctrip · checked 9.12.2026"
+   "he": "Ctrip · נבדק 2.1.2027",
+   "en": "Ctrip · checked 2.1.2027"
   }
  },
  "Elephant Trunk Hill": {

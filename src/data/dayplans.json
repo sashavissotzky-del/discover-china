@@ -2915,12 +2915,12 @@
     },
     "anchors": [
      {
-      "he": "הכניסה האחרונה ב־16:00, להגיע בבוקר",
-      "en": "Last entry 16:00: arrive in the morning"
+      "he": "כרגע פתוח בין 8:30 ל־15:30, להגיע בבוקר",
+      "en": "Currently open 8:30–15:30: arrive in the morning"
      },
      {
-      "he": "החלון של 8:00 הכי פנוי",
-      "en": "The 8:00 window is the least busy"
+      "he": "החלון הראשון בבוקר הכי פנוי",
+      "en": "The first morning slot is the quietest"
      }
     ],
     "book": [
